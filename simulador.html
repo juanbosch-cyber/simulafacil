@@ -1123,6 +1123,14 @@ body.mobile .agua-ctl .ac-t { display: none; }
 .wexc.wexc-cana { --c: #3a7d1f; background: linear-gradient(135deg, #f1fbe9, #d3efc0); }
 :root[data-theme="dark"] .wexc.wexc-cana { background: linear-gradient(135deg, #1b3510, #0e1d08); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-cana { background: linear-gradient(135deg, #1b3510, #0e1d08); } }
+/* versão 5.18 — exemplo do alumínio: correntes cinza-azuladas (metal) */
+#pfd.aluminio { --stream: #4f6578; }
+:root[data-theme="dark"] #pfd.aluminio { --stream: #b7c6d4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pfd.aluminio { --stream: #b7c6d4; } }
+#pfd.aluminio .str:not(.sel) { stroke-width: 3; stroke-linecap: round; }
+.wexc.wexc-aluminio { --c: #4f6578; background: linear-gradient(135deg, #f2f5f8, #d6dee6); }
+:root[data-theme="dark"] .wexc.wexc-aluminio { background: linear-gradient(135deg, #222c36, #12181e); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-aluminio { background: linear-gradient(135deg, #222c36, #12181e); } }
 @media (prefers-reduced-motion: reduce) { .ai-k, .ai-txt h2, .ai-s { animation: none; opacity: 1; transform: none; } .agua-intro { transition: none; } }
 /* exemplo com vídeo de abertura (McCabe e Thiele): botão no fluxograma */
 .vid-ctl { position: absolute; top: 10px; right: 10px; z-index: 6; }
@@ -1225,7 +1233,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.17.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.18.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -1380,7 +1388,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.17.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.18.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</p>
@@ -3050,7 +3058,12 @@ window.SIMULAFACIL_CONFIG = {
     // versão 5.17: usina sucroenergética (açúcar, etanol e energia a partir da cana)
     { id: 'cane-fiber', name: 'Fibra da cana (bagaço seco: celulose, hemicelulose e lignina)', formula: 'C6H10O5', mw: 162.14, rho: 1500, solid: true, cpl: 230, tags: 'fibra cana bagaço biomassa usina' },
     { id: 'cane-nonsugars', name: 'Não-açúcares solúveis do caldo (cinzas, ácidos orgânicos, proteínas e glicerol)', formula: 'NA', mw: 180, rho: 1600, nv: true, cpl: 230, tags: 'não-açúcares impurezas caldo cana mel vinhaça' },
-    { id: 'cane-mud', name: 'Lodo do caldo (impurezas precipitadas com a cal e terra)', formula: 'LODO', mw: 150, rho: 1800, solid: true, cpl: 150, tags: 'lodo torta de filtro caldo cana' }
+    { id: 'cane-mud', name: 'Lodo do caldo (impurezas precipitadas com a cal e terra)', formula: 'LODO', mw: 150, rho: 1800, solid: true, cpl: 150, tags: 'lodo torta de filtro caldo cana' },
+    // versão 5.18: alumínio, da bauxita à alumina (processo Bayer) e ao metal (cubas Hall-Héroult)
+    { id: 'gibbsite', name: 'Gibbsita: hidróxido de alumínio (mineral da bauxita e hidrato do processo Bayer)', formula: 'Al(OH)3', mw: 78.0, rho: 2420, solid: true, cpl: 93, tags: 'gibbsita bauxita hidrato alumina bayer alumínio' },
+    { id: 'naaloh4', name: 'Aluminato de sódio dissolvido (NaAl(OH)₄, soluto não volátil)', formula: 'NaAl(OH)4', mw: 118.0, rho: 1500, nv: true, cpl: 160, tags: 'aluminato de sódio licor bayer alumina' },
+    { id: 'dsp', name: 'Sodalita (DSP, produto de dessilicação; vai para a lama vermelha)', formula: 'Na2Al2Si2O8·2H2O', mw: 320.14, rho: 2300, solid: true, cpl: 300, tags: 'sodalita dsp lama vermelha bayer sílica reativa' },
+    { id: 'aluminium', name: 'Alumínio metálico', formula: 'Al', mw: 26.982, rho: 2700, solid: true, cpl: 24.2, tags: 'alumínio metal lingote hall-héroult redução' }
   ];
   /* ------------------------------------------------------------------ alimentos e lodos: a matéria seca de cada um é um componente (M = 100 g/mol, como
      os "Sólidos secos do produto"), com a composição centesimal. Propriedades pelas correlações de Choi e Okos (1986), T em °C:
@@ -6262,7 +6275,36 @@ window.SIMULAFACIL_CONFIG = {
       { k: 'eta', label: 'Rendimento da caldeira pelo PCI', u: '%', def: 85 },
       { k: 'purga', label: 'Purga contínua (% da água de alimentação)', u: '%', def: 2 },
       { k: 'ar', label: 'Excesso de ar', u: '%', def: 40 },
-      { k: 'Tg', label: 'Temperatura dos gases na chaminé', u: '°C', def: 180 }] }
+      { k: 'Tg', label: 'Temperatura dos gases na chaminé', u: '°C', def: 180 }] },
+    // versão 5.18: alumínio, da bauxita à alumina (Bayer) e ao metal (Hall-Héroult)
+    bayer_digest: { label: 'Moagem e digestão da bauxita com licor cáustico (Bayer), dessilicação, clarificação e lavagem da lama vermelha', cat: 'Alumínio (Bayer e Hall-Héroult)', ins: ['bauxite', 'liquor'], outs: ['pls', 'mud'], params: [
+      { k: 'T', label: 'Temperatura de digestão (gibbsita: 140 a 150 °C; boemita: 240 a 260 °C)', u: '°C', type: 'range', min: 100, max: 270, step: 5, def: 145 },
+      { k: 'ext', label: 'Extração da gibbsita (alumina aproveitável que se dissolve)', u: '%', def: 95 },
+      { k: 'ACmax', label: 'Relação A/C máxima do licor rico na digestão (equilíbrio)', u: '', def: 0.72 },
+      { k: 'sol', label: 'Sólidos na lama vermelha filtrada', u: '%', def: 55 },
+      { k: 'etaW', label: 'Lavagem da lama em contracorrente: soda e alumina da solução retida que voltam ao licor', u: '%', def: 97 },
+      { k: 'Tout', label: 'Temperatura do licor rico depois dos tanques de expansão', u: '°C', def: 100 }] },
+    bayer_precip: { label: 'Precipitação do hidrato de alumina (Al(OH)₃) com semente, resfriamento do licor e licor pobre', cat: 'Alumínio (Bayer e Hall-Héroult)', ins: ['feed'], outs: ['hydrate', 'spent'], params: [
+      { k: 'ACout', label: 'Relação A/C do licor pobre (no fim da precipitação)', u: '', type: 'range', min: 0.25, max: 0.6, step: 0.01, def: 0.36 },
+      { k: 'T', label: 'Temperatura média da precipitação', u: '°C', def: 65 },
+      { k: 'tR', label: 'Tempo de residência nos precipitadores', u: 'h', def: 40 },
+      { k: 'Vp', label: 'Volume de cada precipitador', u: 'm³', def: 4500 },
+      { k: 'wH', label: 'Umidade do hidrato filtrado', u: '%', def: 10 },
+      { k: 'etaW', label: 'Lavagem do hidrato: soda retida que volta ao licor', u: '%', def: 97 }] },
+    bayer_calciner: { label: 'Calcinação do hidrato a alumina grau metalúrgico (calcinador de leito fluidizado a cerca de 1 000 °C)', cat: 'Alumínio (Bayer e Hall-Héroult)', ins: ['feed'], outs: ['product', 'gas'], params: [
+      { k: 'Tc', label: 'Temperatura de calcinação', u: '°C', type: 'range', min: 800, max: 1200, step: 10, def: 1000 },
+      { k: 'dH', label: 'Calor de desidratação (2 Al(OH)₃ → Al₂O₃ + 3 H₂O vapor)', u: 'kJ/kg Al₂O₃', def: 1813 },
+      { k: 'fRec', label: 'Calor recuperado (pré-aquecimento pelos gases e resfriamento da alumina)', u: '%', def: 40 },
+      { k: 'eta', label: 'Rendimento da combustão', u: '%', def: 90 },
+      { k: 'PCI', label: 'Poder calorífico inferior do gás natural', u: 'MJ/Nm³', def: 36 },
+      { k: 'Tg', label: 'Temperatura dos gases na saída', u: '°C', def: 150 }] },
+    hall_heroult: { label: 'Cubas eletrolíticas Hall-Héroult: alumina dissolvida em criolita a 960 °C, ânodos de carbono, Faraday, cubas e kWh/t', cat: 'Alumínio (Bayer e Hall-Héroult)', ins: ['feed', 'anode'], outs: ['metal', 'gas'], params: [
+      { k: 'I', label: 'Corrente da linha de cubas', u: 'kA', type: 'range', min: 100, max: 600, step: 5, def: 400 },
+      { k: 'CE', label: 'Eficiência de corrente (Faraday)', u: '%', def: 94 },
+      { k: 'U', label: 'Tensão média por cuba', u: 'V', def: 4.2 },
+      { k: 'yA', label: 'Alumina aproveitada (o resto se perde em pó e na manipulação)', u: '%', def: 99.5 },
+      { k: 'Tb', label: 'Temperatura do banho de criolita', u: '°C', def: 960 },
+      { k: 'AlF3', label: 'Fluoreto de alumínio adicionado ao banho (estimativa, não entra nas correntes)', u: 'kg/t Al', def: 20 }] }
   };
   Object.keys(TYPES).forEach(k => { TYPES[k].type = k; });
 
@@ -15331,6 +15373,125 @@ window.SIMULAFACIL_CONFIG = {
     return { out, massUtil: mAir / 3600, res: decBR(decK(res)), warn: decW(warn), plots };
   };
 
+  /* ================================================================== versão 5.18: alumínio, da bauxita à alumina (Bayer) e ao metal (Hall-Héroult)
+     A bauxita gibbsítica (como a do Pará e a de Minas Gerais) é digerida com licor cáustico; o alumínio vai para a solução como aluminato
+     de sódio e o ferro, o quartzo e a sodalita formam a lama vermelha. O licor rico, resfriado e semeado, precipita o hidrato (gibbsita),
+     que é calcinado a alumina. Nas cubas Hall-Héroult a alumina dissolvida em criolita é reduzida por eletrólise com ânodos de carbono.
+     Notação do processo Bayer: A = Al₂O₃ dissolvida e C = soda cáustica total como Na₂CO₃ (g/L); A/C ≈ 0,962·nAl/nNa (em mol). */
+  const AL = { h: 8760, F: 96485.33 };
+  const alAC = (th, kg) => { const nAl = urN(th, kg, 'naaloh4'), nNa = nAl + urN(th, kg, 'naoh'); return nNa > 0 ? (nAl / 2 * 101.96) / (nNa / 2 * 105.99) : 0; };
+  const alGL = (th, kg) => { const V = urVol(th, kg), nAl = urN(th, kg, 'naaloh4'), nNa = nAl + urN(th, kg, 'naoh'); return { V, A: nAl / 2 * 101.96 / Math.max(V, 1e-12), C: nNa / 2 * 105.99 / Math.max(V, 1e-12) }; };
+
+  /* 1) digestão: Al(OH)₃ + NaOH → NaAl(OH)₄ (gibbsita, cerca de 145 °C). A sílica reativa (caulinita) gasta soda e vira sodalita:
+     Al₂Si₂O₅(OH)₄ + 2 NaOH → Na₂Al₂Si₂O₈·2H₂O + H₂O. O quartzo e a hematita não reagem a essa temperatura. */
+  IMPL.bayer_digest = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'digestão Bayer', sb = ins && ins.bauxite, sl = ins && ins.liquor;
+    if (!connected(sb)) throw new Error('conecte a bauxita'); if (!connected(sl)) throw new Error('conecte o licor cáustico');
+    urNeed(th, ['gibbsite', 'naoh', 'naaloh4', 'water'], what);
+    const T = num(p.T, 145), ext = clamp(num(p.ext, 95), 0, 100) / 100, ACmax = clamp(num(p.ACmax, 0.72), 0.3, 1), sol = clamp(num(p.sol, 55), 10, 95) / 100, etaW = clamp(num(p.etaW, 97), 0, 100) / 100, Tout = num(p.Tout, 100);
+    const kg = urSum(th, [sb, sl]), kB = kgOf(th, sb), dry = sum(kB) - etaG(th, kB, 'water'), AC0 = alAC(th, kgOf(th, sl));
+    // dessilicação primeiro (rápida): a caulinita gasta soda
+    const nK = urN(th, kg, 'clay'); if (nK > 0) { urNeed(th, ['clay', 'dsp'], what); urAddN(th, kg, 'clay', -nK, what); urAddN(th, kg, 'naoh', -2 * nK, what); urAddN(th, kg, 'dsp', nK, what); urAddN(th, kg, 'water', nK, what); }
+    // dissolução da gibbsita, limitada pela soda livre e pelo equilíbrio (A/C máximo)
+    const nG = urN(th, kg, 'gibbsite'), nAl0 = urN(th, kg, 'naaloh4'), nNa = nAl0 + urN(th, kg, 'naoh');
+    let nD = ext * nG; const nEq = Math.max(0, ACmax * nNa / 0.9620 - nAl0); const lim = [];
+    if (nD > nEq) { lim.push('o equilíbrio (A/C máximo de ' + f(ACmax, 2) + ') só deixa dissolver ' + f(100 * nEq / Math.max(nG, 1e-12), 1) + ' % da gibbsita'); nD = nEq; }
+    const nFree = urN(th, kg, 'naoh'); if (nD > nFree) { lim.push('a soda livre acaba'); nD = nFree; }
+    if (lim.length) warn.push('extração limitada: ' + lim.join('; ') + ' (pedido: ' + f(100 * ext, 1) + ' %); aumente a vazão de licor ou a soda');
+    urAddN(th, kg, 'gibbsite', -nD, what); urAddN(th, kg, 'naoh', -nD, what); urAddN(th, kg, 'naaloh4', nD, what);
+    const c = rCake(th, kg, sol, etaW), kP = c.liq, kM = c.cake, g = alGL(th, kP), AC = alAC(th, kP), mMud = sum(liSolid(th, kM));
+    const A2O3 = nD / 2 * 101.96, sodaLoss = (2 * nK + urN(th, kM, 'naoh') + urN(th, kM, 'naaloh4')) * 39.997, alLossMud = (urN(th, kM, 'naaloh4') + nK * 2) / 2 * 101.96;
+    const gib0 = nG * 78.0, avA = gib0 / 2 / 78.0 * 101.96;
+    if (T > 160 && T < 220) warn.push('entre 160 e 220 °C a gibbsita já se dissolve e a boemita ainda não: a temperatura só gasta vapor');
+    if (nK / Math.max(dry, 1e-12) * 2 * 60.08 > 0.05 * 1) warn.push('bauxita com muita sílica reativa: cada kg de SiO₂ da caulinita leva cerca de 0,67 kg de NaOH e 0,85 kg de Al₂O₃ para a lama');
+    const res = [{ k: 'Bauxita (seca)', v: f(dry / 1000, 1) + ' t/h com ' + f(100 * avA / Math.max(dry, 1e-12), 1) + ' % de alumina aproveitável (gibbsita) e ' + f(100 * nK * 2 * 60.08 / Math.max(dry, 1e-12), 2) + ' % de sílica reativa', u: '' },
+      { k: 'Licor que entra (licor pobre + reposição)', v: f(alGL(th, kgOf(th, sl)).V, 0) + ' m³/h; A/C = ' + f(AC0, 3), u: '' },
+      { k: 'Alumina dissolvida', v: f(A2O3 / 1000, 2) + ' t/h de Al₂O₃ (' + f(100 * nD / Math.max(nG, 1e-12), 1) + ' % da gibbsita)', u: '' },
+      { k: 'LICOR RICO', v: f(g.V, 0) + ' m³/h com A = ' + f(g.A, 1) + ' g/L, C = ' + f(g.C, 1) + ' g/L e A/C = ' + f(AC, 3) + ', a ' + f(Tout, 0) + ' °C', u: '' },
+      { k: 'Lama vermelha (seca)', v: f(mMud / 1000, 1) + ' t/h = ' + f(mMud / Math.max(A2O3, 1e-12), 2) + ' t por t de alumina dissolvida; torta com ' + f(100 * sol, 0) + ' % de sólidos', u: '' },
+      { k: 'Soda perdida (sodalita e solução retida)', v: f(sodaLoss, 0) + ' kg/h de NaOH = ' + f(sodaLoss / Math.max(A2O3 / 1000, 1e-9), 0) + ' kg por t de alumina (reposição)', u: '' },
+      { k: 'Alumina perdida na lama (sodalita e solução)', v: f(alLossMud / 1000, 2) + ' t/h', u: '' }];
+    const plots = [{ kind: 'bars', title: 'Lama vermelha (t/h, base seca)', data: { categories: liSolid(th, kM).map((m, i) => [m, i]).filter(z => z[0] > 1).map(z => shortName(th, th.ids[z[1]])), yLabel: 't/h', series: [{ name: 't/h', y: liSolid(th, kM).filter(m => m > 1).map(m => m / 1000), color: '#b5452b' }] } }];
+    return { out: { pls: chOut(th, kP, Tout, sb.P), mud: chOut(th, kM, Tout, sb.P) }, res: decBR(decK(res)), warn: decW(warn), plots };
+  };
+
+  /* 2) precipitação: NaAl(OH)₄ → Al(OH)₃↓ + NaOH, com o licor resfriado e semeado com hidrato fino; a relação A/C cai até a do licor pobre. */
+  IMPL.bayer_precip = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'precipitação do hidrato', s = ins && ins.feed;
+    if (!connected(s)) throw new Error('conecte o licor rico'); urNeed(th, ['gibbsite', 'naoh', 'naaloh4', 'water'], what);
+    const ACo = clamp(num(p.ACout, 0.36), 0.1, 1), T = num(p.T, 65), tR = Math.max(1, num(p.tR, 40)), Vp = Math.max(100, num(p.Vp, 4500)), wH = clamp(num(p.wH, 10), 1, 50) / 100, etaW = clamp(num(p.etaW, 97), 0, 100) / 100;
+    const kg = kgOf(th, s), g0 = alGL(th, kg), AC0 = alAC(th, kg), nAl = urN(th, kg, 'naaloh4'), nNa = nAl + urN(th, kg, 'naoh');
+    if (!(nAl > 0)) throw new Error('o licor não traz aluminato');
+    const nOut = Math.min(nAl, ACo * nNa / 0.9620), nP = Math.max(0, nAl - nOut);
+    if (ACo >= AC0) warn.push('o licor já chega com A/C = ' + f(AC0, 3) + ', abaixo do pedido para o licor pobre: nada precipita');
+    urAddN(th, kg, 'naaloh4', -nP, what); urAddN(th, kg, 'gibbsite', nP, what); urAddN(th, kg, 'naoh', nP, what);
+    const c = rCake(th, kg, 1 - wH, etaW), kH = c.cake, kS = c.liq, gS = alGL(th, kS), mA = nP / 2 * 101.96, nT = Math.ceil(g0.V * tR / Vp);
+    const Q = sum(kgOf(th, s)) * 3.3 * Math.max(0, K2C(s.T) - T) / 3600, na2o = 100 * (urN(th, kH, 'naoh') + urN(th, kH, 'naaloh4')) / 2 * 61.98 / Math.max(mA, 1e-12);
+    if (ACo < 0.3) warn.push('A/C de ' + f(ACo, 2) + ' no licor pobre: abaixo de cerca de 0,33 a precipitação fica lentíssima e o hidrato sai fino');
+    if (T > 80) warn.push('precipitação a ' + f(T, 0) + ' °C: quente demais, o rendimento cai');
+    const res = [{ k: 'Licor rico', v: f(g0.V, 0) + ' m³/h com A = ' + f(g0.A, 1) + ' g/L e A/C = ' + f(AC0, 3), u: '' },
+      { k: 'Produtividade do licor', v: f(1000 * mA / Math.max(g0.V * 1000, 1e-12), 1) + ' g de Al₂O₃ por litro (A/C de ' + f(AC0, 3) + ' para ' + f(alAC(th, kS), 3) + ')', u: '' },
+      { k: 'HIDRATO (Al(OH)₃)', v: f(nP * 78.0 / 1000, 1) + ' t/h = ' + f(mA / 1000, 1) + ' t/h de Al₂O₃ equivalente', u: '' },
+      { k: 'Soda no hidrato lavado', v: f(na2o * 1e4, 0) + ' ppm de Na₂O sobre a alumina', u: '' },
+      { k: 'Precipitadores de ' + f(Vp, 0) + ' m³ (' + f(tR, 0) + ' h)', v: nT, u: '' },
+      { k: 'Resfriamento do licor até ' + f(T, 0) + ' °C (trocadores, aquece o licor pobre)', v: f(Q / 1000, 1) + ' MW', u: '' },
+      { k: 'Licor pobre (volta à digestão)', v: f(gS.V, 0) + ' m³/h com A = ' + f(gS.A, 1) + ' g/L e C = ' + f(gS.C, 1) + ' g/L', u: '' }];
+    const aa = [], yy = []; for (let j = 0; j <= 40; j++) { const a = 0.25 + 0.35 * j / 40; aa.push(a); yy.push(Math.max(0, nAl - a * nNa / 0.962) / 2 * 101.96 / 1000); }
+    const plots = [{ kind: 'curves', title: 'Alumina precipitada × A/C do licor pobre', data: { xLabel: 'A/C do licor pobre', yLabel: 'Al₂O₃ precipitada (t/h)', series: [
+        { name: 'Precipitado', x: aa, y: yy, color: '#5b6b7a', width: 3.5 }, { name: 'Operação', x: [ACo], y: [mA / 1000], mode: 'markers', size: 13, symbol: 'diamond', color: '#d1302b' }] } }];
+    return { out: { hydrate: chOut(th, kH, T, s.P), spent: chOut(th, kS, T, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots, duty: Q * 1000 };
+  };
+
+  /* 3) calcinação: 2 Al(OH)₃ → Al₂O₃ + 3 H₂O (vapor), a cerca de 1 000 °C, até a alumina com pouca α-alumina (areia de alumina). */
+  IMPL.bayer_calciner = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'calcinação do hidrato', s = ins && ins.feed;
+    if (!connected(s)) throw new Error('conecte o hidrato'); urNeed(th, ['gibbsite', 'alumina', 'water'], what);
+    const Tc = num(p.Tc, 1000), dH = Math.max(0, num(p.dH, 1813)), fRec = clamp(num(p.fRec, 40), 0, 95) / 100, eta = clamp(num(p.eta, 90), 10, 100) / 100, PCI = Math.max(1, num(p.PCI, 36)), Tg = num(p.Tg, 150);
+    const kg = kgOf(th, s), T0 = K2C(s.T), nG = urN(th, kg, 'gibbsite'); if (!(nG > 0)) throw new Error('a corrente não traz hidrato');
+    const mW0 = etaG(th, kg, 'water'); urAddN(th, kg, 'gibbsite', -nG, what); urAddN(th, kg, 'alumina', nG / 2, what);
+    const kG = urZ(th), iw = th.ids.indexOf('water'); kG[iw] = kg[iw] + 1.5 * nG * 18.015; kg[iw] = 0;
+    // soda retida: fica na alumina como Na₂O (contada como NaOH e aluminato)
+    const mA = sum(kg), Al = nG / 2 * 101.96, Na2O = (urN(th, kg, 'naoh') + urN(th, kg, 'naaloh4')) / 2 * 61.98;
+    const Qs = (nG * 78 * 1.2 * (Tc - T0) + Al * dH + mW0 * (4.18 * (100 - T0) + 2257)) / 3600, Qn = Qs * (1 - fRec), Qf = Qn / eta, Ng = Qf * 3.6 / PCI;
+    if (Tc < 900) warn.push('a ' + f(Tc, 0) + ' °C a alumina fica com muita água residual (perda ao fogo alta)');
+    if (Tc > 1100) warn.push('acima de 1 100 °C cresce a α-alumina: a alumina fica menos solúvel no banho da cuba');
+    const res = [{ k: 'Hidrato calcinado', v: f(nG * 78 / 1000, 1) + ' t/h (mais ' + f(mW0 / 1000, 2) + ' t/h de umidade)', u: '' },
+      { k: 'ALUMINA', v: f(mA / 1000, 2) + ' t/h = ' + f(mA * AL.h / 1e6, 0) + ' mil t por ano, com ' + f(100 * Al / mA, 2) + ' % de Al₂O₃ e ' + f(1e6 * Na2O / mA, 0) + ' ppm de Na₂O', u: '' },
+      { k: 'Calor: necessário / com a recuperação / do combustível', v: f(Qs / 1000, 1) + ' / ' + f(Qn / 1000, 1) + ' / ' + f(Qf / 1000, 1) + ' MW (' + f(Qf * 3.6 / Math.max(mA / 1000, 1e-9) / 1000, 2) + ' GJ por t de alumina)', u: '' },
+      { k: 'Gás natural', v: f(Ng, 0), u: 'Nm³/h' }];
+    return { out: { product: chOut(th, kg, 60, s.P), gas: chOut(th, kG, Tg, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots: [], duty: Qf * 1000 };
+  };
+
+  /* 4) cubas Hall-Héroult: 2 Al₂O₃ + 3 C → 4 Al + 3 CO₂. Faraday: ṁ_Al = I·η·M/(3F) por cuba; energia = U·I·t/ṁ_Al. */
+  IMPL.hall_heroult = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'cubas Hall-Héroult', s = ins && ins.feed, sa = ins && ins.anode;
+    if (!connected(s)) throw new Error('conecte a alumina'); if (!connected(sa)) throw new Error('conecte os ânodos de carbono');
+    urNeed(th, ['alumina', 'aluminium', 'carbon', 'co2'], what);
+    const I = Math.max(1, num(p.I, 400)), CE = clamp(num(p.CE, 94), 50, 100) / 100, U = Math.max(1, num(p.U, 4.2)), yA = clamp(num(p.yA, 99.5), 50, 100) / 100, Tb = num(p.Tb, 960), aF = Math.max(0, num(p.AlF3, 20));
+    const kg = urSum(th, [s, sa]), nA = urN(th, kg, 'alumina') * yA, nC0 = urN(th, kg, 'carbon');
+    // a alumina usada vira metal; o oxigênio sai como CO₂ no ânodo; parte do carbono queima com o ar (carbono líquido de cerca de 0,42 kg/kg Al)
+    const mAl = 2 * nA * 26.982, nCst = 1.5 * nA; if (nCst > nC0) throw new Error('faltam ânodos: são pelo menos ' + f(nCst * 12.011 / Math.max(mAl, 1e-9), 3) + ' kg de carbono por kg de alumínio');
+    urAddN(th, kg, 'alumina', -nA, what); urAddN(th, kg, 'carbon', -nC0, what); urAddN(th, kg, 'aluminium', 2 * nA, what);
+    const kG = urZ(th); etaAdd(th, kG, 'co2', nC0 * 44.01, what); const mO2air = (nC0 - nCst) * 31.999;
+    // a alumina perdida (pó) sai com os gases
+    const ia = th.ids.indexOf('alumina'); kG[ia] = kg[ia]; kg[ia] = 0;
+    const perPot = I * 1000 * 3600 * CE * 26.982 / (3 * AL.F) / 1000, nPot = Math.ceil(mAl / perPot), kWh = U * 3 * AL.F / (3600 * CE * 26.982), P = kWh * mAl / 1000;
+    const cNet = nC0 * 12.011 / mAl;
+    if (cNet < 0.38) warn.push('carbono líquido de ' + f(cNet, 3) + ' kg/kg Al: abaixo do que as cubas consomem (0,40 a 0,45 kg/kg)');
+    if (CE < 0.9) warn.push('eficiência de corrente de ' + f(100 * CE, 1) + ' %: o alumínio dissolvido volta a oxidar no CO₂ (reação de retorno); as cubas modernas ficam entre 93 e 96 %');
+    const res = [{ k: 'ALUMÍNIO', v: f(mAl / 1000, 2) + ' t/h = ' + f(mAl * AL.h / 1e6, 1) + ' mil t por ano (' + f(perPot, 1) + ' kg/h por cuba)', u: '' },
+      { k: 'Cubas de ' + f(I, 0) + ' kA em série', v: nPot, u: '' },
+      { k: 'Energia elétrica (U = ' + f(U, 2) + ' V, η = ' + f(100 * CE, 1) + ' %)', v: f(kWh, 2) + ' kWh/kg Al; ' + f(P, 0) + ' MW = ' + f(P * AL.h / 1e6, 2) + ' TWh por ano', u: '' },
+      { k: 'Consumo de alumina / carbono líquido', v: f(nA * 101.96 / mAl, 3) + ' / ' + f(cNet, 3) + ' kg por kg de Al', u: '' },
+      { k: 'CO₂ dos ânodos', v: f(nC0 * 44.01 / 1000, 1) + ' t/h = ' + f(nC0 * 44.01 / mAl, 2) + ' t por t de Al (sem a eletricidade)', u: '' },
+      { k: 'Fluoreto de alumínio (pelo campo)', v: f(aF * mAl / 1000, 0) + ' kg/h', u: '' },
+      { k: 'Banho', v: 'criolita (Na₃AlF₆) com AlF₃, CaF₂ e 2 a 4 % de Al₂O₃ a ' + f(Tb, 0) + ' °C', u: '' }];
+    const ee = [], kk = []; for (let j = 0; j <= 40; j++) { const e = 0.85 + 0.13 * j / 40; ee.push(100 * e); kk.push(U * 3 * AL.F / (3600 * e * 26.982)); }
+    const plots = [{ kind: 'curves', title: 'Energia por kg de alumínio × eficiência de corrente (U = ' + br(f(U, 2)) + ' V)', data: { xLabel: 'Eficiência de corrente (%)', yLabel: 'kWh por kg de Al', series: [
+        { name: 'kWh/kg = 2,98·U/η', x: ee, y: kk, color: '#5b6b7a', width: 3.5 }, { name: 'Operação', x: [100 * CE], y: [kWh], mode: 'markers', size: 13, symbol: 'diamond', color: '#d1302b' }] } }];
+    return { out: { metal: chOut(th, kg, Tb, s.P), gas: chOut(th, kG, 150, s.P) }, massUtil: mO2air / 3600, res: decBR(decK(res)), warn: decW(warn), plots, duty: P * 1e6 };
+  };
+
   /* ================================================================== versão 5.4: fábrica de cimento completa
      Torre de ciclones com pré-calcinador, resfriador de clínquer de grelha e moinho de cimento (ou de cru). A torre e o resfriador
      usam as mesmas entalpias de formação e os mesmos c_p médios do forno (MET), para que os balanços dos três fechem entre si. */
@@ -17300,6 +17461,35 @@ window.SIMULAFACIL_CONFIG = {
       sym: [[i('w'), 'umidade do bagaço'], [i('s'), 'açúcar no bagaço']],
       note: 'O bagaço tem cerca de 7,5 MJ/kg com 50 % de umidade. As caldeiras modernas, de 65 a 100 bar, alimentam turbinas de contrapressão: o vapor de escape (2,5 bar) aquece o processo e a energia elétrica que sobra é vendida à rede.'
     }),
+    bayer_digest: () => ({
+      name: 'Processo Bayer: digestão e lama vermelha',
+      eqs: [eq('Al(OH)₃ + NaOH → NaAl(OH)₄', 'dissolução da gibbsita (140 a 150 °C)'),
+        eq('Al₂Si₂O₅(OH)₄ + 2 NaOH → Na₂Al₂Si₂O₈·2H₂O + H₂O', 'a caulinita (sílica reativa) vira sodalita e gasta soda'),
+        eq('A/C = ' + fr('Al₂O₃ (g/L)', 'soda cáustica como Na₂CO₃ (g/L)') + ' ≈ 0,962·' + fr(sub(i('n'), 'Al'), sub(i('n'), 'Na')), 'limite de equilíbrio da digestão (cerca de 0,7)')],
+      sym: [['A/C', 'relação alumina/soda do licor']],
+      note: 'A bauxita do Brasil é gibbsítica e se dissolve a baixa temperatura. O ferro (hematita e goethita), o quartzo e a sodalita não se dissolvem: formam a lama vermelha, que é lavada em contracorrente para recuperar a soda e depois empilhada.'
+    }),
+    bayer_precip: () => ({
+      name: 'Precipitação do hidrato',
+      eqs: [eq('NaAl(OH)₄ → Al(OH)₃↓ + NaOH', 'reação inversa da digestão: o licor resfriado e semeado fica supersaturado'),
+        eq(sub(i('m'), 'Al₂O₃') + ' = (A/' + sub('C', 'rico') + ' − A/' + sub('C', 'pobre') + ')·C·V', 'produtividade do licor')],
+      sym: [['A/C', 'cai de cerca de 0,7 para cerca de 0,35']],
+      note: 'A precipitação é lenta (30 a 50 horas) e usa muito hidrato fino como semente. A soda volta no licor pobre, que é reaquecido e reciclado à digestão: o processo Bayer é um ciclo, e só repõe a soda perdida na lama.'
+    }),
+    bayer_calciner: () => ({
+      name: 'Calcinação a alumina',
+      eqs: [eq('2 Al(OH)₃ → Al₂O₃ + 3 H₂O', 'cerca de 1,8 GJ por t de alumina só para a reação, a 1 000 °C')],
+      sym: [['GJ/t', 'os calcinadores de leito fluidizado gastam cerca de 3 GJ por t de alumina']],
+      note: 'A alumina grau metalúrgico sai como uma areia fina, pouco calcinada (pouca α-alumina), que se dissolve bem no banho de criolita das cubas.'
+    }),
+    hall_heroult: () => ({
+      name: 'Cubas Hall-Héroult',
+      eqs: [eq('2 Al₂O₃ + 3 C → 4 Al + 3 CO₂', 'reação global, com ânodos de carbono'),
+        eq(sub(i('ṁ'), 'Al') + ' = ' + fr(i('I') + '·η·' + i('M'), '3' + i('F')), 'lei de Faraday (por cuba)'),
+        eq(i('w') + ' = ' + fr('3' + i('F') + '·' + i('U'), 'η·' + i('M')) + ' ≈ 2,98·' + fr(i('U'), 'η') + ' kWh/kg', 'energia elétrica por kg de alumínio')],
+      sym: [[i('I'), 'corrente da linha'], ['η', 'eficiência de corrente'], [i('U'), 'tensão por cuba']],
+      note: 'A alumina dissolvida em criolita fundida (Na₃AlF₆) a cerca de 960 °C é eletrolisada: o alumínio líquido se junta no fundo da cuba e o oxigênio queima os ânodos de carbono. As cubas ficam em série, por isso a mesma corrente passa por todas. É um dos processos que mais gastam eletricidade: cerca de 13 a 15 kWh por kg.'
+    }),
     eta_disinfect: () => ({
       name: 'Tanque de contato: desinfecção (CT), fluoretação e correção do pH',
       eqs: [eq('Cl₂ + H₂O → HOCl + HCl,&nbsp; HOCl ⇌ H⁺ + OCl⁻ (p' + sub(i('K'), 'a') + ' ≈ 7,5)', 'cloro livre'),
@@ -18032,6 +18222,22 @@ window.SIMULAFACIL_CONFIG = {
       'A caldeira queima o bagaço da moenda e gera vapor de alta pressão para a turbina, que produz a energia elétrica da usina e vende o excedente. O vapor de escape aquece a evaporação, os cozedores e a destilação.',
       'O bloco calcula o PCI do bagaço úmido pela fórmula de Hugot, queima só o bagaço necessário para a água de alimentação, calcula o vapor, o ar, os gases e o bagaço que sobra.',
       'No exemplo, 265 t/h de vapor a 67 bar e 480 °C; a turbina de contrapressão gera cerca de 44 MW.'] },
+    bayer_digest: { ex: ex('aluminio-bauxita', 'Alumínio: da bauxita à alumina e ao metal'), p: [
+      'A bauxita é moída com licor cáustico e digerida em autoclaves. O hidróxido de alumínio se dissolve como aluminato de sódio; a sílica reativa vira sodalita; o ferro e o quartzo não reagem. Depois dos tanques de expansão, espessadores separam a lama vermelha, que é lavada em contracorrente.',
+      'O bloco faz a dessilicação e a dissolução da gibbsita, limitada pela soda livre e pelo equilíbrio (A/C máximo), separa a lama com a solução retida e calcula o licor rico (A, C e A/C), a lama vermelha e a soda perdida.',
+      'No exemplo, 300 t/h de bauxita dissolvem cerca de 102 t/h de alumina, e o licor rico sai com A/C perto de 0,72.'] },
+    bayer_precip: { ex: ex('aluminio-bauxita', 'Alumínio: da bauxita à alumina e ao metal'), p: [
+      'O licor rico é resfriado e semeado com hidrato fino nos precipitadores, tanques altos com agitação. O hidróxido de alumínio cristaliza e o licor pobre, com a soda, volta à digestão.',
+      'O bloco precipita o hidrato até a relação A/C do licor pobre, calcula a produtividade do licor, a soda no hidrato, os precipitadores e o resfriamento.',
+      'No exemplo, cerca de 100 t/h de Al₂O₃ precipitam como hidrato, com cerca de 70 g/L de produtividade (A/C de 0,72 para 0,36).'] },
+    bayer_calciner: { ex: ex('aluminio-bauxita', 'Alumínio: da bauxita à alumina e ao metal'), p: [
+      'O hidrato é seco e calcinado a cerca de 1 000 °C em calcinadores de leito fluidizado, que recuperam o calor dos gases e da alumina quente.',
+      'O bloco desidrata o hidrato, calcula a alumina, a soda que fica nela e o calor e o gás natural.',
+      'No exemplo saem cerca de 100 t/h de alumina, quase 900 mil t por ano.'] },
+    hall_heroult: { ex: ex('aluminio-bauxita', 'Alumínio: da bauxita à alumina e ao metal'), p: [
+      'Nas cubas eletrolíticas, a alumina é dissolvida em criolita fundida e reduzida a alumínio pela corrente elétrica. O alumínio líquido é sifonado do fundo e vai para a fundição; os ânodos de carbono são consumidos e trocados.',
+      'O bloco faz a reação, calcula o alumínio pela alumina, as cubas pela lei de Faraday, a energia elétrica, o carbono e o CO₂.',
+      'No exemplo, cerca de 53 t/h de alumínio (460 mil t por ano) em cerca de 420 cubas de 400 kA, com cerca de 13,3 kWh/kg e 700 MW.'] },
     eta_filter: { ex: ex('eta-convencional', 'ETA convencional para 100 mil habitantes'), p: [
       'O filtro rápido é a barreira final contra a turbidez e os cistos de protozoários. A água desce por uma camada de antracito, que retém a maior parte dos flocos em profundidade, e por uma de areia fina, que faz o polimento. Quando a perda de carga chega ao limite, o filtro é lavado com água de baixo para cima, que expande o leito e solta o material retido.',
       'O bloco usa o modelo de Iwasaki para a remoção (C/C₀ = exp(−λL) em cada camada), a equação de Carman–Kozeny para a perda de carga do leito limpo, um aumento linear da perda de carga com a massa retida para a carreira e a equação de Richardson–Zaki para a expansão na lavagem.',
@@ -18297,6 +18503,10 @@ window.SIMULAFACIL_CONFIG = {
     wine_distill: { wine: 'vinho', hydrated: 'etanol hidratado', vinasse: 'vinhaça e flegmaça' },
     mol_sieve: { feed: 'etanol hidratado', anhydrous: 'etanol anidro', regen: 'flegma de regeneração' },
     bagasse_boiler: { fuel: 'bagaço', water: 'água de alimentação', steam: 'vapor de alta pressão', gas: 'gases da chaminé', surplus: 'bagaço excedente', blowdown: 'purga' },
+    bayer_digest: { bauxite: 'bauxita', liquor: 'licor cáustico (licor pobre + soda)', pls: 'licor rico (aluminato de sódio)', mud: 'lama vermelha' },
+    bayer_precip: { feed: 'licor rico', hydrate: 'hidrato (Al(OH)₃)', spent: 'licor pobre (volta à digestão)' },
+    bayer_calciner: { feed: 'hidrato', product: 'alumina', gas: 'vapor d’água' },
+    hall_heroult: { feed: 'alumina', anode: 'ânodos de carbono', metal: 'alumínio líquido', gas: 'gases (CO₂)' },
     eta_intake: { feed: 'água bruta do rio', product: 'água para a ETA', grit: 'areia retirada', q_in: 'bombas de água bruta' },
     eta_coag: { feed: 'água bruta', product: 'água coagulada' },
     eta_floc: { feed: 'água coagulada', product: 'água floculada' },
@@ -18527,7 +18737,11 @@ window.SIMULAFACIL_CONFIG = {
     cane_ferment: { w: 200, h: 120, ports: { must: P(0, 40, 'l', 'in'), co2: P(60, 0, 'u', 'out'), wine: P(200, 60, 'r', 'out'), yeast: P(150, 120, 'd', 'out') } },
     wine_distill: { w: 160, h: 160, ports: { wine: P(0, 100, 'l', 'in'), hydrated: P(160, 30, 'r', 'out'), vinasse: P(40, 160, 'd', 'out') } },
     mol_sieve: { w: 160, h: 110, ports: { feed: P(0, 40, 'l', 'in'), anhydrous: P(160, 30, 'r', 'out'), regen: P(160, 80, 'r', 'out') } },
-    bagasse_boiler: { w: 190, h: 140, ports: { fuel: P(0, 40, 'l', 'in'), water: P(0, 100, 'l', 'in'), steam: P(150, 0, 'u', 'out'), gas: P(190, 60, 'r', 'out'), surplus: P(30, 140, 'd', 'out'), blowdown: P(110, 140, 'd', 'out') } }
+    bagasse_boiler: { w: 190, h: 140, ports: { fuel: P(0, 40, 'l', 'in'), water: P(0, 100, 'l', 'in'), steam: P(150, 0, 'u', 'out'), gas: P(190, 60, 'r', 'out'), surplus: P(30, 140, 'd', 'out'), blowdown: P(110, 140, 'd', 'out') } },
+    bayer_digest: { w: 230, h: 130, ports: { bauxite: P(0, 40, 'l', 'in'), liquor: P(0, 90, 'l', 'in'), pls: P(230, 50, 'r', 'out'), mud: P(190, 130, 'd', 'out') } },
+    bayer_precip: { w: 200, h: 120, ports: { feed: P(0, 40, 'l', 'in'), hydrate: P(200, 96, 'r', 'out'), spent: P(120, 120, 'd', 'out') } },
+    bayer_calciner: { w: 190, h: 120, ports: { feed: P(0, 40, 'l', 'in'), gas: P(140, 0, 'u', 'out'), product: P(190, 96, 'r', 'out') } },
+    hall_heroult: { w: 240, h: 120, ports: { feed: P(0, 40, 'l', 'in'), anode: P(60, 0, 'u', 'in'), gas: P(180, 0, 'u', 'out'), metal: P(240, 96, 'r', 'out') } }
   };
 
   /* primitivas: rect (x,y,w,h,r), circ (cx,cy,r), line (polilinha aberta), poly (polígono fechado), text.
@@ -18874,6 +19088,27 @@ window.SIMULAFACIL_CONFIG = {
       L([[70, 26], [70, 128]], 'ln'), L([[86, 26], [86, 128]], 'ln'), L([[102, 26], [102, 128]], 'ln'), L([[118, 26], [118, 128]], 'ln'), L([[134, 26], [134, 128]], 'ln'),
       Pg([[40, 120], [48, 90], [54, 104], [60, 80], [66, 120]], 'hot'), L([[0, 100], [26, 100], [26, 132], [64, 132]], 'cold'), L([[144, 60], [190, 60]], 'lnd'), R(160, 30, 14, 30, 2, 'bodyw'),
       L([[30, 54], [30, 140]]), L([[110, 132], [110, 140]], 'cold')],
+    bayer_digest: () => [ // moinho de bolas da bauxita, três digestores (autoclaves), tanques de expansão e espessador da lama vermelha
+      L([[0, 40], [8, 40]]), R(8, 28, 34, 24, 10), C(18, 40, 2.5, 'bodyw'), C(30, 40, 2.5, 'bodyw'), L([[0, 90], [25, 90], [25, 52]], 'hot'),
+      L([[42, 40], [52, 40]]), R(52, 14, 18, 70, 8), R(76, 14, 18, 70, 8), R(100, 14, 18, 70, 8), L([[70, 30], [76, 30]]), L([[94, 30], [100, 30]]), T(85, 100, '145 °C'),
+      L([[118, 50], [132, 50]]), Pg([[132, 30], [220, 30], [220, 64], [196, 96], [184, 96], [132, 64]]), L([[136, 40], [216, 40]], 'cold'), L([[220, 50], [230, 50]], 'cold'),
+      L([[190, 96], [190, 130]], 'hot'), T(176, 76, 'lama')],
+    bayer_precip: () => { // trocadores do licor e uma fila de precipitadores altos com agitação e semente
+      const o = [L([[0, 40], [10, 40]]), R(10, 30, 22, 20, 8), L([[14, 40], [28, 40]], 'cold'), L([[32, 40], [44, 40]])];
+      [44, 82, 120, 158].forEach((x, k) => { o.push(R(x, 12, 30, 84, 6), L([[x + 15, 4], [x + 15, 70]]), L([[x + 8, 70], [x + 22, 70]]));
+        [[8, 34], [20, 46], [10, 58], [22, 80]].forEach(([dx, dy]) => o.push(R(x + dx, dy, 3, 3, 0, 'bodyw'))); if (k < 3) o.push(L([[x + 30, 80], [x + 38, 80]])); });
+      o.push(L([[188, 90], [188, 96], [200, 96]]), L([[120, 96], [120, 120]], 'cold'), T(100, 112, 'Al(OH)₃'));
+      return o; },
+    bayer_calciner: () => [ // ciclones de pré-aquecimento, forno de leito fluidizado com o queimador e resfriador da alumina
+      L([[0, 40], [16, 40]]), Pg([[16, 20], [44, 20], [44, 40], [34, 60], [26, 60], [16, 40]]), L([[30, 60], [30, 74], [60, 74]]), L([[44, 28], [140, 28], [140, 0]], 'lnd'),
+      R(60, 34, 44, 72, 8), [[70, 50], [86, 58], [76, 68], [94, 76], [70, 86], [88, 92]].map(([x, y]) => C(x, y, 2.5, 'bodyw')), L([[50, 100], [60, 100]], 'hot'),
+      L([[104, 60], [120, 60]]), R(120, 50, 54, 40, 6), L([[130, 60], [164, 80]], 'cold'), L([[174, 70], [182, 70], [182, 96], [190, 96]]), T(147, 108, 'Al₂O₃')].flat(),
+    hall_heroult: () => { // três cubas com os ânodos de carbono no banho de criolita, a camada de alumínio líquido e o barramento
+      const o = [L([[0, 40], [10, 40]]), L([[60, 0], [60, 16]]), L([[180, 16], [180, 0]], 'lnd'), L([[10, 16], [230, 16]], 'hot')];
+      [10, 84, 158].forEach(x => { o.push(R(x, 30, 70, 64, 4), L([[x + 2, 74], [x + 68, 74]], 'hot'), R(x + 8, 40, 22, 26, 2, 'bodyb'), R(x + 40, 40, 22, 26, 2, 'bodyb'),
+        L([[x + 19, 16], [x + 19, 40]]), L([[x + 51, 16], [x + 51, 40]]), L([[x + 4, 84], [x + 66, 84]], 'ln')); });
+      o.push(L([[228, 88], [234, 88], [234, 96], [240, 96]]), T(120, 112, 'Al'));
+      return o; },
     feed: () => [Pg([[2, 6], [36, 6], [50, 15], [36, 24], [2, 24]], 'bodyb'), T(22, 19, 'F', 'lblb')],
     product: () => [Pg([[4, 6], [38, 6], [52, 15], [38, 24], [4, 24]], 'bodyw'), T(24, 19, 'P', 'lblb')],
     mixer: () => [Pg([[4, 4], [52, 26], [52, 38], [4, 60]])],
@@ -24210,6 +24445,26 @@ def pfr_transiente(P, nome):
         S('23', 'MS', 'anhydrous', 'P10', 'in', 'AEAC'), S('24', 'MS', 'regen', 'P11', 'in', 'Flegma'),
         S('25', 'MO', 'bagasse', 'CB', 'fuel', 'Bagaço'), S('26', 'F4', 'out', 'CB', 'water', 'Água'), S('27', 'CB', 'steam', 'TV', 'steam', 'Vapor 67 bar'), S('28', 'CB', 'gas', 'P12', 'in', 'Gases'),
         S('29', 'CB', 'surplus', 'P13', 'in', 'Excedente'), S('30', 'CB', 'blowdown', 'P14', 'in', 'Purga'), S('31', 'TV', 'exhaust', 'P15', 'in', 'Escape'), S('E2', 'TV', 'q_out', 'EE', 'ei', 'Potência')] } },
+    { key: 'aluminio-bauxita', title: 'Alumínio: da bauxita à alumina (processo Bayer) e ao metal (cubas Hall-Héroult) — digestão com soda, lama vermelha, precipitação do hidrato, calcinação e eletrólise com ânodos de carbono', fs: {
+      name: 'Alumínio: bauxita gibbsítica → alumina → alumínio (300 t/h de bauxita)', theme: 'aluminio', fixedLayout: true,
+      components: ['water', 'gibbsite', 'clay', 'silica', 'hematite', 'naoh', 'naaloh4', 'dsp', 'alumina', 'carbon', 'aluminium', 'co2'], model: 'IDEAL',
+      blocks: [
+        { id: 'F1', x: -110, y: 25, type: 'feed', name: 'Bauxita gibbsítica', params: { T: 30, P: 1.01325, vf: '', flow: 300000, flowUnit: 'kg/h', basis: 'mássica',
+          composition: { gibbsite: 0.55, clay: 0.06, silica: 0.03, hematite: 0.24, water: 0.12 } } },
+        { id: 'F2', x: -110, y: 75, type: 'feed', name: 'Licor cáustico (140 °C)', params: { T: 140, P: 5, vf: '', flow: 1521000, flowUnit: 'kg/h', basis: 'mássica', composition: { naaloh4: 0.15, naoh: 0.092, water: 0.758 } } },
+        { id: 'DG', x: 0, y: 0, type: 'bayer_digest', name: 'DG-01 Digestão e clarificação', params: {} },
+        { id: 'P1', x: 220, y: 160, type: 'product', name: 'Lama vermelha (empilhamento a seco)' },
+        { id: 'PR', x: 300, y: 10, type: 'bayer_precip', name: 'PR-01 Precipitação do hidrato', params: {} },
+        { id: 'P2', x: 440, y: 160, type: 'product', name: 'Licor pobre (volta à digestão)' },
+        { id: 'CL', x: 570, y: 66, type: 'bayer_calciner', name: 'CL-01 Calcinação (1 000 °C)', params: {} },
+        { id: 'P3', x: 740, y: 0, type: 'product', name: 'Gases do calcinador' },
+        { id: 'F3', x: 800, y: 40, type: 'feed', name: 'Ânodos de carbono pré-cozidos', params: { T: 25, P: 1.01325, vf: '', flow: 22600, flowUnit: 'kg/h', basis: 'mássica', composition: { carbon: 1 } } },
+        { id: 'HH', x: 830, y: 122, type: 'hall_heroult', name: 'HH-01 Cubas Hall-Héroult (400 kA)', params: {} },
+        { id: 'P4', x: 1120, y: 203, type: 'product', name: 'Alumínio líquido (para a fundição)' },
+        { id: 'P5', x: 1040, y: 50, type: 'product', name: 'Gases das cubas (CO₂, para o lavador)' }],
+      streams: [S('1', 'F1', 'out', 'DG', 'bauxite', 'Bauxita'), S('2', 'F2', 'out', 'DG', 'liquor', 'Licor'), S('3', 'DG', 'mud', 'P1', 'in', 'Lama'), S('4', 'DG', 'pls', 'PR', 'feed', 'Licor rico'),
+        S('5', 'PR', 'spent', 'P2', 'in', 'Licor pobre'), S('6', 'PR', 'hydrate', 'CL', 'feed', 'Hidrato'), S('7', 'CL', 'gas', 'P3', 'in', 'Vapor'), S('8', 'CL', 'product', 'HH', 'feed', 'Alumina'),
+        S('9', 'F3', 'out', 'HH', 'anode', 'Ânodos'), S('10', 'HH', 'metal', 'P4', 'in', 'Alumínio'), S('11', 'HH', 'gas', 'P5', 'in', 'CO₂')] } },
     { key: 'mineracao-ferro-completo', title: 'Mineração: processo completo do minério de ferro — mina, britagem, moagem, classificador espiral, hidrociclones, sedimentadores e flotação reversa', fs: {
       name: 'Beneficiamento de itabirito: da mina ao concentrado', components: ['water', 'hematite', 'silica'], model: 'IDEAL', fixedLayout: true,
       blocks: [
@@ -26462,7 +26717,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString('pt-BR', { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
+  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
 
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
   const caps = { downloads: undefined };
@@ -26579,7 +26834,7 @@ def pfr_transiente(P, nome):
     else state.streams = state.streams.filter(s => s.id !== sel.id);
     pfd.sel = null; afterChange(true); renderProps();
   }
-  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); sv.classList.toggle('terras', state.theme === 'terras'); sv.classList.toggle('cana', state.theme === 'cana'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
+  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); sv.classList.toggle('terras', state.theme === 'terras'); sv.classList.toggle('cana', state.theme === 'cana'); sv.classList.toggle('aluminio', state.theme === 'aluminio'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
   function afterChange(structural) {
     results = null; setStatus('idle', 'Alterado — simule novamente');
     $('#emptyHint').hidden = state.blocks.length > 0; $('#projName').value = state.name;
@@ -26906,6 +27161,18 @@ def pfr_transiente(P, nome):
     bagasse_boiler: { ex: 'Usina de açúcar, etanol e energia', items: [
       ['Correntes', 'entradas <b>bagaço</b> e <b>água de alimentação</b>; saídas <b>vapor</b>, <b>gases</b>, <b>bagaço excedente</b> e <b>purga</b>. Inclua Nitrogênio, Oxigênio e Dióxido de carbono na lista (gases).'],
       ['Operação', 'vapor a 67 bar e 480 °C; rendimento de 85 % pelo PCI; 2 % de purga; 40 % de excesso de ar; gases a 180 °C.']] },
+    bayer_digest: { ex: 'Alumínio: da bauxita à alumina e ao metal', items: [
+      ['Correntes', 'entradas <b>bauxita</b> (gibbsita, caulinita, quartzo, hematita e umidade) e <b>licor cáustico</b> (aluminato de sódio, NaOH e água); saídas <b>licor rico</b> e <b>lama vermelha</b>.'],
+      ['Operação', '145 °C; 95 % da gibbsita dissolvida; A/C máximo de 0,72; lama com 55 % de sólidos; lavagem de 97 %.']] },
+    bayer_precip: { ex: 'Alumínio: da bauxita à alumina e ao metal', items: [
+      ['Correntes', 'entrada <b>licor rico</b>; saídas <b>hidrato</b> e <b>licor pobre</b>.'],
+      ['Operação', 'A/C do licor pobre de 0,36 (barra deslizante); 65 °C; 40 h em precipitadores de 4 500 m³; hidrato com 10 % de umidade e 97 % de lavagem.']] },
+    bayer_calciner: { ex: 'Alumínio: da bauxita à alumina e ao metal', items: [
+      ['Correntes', 'entrada <b>hidrato</b>; saídas <b>alumina</b> e <b>vapor</b>.'],
+      ['Operação', '1 000 °C; 1 813 kJ/kg de desidratação; 40 % de recuperação de calor; 90 % de rendimento; gás natural com 36 MJ/Nm³.']] },
+    hall_heroult: { ex: 'Alumínio: da bauxita à alumina e ao metal', items: [
+      ['Correntes', 'entradas <b>alumina</b> e <b>ânodos de carbono</b>; saídas <b>alumínio líquido</b> e <b>gases</b> (CO₂). O oxigênio do ar que queima parte dos ânodos entra pelo campo.'],
+      ['Operação', '400 kA; 94 % de eficiência de corrente; 4,2 V por cuba; 99,5 % da alumina aproveitada; banho a 960 °C; 20 kg de AlF₃ por t.']] },
     eta_disinfect: { ex: 'ETA convencional para 100 mil habitantes', items: [
       ['Correntes', 'entrada <b>água filtrada</b>; saída <b>água tratada</b> com cloro, flúor e pH corrigido. Os produtos entram pelas doses (mg/L).'],
       ['Operação', '2 mg/L de cloro gás com 0,5 mg/L de demanda; 30 min de contato com T₁₀/T = 0,5; 0,7 mg/L de fluoreto; 16 mg/L de cal depois do contato.']] },
@@ -28293,7 +28560,7 @@ def pfr_transiente(P, nome):
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa refrig cag-shopping-torre r407c-evaporador' },
     { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'eta-convencional ete-refrigerantes-daf-fosforo' },
-    { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
+    { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
     { id: 'ind', chip: 'Indústria química', name: 'Ácidos, cimento, papel, petróleo e cosméticos', keys: 'acido-sulfurico-enxofre acido-sulfurico-gas-metalurgico acido-nitrico-diluicao cimento-fabrica-completa forno-cimento papel-celulose-fabrica-integrada digestor-kraft-eucalipto refinaria-petroleo shampoo-capilar' },
     { id: 'nuc', chip: 'Nuclear', name: 'Nuclear', keys: 'ciclo-combustivel-nuclear usina-nuclear-pwr cinetica-sem-moderador cinetica-parreira-bosch-neto cinetica-triga-ufmg cinetica-scram-pwr parada-xenonio-angra2' },
     { id: 'outros', chip: 'Outros', name: 'Outros exemplos', keys: '' }
@@ -28492,8 +28759,8 @@ def pfr_transiente(P, nome):
     SF.examples.forEach(ex => {
       const main = (ex.fs.blocks.find(b => b.type !== 'feed' && b.type !== 'product') || ex.fs.blocks[0]).type;
       const b = document.createElement('button'); b.className = 'wexc'; b.type = 'button';
-      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio', ter = ex.fs.theme === 'terras', can = ex.fs.theme === 'cana'; if (can) b.classList.add('wexc-cana'); if (lit) b.classList.add('wexc-litio'); if (ter) b.classList.add('wexc-terras'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
-      b.innerHTML = IC.paletteIcon(main) + '<span>' + (can || ter || lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
+      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio', ter = ex.fs.theme === 'terras', can = ex.fs.theme === 'cana', alu = ex.fs.theme === 'aluminio'; if (alu) b.classList.add('wexc-aluminio'); if (can) b.classList.add('wexc-cana'); if (lit) b.classList.add('wexc-litio'); if (ter) b.classList.add('wexc-terras'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
+      b.innerHTML = IC.paletteIcon(main) + '<span>' + (alu || can || ter || lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
       b.onclick = () => { closeWelcome(); loadFlowsheet(ex.fs); runSimulation(true); chocOpen(ex); toast('Exemplo carregado: ' + ex.title); };
       grid.appendChild(b);
     });

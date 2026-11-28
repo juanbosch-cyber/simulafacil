@@ -1115,6 +1115,14 @@ body.mobile .agua-ctl .ac-t { display: none; }
 .wexc.wexc-terras { --c: #7a3db8; background: linear-gradient(135deg, #f6efff, #e2d1f7); }
 :root[data-theme="dark"] .wexc.wexc-terras { background: linear-gradient(135deg, #2c1645, #170b25); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-terras { background: linear-gradient(135deg, #2c1645, #170b25); } }
+/* versão 5.17 — exemplo da usina de açúcar e etanol: correntes verde-cana */
+#pfd.cana { --stream: #3a7d1f; }
+:root[data-theme="dark"] #pfd.cana { --stream: #8fd46b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pfd.cana { --stream: #8fd46b; } }
+#pfd.cana .str:not(.sel) { stroke-width: 3; stroke-linecap: round; }
+.wexc.wexc-cana { --c: #3a7d1f; background: linear-gradient(135deg, #f1fbe9, #d3efc0); }
+:root[data-theme="dark"] .wexc.wexc-cana { background: linear-gradient(135deg, #1b3510, #0e1d08); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-cana { background: linear-gradient(135deg, #1b3510, #0e1d08); } }
 @media (prefers-reduced-motion: reduce) { .ai-k, .ai-txt h2, .ai-s { animation: none; opacity: 1; transform: none; } .agua-intro { transition: none; } }
 /* exemplo com vídeo de abertura (McCabe e Thiele): botão no fluxograma */
 .vid-ctl { position: absolute; top: 10px; right: 10px; z-index: 6; }
@@ -1217,7 +1225,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.16.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.17.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -1372,7 +1380,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.16.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.17.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</p>
@@ -3038,7 +3046,11 @@ window.SIMULAFACIL_CONFIG = {
     { id: 'nh4-clay', name: 'Amônio retido na argila (trocável, como (NH₄)₂O)', formula: '(NH4)2O', mw: 52.08, rho: 1500, solid: true, cpl: 120, tags: 'amônio retido argila rejeito terras raras' },
     { id: 'al2so43', name: 'Sulfato de alumínio dissolvido (soluto não volátil)', formula: 'Al2(SO4)3', mw: 342.15, rho: 2670, nv: true, cpl: 259, tags: 'sulfato de alumínio impureza licor' },
     { id: 'aloh3', name: 'Hidróxido de alumínio (precipitado gelatinoso)', formula: 'Al(OH)3', mw: 78.0, rho: 2420, solid: true, cpl: 93, tags: 'hidróxido de alumínio precipitado impureza' },
-    { id: 'nh4hco3', name: 'Bicarbonato de amônio dissolvido (soluto não volátil)', formula: 'NH4HCO3', mw: 79.06, rho: 1586, nv: true, cpl: 130, tags: 'bicarbonato de amônio precipitação mrec terras raras' }
+    { id: 'nh4hco3', name: 'Bicarbonato de amônio dissolvido (soluto não volátil)', formula: 'NH4HCO3', mw: 79.06, rho: 1586, nv: true, cpl: 130, tags: 'bicarbonato de amônio precipitação mrec terras raras' },
+    // versão 5.17: usina sucroenergética (açúcar, etanol e energia a partir da cana)
+    { id: 'cane-fiber', name: 'Fibra da cana (bagaço seco: celulose, hemicelulose e lignina)', formula: 'C6H10O5', mw: 162.14, rho: 1500, solid: true, cpl: 230, tags: 'fibra cana bagaço biomassa usina' },
+    { id: 'cane-nonsugars', name: 'Não-açúcares solúveis do caldo (cinzas, ácidos orgânicos, proteínas e glicerol)', formula: 'NA', mw: 180, rho: 1600, nv: true, cpl: 230, tags: 'não-açúcares impurezas caldo cana mel vinhaça' },
+    { id: 'cane-mud', name: 'Lodo do caldo (impurezas precipitadas com a cal e terra)', formula: 'LODO', mw: 150, rho: 1800, solid: true, cpl: 150, tags: 'lodo torta de filtro caldo cana' }
   ];
   /* ------------------------------------------------------------------ alimentos e lodos: a matéria seca de cada um é um componente (M = 100 g/mol, como
      os "Sólidos secos do produto"), com a composição centesimal. Propriedades pelas correlações de Choi e Okos (1986), T em °C:
@@ -6207,7 +6219,50 @@ window.SIMULAFACIL_CONFIG = {
       { k: 'loss', label: 'TR perdidas nos efluentes (rafinados e lavagens)', u: '%', def: 0.5 },
       { k: 'cNa', label: 'NaOH da saponificação (solução)', u: '% massa', def: 30 },
       { k: 'cH', label: 'HCl da reextração (solução)', u: '% massa', def: 31 },
-      { k: 'spec', label: 'Pureza mínima do óxido de Pr-Nd (Pr-Nd ÷ TREO)', u: '%', def: 99 }] }
+      { k: 'spec', label: 'Pureza mínima do óxido de Pr-Nd (Pr-Nd ÷ TREO)', u: '%', def: 99 }] },
+    // versão 5.17: usina sucroenergética, da cana ao açúcar VHP, ao etanol anidro e hidratado e à energia elétrica do bagaço
+    cane_mill: { label: 'Moenda de cana (preparo e ternos com embebição composta): extração de pol, caldo misto, bagaço e potência', cat: 'Açúcar e etanol (usina)', ins: ['cane', 'water'], outs: ['juice', 'bagasse'], params: [
+      { k: 'nT', label: 'Número de ternos', u: '', def: 6 },
+      { k: 'ext', label: 'Extração de pol (sacarose da cana que vai para o caldo)', u: '%', type: 'range', min: 85, max: 98.5, step: 0.1, def: 96.5 },
+      { k: 'wB', label: 'Umidade do bagaço', u: '%', def: 50 },
+      { k: 'fDirt', label: 'Terra (impureza mineral) que vai com o caldo', u: '%', def: 60 },
+      { k: 'pot', label: 'Potência do preparo e da moenda por tonelada de cana', u: 'kWh/t', def: 16 }] },
+    juice_treat: { label: 'Tratamento do caldo: calagem, aquecimento a 105 °C, decantador e filtro rotativo (torta de filtro)', cat: 'Açúcar e etanol (usina)', ins: ['juice', 'lime'], outs: ['clear', 'cake'], params: [
+      { k: 'T', label: 'Temperatura de aquecimento do caldo', u: '°C', type: 'range', min: 90, max: 110, step: 1, def: 105 },
+      { k: 'rNS', label: 'Não-açúcares que precipitam com a cal (fosfatos, proteínas, ceras)', u: '%', def: 10 },
+      { k: 'sol', label: 'Sólidos insolúveis na torta de filtro', u: '%', def: 25 },
+      { k: 'etaW', label: 'Lavagem da torta: açúcar da solução retida que volta ao caldo', u: '%', def: 80 }] },
+    sugar_boiling: { label: 'Fábrica de açúcar: cozedores a vácuo, cristalização, centrífugas e secador (açúcar VHP e mel final, fórmula SJM)', cat: 'Açúcar e etanol (usina)', ins: ['syrup'], outs: ['sugar', 'molasses', 'vapor'], params: [
+      { k: 'S', label: 'Pol do açúcar (VHP: 99 % ou mais)', u: '%', def: 99.3 },
+      { k: 'M', label: 'Pureza do mel final (esgotamento: 55 a 62 %)', u: '%', type: 'range', min: 45, max: 75, step: 0.5, def: 58 },
+      { k: 'BxM', label: 'Brix do mel final', u: '°Bx', def: 85 },
+      { k: 'wS', label: 'Umidade do açúcar seco', u: '%', def: 0.15 },
+      { k: 'econ', label: 'Água evaporada por kg de vapor vegetal nos cozedores', u: 'kg/kg', def: 1 }] },
+    cane_ferment: { label: 'Fermentação alcoólica (processo Melle-Boinot): dornas, centrífugas e reciclo do fermento, rendimento e calor', cat: 'Açúcar e etanol (usina)', ins: ['must'], outs: ['wine', 'co2', 'yeast'], params: [
+      { k: 'eta', label: 'Rendimento fermentativo (etanol ÷ 0,511 × ART consumido)', u: '%', type: 'range', min: 70, max: 95, step: 0.5, def: 90 },
+      { k: 'cons', label: 'ART consumido (o resto sai no vinho)', u: '%', def: 99.5 },
+      { k: 'fBio', label: 'Do ART que não vira etanol: fração que vira fermento (o resto, glicerol e ácidos)', u: '%', def: 30 },
+      { k: 'T', label: 'Temperatura das dornas', u: '°C', def: 33 },
+      { k: 'tF', label: 'Tempo de fermentação', u: 'h', def: 8 },
+      { k: 'Vd', label: 'Volume de cada dorna (útil)', u: 'm³', def: 800 },
+      { k: 'dH', label: 'Calor liberado por kg de etanol (estimativa)', u: 'kJ/kg', def: 1200 },
+      { k: 'dTw', label: 'Aquecimento da água de resfriamento nos trocadores das dornas', u: '°C', def: 5 }] },
+    wine_distill: { label: 'Destilação do vinho (colunas A, A1, D, B e B1): etanol hidratado, vinhaça e flegmaça, vapor por litro', cat: 'Açúcar e etanol (usina)', ins: ['wine'], outs: ['hydrated', 'vinasse'], params: [
+      { k: 'xH', label: 'Etanol no hidratado (AEHC: 92,5 a 93,8 % m/m)', u: '% m/m', def: 93 },
+      { k: 'loss', label: 'Etanol perdido na vinhaça e na flegmaça', u: '%', def: 0.5 },
+      { k: 'stm', label: 'Vapor de escape por litro de etanol hidratado', u: 'kg/L', def: 2.2 },
+      { k: 'Tv', label: 'Temperatura da vinhaça na saída da coluna A', u: '°C', def: 105 }] },
+    mol_sieve: { label: 'Desidratação do etanol em peneira molecular (zeólita 3A, PSA): etanol anidro e flegma de regeneração', cat: 'Açúcar e etanol (usina)', ins: ['feed'], outs: ['anhydrous', 'regen'], params: [
+      { k: 'xA', label: 'Etanol no anidro (AEAC: 99,3 % m/m ou mais)', u: '% m/m', def: 99.6 },
+      { k: 'fR', label: 'Etanol que sai na flegma de regeneração (volta à coluna B)', u: '%', def: 15 },
+      { k: 'stm', label: 'Vapor por litro de etanol anidro (vaporização e regeneração)', u: 'kg/L', def: 0.6 }] },
+    bagasse_boiler: { label: 'Caldeira de bagaço: vapor de alta pressão, PCI do bagaço úmido, ar de combustão, gases e bagaço excedente', cat: 'Açúcar e etanol (usina)', ins: ['fuel', 'water'], outs: ['steam', 'gas', 'surplus', 'blowdown'], params: [
+      { k: 'P', label: 'Pressão do vapor', u: 'bar', def: 67 },
+      { k: 'T', label: 'Temperatura do vapor superaquecido', u: '°C', def: 480 },
+      { k: 'eta', label: 'Rendimento da caldeira pelo PCI', u: '%', def: 85 },
+      { k: 'purga', label: 'Purga contínua (% da água de alimentação)', u: '%', def: 2 },
+      { k: 'ar', label: 'Excesso de ar', u: '%', def: 40 },
+      { k: 'Tg', label: 'Temperatura dos gases na chaminé', u: '°C', def: 180 }] }
   };
   Object.keys(TYPES).forEach(k => { TYPES[k].type = k; });
 
@@ -15061,6 +15116,221 @@ window.SIMULAFACIL_CONFIG = {
       effluent: chOut(th, kEf, 25, s.P), gas: chOut(th, kGs, 100, s.P) }, massUtil: (mNaOH + wNa + mHCl + wH + mOx + mO2) / 3600, res: decBR(decK(res)), warn: decW(warn), plots };
   };
 
+  /* ================================================================== versão 5.17: usina sucroenergética (cana → açúcar VHP, etanol e energia)
+     Moenda com embebição, tratamento do caldo com cal, evaporação (evaporador de múltiplo efeito da paleta), cozimento e centrifugação (fórmula
+     SJM), fermentação Melle-Boinot do mosto de caldo e mel, destilação do vinho, desidratação em peneira molecular e caldeira de bagaço com a
+     turbina a vapor da paleta (cogeração). Vazões em kg/h. Açúcares: sacarose (pol) e glicose (açúcares redutores); ART = 1,0526·sacarose + AR. */
+  const US = { h: 5000, ART: 360.31 / 342.3, rhoE: 0.7893 };   // safra de cerca de 5 000 h de moagem efetiva
+  const usArt = (th, kg) => US.ART * etaG(th, kg, 'sucrose') + etaG(th, kg, 'glucose');
+  const usSol = (th, kg) => { let m = 0; kg.forEach((v, i) => { const c = th.c[i]; if (v > 0 && c.nv) m += v; }); return m; };   // sólidos solúveis (Brix)
+  const usPur = (th, kg) => { const b = usSol(th, kg); return b > 0 ? etaG(th, kg, 'sucrose') / b : 0; };
+  const usL = kgE => kgE / US.rhoE;   // litros de etanol puro por hora (a 20 °C)
+
+  /* 1) moenda: a cana desfibrada passa por 4 a 7 ternos; a água de embebição entra no último terno e o caldo de cada terno volta ao anterior
+     (embebição composta). O bagaço sai com a fibra, cerca de 50 % de umidade e a pol que não foi extraída. */
+  IMPL.cane_mill = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'moenda', sc = ins && ins.cane, sw = ins && ins.water;
+    if (!connected(sc)) throw new Error('conecte a cana'); urNeed(th, ['water', 'sucrose', 'cane-fiber'], what);
+    const ext = clamp(num(p.ext, 96.5), 50, 99.9) / 100, wB = clamp(num(p.wB, 50), 30, 70) / 100, fD = clamp(num(p.fDirt, 60), 0, 100) / 100, nT = Math.max(1, Math.round(num(p.nT, 6))), pot = Math.max(0, num(p.pot, 16));
+    const kC = kgOf(th, sc), kg = urSum(th, [sc, sw]), T = urT([sc, sw]), mCane = sum(kC), fib = etaG(th, kC, 'cane-fiber'), iw = th.ids.indexOf('water');
+    if (!(fib > 0)) throw new Error('a cana não traz fibra');
+    const wIm = connected(sw) ? etaG(th, kgOf(th, sw), 'water') : 0, kB = urZ(th), kJ = kg.slice();
+    // o bagaço leva a fração (1 − extração) de cada soluto, a fibra, parte da terra e água até a umidade pedida
+    kg.forEach((m, i) => { const c = th.c[i]; if (!(m > 0) || i === iw) return; const id = th.ids[i];
+      const fr = id === 'cane-fiber' ? 1 : c.solid ? 1 - fD : 1 - ext; kB[i] = m * fr; kJ[i] = m - kB[i]; });
+    const dryB = sum(kB), wBag = dryB * wB / (1 - wB); if (wBag > kg[iw]) throw new Error('não há água bastante para a umidade pedida do bagaço');
+    kB[iw] = wBag; kJ[iw] = kg[iw] - wBag;
+    const mJ = sum(kJ), Bx = 100 * usSol(th, kJ) / mJ, polB = 100 * etaG(th, kB, 'sucrose') / sum(kB), Pw = pot * mCane / 1000;
+    if (wIm / fib < 1.5) warn.push('embebição de ' + f(100 * wIm / fib, 0) + ' % da fibra: abaixo de cerca de 200 % a extração cai; o valor pedido pode não ser alcançado');
+    if (ext > 0.975 && nT < 6) warn.push('extração de ' + f(100 * ext, 1) + ' % com só ' + nT + ' ternos: as moendas chegam a 96–97 % com 6 ternos');
+    const res = [{ k: 'Cana moída', v: f(mCane / 1000, 1) + ' t/h = ' + f(mCane * US.h / 1e9, 2) + ' milhões de t por safra (' + US.h + ' h); fibra ' + f(100 * fib / mCane, 1) + ' %, pol ' + f(100 * etaG(th, kC, 'sucrose') / mCane, 2) + ' %', u: '' },
+      { k: 'Embebição', v: f(wIm / 1000, 1) + ' t/h de água = ' + f(100 * wIm / fib, 0) + ' % da fibra (' + f(100 * wIm / mCane, 1) + ' % da cana)', u: '' },
+      { k: 'Extração de pol (' + nT + ' ternos)', v: f(100 * ext, 2), u: '%' },
+      { k: 'Caldo misto', v: f(mJ / 1000, 1) + ' t/h com ' + f(Bx, 2) + ' °Bx e pureza de ' + f(100 * usPur(th, kJ), 1) + ' %', u: '' },
+      { k: 'Bagaço', v: f(sum(kB) / 1000, 1) + ' t/h = ' + f(100 * sum(kB) / mCane, 1) + ' % da cana, com ' + f(100 * wB, 0) + ' % de umidade e ' + f(polB, 2) + ' % de pol', u: '' },
+      { k: 'Potência do preparo e da moenda', v: f(Pw / 1000, 2) + ' MW (' + f(pot, 0) + ' kWh/t)', u: '' }];
+    const ee = [], xx = []; for (let j = 0; j <= 40; j++) { const e = 85 + 14 * j / 40; xx.push(e); ee.push(etaG(th, kC, 'sucrose') * (1 - e / 100) / 1000); }
+    const plots = [{ kind: 'curves', title: 'Pol perdida no bagaço × extração', data: { xLabel: 'Extração de pol (%)', yLabel: 'Pol perdida no bagaço (t/h)', series: [
+        { name: 'Pol no bagaço', x: xx, y: ee, color: '#3a8d2f', width: 3.5 }, { name: 'Operação', x: [100 * ext], y: [etaG(th, kB, 'sucrose') / 1000], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }] } }];
+    return { out: { juice: chOut(th, kJ, T, sc.P), bagasse: chOut(th, kB, T, sc.P) }, res: decBR(decK(res)), warn: decW(warn), plots };
+  };
+
+  /* 2) tratamento do caldo: a cal neutraliza a acidez e, a 105 °C, coagula proteínas e precipita fosfatos e ceras, que decantam com a terra.
+     O lodo vai ao filtro rotativo, que devolve o caldo filtrado e descarta a torta (adubo). */
+  IMPL.juice_treat = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'tratamento do caldo', sj = ins && ins.juice, sl = ins && ins.lime;
+    if (!connected(sj)) throw new Error('conecte o caldo misto'); if (!connected(sl)) throw new Error('conecte o leite de cal');
+    urNeed(th, ['water', 'sucrose', 'cane-mud'], what);
+    const T = num(p.T, 105), rNS = clamp(num(p.rNS, 10), 0, 80) / 100, sol = clamp(num(p.sol, 25), 5, 80) / 100, etaW = clamp(num(p.etaW, 80), 0, 100) / 100;
+    const kg = urSum(th, [sj, sl]), T0 = urT([sj, sl]), mJ = sum(kgOf(th, sj)), V = urVol(th, kgOf(th, sj)), cao = etaG(th, kg, 'cao'), dose = cao / Math.max(V, 1e-12);
+    // a cal, a terra e os não-açúcares precipitados viram lodo
+    let mud = cao; liSet(th, kg, 'cao', 0); const iS = th.ids.indexOf('silica'); if (iS >= 0) { mud += kg[iS]; kg[iS] = 0; }
+    const iN = th.ids.indexOf('cane-nonsugars'), dN = iN >= 0 ? kg[iN] * rNS : 0; if (iN >= 0) kg[iN] -= dN; mud += dN;
+    th.ids.forEach((id, i) => { if (th.c[i].solid && kg[i] > 0 && id !== 'cane-mud') { mud += kg[i]; kg[i] = 0; } });   // bagacilho e outros sólidos
+    etaAdd(th, kg, 'cane-mud', mud, what);
+    const c = rCake(th, kg, sol, etaW), kCk = c.cake, kCl = c.liq, polLoss = etaG(th, kCk, 'sucrose');
+    const Q = (mJ * 3.9 * (T - T0)) / 3600;   // kW, c_p do caldo ≈ 3,9 kJ/(kg·K)
+    if (dose < 0.4) warn.push('pouca cal (' + f(dose, 2) + ' kg CaO por m³ de caldo): o caldo fica ácido (pH abaixo de 6,5) e a sacarose se inverte; o usual é de 0,5 a 1,2 kg/m³');
+    if (dose > 2) warn.push('cal demais (' + f(dose, 2) + ' kg CaO por m³ de caldo): o pH passa de 8, os açúcares redutores se decompõem e o caldo escurece');
+    if (T < 100) warn.push('aquecimento a ' + f(T, 0) + ' °C: abaixo de 103–105 °C a coagulação é incompleta e o caldo sai turvo');
+    const res = [{ k: 'Caldo misto', v: f(mJ / 1000, 1) + ' t/h (' + f(V, 0) + ' m³/h) a ' + f(T0, 0) + ' °C', u: '' },
+      { k: 'Cal (CaO)', v: f(cao, 0) + ' kg/h = ' + f(dose, 2) + ' kg por m³ de caldo; pH depois da calagem ≈ 7,0 a 7,2', u: '' },
+      { k: 'Aquecimento até ' + f(T, 0) + ' °C (vapor vegetal)', v: f(Q / 1000, 2) + ' MW', u: '' },
+      { k: 'Torta de filtro', v: f(sum(kCk) / 1000, 2) + ' t/h com ' + f(100 * sol, 0) + ' % de sólidos e ' + f(100 * polLoss / Math.max(sum(kCk), 1e-12), 2) + ' % de pol (vai para a lavoura como adubo)', u: '' },
+      { k: 'Pol perdida na torta', v: f(polLoss, 0) + ' kg/h (' + f(100 * polLoss / Math.max(etaG(th, kgOf(th, sj), 'sucrose'), 1e-12), 2) + ' % da pol do caldo)', u: '' },
+      { k: 'Caldo clarificado', v: f(sum(kCl) / 1000, 1) + ' t/h com ' + f(100 * usSol(th, kCl) / Math.max(sum(kCl), 1e-12), 2) + ' °Bx e pureza de ' + f(100 * usPur(th, kCl), 1) + ' %', u: '' }];
+    const plots = [{ kind: 'bars', title: 'Composição da torta de filtro (kg/h)', data: { categories: ['Lodo (cal, terra e impurezas)', 'Água', 'Pol', 'Outros solúveis'], yLabel: 'kg/h', series: [
+      { name: 'kg/h', y: [etaG(th, kCk, 'cane-mud'), etaG(th, kCk, 'water'), polLoss, usSol(th, kCk) - polLoss], color: '#3a8d2f' }] } }];
+    return { out: { clear: chOut(th, kCl, T, sj.P), cake: chOut(th, kCk, T, sj.P) }, res: decBR(decK(res)), warn: decW(warn), plots, duty: Q * 1000 };
+  };
+
+  /* 3) fábrica de açúcar: o xarope é cozido a vácuo até a massa cozida, que cristaliza e é centrifugada; os méis voltam a cozimentos de segunda
+     e terceira até o mel final (esgotado). Balanço pela fórmula SJM: sólidos no açúcar = sólidos do xarope × (J − M)/(S − M). */
+  IMPL.sugar_boiling = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'fábrica de açúcar', s = ins && ins.syrup;
+    if (!connected(s)) throw new Error('conecte o xarope'); urNeed(th, ['water', 'sucrose'], what);
+    const S = clamp(num(p.S, 99.3), 90, 100) / 100, M = clamp(num(p.M, 58), 30, 90) / 100, BxM = clamp(num(p.BxM, 85), 60, 95) / 100, wS = clamp(num(p.wS, 0.15), 0, 5) / 100, econ = Math.max(0.3, num(p.econ, 1));
+    const kg = kgOf(th, s), iw = th.ids.indexOf('water'), Bt = usSol(th, kg), J = usPur(th, kg), mS0 = etaG(th, kg, 'sucrose');
+    if (!(Bt > 0)) throw new Error('o xarope não traz sólidos'); if (!(J > M)) throw new Error('a pureza do xarope (' + f(100 * J, 1) + ' %) deve ser maior que a do mel final (' + f(100 * M, 1) + ' %)');
+    const sugS = Bt * (J - M) / (S - M), molS = Bt - sugS, rec = S * (J - M) / (J * (S - M));
+    // açúcar: sacarose S e não-sacarose com a mesma proporção entre os componentes que o xarope; o resto vai para o mel
+    const kSu = urZ(th), kMo = urZ(th), nonS = Bt - mS0;
+    kg.forEach((m, i) => { if (!(m > 0) || i === iw || !th.c[i].nv) return; const id = th.ids[i]; const fr = id === 'sucrose' ? S * sugS / m : (1 - S) * sugS * (m / Math.max(nonS, 1e-12)) / m; kSu[i] = m * fr; kMo[i] = m - kSu[i]; });
+    kg.forEach((m, i) => { if (m > 0 && th.c[i].solid) kMo[i] += m; });
+    kSu[iw] = sugS * wS / (1 - wS); kMo[iw] = molS / BxM - molS;
+    const E = kg[iw] - kSu[iw] - kMo[iw]; if (E < 0) throw new Error('o xarope é concentrado demais para o mel final pedido: diminua o Brix do mel');
+    const kV = urZ(th); kV[iw] = E;
+    const Q = E * 2257 / econ / 3600;
+    if (J < 0.8) warn.push('xarope com pureza de ' + f(100 * J, 1) + ' %: abaixo de cerca de 82 % a cristalização fica difícil e o mel sai rico em sacarose');
+    if (M < 0.52) warn.push('mel final com ' + f(100 * M, 1) + ' % de pureza: esgotar abaixo de 52 a 55 % pede cozimentos longos de terceira');
+    const res = [{ k: 'Xarope', v: f(sum(kg) / 1000, 1) + ' t/h com ' + f(100 * Bt / sum(kg), 1) + ' °Bx e pureza J = ' + f(100 * J, 2) + ' %', u: '' },
+      { k: 'Recuperação da sacarose (SJM)', v: f(100 * rec, 2) + ' % = S(J − M)/[J(S − M)], com S = ' + f(100 * S, 1) + ' % e M = ' + f(100 * M, 1) + ' %', u: '' },
+      { k: 'AÇÚCAR VHP', v: f(sum(kSu) / 1000, 2) + ' t/h = ' + f(sum(kSu) * US.h / 1e6, 0) + ' mil t por safra (' + f(sum(kSu) / 50, 0) + ' sacos de 50 kg por hora), pol ' + f(100 * S, 1) + ' %', u: '' },
+      { k: 'Mel final (vai para a fermentação)', v: f(sum(kMo) / 1000, 2) + ' t/h com ' + f(100 * BxM, 0) + ' °Bx, pureza ' + f(100 * M, 1) + ' % e ' + f(usArt(th, kMo) / 1000, 2) + ' t/h de ART', u: '' },
+      { k: 'Água evaporada nos cozedores / vapor vegetal', v: f(E / 1000, 2) + ' / ' + f(E / econ / 1000, 2) + ' t/h (' + f(Q / 1000, 1) + ' MW)', u: '' }];
+    const MM = [], RR = []; for (let j = 0; j <= 40; j++) { const m = 0.45 + 0.3 * j / 40; if (m < J) { MM.push(100 * m); RR.push(100 * S * (J - m) / (J * (S - m))); } }
+    const plots = [{ kind: 'curves', title: 'Recuperação da sacarose no açúcar × pureza do mel final (SJM)', data: { xLabel: 'Pureza do mel final (%)', yLabel: 'Sacarose do xarope que vira açúcar (%)', series: [
+        { name: 'SJM', x: MM, y: RR, color: '#3a8d2f', width: 3.5 }, { name: 'Operação', x: [100 * M], y: [100 * rec], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }] } }];
+    return { out: { sugar: chOut(th, kSu, 40, s.P), molasses: chOut(th, kMo, 60, s.P), vapor: chOut(th, kV, 100, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots, duty: Q * 1000 };
+  };
+
+  /* 4) fermentação: C₁₂H₂₂O₁₁ + H₂O → 2 C₆H₁₂O₆ (invertase); C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂ (0,511 kg de etanol por kg de ART, Gay-Lussac).
+     No Melle-Boinot o vinho é centrifugado, o fermento (leite de levedura) recebe ácido sulfúrico e volta às dornas; sai só a sangria. */
+  IMPL.cane_ferment = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'fermentação', s = ins && ins.must;
+    if (!connected(s)) throw new Error('conecte o mosto'); urNeed(th, ['water', 'ethanol', 'co2', 'biomass', 'cane-nonsugars'], what);
+    const eta = clamp(num(p.eta, 90), 10, 100) / 100, cons = clamp(num(p.cons, 99.5), 50, 100) / 100, fBio = clamp(num(p.fBio, 30), 0, 100) / 100, T = num(p.T, 33), tF = Math.max(0.5, num(p.tF, 8));
+    const Vd = Math.max(10, num(p.Vd, 800)), dH = Math.max(0, num(p.dH, 1200)), dTw = Math.max(0.5, num(p.dTw, 5));
+    const kg = kgOf(th, s), mMust = sum(kg), A0 = usArt(th, kg), Bx = 100 * usSol(th, kg) / mMust, Vm = urVol(th, kg);
+    if (!(A0 > 0)) throw new Error('o mosto não traz açúcares');
+    // inversão da sacarose (ganha água) e consumo do ART
+    const iS = th.ids.indexOf('sucrose'), iG = th.ids.indexOf('glucose'), iw = th.ids.indexOf('water'), mSu = iS >= 0 ? kg[iS] : 0;
+    if (mSu > 0) { urNeed(th, ['glucose'], what); kg[iS] = 0; kg[iG] += mSu * US.ART; kg[iw] -= mSu * (US.ART - 1); }
+    const used = cons * kg[iG]; kg[iG] -= used;
+    const mE = 0.5114 * eta * used, mC = 0.4886 * eta * used, rest = (1 - eta) * used;
+    etaAdd(th, kg, 'ethanol', mE, what); etaAdd(th, kg, 'biomass', fBio * rest, what); etaAdd(th, kg, 'cane-nonsugars', (1 - fBio) * rest, what);
+    const kCO = urZ(th); etaAdd(th, kCO, 'co2', mC, what);
+    const kY = urZ(th), iB = th.ids.indexOf('biomass'); kY[iB] = kg[iB]; kY[iw] = kg[iB] * 2.3; kg[iB] = 0; kg[iw] -= kY[iw];   // sangria do fermento (leite com cerca de 30 % de sólidos)
+    const Vw = urVol(th, kg), GL = 100 * usL(mE) / 1000 / Math.max(Vw, 1e-12), nD = Math.ceil(Vm * tF / (0.85 * Vd)), Q = mE * dH / 3600, mCW = Q / (4.18 * dTw) * 3.6;
+    if (Bx > 24) warn.push('mosto com ' + f(Bx, 1) + ' °Bx: acima de 20 a 22 °Bx o vinho passa de 10 °GL e o etanol inibe o fermento; dilua com água ou caldo');
+    if (GL > 11) warn.push('vinho com ' + f(GL, 1) + ' °GL: acima de cerca de 10 a 11 °GL o fermento sofre e a fermentação fica lenta');
+    if (T > 35) warn.push('dornas a ' + f(T, 0) + ' °C: acima de 34–35 °C o rendimento cai e as bactérias contaminantes crescem');
+    const res = [{ k: 'Mosto', v: f(mMust / 1000, 1) + ' t/h (' + f(Vm, 0) + ' m³/h) com ' + f(Bx, 1) + ' °Bx e ' + f(A0 / 1000, 2) + ' t/h de ART', u: '' },
+      { k: 'Rendimento fermentativo / ART consumido', v: f(100 * eta, 1) + ' % / ' + f(100 * cons, 1) + ' %', u: '' },
+      { k: 'ETANOL NO VINHO', v: f(mE / 1000, 2) + ' t/h = ' + f(usL(mE) / 1000, 1) + ' m³/h de etanol puro (' + f(usL(mE) * US.h / 1e6, 0) + ' mil m³ por safra)', u: '' },
+      { k: 'Vinho delevedurado', v: f(sum(kg) / 1000, 1) + ' t/h com ' + f(GL, 2) + ' °GL', u: '' },
+      { k: 'CO₂ das dornas (pode ser vendido ou capturado)', v: f(mC / 1000, 2) + ' t/h = ' + f(mC * US.h / 1e6, 0) + ' mil t por safra', u: '' },
+      { k: 'Sangria de fermento (levedura seca)', v: f(kY[iB], 0), u: 'kg/h' },
+      { k: 'Dornas de ' + f(Vd, 0) + ' m³ (' + f(tF, 0) + ' h, 85 % de ocupação)', v: nD, u: '' },
+      { k: 'Calor das dornas / água de resfriamento (ΔT = ' + f(dTw, 0) + ' °C)', v: f(Q / 1000, 2) + ' MW / ' + f(mCW, 0) + ' m³/h', u: '' }];
+    const Tin = K2C(s.T); if (Tin > T + 0.5) res.splice(1, 0, { k: 'Resfriamento do mosto (' + f(Tin, 0) + ' → ' + f(T, 0) + ' °C, trocador de placas)', v: f(mMust * 3.9 * (Tin - T) / 3.6e6, 2) + ' MW', u: '' });
+    const ee = [], yy = []; for (let j = 0; j <= 40; j++) { const e = 70 + 25 * j / 40; ee.push(e); yy.push(usL(0.5114 * e / 100 * used) / 1000); }
+    const plots = [{ kind: 'curves', title: 'Etanol produzido × rendimento fermentativo', data: { xLabel: 'Rendimento fermentativo (%)', yLabel: 'Etanol (m³/h)', series: [
+        { name: 'Etanol', x: ee, y: yy, color: '#3a8d2f', width: 3.5 }, { name: 'Operação', x: [100 * eta], y: [usL(mE) / 1000], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }] } },
+      { kind: 'bars', title: 'Destino do ART (t/h)', data: { categories: ['Etanol', 'CO₂', 'Fermento e subprodutos', 'Não consumido'], yLabel: 't/h', series: [{ name: 't/h', y: [mE, mC, rest, A0 - used * (A0 > 0 ? 1 : 0)].map(v => v / 1000), color: '#3a8d2f' }] } }];
+    return { out: { wine: chOut(th, kg, T, s.P), co2: chOut(th, kCO, T, s.P), yeast: chOut(th, kY, T, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots };
+  };
+
+  /* 5) destilação: as colunas A (esgotamento do vinho) e D (cabeça) dão a flegma; as colunas B e B1 a retificam até o hidratado. A vinhaça
+     (fundo de A) e a flegmaça (fundo de B) levam a água, os sólidos e uma pequena perda de etanol. */
+  IMPL.wine_distill = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'destilação', s = ins && ins.wine;
+    if (!connected(s)) throw new Error('conecte o vinho'); urNeed(th, ['water', 'ethanol'], what);
+    const xH = clamp(num(p.xH, 93), 50, 95.5) / 100, loss = clamp(num(p.loss, 0.5), 0, 20) / 100, stm = Math.max(0, num(p.stm, 2.2)), Tv = num(p.Tv, 105);
+    const kg = kgOf(th, s), iw = th.ids.indexOf('water'), iE = th.ids.indexOf('ethanol'), mE0 = kg[iE];
+    if (!(mE0 > 0)) throw new Error('o vinho não traz etanol');
+    if (xH > 0.956) warn.push('acima de 95,6 % m/m (azeótropo) a destilação comum não chega: use a peneira molecular');
+    const mE = mE0 * (1 - loss), mWh = mE * (1 - xH) / xH, kH = urZ(th); kH[iE] = mE; kH[iw] = mWh;
+    const kV = kg.slice(); kV[iE] = mE0 - mE; kV[iw] = kg[iw] - mWh; if (kV[iw] < 0) throw new Error('o vinho não tem água bastante');
+    const LH = (mE + mWh) / 0.8093, steam = stm * LH, GL = 100 * usL(mE0) / 1000 / Math.max(urVol(th, kgOf(th, s)), 1e-12), vin = sum(kV) / 1000 / (usL(mE) / 1000);
+    if (GL < 6) warn.push('vinho fraco (' + f(GL, 1) + ' °GL): o vapor e a vinhaça por litro de etanol crescem muito');
+    const res = [{ k: 'Vinho', v: f(sum(kgOf(th, s)) / 1000, 1) + ' t/h com ' + f(GL, 2) + ' °GL', u: '' },
+      { k: 'ETANOL HIDRATADO', v: f(LH / 1000, 2) + ' m³/h com ' + f(100 * xH, 1) + ' % m/m (' + f(100 * xH * 0.8093 / US.rhoE, 1) + ' °GL)', u: '' },
+      { k: 'Vapor de escape nas colunas', v: f(steam / 1000, 1) + ' t/h (' + f(stm, 2) + ' kg por litro de hidratado)', u: '' },
+      { k: 'Vinhaça e flegmaça (fertirrigação)', v: f(sum(kV) / 1000, 1) + ' t/h = ' + f(vin, 1) + ' L por litro de etanol, a ' + f(Tv, 0) + ' °C', u: '' },
+      { k: 'Etanol perdido', v: f(mE0 - mE, 0) + ' kg/h (' + f(100 * loss, 2) + ' %)', u: '' }];
+    const gg = [], vv = [], ss = []; for (let j = 0; j <= 40; j++) { const g = 4 + 10 * j / 40; gg.push(g); vv.push(100 / g - 1); ss.push(stm * 8 / g); }
+    const plots = [{ kind: 'curves', title: 'Vinhaça por litro de etanol × teor alcoólico do vinho', data: { xLabel: 'Teor alcoólico do vinho (°GL)', yLabel: 'Vinhaça (L por L de etanol)', series: [
+        { name: 'Vinhaça ≈ 100/°GL − 1', x: gg, y: vv, color: '#7a3db8', width: 3.5 }, { name: 'Operação', x: [GL], y: [vin], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }] } }];
+    return { out: { hydrated: chOut(th, kH, 25, s.P), vinasse: chOut(th, kV, Tv, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots, duty: steam * 2200 / 3.6 };
+  };
+
+  /* 6) peneira molecular: o vapor do hidratado passa por leitos de zeólita 3A, cujos poros (3 Å) prendem a água e deixam passar o etanol.
+     Dois ou três leitos se alternam: enquanto um adsorve, o outro é regenerado a vácuo com parte do anidro, que sai como flegma diluída. */
+  IMPL.mol_sieve = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'peneira molecular', s = ins && ins.feed;
+    if (!connected(s)) throw new Error('conecte o etanol hidratado'); urNeed(th, ['water', 'ethanol'], what);
+    const xA = clamp(num(p.xA, 99.6), 90, 99.99) / 100, fR = clamp(num(p.fR, 15), 1, 60) / 100, stm = Math.max(0, num(p.stm, 0.6));
+    const kg = kgOf(th, s), iw = th.ids.indexOf('water'), iE = th.ids.indexOf('ethanol'), mE = kg[iE], mW = kg[iw];
+    if (!(mE > 0)) throw new Error('a corrente não traz etanol');
+    const eA = mE * (1 - fR), wA = eA * (1 - xA) / xA; if (wA > mW) throw new Error('o hidratado já é mais seco que o anidro pedido');
+    const kA = urZ(th), kR = urZ(th); kA[iE] = eA; kA[iw] = wA; kR[iE] = mE - eA; kR[iw] = mW - wA;
+    const LA = (eA + wA) / 0.7915, xR = 100 * kR[iE] / sum(kR);
+    if (xA < 0.993) warn.push('anidro com ' + f(100 * xA, 2) + ' %: a ANP pede pelo menos 99,3 % m/m para misturar à gasolina');
+    const res = [{ k: 'Hidratado que entra', v: f(sum(kg) / 1000, 2) + ' t/h com ' + f(100 * mE / sum(kg), 1) + ' % m/m', u: '' },
+      { k: 'ETANOL ANIDRO', v: f(LA / 1000, 2) + ' m³/h com ' + f(100 * xA, 2) + ' % m/m = ' + f(LA * US.h / 1e6, 0) + ' mil m³ por safra', u: '' },
+      { k: 'Água retida na zeólita', v: f(mW - wA, 0) + ' kg/h (sai na regeneração)', u: '' },
+      { k: 'Flegma de regeneração (volta à coluna B)', v: f(sum(kR), 0) + ' kg/h com ' + f(xR, 1) + ' % m/m de etanol', u: '' },
+      { k: 'Vapor', v: f(stm * LA / 1000, 2) + ' t/h (' + f(stm, 2) + ' kg por litro)', u: '' }];
+    return { out: { anhydrous: chOut(th, kA, 25, s.P), regen: chOut(th, kR, 25, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots: [], duty: stm * LA * 2200 / 3.6 };
+  };
+
+  /* 7) caldeira de bagaço: PCI do bagaço úmido por Hugot, PCI = 4,1868·(4 250 − 48,5·w − 12·s) kJ/kg (w e s em %); o vapor é o calor útil
+     dividido pela diferença de entalpia entre o vapor superaquecido e a água de alimentação. Só se queima o bagaço necessário; o resto sai. */
+  IMPL.bagasse_boiler = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'caldeira de bagaço', sf = ins && ins.fuel, sw = ins && ins.water;
+    if (!connected(sf)) throw new Error('conecte o bagaço'); if (!connected(sw)) throw new Error('conecte a água de alimentação');
+    urNeed(th, ['water', 'co2', 'nitrogen', 'oxygen'], what);
+    const P = clamp(num(p.P, 67), 5, 120), T = num(p.T, 480), eta = clamp(num(p.eta, 85), 30, 98) / 100, purga = clamp(num(p.purga, 2), 0, 20) / 100, ex = clamp(num(p.ar, 40), 0, 200) / 100, Tg = num(p.Tg, 180);
+    const kF = kgOf(th, sf), mF = sum(kF), w = 100 * etaG(th, kF, 'water') / mF, sS = 100 * (etaG(th, kF, 'sucrose') + etaG(th, kF, 'glucose')) / mF;
+    const PCI = 4.1868 * (4250 - 48.5 * w - 12 * sS);   // kJ/kg
+    if (!(PCI > 1000)) throw new Error('bagaço úmido demais: PCI de ' + f(PCI, 0) + ' kJ/kg');
+    const mW = etaG(th, kgOf(th, sw), 'water'), TF = K2C(sw.T), TK = T + 273.15, st = STM.fromTP(P, TK), hS = st.h, hW = STEAM.hL(Math.max(274, sw.T));
+    if (TK < STM.sat(P).TK + 5) warn.push('vapor só ' + f(TK - STM.sat(P).TK, 0) + ' °C acima da saturação: as turbinas pedem vapor superaquecido');
+    const need = mW * (1 - purga) * (hS - hW) / (eta * PCI), fB = Math.min(1, need / mF), mSteam = fB < 1 ? mW * (1 - purga) : mF * eta * PCI / (hS - hW);
+    if (need > mF) warn.push('falta bagaço: ele só gera ' + f(mSteam / 1000, 1) + ' t/h de vapor, contra ' + f(mW * (1 - purga) / 1000, 1) + ' t/h de água de alimentação; a água que sobra sai pela purga');
+    // combustão do bagaço queimado (fibra C₆H₁₀O₅; açúcares e não-açúcares como carboidratos)
+    const kB = kF.map(v => v * fB), kS = kF.map(v => v * (1 - fB)), kG = urZ(th); let nO2 = 0, nCO2 = 0, nH2O = 0;
+    const comb = { 'cane-fiber': [6, 6, 5], sucrose: [12, 12, 11], glucose: [6, 6, 6], 'cane-nonsugars': [6, 6, 6] };
+    kB.forEach((m, i) => { const id = th.ids[i]; if (!(m > 0)) return; const c = comb[id]; if (c) { const n = m / th.c[i].mw; nO2 += c[0] * n; nCO2 += c[1] * n; nH2O += c[2] * n; } else kG[i] += m; });
+    const nAirO2 = nO2 * (1 + ex), nN2 = 3.76 * nAirO2, mAir = nAirO2 * 31.999 + nN2 * 28.014;
+    etaAdd(th, kG, 'co2', nCO2 * 44.01, what); etaAdd(th, kG, 'water', nH2O * 18.015, what); etaAdd(th, kG, 'oxygen', (nAirO2 - nO2) * 31.999, what); etaAdd(th, kG, 'nitrogen', nN2 * 28.014, what);
+    const mBlow = mW - mSteam, Qu = mSteam * (hS - hW) / 3600;
+    const res = [{ k: 'Bagaço que chega / queimado', v: f(mF / 1000, 1) + ' / ' + f(mF * fB / 1000, 1) + ' t/h (' + f(100 * fB, 1) + ' %), com ' + f(w, 1) + ' % de umidade', u: '' },
+      { k: 'PCI do bagaço (Hugot)', v: f(PCI, 0) + ' kJ/kg (' + f(PCI / 4.1868, 0) + ' kcal/kg)', u: '' },
+      { k: 'VAPOR', v: f(mSteam / 1000, 1) + ' t/h a ' + f(P, 0) + ' bar e ' + f(T, 0) + ' °C (h = ' + f(hS, 0) + ' kJ/kg); ' + f(mSteam / Math.max(mF * fB, 1e-9), 2) + ' kg de vapor por kg de bagaço', u: '' },
+      { k: 'Calor útil / do bagaço (rendimento ' + f(100 * eta, 0) + ' %)', v: f(Qu / 1000, 1) + ' / ' + f(Qu / eta / 1000, 1) + ' MW', u: '' },
+      { k: 'Ar de combustão (excesso de ' + f(100 * ex, 0) + ' %)', v: f(mAir / 1000, 1) + ' t/h', u: '' },
+      { k: 'Bagaço excedente (venda ou outra caldeira)', v: f(sum(kS) / 1000, 2) + ' t/h', u: '' },
+      { k: 'Purga', v: f(mBlow / 1000, 2) + ' t/h', u: '' }];
+    const ww = [], pp = []; for (let j = 0; j <= 40; j++) { const u = 40 + 20 * j / 40; ww.push(u); pp.push(4.1868 * (4250 - 48.5 * u - 12 * sS) / 1000); }
+    const plots = [{ kind: 'curves', title: 'PCI do bagaço × umidade (Hugot)', data: { xLabel: 'Umidade do bagaço (%)', yLabel: 'PCI (MJ/kg)', series: [
+        { name: 'PCI', x: ww, y: pp, color: '#d1302b', width: 3.5 }, { name: 'Operação', x: [w], y: [PCI / 1000], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }] } }];
+    const out = { steam: h2oStream(th, mSteam / 3600, P, st), gas: chOut(th, kG, Tg, 101325) };
+    if (sum(kS) > 0) out.surplus = chOut(th, kS, K2C(sf.T), sf.P); if (mBlow > 0) { const kP = urZ(th); kP[th.ids.indexOf('water')] = mBlow; out.blowdown = chOut(th, kP, TF, sw.P); }
+    return { out, massUtil: mAir / 3600, res: decBR(decK(res)), warn: decW(warn), plots };
+  };
+
   /* ================================================================== versão 5.4: fábrica de cimento completa
      Torre de ciclones com pré-calcinador, resfriador de clínquer de grelha e moinho de cimento (ou de cru). A torre e o resfriador
      usam as mesmas entalpias de formação e os mesmos c_p médios do forno (MET), para que os balanços dos três fechem entre si. */
@@ -16979,6 +17249,57 @@ window.SIMULAFACIL_CONFIG = {
       sym: [['β', 'fator de separação do par-chave (razão dos coeficientes de distribuição)'], [i('r'), 'recuperação de cada lado do corte']],
       note: 'As terras raras vizinhas têm química quase igual: o fator de separação entre elas fica entre 1,5 e 10, e por isso as refinarias usam dezenas a centenas de estágios de misturadores-decantadores em contracorrente. Com o P507, as mais pesadas são extraídas com mais força. O corte entre Ce e Pr (β ≈ 2) é o mais difícil; o entre Nd e Sm (β ≈ 10), o mais fácil.'
     }),
+    cane_mill: () => ({
+      name: 'Moenda: extração com embebição composta',
+      eqs: [eq('extração = ' + fr('pol do caldo misto', 'pol da cana'), 'o que a moenda tira da sacarose'),
+        eq('bagaço = ' + fr('fibra + solúveis retidos', '1 − umidade'), 'cerca de 25 a 28 % da cana com 50 % de umidade'),
+        eq('embebição (% fibra) = ' + fr('água de embebição', 'fibra') + ' × 100', 'de 200 a 300 % da fibra')],
+      sym: [['pol', 'sacarose aparente'], ['Brix', 'sólidos solúveis (% em massa)'], ['pureza', 'pol ÷ Brix']],
+      note: 'A cana é picada e desfibrada e passa por 4 a 7 ternos de três rolos. A água de embebição entra antes do último terno e o caldo de cada terno volta ao anterior, lavando o bagaço em contracorrente. O bagaço é o combustível da caldeira.'
+    }),
+    juice_treat: () => ({
+      name: 'Tratamento do caldo: calagem, aquecimento e decantação',
+      eqs: [eq('CaO + H₂O → Ca(OH)₂;&nbsp; 3 Ca(OH)₂ + 2 H₃PO₄ → Ca₃(PO₄)₂↓ + 6 H₂O', 'o fosfato de cálcio arrasta as impurezas'),
+        eq(i('Q') + ' = ' + i('ṁ') + '·' + sub(i('c'), 'p') + '·(' + sub(i('T'), 'aq') + ' − ' + sub(i('T'), '0') + ')', 'calor para aquecer o caldo')],
+      sym: [[sub(i('T'), 'aq'), 'temperatura de aquecimento (103 a 105 °C)']],
+      note: 'A cal neutraliza o caldo (pH 7,0 a 7,2) e evita a inversão da sacarose. Aquecido, o caldo coagula proteínas, e o fosfato de cálcio flocula e decanta com a terra e o bagacilho. O lodo vai ao filtro rotativo, cuja torta é adubo.'
+    }),
+    sugar_boiling: () => ({
+      name: 'Cozimento e centrifugação: fórmula SJM',
+      eqs: [eq(sub(i('m'), 'açúcar') + ' = ' + sub(i('m'), 'xarope') + '·' + fr(i('J') + ' − ' + i('M'), i('S') + ' − ' + i('M')), 'sólidos no açúcar'),
+        eq('recuperação = ' + fr(i('S') + '(' + i('J') + ' − ' + i('M') + ')', i('J') + '(' + i('S') + ' − ' + i('M') + ')'), 'fração da sacarose do xarope que vira açúcar')],
+      sym: [[i('S') + ', ' + i('J') + ', ' + i('M'), 'purezas do açúcar, do xarope e do mel final']],
+      note: 'O xarope é cozido a vácuo (60 a 70 °C) até a massa cozida, cheia de cristais. As centrífugas separam o açúcar do mel, que volta a novos cozimentos (sistema de duas ou três massas) até ficar esgotado, com pureza de 55 a 62 %: é o mel final, matéria-prima do etanol.'
+    }),
+    cane_ferment: () => ({
+      name: 'Fermentação alcoólica (Melle-Boinot)',
+      eqs: [eq('C₁₂H₂₂O₁₁ + H₂O → 2 C₆H₁₂O₆', 'inversão da sacarose (invertase da levedura)'),
+        eq('C₆H₁₂O₆ → 2 C₂H₅OH + 2 CO₂', '0,511 kg de etanol e 0,489 kg de CO₂ por kg de ART (Gay-Lussac)'),
+        eq('ART = 1,0526·pol + AR,&nbsp; ' + sub(i('m'), 'etanol') + ' = 0,511·η·' + sub('ART', 'consumido'), 'açúcares redutores totais e etanol')],
+      sym: [['η', 'rendimento fermentativo (85 a 92 %)'], ['°GL', 'etanol no vinho, % em volume']],
+      note: 'No processo Melle-Boinot, que quase todas as usinas brasileiras usam, o vinho é centrifugado e o fermento volta às dornas depois de um banho de ácido sulfúrico que controla as bactérias. Por isso a fermentação dura de 6 a 10 horas e o rendimento passa de 90 %.'
+    }),
+    wine_distill: () => ({
+      name: 'Destilação do vinho',
+      eqs: [eq('vinhaça ≈ ' + fr('100', '°GL') + ' − 1 litros por litro de etanol', 'cada litro de etanol deixa de 10 a 13 L de vinhaça'),
+        eq(sub(i('m'), 'vapor') + ' = ' + i('e') + '·' + sub(i('V'), 'hidratado'), 'vapor por litro (2 a 2,5 kg/L)')],
+      sym: [['AEHC', 'etanol hidratado combustível (92,5 a 93,8 % m/m)']],
+      note: 'A coluna A esgota o vinho e manda a flegma (cerca de 50 % de etanol) à coluna B, que retifica até perto do azeótropo (95,6 % m/m). A vinhaça, rica em potássio, volta à lavoura na fertirrigação.'
+    }),
+    mol_sieve: () => ({
+      name: 'Desidratação em peneira molecular',
+      eqs: [eq(sub(i('m'), 'anidro') + ' = ' + sub(i('m'), 'etanol') + '(1 − ' + sub(i('f'), 'R') + ')/' + sub(i('x'), 'A'), 'anidro, descontado o etanol da regeneração')],
+      sym: [[sub(i('f'), 'R'), 'fração do etanol que regenera o leito'], ['3 Å', 'abertura dos poros da zeólita: a água (2,8 Å) entra e o etanol (4,4 Å) não']],
+      note: 'O azeótropo impede passar de 95,6 % por destilação comum. A zeólita 3A segura a água pelos poros e deixa passar o etanol. É o anidro (99,3 % ou mais) que entra na gasolina brasileira.'
+    }),
+    bagasse_boiler: () => ({
+      name: 'Caldeira de bagaço e cogeração',
+      eqs: [eq('PCI = 4,1868·(4 250 − 48,5·' + i('w') + ' − 12·' + i('s') + ') kJ/kg', 'poder calorífico inferior do bagaço (Hugot; w e s em %)'),
+        eq(sub(i('ṁ'), 'vapor') + ' = ' + fr('η·PCI·' + sub(i('ṁ'), 'bagaço'), sub(i('h'), 'vapor') + ' − ' + sub(i('h'), 'água')), 'vapor gerado'),
+        eq('C₆H₁₀O₅ + 6 O₂ → 6 CO₂ + 5 H₂O', 'combustão da fibra')],
+      sym: [[i('w'), 'umidade do bagaço'], [i('s'), 'açúcar no bagaço']],
+      note: 'O bagaço tem cerca de 7,5 MJ/kg com 50 % de umidade. As caldeiras modernas, de 65 a 100 bar, alimentam turbinas de contrapressão: o vapor de escape (2,5 bar) aquece o processo e a energia elétrica que sobra é vendida à rede.'
+    }),
     eta_disinfect: () => ({
       name: 'Tanque de contato: desinfecção (CT), fluoretação e correção do pH',
       eqs: [eq('Cl₂ + H₂O → HOCl + HCl,&nbsp; HOCl ⇌ H⁺ + OCl⁻ (p' + sub(i('K'), 'a') + ' ≈ 7,5)', 'cloro livre'),
@@ -17683,6 +18004,34 @@ window.SIMULAFACIL_CONFIG = {
       'Na refinaria, os óxidos são dissolvidos em ácido clorídrico e passam por baterias de misturadores-decantadores com P507, um extratante organofosforado em querosene. Em cada corte, as TR mais pesadas vão para o orgânico e as mais leves ficam no aquoso. Três cortes separam quatro grupos: La-Ce, Pr-Nd, Sm-Gd e pesadas (Dy, Tb, Y). Cada grupo é precipitado com ácido oxálico e calcinado.',
       'O bloco distribui cada grupo pelas recuperações pedidas em cada corte, calcula a pureza de cada óxido, os estágios mínimos de Fenske e os reais, o orgânico carregado, os reagentes (NaOH, HCl, ácido oxálico) e o efluente salino.',
       'No exemplo, cerca de 1 050 t por ano de óxido de Pr-Nd com 99,3 % de pureza, o suficiente para uns 3 mil t de ímãs NdFeB. O corte La-Ce | Pr-Nd pede 34 estágios; o Pr-Nd | Sm-Gd, só 11.'] },
+    cane_mill: { ex: ex('usina-acucar-etanol', 'Usina de açúcar, etanol e energia'), p: [
+      'A moenda extrai o caldo da cana. Depois do picador e do desfibrador, a cana passa por ternos de três rolos; a água de embebição lava o bagaço em contracorrente e aumenta a extração de sacarose.',
+      'O bloco calcula o caldo misto (vazão, Brix e pureza), o bagaço (com a umidade e a pol perdida), a embebição em relação à fibra e a potência da moenda.',
+      'No exemplo, 500 t/h de cana com 14 % de pol dão 523 t/h de caldo com 15,3 °Bx e 137 t/h de bagaço com 50 % de umidade.'] },
+    juice_treat: { ex: ex('usina-acucar-etanol', 'Usina de açúcar, etanol e energia'), p: [
+      'O caldo misto recebe leite de cal, é aquecido a 105 °C e vai ao decantador, onde as impurezas floculam e decantam com a terra. O lodo é filtrado num filtro rotativo a vácuo; a torta vai para a lavoura.',
+      'O bloco faz a calagem, retira a terra e parte dos não-açúcares, separa a torta com o caldo retido e calcula o calor do aquecimento e a pol perdida.',
+      'No exemplo, cerca de 0,85 kg de CaO por m³ de caldo e 10 t/h de torta com 0,3 % da pol do caldo.'] },
+    sugar_boiling: { ex: ex('usina-acucar-etanol', 'Usina de açúcar, etanol e energia'), p: [
+      'O xarope da evaporação é cozido em cozedores a vácuo, cristaliza e é centrifugado. O açúcar é seco e ensacado; os méis voltam a novos cozimentos até sair o mel final, que vai para a fermentação.',
+      'O bloco usa a fórmula SJM para dividir os sólidos do xarope entre o açúcar e o mel final pelas purezas, e calcula a água evaporada nos cozedores.',
+      'No exemplo, cerca de 29 t/h de açúcar VHP e 17 t/h de mel final com 58 % de pureza.'] },
+    cane_ferment: { ex: ex('usina-acucar-etanol', 'Usina de açúcar, etanol e energia'), p: [
+      'O mosto (caldo e mel final) fermenta nas dornas com a levedura Saccharomyces cerevisiae. A sacarose é invertida e a glicose vira etanol e CO₂. O vinho é centrifugado e o fermento volta às dornas (Melle-Boinot).',
+      'O bloco calcula o ART, o etanol pelo rendimento fermentativo, o CO₂, o fermento, o teor alcoólico do vinho, o número de dornas, o calor a retirar e o resfriamento do mosto.',
+      'No exemplo, cerca de 25 m³/h de etanol no vinho, com 90 % de rendimento.'] },
+    wine_distill: { ex: ex('usina-acucar-etanol', 'Usina de açúcar, etanol e energia'), p: [
+      'As colunas de destilação separam o etanol do vinho. A coluna A tira o etanol do vinho e deixa a vinhaça no fundo; a coluna B concentra a flegma até o etanol hidratado.',
+      'O bloco faz o balanço do etanol com a perda, calcula o hidratado, a vinhaça por litro de etanol e o vapor.',
+      'No exemplo, cerca de 26 m³/h de hidratado e 9 L de vinhaça por litro de etanol, com o vinho a 10 °GL.'] },
+    mol_sieve: { ex: ex('usina-acucar-etanol', 'Usina de açúcar, etanol e energia'), p: [
+      'A peneira molecular desidrata o etanol hidratado até o anidro, que é misturado à gasolina. O vapor de etanol passa por leitos de zeólita 3A, que prendem a água; os leitos se alternam entre adsorção e regeneração.',
+      'O bloco calcula o anidro, a água retida, a flegma de regeneração que volta à coluna B e o vapor.',
+      'No exemplo, 60 % do hidratado vira cerca de 13 m³/h de anidro com 99,6 %.'] },
+    bagasse_boiler: { ex: ex('usina-acucar-etanol', 'Usina de açúcar, etanol e energia'), p: [
+      'A caldeira queima o bagaço da moenda e gera vapor de alta pressão para a turbina, que produz a energia elétrica da usina e vende o excedente. O vapor de escape aquece a evaporação, os cozedores e a destilação.',
+      'O bloco calcula o PCI do bagaço úmido pela fórmula de Hugot, queima só o bagaço necessário para a água de alimentação, calcula o vapor, o ar, os gases e o bagaço que sobra.',
+      'No exemplo, 265 t/h de vapor a 67 bar e 480 °C; a turbina de contrapressão gera cerca de 44 MW.'] },
     eta_filter: { ex: ex('eta-convencional', 'ETA convencional para 100 mil habitantes'), p: [
       'O filtro rápido é a barreira final contra a turbidez e os cistos de protozoários. A água desce por uma camada de antracito, que retém a maior parte dos flocos em profundidade, e por uma de areia fina, que faz o polimento. Quando a perda de carga chega ao limite, o filtro é lavado com água de baixo para cima, que expande o leito e solta o material retido.',
       'O bloco usa o modelo de Iwasaki para a remoção (C/C₀ = exp(−λL) em cada camada), a equação de Carman–Kozeny para a perda de carga do leito limpo, um aumento linear da perda de carga com a massa retida para a carreira e a equação de Richardson–Zaki para a expansão na lavagem.',
@@ -17941,6 +18290,13 @@ window.SIMULAFACIL_CONFIG = {
     ree_mrec: { feed: 'licor purificado', reagent: 'bicarbonato de amônio', product: 'MREC (carbonato misto de TR)', barren: 'licor estéril (volta à lixiviação)', gas: 'CO₂' },
     ree_calciner: { feed: 'MREC', product: 'óxidos mistos de TR (REO)', gas: 'gases (CO₂ e vapor)' },
     ree_sx: { feed: 'óxidos mistos de TR', lace: 'óxido de La-Ce', ndpr: 'óxido de Pr-Nd', smgd: 'óxido de Sm-Gd', hree: 'óxido de pesadas (Dy-Tb-Y)', effluent: 'efluente salino (NaCl)', gas: 'gases da calcinação dos oxalatos' },
+    cane_mill: { cane: 'cana-de-açúcar', water: 'água de embebição', juice: 'caldo misto', bagasse: 'bagaço' },
+    juice_treat: { juice: 'caldo misto', lime: 'leite de cal', clear: 'caldo clarificado', cake: 'torta de filtro' },
+    sugar_boiling: { syrup: 'xarope', sugar: 'açúcar VHP', molasses: 'mel final', vapor: 'vapor dos cozedores' },
+    cane_ferment: { must: 'mosto (caldo e mel)', wine: 'vinho delevedurado', co2: 'CO₂ das dornas', yeast: 'fermento (sangria)' },
+    wine_distill: { wine: 'vinho', hydrated: 'etanol hidratado', vinasse: 'vinhaça e flegmaça' },
+    mol_sieve: { feed: 'etanol hidratado', anhydrous: 'etanol anidro', regen: 'flegma de regeneração' },
+    bagasse_boiler: { fuel: 'bagaço', water: 'água de alimentação', steam: 'vapor de alta pressão', gas: 'gases da chaminé', surplus: 'bagaço excedente', blowdown: 'purga' },
     eta_intake: { feed: 'água bruta do rio', product: 'água para a ETA', grit: 'areia retirada', q_in: 'bombas de água bruta' },
     eta_coag: { feed: 'água bruta', product: 'água coagulada' },
     eta_floc: { feed: 'água coagulada', product: 'água floculada' },
@@ -18164,7 +18520,14 @@ window.SIMULAFACIL_CONFIG = {
     ree_impurity: { w: 170, h: 110, ports: { feed: P(0, 40, 'l', 'in'), nh3: P(50, 0, 'u', 'in'), product: P(170, 40, 'r', 'out'), cake: P(130, 110, 'd', 'out') } },
     ree_mrec: { w: 190, h: 120, ports: { feed: P(0, 40, 'l', 'in'), reagent: P(50, 0, 'u', 'in'), gas: P(90, 0, 'u', 'out'), product: P(190, 96, 'r', 'out'), barren: P(120, 120, 'd', 'out') } },
     ree_calciner: { w: 190, h: 100, ports: { feed: P(0, 30, 'l', 'in'), gas: P(30, 0, 'u', 'out'), product: P(190, 80, 'r', 'out') } },
-    ree_sx: { w: 260, h: 150, ports: { feed: P(0, 75, 'l', 'in'), lace: P(260, 20, 'r', 'out'), ndpr: P(260, 55, 'r', 'out'), smgd: P(260, 90, 'r', 'out'), hree: P(260, 125, 'r', 'out'), effluent: P(80, 150, 'd', 'out'), gas: P(200, 0, 'u', 'out') } }
+    ree_sx: { w: 260, h: 150, ports: { feed: P(0, 75, 'l', 'in'), lace: P(260, 20, 'r', 'out'), ndpr: P(260, 55, 'r', 'out'), smgd: P(260, 90, 'r', 'out'), hree: P(260, 125, 'r', 'out'), effluent: P(80, 150, 'd', 'out'), gas: P(200, 0, 'u', 'out') } },
+    cane_mill: { w: 220, h: 110, ports: { cane: P(0, 40, 'l', 'in'), water: P(200, 0, 'u', 'in'), juice: P(220, 40, 'r', 'out'), bagasse: P(200, 110, 'd', 'out') } },
+    juice_treat: { w: 210, h: 110, ports: { juice: P(0, 40, 'l', 'in'), lime: P(40, 0, 'u', 'in'), clear: P(210, 40, 'r', 'out'), cake: P(170, 110, 'd', 'out') } },
+    sugar_boiling: { w: 200, h: 120, ports: { syrup: P(0, 40, 'l', 'in'), vapor: P(40, 0, 'u', 'out'), sugar: P(200, 40, 'r', 'out'), molasses: P(200, 96, 'r', 'out') } },
+    cane_ferment: { w: 200, h: 120, ports: { must: P(0, 40, 'l', 'in'), co2: P(60, 0, 'u', 'out'), wine: P(200, 60, 'r', 'out'), yeast: P(150, 120, 'd', 'out') } },
+    wine_distill: { w: 160, h: 160, ports: { wine: P(0, 100, 'l', 'in'), hydrated: P(160, 30, 'r', 'out'), vinasse: P(40, 160, 'd', 'out') } },
+    mol_sieve: { w: 160, h: 110, ports: { feed: P(0, 40, 'l', 'in'), anhydrous: P(160, 30, 'r', 'out'), regen: P(160, 80, 'r', 'out') } },
+    bagasse_boiler: { w: 190, h: 140, ports: { fuel: P(0, 40, 'l', 'in'), water: P(0, 100, 'l', 'in'), steam: P(150, 0, 'u', 'out'), gas: P(190, 60, 'r', 'out'), surplus: P(30, 140, 'd', 'out'), blowdown: P(110, 140, 'd', 'out') } }
   };
 
   /* primitivas: rect (x,y,w,h,r), circ (cx,cy,r), line (polilinha aberta), poly (polígono fechado), text.
@@ -18473,6 +18836,44 @@ window.SIMULAFACIL_CONFIG = {
       o.push(L([[218, 27], [240, 27], [240, 20], [260, 20]]), L([[218, 60], [240, 60], [240, 55], [260, 55]]), L([[218, 104], [240, 104], [240, 90], [260, 90]]), L([[218, 125], [260, 125]]),
         L([[80, 144], [80, 150]], 'cold'), L([[200, 10], [200, 0]], 'lnd'), T(232, 145, 'P507'));
       return o; },
+    cane_mill: () => { // esteira com a cana, picador e quatro ternos de moenda (três rolos cada); a embebição entra no último e o bagaço sai no fim
+      const o = [L([[0, 40], [14, 40]]), L([[14, 44], [40, 30]]), C(26, 28, 7, 'bodyw'), L([[200, 0], [200, 18]], 'cold'), L([[200, 60], [200, 110]])];
+      [44, 88, 132, 176].forEach(x => { o.push(C(x + 10, 30, 9), C(x + 2, 50, 9), C(x + 18, 50, 9), C(x + 10, 30, 2.5, 'ln'), C(x + 2, 50, 2.5, 'ln'), C(x + 18, 50, 2.5, 'ln')); });
+      o.push(L([[40, 70], [210, 70]], 'cold'), L([[210, 70], [210, 40], [220, 40]], 'cold'), T(120, 96, 'ternos'));
+      return o; },
+    juice_treat: () => [ // aquecedor de caldo (feixe tubular), decantador de bandejas e filtro rotativo a vácuo da torta
+      L([[0, 40], [10, 40]]), R(10, 26, 46, 30, 10), L([[16, 34], [50, 34]], 'hot'), L([[16, 42], [50, 42]], 'hot'), L([[16, 50], [50, 50]], 'hot'), L([[40, 0], [40, 26]]),
+      L([[56, 40], [70, 40]]), Pg([[70, 18], [140, 18], [140, 72], [112, 92], [98, 92], [70, 72]]), L([[72, 34], [138, 34]], 'lnd'), L([[72, 50], [138, 50]], 'lnd'), L([[140, 26], [150, 26], [150, 40], [210, 40]], 'cold'),
+      L([[105, 92], [105, 100], [150, 100]]), C(170, 80, 14), C(170, 80, 4, 'ln'), L([[176, 92], [170, 110]], 'lnd'), T(105, 62, 'cal')],
+    sugar_boiling: () => [ // cozedor a vácuo com a calandra, centrífuga de cesto e secador rotativo do açúcar
+      L([[0, 40], [16, 40]]), Pg([[16, 14], [64, 14], [64, 82], [52, 100], [28, 100], [16, 82]]), L([[18, 54], [62, 54]], 'hot'), L([[18, 64], [62, 64]], 'hot'), L([[40, 0], [40, 14]], 'lnd'),
+      [[26, 30], [38, 26], [52, 32], [30, 42], [46, 44]].map(([x, y]) => R(x, y, 4, 4, 0, 'bodyw')),
+      L([[40, 100], [40, 108], [86, 108], [86, 80]]), R(78, 44, 48, 36, 4), L([[84, 50], [120, 50], [120, 74], [84, 74]], 'lnd'), L([[102, 30], [102, 44]]), R(96, 22, 12, 8, 2, 'bodyw'),
+      L([[126, 62], [134, 62]]), Pg([[134, 30], [192, 44], [190, 56], [132, 42]]), L([[192, 44], [192, 40], [200, 40]]), L([[110, 80], [110, 96], [200, 96]]), T(160, 72, 'VHP')].flat(),
+    cane_ferment: () => { // duas dornas com as bolhas de CO₂, centrífuga do vinho e cuba de tratamento do fermento (reciclo)
+      const o = [L([[0, 40], [10, 40]])];
+      [10, 62].forEach(x => { o.push(R(x, 20, 44, 72, 6), L([[x + 4, 30], [x + 40, 30]], 'lnd')); [[10, 50], [24, 42], [32, 60], [16, 72], [30, 80]].forEach(([dx, dy]) => o.push(C(x + dx, dy, 2.2, 'bodyw'))); });
+      o.push(L([[54, 50], [62, 50]]), L([[32, 20], [32, 10], [60, 10], [60, 0]], 'lnd'), L([[84, 20], [84, 10], [60, 10]], 'lnd'),
+        L([[106, 60], [126, 60]]), C(142, 60, 15), C(142, 60, 4, 'ln'), L([[157, 60], [200, 60]]), L([[142, 75], [142, 96], [150, 96], [150, 120]]),
+        R(112, 98, 30, 16, 3, 'bodyw'), L([[112, 106], [96, 106], [96, 92]], 'hot'), T(127, 30, 'fermento'));
+      return o; },
+    wine_distill: () => { // colunas A (esgotamento do vinho) e B (retificação) com pratos, condensador e o hidratado no topo de B
+      const o = [L([[0, 100], [12, 100]]), R(12, 20, 40, 130, 8), R(80, 10, 40, 140, 8), L([[52, 40], [66, 40], [66, 120], [80, 120]]),
+        L([[100, 10], [100, 4], [140, 4], [140, 18]]), R(130, 18, 22, 14, 6), L([[152, 25], [156, 25], [156, 30], [160, 30]]), L([[40, 150], [40, 160]]), L([[100, 150], [100, 156], [40, 156]], 'lnd')];
+      for (let y = 34; y <= 140; y += 14) o.push(L([[14, y], [50, y]], 'ln'));
+      for (let y = 24; y <= 140; y += 12) o.push(L([[82, y], [118, y]], 'ln'));
+      o.push(T(32, 14, 'A'), T(100, 160, 'B'));
+      return o; },
+    mol_sieve: () => { // vaporizador, dois leitos de zeólita (um adsorve, o outro regenera) e as saídas de anidro e de flegma
+      const o = [L([[0, 40], [10, 40]]), R(10, 26, 26, 30, 8), L([[14, 41], [32, 41]], 'hot'), L([[36, 40], [48, 40], [48, 20], [56, 20]]), L([[48, 40], [48, 80], [100, 80]], 'lnd'),
+        R(56, 10, 34, 80, 8), R(100, 10, 34, 80, 8), L([[90, 30], [100, 30]]), L([[134, 30], [160, 30]]), L([[134, 80], [160, 80]], 'lnd'), T(95, 104, '3 Å')];
+      for (let k = 0; k < 2; k++) for (let y = 22; y <= 82; y += 10) for (let x = 0; x < 3; x++) o.push(C(64 + 44 * k + 9 * x, y, 2.6, 'bodyw'));
+      return o; },
+    bagasse_boiler: () => [ // fornalha com o bagaço e a chama, tubulão de vapor no alto, feixe de tubos e chaminé dos gases
+      L([[0, 40], [20, 40]]), Pg([[20, 30], [34, 30], [34, 54], [20, 54]], 'bodyw'), R(34, 28, 110, 104, 4), R(60, 6, 100, 20, 10), L([[150, 6], [150, 0]]),
+      L([[70, 26], [70, 128]], 'ln'), L([[86, 26], [86, 128]], 'ln'), L([[102, 26], [102, 128]], 'ln'), L([[118, 26], [118, 128]], 'ln'), L([[134, 26], [134, 128]], 'ln'),
+      Pg([[40, 120], [48, 90], [54, 104], [60, 80], [66, 120]], 'hot'), L([[0, 100], [26, 100], [26, 132], [64, 132]], 'cold'), L([[144, 60], [190, 60]], 'lnd'), R(160, 30, 14, 30, 2, 'bodyw'),
+      L([[30, 54], [30, 140]]), L([[110, 132], [110, 140]], 'cold')],
     feed: () => [Pg([[2, 6], [36, 6], [50, 15], [36, 24], [2, 24]], 'bodyb'), T(22, 19, 'F', 'lblb')],
     product: () => [Pg([[4, 6], [38, 6], [52, 15], [38, 24], [4, 24]], 'bodyw'), T(24, 19, 'P', 'lblb')],
     mixer: () => [Pg([[4, 4], [52, 26], [52, 38], [4, 60]])],
@@ -23761,6 +24162,54 @@ def pfr_transiente(P, nome):
         S('9', 'F4', 'out', 'MR', 'reagent', 'NH₄HCO₃'), S('10', 'MR', 'gas', 'P3', 'in', 'CO₂'), S('11', 'MR', 'barren', 'P11', 'in', 'Licor estéril'), S('12', 'MR', 'product', 'CA', 'feed', 'MREC'),
         S('13', 'CA', 'gas', 'P4', 'in', 'Gases'), S('14', 'CA', 'product', 'SX', 'feed', 'REO'), S('15', 'SX', 'lace', 'P5', 'in', 'La-Ce'), S('16', 'SX', 'ndpr', 'P6', 'in', 'Pr-Nd'),
         S('17', 'SX', 'smgd', 'P7', 'in', 'Sm-Gd'), S('18', 'SX', 'hree', 'P8', 'in', 'Pesadas'), S('19', 'SX', 'effluent', 'P9', 'in', 'Efluente'), S('20', 'SX', 'gas', 'P10', 'in', 'Gases')] } },
+    { key: 'usina-acucar-etanol', title: 'Usina de açúcar, etanol e energia: da cana ao açúcar VHP, ao etanol anidro e hidratado e à eletricidade do bagaço — moenda, tratamento do caldo, evaporação de 5 efeitos, cozimento, fermentação Melle-Boinot, destilação, peneira molecular, caldeira de bagaço e turbina', fs: {
+      name: 'Usina sucroenergética: 500 t/h de cana (açúcar, etanol e energia)', theme: 'cana', fixedLayout: true,
+      components: ['water', 'sucrose', 'glucose', 'cane-fiber', 'cane-nonsugars', 'silica', 'cao', 'cane-mud', 'ethanol', 'co2', 'biomass', 'nitrogen', 'oxygen'], model: 'IDEAL',
+      blocks: [
+        { id: 'F1', x: -100, y: 25, type: 'feed', name: 'Cana (14 % de pol)', params: { T: 28, P: 1.01325, vf: '', flow: 500000, flowUnit: 'kg/h', basis: 'mássica',
+          composition: { sucrose: 0.14, glucose: 0.006, 'cane-fiber': 0.13, 'cane-nonsugars': 0.02, silica: 0.004, water: 0.70 } } },
+        { id: 'F2', x: 100, y: -60, type: 'feed', name: 'Água de embebição', params: { T: 50, P: 1.01325, vf: '', flow: 160000, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 1 } } },
+        { id: 'MO', x: 20, y: 0, type: 'cane_mill', name: 'MO-01 Moenda (6 ternos)', params: {} },
+        { id: 'F3', x: 250, y: -60, type: 'feed', name: 'Leite de cal (10 % de CaO)', params: { T: 30, P: 1.01325, vf: '', flow: 4200, flowUnit: 'kg/h', basis: 'mássica', composition: { cao: 0.1, water: 0.9 } } },
+        { id: 'TC', x: 300, y: 0, type: 'juice_treat', name: 'TC-01 Tratamento do caldo', params: {} },
+        { id: 'DV', x: 540, y: 8, type: 'splitter', name: 'DIV-01 Caldo: açúcar e etanol', params: { f1: 0.55, f2: 0.45 } },
+        { id: 'ES', x: 600, y: -80, type: 'energy', name: 'Vapor de escape (evaporação)', params: { Q: '' } },
+        { id: 'EV', x: 640, y: -20, type: 'evap_multi', name: 'EV-01 Evaporação (5 efeitos)', params: { N: 5, xP: 0.65, Ps: 250, PN: 20, U: '2800; 2300; 1800; 1200; 700', b1: 1.78, b2: 6.22, cp0: 4.19, cp1: 2.35 } },
+        { id: 'FA', x: 860, y: 28, type: 'sugar_boiling', name: 'FA-01 Cozimento e centrífugas', params: {} },
+        { id: 'F5', x: 680, y: 420, type: 'feed', name: 'Água de diluição do mosto', params: { T: 30, P: 1.01325, vf: '', flow: 25000, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 1 } } },
+        { id: 'MX', x: 760, y: 330, type: 'mixer', name: 'MIX-01 Preparo do mosto', params: {} },
+        { id: 'FE', x: 860, y: 322, type: 'cane_ferment', name: 'FE-01 Fermentação (Melle-Boinot)', params: {} },
+        { id: 'DS', x: 1110, y: 282, type: 'wine_distill', name: 'DS-01 Destilação', params: {} },
+        { id: 'DV2', x: 1320, y: 280, type: 'splitter', name: 'DIV-02 Hidratado: venda e desidratação', params: { f1: 0.6, f2: 0.4 } },
+        { id: 'MS', x: 1430, y: 250, type: 'mol_sieve', name: 'PM-01 Peneira molecular', params: {} },
+        { id: 'F4', x: 40, y: 415, type: 'feed', name: 'Água de alimentação (115 °C)', params: { T: 115, P: 80, vf: '', flow: 270000, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 1 } } },
+        { id: 'CB', x: 160, y: 330, type: 'bagasse_boiler', name: 'CB-01 Caldeira de bagaço (67 bar)', params: {} },
+        { id: 'TV', x: 400, y: 350, type: 'steam_turbine', name: 'TV-01 Turbina de contrapressão', params: { fext: 0, Pex: 2.5, etaT: 80, etaG: 97 } },
+        { id: 'EE', x: 600, y: 375, type: 'energy', name: 'Energia elétrica', params: { Q: '' } },
+        { id: 'P1', x: 490, y: 140, type: 'product', name: 'Torta de filtro (adubo)' },
+        { id: 'P2', x: 830, y: -25, type: 'product', name: 'Vapor do último efeito' },
+        { id: 'P3', x: 790, y: 110, type: 'product', name: 'Condensados (caldeira)' },
+        { id: 'P4', x: 1120, y: 53, type: 'product', name: 'Açúcar VHP' },
+        { id: 'P5', x: 930, y: -60, type: 'product', name: 'Vapor dos cozedores' },
+        { id: 'P6', x: 950, y: 250, type: 'product', name: 'CO₂ das dornas' },
+        { id: 'P7', x: 1030, y: 470, type: 'product', name: 'Fermento (sangria)' },
+        { id: 'P8', x: 1180, y: 470, type: 'product', name: 'Vinhaça (fertirrigação)' },
+        { id: 'P9', x: 1440, y: 400, type: 'product', name: 'Etanol hidratado (AEHC)' },
+        { id: 'P10', x: 1640, y: 265, type: 'product', name: 'Etanol anidro (AEAC)' },
+        { id: 'P11', x: 1640, y: 315, type: 'product', name: 'Flegma (volta à coluna B)' },
+        { id: 'P12', x: 380, y: 480, type: 'product', name: 'Gases da chaminé' },
+        { id: 'P13', x: 220, y: 500, type: 'product', name: 'Bagaço excedente' },
+        { id: 'P14', x: 300, y: 500, type: 'product', name: 'Purga' },
+        { id: 'P15', x: 540, y: 480, type: 'product', name: 'Vapor de escape (2,5 bar) ao processo' }],
+      streams: [S('1', 'F1', 'out', 'MO', 'cane', 'Cana'), S('2', 'F2', 'out', 'MO', 'water', 'Embebição'), S('3', 'MO', 'juice', 'TC', 'juice', 'Caldo misto'), S('4', 'F3', 'out', 'TC', 'lime', 'Cal'),
+        S('5', 'TC', 'cake', 'P1', 'in', 'Torta'), S('6', 'TC', 'clear', 'DV', 'in', 'Caldo clarificado'), S('7', 'DV', 'out1', 'EV', 'feed', 'Caldo'), S('E1', 'ES', 'eo', 'EV', 'q_in', 'Vapor'),
+        S('8', 'EV', 'vapor', 'P2', 'in', 'Vapor'), S('9', 'EV', 'condensate', 'P3', 'in', 'Condensados'), S('10', 'EV', 'product', 'FA', 'syrup', 'Xarope'),
+        S('11', 'FA', 'sugar', 'P4', 'in', 'Açúcar'), S('12', 'FA', 'vapor', 'P5', 'in', 'Vapor'), S('13', 'FA', 'molasses', 'MX', 'in1', 'Mel final'), S('14', 'DV', 'out2', 'MX', 'in2', 'Caldo'), S('32', 'F5', 'out', 'MX', 'in3', 'Água'),
+        S('15', 'MX', 'out', 'FE', 'must', 'Mosto'), S('16', 'FE', 'co2', 'P6', 'in', 'CO₂'), S('17', 'FE', 'yeast', 'P7', 'in', 'Fermento'), S('18', 'FE', 'wine', 'DS', 'wine', 'Vinho'),
+        S('19', 'DS', 'vinasse', 'P8', 'in', 'Vinhaça'), S('20', 'DS', 'hydrated', 'DV2', 'in', 'Hidratado'), S('21', 'DV2', 'out1', 'MS', 'feed', 'Hidratado'), S('22', 'DV2', 'out2', 'P9', 'in', 'AEHC'),
+        S('23', 'MS', 'anhydrous', 'P10', 'in', 'AEAC'), S('24', 'MS', 'regen', 'P11', 'in', 'Flegma'),
+        S('25', 'MO', 'bagasse', 'CB', 'fuel', 'Bagaço'), S('26', 'F4', 'out', 'CB', 'water', 'Água'), S('27', 'CB', 'steam', 'TV', 'steam', 'Vapor 67 bar'), S('28', 'CB', 'gas', 'P12', 'in', 'Gases'),
+        S('29', 'CB', 'surplus', 'P13', 'in', 'Excedente'), S('30', 'CB', 'blowdown', 'P14', 'in', 'Purga'), S('31', 'TV', 'exhaust', 'P15', 'in', 'Escape'), S('E2', 'TV', 'q_out', 'EE', 'ei', 'Potência')] } },
     { key: 'mineracao-ferro-completo', title: 'Mineração: processo completo do minério de ferro — mina, britagem, moagem, classificador espiral, hidrociclones, sedimentadores e flotação reversa', fs: {
       name: 'Beneficiamento de itabirito: da mina ao concentrado', components: ['water', 'hematite', 'silica'], model: 'IDEAL', fixedLayout: true,
       blocks: [
@@ -26013,7 +26462,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString('pt-BR', { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
+  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
 
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
   const caps = { downloads: undefined };
@@ -26130,7 +26579,7 @@ def pfr_transiente(P, nome):
     else state.streams = state.streams.filter(s => s.id !== sel.id);
     pfd.sel = null; afterChange(true); renderProps();
   }
-  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); sv.classList.toggle('terras', state.theme === 'terras'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
+  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); sv.classList.toggle('terras', state.theme === 'terras'); sv.classList.toggle('cana', state.theme === 'cana'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
   function afterChange(structural) {
     results = null; setStatus('idle', 'Alterado — simule novamente');
     $('#emptyHint').hidden = state.blocks.length > 0; $('#projName').value = state.name;
@@ -26436,6 +26885,27 @@ def pfr_transiente(P, nome):
       ['Correntes', 'entrada <b>óxidos mistos</b>; saídas <b>óxido de La-Ce</b>, <b>Pr-Nd</b>, <b>Sm-Gd</b> e <b>pesadas</b>, <b>efluente salino</b> e <b>gases</b>. NaOH, HCl, ácido oxálico e ar entram pelos campos.'],
       ['Cortes', 'β = 2 (Pr/Ce), 10 (Sm/Nd) e 5 (Tb/Gd); recuperações de 99,7, 99,8 e 99 %; estágios reais = 2 × mínimo de Fenske.'],
       ['Orgânico e reagentes', 'carga de 25 g REO/L; 0,5 % de perda; NaOH a 30 % e HCl a 31 %; pureza mínima do Pr-Nd de 99 %.']] },
+    cane_mill: { ex: 'Usina de açúcar, etanol e energia', items: [
+      ['Correntes', 'entradas <b>cana</b> (sacarose, glicose, fibra, não-açúcares, terra e água) e <b>água de embebição</b>; saídas <b>caldo misto</b> e <b>bagaço</b>.'],
+      ['Operação', '6 ternos; 96,5 % de extração de pol; bagaço com 50 % de umidade; 60 % da terra vai com o caldo; 16 kWh por tonelada de cana.']] },
+    juice_treat: { ex: 'Usina de açúcar, etanol e energia', items: [
+      ['Correntes', 'entradas <b>caldo misto</b> e <b>leite de cal</b> (CaO e água); saídas <b>caldo clarificado</b> e <b>torta de filtro</b>.'],
+      ['Operação', 'aquecimento a 105 °C; 10 % dos não-açúcares precipitam; torta com 25 % de sólidos insolúveis; lavagem de 80 %.']] },
+    sugar_boiling: { ex: 'Usina de açúcar, etanol e energia', items: [
+      ['Correntes', 'entrada <b>xarope</b>; saídas <b>açúcar VHP</b>, <b>mel final</b> e <b>vapor</b>.'],
+      ['Operação', 'pol do açúcar 99,3 %; pureza do mel final 58 % (barra deslizante); mel com 85 °Bx; açúcar com 0,15 % de umidade.']] },
+    cane_ferment: { ex: 'Usina de açúcar, etanol e energia', items: [
+      ['Correntes', 'entrada <b>mosto</b>; saídas <b>vinho</b>, <b>CO₂</b> e <b>fermento</b> (sangria).'],
+      ['Operação', 'rendimento de 90 %; 99,5 % do ART consumido; dornas a 33 °C por 8 h com 800 m³; 1 200 kJ por kg de etanol.']] },
+    wine_distill: { ex: 'Usina de açúcar, etanol e energia', items: [
+      ['Correntes', 'entrada <b>vinho</b>; saídas <b>etanol hidratado</b> e <b>vinhaça</b>.'],
+      ['Operação', 'hidratado com 93 % m/m; 0,5 % de perda; 2,2 kg de vapor por litro; vinhaça a 105 °C.']] },
+    mol_sieve: { ex: 'Usina de açúcar, etanol e energia', items: [
+      ['Correntes', 'entrada <b>etanol hidratado</b>; saídas <b>etanol anidro</b> e <b>flegma de regeneração</b>.'],
+      ['Operação', 'anidro com 99,6 % m/m; 15 % do etanol regenera o leito; 0,6 kg de vapor por litro.']] },
+    bagasse_boiler: { ex: 'Usina de açúcar, etanol e energia', items: [
+      ['Correntes', 'entradas <b>bagaço</b> e <b>água de alimentação</b>; saídas <b>vapor</b>, <b>gases</b>, <b>bagaço excedente</b> e <b>purga</b>. Inclua Nitrogênio, Oxigênio e Dióxido de carbono na lista (gases).'],
+      ['Operação', 'vapor a 67 bar e 480 °C; rendimento de 85 % pelo PCI; 2 % de purga; 40 % de excesso de ar; gases a 180 °C.']] },
     eta_disinfect: { ex: 'ETA convencional para 100 mil habitantes', items: [
       ['Correntes', 'entrada <b>água filtrada</b>; saída <b>água tratada</b> com cloro, flúor e pH corrigido. Os produtos entram pelas doses (mg/L).'],
       ['Operação', '2 mg/L de cloro gás com 0,5 mg/L de demanda; 30 min de contato com T₁₀/T = 0,5; 0,7 mg/L de fluoreto; 16 mg/L de cal depois do contato.']] },
@@ -27819,7 +28289,7 @@ def pfr_transiente(P, nome):
     { id: 'sep', chip: 'Separação', name: 'Flash, extração, absorção e adsorção', keys: 'flash lle ell-ternario leach gas adsorcao-mn co2-liquido-ionico metanol-agua-pcsaft metanol-agua-softsaft r410a-liquido-ionico-softsaft' },
     { id: 'reat', chip: 'Reatores', name: 'Reatores, cinética e controle', keys: 'cstr pfr pid-cstr cinetica-van-de-vusse-bequette cinetica-serie-ajuste-k cinetica-paralela-seletividade cinetica-van-de-vusse-calor gibbs-reforma nox-oxidacao embalagem-o2' },
     { id: 'bio', chip: 'Bioprocessos', name: 'Bioprocessos', keys: 'biorreatores-tosetto biorreator-tosetto-um biorreatores-dois-serie biorreator-monod biorreator-verhulst biodiesel-transesterificacao biodigestor-rural biodigestor-granja-suinos' },
-    { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate' },
+    { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate' },
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa refrig cag-shopping-torre r407c-evaporador' },
     { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'eta-convencional ete-refrigerantes-daf-fosforo' },
@@ -28022,8 +28492,8 @@ def pfr_transiente(P, nome):
     SF.examples.forEach(ex => {
       const main = (ex.fs.blocks.find(b => b.type !== 'feed' && b.type !== 'product') || ex.fs.blocks[0]).type;
       const b = document.createElement('button'); b.className = 'wexc'; b.type = 'button';
-      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio', ter = ex.fs.theme === 'terras'; if (lit) b.classList.add('wexc-litio'); if (ter) b.classList.add('wexc-terras'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
-      b.innerHTML = IC.paletteIcon(main) + '<span>' + (ter || lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
+      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio', ter = ex.fs.theme === 'terras', can = ex.fs.theme === 'cana'; if (can) b.classList.add('wexc-cana'); if (lit) b.classList.add('wexc-litio'); if (ter) b.classList.add('wexc-terras'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
+      b.innerHTML = IC.paletteIcon(main) + '<span>' + (can || ter || lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
       b.onclick = () => { closeWelcome(); loadFlowsheet(ex.fs); runSimulation(true); chocOpen(ex); toast('Exemplo carregado: ' + ex.title); };
       grid.appendChild(b);
     });

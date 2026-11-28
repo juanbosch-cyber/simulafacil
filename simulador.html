@@ -1107,6 +1107,14 @@ body.mobile .agua-ctl .ac-t { display: none; }
 .wexc.wexc-litio { --c: #0f7f74; background: linear-gradient(135deg, #e9fbf8, #bfece5); }
 :root[data-theme="dark"] .wexc.wexc-litio { background: linear-gradient(135deg, #0b3531, #061c1a); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-litio { background: linear-gradient(135deg, #0b3531, #061c1a); } }
+/* versão 5.16 — exemplo das terras raras: correntes lilás (a cor dos sais de neodímio) */
+#pfd.terras { --stream: #7a3db8; }
+:root[data-theme="dark"] #pfd.terras { --stream: #c49bf0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pfd.terras { --stream: #c49bf0; } }
+#pfd.terras .str:not(.sel) { stroke-width: 3; stroke-linecap: round; }
+.wexc.wexc-terras { --c: #7a3db8; background: linear-gradient(135deg, #f6efff, #e2d1f7); }
+:root[data-theme="dark"] .wexc.wexc-terras { background: linear-gradient(135deg, #2c1645, #170b25); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-terras { background: linear-gradient(135deg, #2c1645, #170b25); } }
 @media (prefers-reduced-motion: reduce) { .ai-k, .ai-txt h2, .ai-s { animation: none; opacity: 1; transform: none; } .agua-intro { transition: none; } }
 /* exemplo com vídeo de abertura (McCabe e Thiele): botão no fluxograma */
 .vid-ctl { position: absolute; top: 10px; right: 10px; z-index: 6; }
@@ -1209,7 +1217,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.15.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.16.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -1364,7 +1372,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.15.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.16.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</p>
@@ -3006,7 +3014,31 @@ window.SIMULAFACIL_CONFIG = {
     { id: 'li2co3-aq', name: 'Carbonato de lítio dissolvido (soluto não volátil)', formula: 'Li2CO3', mw: 73.89, rho: 2110, nv: true, cpl: 97.4, tags: 'carbonato de lítio dissolvido licor-mãe' },
     { id: 'lioh-aq', name: 'Hidróxido de lítio dissolvido (soluto não volátil)', formula: 'LiOH', mw: 23.95, rho: 1460, nv: true, cpl: 49.6, tags: 'hidróxido de lítio licor bateria' },
     { id: 'lioh-h2o', name: 'Hidróxido de lítio mono-hidratado (LiOH·H₂O, cristais grau bateria)', formula: 'LiOH·H2O', mw: 41.96, rho: 1510, solid: true, cpl: 79.5, tags: 'hidróxido de lítio mono-hidratado bateria nmc cátodo' },
-    { id: 'glauber', name: 'Sal de Glauber: sulfato de sódio deca-hidratado (Na₂SO₄·10H₂O)', formula: 'Na2SO4·10H2O', mw: 322.19, rho: 1464, solid: true, cpl: 592, tags: 'sal de glauber mirabilita sulfato de sódio lítio' }
+    { id: 'glauber', name: 'Sal de Glauber: sulfato de sódio deca-hidratado (Na₂SO₄·10H₂O)', formula: 'Na2SO4·10H2O', mw: 322.19, rho: 1464, solid: true, cpl: 592, tags: 'sal de glauber mirabilita sulfato de sódio lítio' },
+    // versão 5.16: terras raras (TR) da argila iônica de Minas Gerais, em quatro grupos: leves La-Ce, Pr-Nd (ímãs), médias Sm-Eu-Gd e pesadas Dy-Tb-Y.
+    // Massa molar média de cada grupo pela composição típica das argilas iônicas; a TR adsorvida é contada como óxido RE₂O₃ equivalente
+    { id: 'ree-lace-ads', name: 'TR leves La-Ce adsorvidas na argila (trocáveis, como óxido RE₂O₃)', formula: 'RE2O3 (La-Ce)', mw: 327.0, rho: 2600, solid: true, cpl: 115, tags: 'terras raras argila iônica adsorvida trocável La-Ce' },
+    { id: 'ree-ndpr-ads', name: 'TR Pr-Nd (ímãs) adsorvidas na argila (trocáveis, como óxido RE₂O₃)', formula: 'RE2O3 (Pr-Nd)', mw: 334.8, rho: 2600, solid: true, cpl: 115, tags: 'terras raras argila iônica adsorvida trocável Pr-Nd' },
+    { id: 'ree-smgd-ads', name: 'TR médias Sm-Eu-Gd adsorvidas na argila (trocáveis, como óxido RE₂O₃)', formula: 'RE2O3 (Sm-Gd)', mw: 354.0, rho: 2600, solid: true, cpl: 115, tags: 'terras raras argila iônica adsorvida trocável Sm-Gd' },
+    { id: 'ree-hree-ads', name: 'TR pesadas Dy-Tb-Y adsorvidas na argila (trocáveis, como óxido RE₂O₃)', formula: 'RE2O3 (Dy-Tb-Y)', mw: 278.0, rho: 2600, solid: true, cpl: 115, tags: 'terras raras argila iônica adsorvida trocável Dy-Tb-Y' },
+    { id: 'ree-lace-so4', name: 'Sulfato de TR leves La-Ce dissolvido (soluto não volátil)', formula: 'RE2(SO4)3 (La-Ce)', mw: 567.2, rho: 3000, nv: true, cpl: 260, tags: 'terras raras sulfato licor lixiviação La-Ce' },
+    { id: 'ree-ndpr-so4', name: 'Sulfato de TR Pr-Nd (ímãs) dissolvido (soluto não volátil)', formula: 'RE2(SO4)3 (Pr-Nd)', mw: 575.0, rho: 3000, nv: true, cpl: 260, tags: 'terras raras sulfato licor lixiviação Pr-Nd' },
+    { id: 'ree-smgd-so4', name: 'Sulfato de TR médias Sm-Eu-Gd dissolvido (soluto não volátil)', formula: 'RE2(SO4)3 (Sm-Gd)', mw: 594.2, rho: 3000, nv: true, cpl: 260, tags: 'terras raras sulfato licor lixiviação Sm-Gd' },
+    { id: 'ree-hree-so4', name: 'Sulfato de TR pesadas Dy-Tb-Y dissolvido (soluto não volátil)', formula: 'RE2(SO4)3 (Dy-Tb-Y)', mw: 518.2, rho: 3000, nv: true, cpl: 260, tags: 'terras raras sulfato licor lixiviação Dy-Tb-Y' },
+    { id: 'ree-lace-co3', name: 'Carbonato de TR leves La-Ce (sólido do MREC)', formula: 'RE2(CO3)3 (La-Ce)', mw: 459.0, rho: 2600, solid: true, cpl: 210, tags: 'terras raras carbonato misto mrec La-Ce' },
+    { id: 'ree-ndpr-co3', name: 'Carbonato de TR Pr-Nd (ímãs) (sólido do MREC)', formula: 'RE2(CO3)3 (Pr-Nd)', mw: 466.8, rho: 2700, solid: true, cpl: 210, tags: 'terras raras carbonato misto mrec Pr-Nd' },
+    { id: 'ree-smgd-co3', name: 'Carbonato de TR médias Sm-Eu-Gd (sólido do MREC)', formula: 'RE2(CO3)3 (Sm-Gd)', mw: 486.0, rho: 2800, solid: true, cpl: 210, tags: 'terras raras carbonato misto mrec Sm-Gd' },
+    { id: 'ree-hree-co3', name: 'Carbonato de TR pesadas Dy-Tb-Y (sólido do MREC)', formula: 'RE2(CO3)3 (Dy-Tb-Y)', mw: 410.0, rho: 2600, solid: true, cpl: 210, tags: 'terras raras carbonato misto mrec Dy-Tb-Y' },
+    { id: 'ree-lace-ox', name: 'Óxido de TR leves La-Ce (RE₂O₃)', formula: 'RE2O3 (La-Ce)', mw: 327.0, rho: 6500, solid: true, cpl: 115, tags: 'terras raras óxido reo La-Ce' },
+    { id: 'ree-ndpr-ox', name: 'Óxido de TR Pr-Nd (ímãs) (RE₂O₃)', formula: 'RE2O3 (Pr-Nd)', mw: 334.8, rho: 7200, solid: true, cpl: 115, tags: 'terras raras óxido reo Pr-Nd neodímio praseodímio ímã ndfeb' },
+    { id: 'ree-smgd-ox', name: 'Óxido de TR médias Sm-Eu-Gd (RE₂O₃)', formula: 'RE2O3 (Sm-Gd)', mw: 354.0, rho: 7600, solid: true, cpl: 115, tags: 'terras raras óxido reo Sm-Gd' },
+    { id: 'ree-hree-ox', name: 'Óxido de TR pesadas Dy-Tb-Y (RE₂O₃)', formula: 'RE2O3 (Dy-Tb-Y)', mw: 278.0, rho: 6000, solid: true, cpl: 115, tags: 'terras raras óxido reo Dy-Tb-Y' },
+    { id: 'ree-resid', name: 'TR não trocáveis (em monazita, xenotímio e cerianita; como óxido)', formula: 'REO', mw: 330, rho: 5000, solid: true, cpl: 115, tags: 'terras raras monazita xenotímio não trocável rejeito' },
+    { id: 'al-ads', name: 'Alumínio trocável da argila (como Al₂O₃)', formula: 'Al2O3', mw: 101.96, rho: 2600, solid: true, cpl: 79, tags: 'alumínio trocável argila impureza terras raras' },
+    { id: 'nh4-clay', name: 'Amônio retido na argila (trocável, como (NH₄)₂O)', formula: '(NH4)2O', mw: 52.08, rho: 1500, solid: true, cpl: 120, tags: 'amônio retido argila rejeito terras raras' },
+    { id: 'al2so43', name: 'Sulfato de alumínio dissolvido (soluto não volátil)', formula: 'Al2(SO4)3', mw: 342.15, rho: 2670, nv: true, cpl: 259, tags: 'sulfato de alumínio impureza licor' },
+    { id: 'aloh3', name: 'Hidróxido de alumínio (precipitado gelatinoso)', formula: 'Al(OH)3', mw: 78.0, rho: 2420, solid: true, cpl: 93, tags: 'hidróxido de alumínio precipitado impureza' },
+    { id: 'nh4hco3', name: 'Bicarbonato de amônio dissolvido (soluto não volátil)', formula: 'NH4HCO3', mw: 79.06, rho: 1586, nv: true, cpl: 130, tags: 'bicarbonato de amônio precipitação mrec terras raras' }
   ];
   /* ------------------------------------------------------------------ alimentos e lodos: a matéria seca de cada um é um componente (M = 100 g/mol, como
      os "Sólidos secos do produto"), com a composição centesimal. Propriedades pelas correlações de Choi e Okos (1986), T em °C:
@@ -6137,7 +6169,45 @@ window.SIMULAFACIL_CONFIG = {
       { k: 'COP', label: 'COP da refrigeração do cristalizador de Glauber', u: '', def: 3 },
       { k: 'wCk', label: 'Licor retido nos cristais de LiOH·H₂O centrifugados', u: '%', def: 4 },
       { k: 'etaW', label: 'Eficiência da lavagem dos cristais', u: '%', def: 98 },
-      { k: 'spec', label: 'Teor mínimo de LiOH do grau bateria (o LiOH·H₂O puro tem 57,1 %)', u: '% LiOH', def: 56.5 }] }
+      { k: 'spec', label: 'Teor mínimo de LiOH do grau bateria (o LiOH·H₂O puro tem 57,1 %)', u: '% LiOH', def: 56.5 }] },
+    // versão 5.16: terras raras da argila iônica (planalto de Poços de Caldas, MG), do minério ao óxido de Pr-Nd
+    ree_leach: { label: 'Lixiviação da argila iônica com sulfato de amônio (troca iônica em tanques agitados), espessamento e lavagem do rejeito', cat: 'Terras raras (argila iônica)', ins: ['ore', 'lix'], outs: ['pls', 'residue'], params: [
+      { k: 'tR', label: 'Tempo de residência nos tanques', u: 'min', type: 'range', min: 5, max: 120, step: 1, def: 30 },
+      { k: 'k', label: 'Constante de velocidade da dessorção (1ª ordem)', u: '1/min', def: 0.15 },
+      { k: 'Xmax', label: 'Dessorção máxima das TR trocáveis', u: '%', def: 95 },
+      { k: 'xAl', label: 'Alumínio trocável que dessorve junto (cresce com a acidez da solução)', u: '%', def: 40 },
+      { k: 'sol', label: 'Sólidos no rejeito espessado e filtrado', u: '%', def: 75 },
+      { k: 'etaW', label: 'Lavagem do rejeito: soluto da solução retida que volta ao licor', u: '%', def: 95 }] },
+    ree_impurity: { label: 'Remoção de impurezas: amônia até pH 5 a 5,5 (precipita o Al(OH)₃) e filtração', cat: 'Terras raras (argila iônica)', ins: ['feed', 'nh3'], outs: ['product', 'cake'], params: [
+      { k: 'rAl', label: 'Alumínio precipitado como Al(OH)₃', u: '%', def: 98 },
+      { k: 'loss', label: 'TR que precipitam junto com o Al(OH)₃ (perda)', u: '%', def: 2 },
+      { k: 'sol', label: 'Sólidos na torta de hidróxido (gelatinosa)', u: '%', def: 25 },
+      { k: 'etaW', label: 'Lavagem da torta: soluto retido que volta ao licor', u: '%', def: 80 }] },
+    ree_mrec: { label: 'Precipitação do carbonato misto de terras raras (MREC) com bicarbonato de amônio, filtração e licor estéril', cat: 'Terras raras (argila iônica)', ins: ['feed', 'reagent'], outs: ['product', 'barren', 'gas'], params: [
+      { k: 'yP', label: 'TR precipitadas como carbonato', u: '%', def: 99.5 },
+      { k: 'wCk', label: 'Água na torta de MREC (base úmida)', u: '%', def: 50 },
+      { k: 'etaW', label: 'Lavagem da torta: licor estéril tirado da torta', u: '%', def: 95 },
+      { k: 'T', label: 'Temperatura da precipitação', u: '°C', def: 30 }] },
+    ree_calciner: { label: 'Calcinação do MREC a óxidos mistos de terras raras (REO): secagem, decomposição do carbonato e gás natural', cat: 'Terras raras (argila iônica)', ins: ['feed'], outs: ['product', 'gas'], params: [
+      { k: 'Tc', label: 'Temperatura de calcinação', u: '°C', type: 'range', min: 400, max: 1100, step: 10, def: 850 },
+      { k: 'dHd', label: 'Calor de decomposição dos carbonatos (estimativa)', u: 'kJ/kg', def: 600 },
+      { k: 'eta', label: 'Rendimento térmico do forno', u: '%', def: 50 },
+      { k: 'PCI', label: 'Poder calorífico inferior do gás natural', u: 'MJ/Nm³', def: 36 },
+      { k: 'Tg', label: 'Temperatura dos gases na saída', u: '°C', def: 300 },
+      { k: 'Tout', label: 'Temperatura do óxido na saída do resfriador', u: '°C', def: 60 }] },
+    ree_sx: { label: 'Separação das terras raras por extração por solvente (P507 em HCl): cortes La-Ce | Pr-Nd | Sm-Gd | pesadas, estágios de Fenske, oxalato e óxidos', cat: 'Terras raras (argila iônica)', ins: ['feed'], outs: ['lace', 'ndpr', 'smgd', 'hree', 'effluent', 'gas'], params: [
+      { k: 'b1', label: 'Fator de separação do corte 1, La-Ce | Pr-Nd (par-chave Pr/Ce; P507: cerca de 2)', u: '', def: 2 },
+      { k: 'b2', label: 'Fator de separação do corte 2, Pr-Nd | Sm-Gd (par-chave Sm/Nd; P507: cerca de 10)', u: '', def: 10 },
+      { k: 'b3', label: 'Fator de separação do corte 3, Sm-Gd | pesadas (par-chave Tb/Gd; P507: cerca de 5)', u: '', def: 5 },
+      { k: 'r1', label: 'Corte 1: recuperação de cada lado (La-Ce no rafinado, Pr-Nd no extrato)', u: '%', type: 'range', min: 80, max: 99.99, step: 0.01, def: 99.7 },
+      { k: 'r2', label: 'Corte 2: recuperação de cada lado (Pr-Nd no rafinado, Sm-Gd no extrato)', u: '%', type: 'range', min: 80, max: 99.99, step: 0.01, def: 99.8 },
+      { k: 'r3', label: 'Corte 3: recuperação de cada lado (Sm-Gd no rafinado, pesadas no extrato)', u: '%', type: 'range', min: 80, max: 99.99, step: 0.01, def: 99 },
+      { k: 'fN', label: 'Estágios reais ÷ estágios mínimos de Fenske', u: '', def: 2 },
+      { k: 'cap', label: 'Carga do orgânico (P507 1,5 M em querosene, saponificado)', u: 'g REO/L', def: 25 },
+      { k: 'loss', label: 'TR perdidas nos efluentes (rafinados e lavagens)', u: '%', def: 0.5 },
+      { k: 'cNa', label: 'NaOH da saponificação (solução)', u: '% massa', def: 30 },
+      { k: 'cH', label: 'HCl da reextração (solução)', u: '% massa', def: 31 },
+      { k: 'spec', label: 'Pureza mínima do óxido de Pr-Nd (Pr-Nd ÷ TREO)', u: '%', def: 99 }] }
   };
   Object.keys(TYPES).forEach(k => { TYPES[k].type = k; });
 
@@ -14811,6 +14881,186 @@ window.SIMULAFACIL_CONFIG = {
     return { out: { product: chOut(th, kProd, 40, s.P), glauber: chOut(th, kGl, Tf, s.P), mother: chOut(th, kMot, Tc, s.P), vapor: chOut(th, kVap, 100, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots, duty: (Qev + Wref) * 1000 };
   };
 
+  /* ================================================================== versão 5.16: terras raras (TR) da argila iônica de Minas Gerais
+     Nas argilas de adsorção iônica (planalto de Poços de Caldas, MG; Serra Verde, GO) parte das TR fica presa à superfície da caulinita como
+     íons trocáveis. Uma solução de sulfato de amônio troca o NH₄⁺ pelos íons de TR (lixiviação sem moagem nem ataque ácido forte); a amônia
+     tira o alumínio; o bicarbonato de amônio precipita o carbonato misto (MREC); a calcinação dá os óxidos e a extração por solvente com P507
+     separa os grupos até o óxido de Pr-Nd, matéria-prima dos ímãs NdFeB. As TR andam em quatro grupos (leves La-Ce, Pr-Nd, médias Sm-Gd e
+     pesadas Dy-Tb-Y), cada um com uma forma adsorvida, sulfato, carbonato e óxido. Vazões em kg/h. */
+  const RG = ['lace', 'ndpr', 'smgd', 'hree'], RGN = { lace: 'La-Ce', ndpr: 'Pr-Nd', smgd: 'Sm-Gd', hree: 'Dy-Tb-Y' };
+  const rId = (g, f) => 'ree-' + g + '-' + f;
+  const rN = (th, kg, g, f) => urN(th, kg, rId(g, f));   // kmol/h de RE₂X (dois átomos de TR)
+  const rReo = (th, kg) => { const o = {}; let t = 0; RG.forEach(g => { let n = 0; ['ads', 'so4', 'co3', 'ox'].forEach(f => { n += rN(th, kg, g, f); }); o[g] = n * urMW(th, rId(g, 'ox')); t += o[g]; }); o.t = t; return o; };   // kg/h de óxido equivalente por grupo
+  const rPct = o => RG.map(g => RGN[g] + ' ' + (o.t > 0 ? (100 * o[g] / o.t).toFixed(1) : '0') + ' %').join('; ');
+  const rNeed = (th, forms, what) => { const ids = []; RG.forEach(g => forms.forEach(f => ids.push(rId(g, f)))); urNeed(th, ids, what); };
+  // separação sólido-líquido com solução retida na torta (fração de sólidos s) e lavagem que devolve ao líquido a fração etaW do soluto retido
+  function rCake(th, kg, s, etaW) {
+    const iw = th.ids.indexOf('water'), kS = liSolid(th, kg), kL = liLiquid(th, kg), mS = sum(kS), mL = sum(kL);
+    const ret = Math.min(0.95 * mL, mS * (1 - s) / s), fR = ret / Math.max(mL, 1e-12), kC = kS.slice(), kO = kL.slice();
+    let back = 0; kL.forEach((m, i) => { if (!(m > 0)) return; if (i === iw) { kC[i] += m * fR; kO[i] = m * (1 - fR); } else { const r = m * fR; kC[i] += r * (1 - etaW); kO[i] = m - r * (1 - etaW); back += r * etaW; } });
+    const dW = Math.min(kO[iw] || 0, back); if (iw >= 0) { kC[iw] += dW; kO[iw] -= dW; }   // a água de lavagem toma o lugar do soluto devolvido
+    return { cake: kC, liq: kO };
+  }
+
+  /* 1) lixiviação por troca iônica: [argila]≡TR + 3 NH₄⁺ → [argila]≡(NH₄)₃ + TR³⁺. Com as TR contadas como óxido:
+     RE₂O₃ (adsorvido) + 3 (NH₄)₂SO₄ → RE₂(SO₄)₃ + 3 (NH₄)₂O (amônio que fica na argila); o alumínio trocável faz o mesmo. */
+  IMPL.ree_leach = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'lixiviação da argila iônica', so = ins && ins.ore, sl = ins && ins.lix;
+    if (!connected(so)) throw new Error('conecte a argila (minério)'); if (!connected(sl)) throw new Error('conecte a solução de sulfato de amônio');
+    rNeed(th, ['ads', 'so4'], what); urNeed(th, ['ammonium-sulfate', 'nh4-clay', 'water'], what);
+    const tR = Math.max(0, num(p.tR, 30)), k = Math.max(0, num(p.k, 0.15)), Xmax = clamp(num(p.Xmax, 95), 0, 100) / 100, xAl = clamp(num(p.xAl, 40), 0, 100) / 100;
+    const sol = clamp(num(p.sol, 75), 10, 99) / 100, etaW = clamp(num(p.etaW, 95), 0, 100) / 100, X = Xmax * (1 - Math.exp(-k * tR));
+    const kg = urSum(th, [so, sl]), T = urT([so, sl]), reo0 = rReo(th, kg), ads0 = {}; RG.forEach(g => { ads0[g] = rN(th, kg, g, 'ads'); });
+    const resid = etaG(th, kg, 'ree-resid'), nAl0 = urN(th, kg, 'al-ads'), nAS = urN(th, kg, 'ammonium-sulfate');
+    const nRE = RG.reduce((a, g) => a + X * ads0[g], 0), nAl = xAl * nAl0; let fac = 1;
+    if (3 * (nRE + nAl) > nAS) { fac = nAS / (3 * (nRE + nAl)); warn.push('falta sulfato de amônio: ele só troca ' + f(100 * fac, 1) + ' % do que a cinética permitiria; aumente a concentração ou a vazão da solução'); }
+    RG.forEach(g => { const dn = fac * X * ads0[g]; urAddN(th, kg, rId(g, 'ads'), -dn, what); urAddN(th, kg, rId(g, 'so4'), dn, what); });
+    if (nAl > 0) { urNeed(th, ['al-ads', 'al2so43'], what); urAddN(th, kg, 'al-ads', -fac * nAl, what); urAddN(th, kg, 'al2so43', fac * nAl, what); }
+    const nX = fac * (nRE + nAl); urAddN(th, kg, 'ammonium-sulfate', -3 * nX, what); urAddN(th, kg, 'nh4-clay', 3 * nX, what);
+    const c = rCake(th, kg, sol, etaW), kP = c.liq, kR = c.cake, V = urVol(th, kP), reoP = rReo(th, kP), reoR = rReo(th, kR);
+    const mOre = sum(kgOf(th, so)), dry = mOre - etaG(th, kgOf(th, so), 'water'), mS = sum(liSolid(th, kgOf(th, so))), mL = sum(kg) - sum(liSolid(th, kg));
+    const cAS = etaG(th, kP, 'ammonium-sulfate') / Math.max(V, 1e-12), pulp = 100 * mS / Math.max(sum(kg), 1e-12);
+    if (cAS < 5) warn.push('licor com só ' + f(cAS, 1) + ' g/L de (NH₄)₂SO₄: a troca iônica precisa de excesso de amônio (o usual é de 0,2 a 0,5 mol/L, 25 a 65 g/L)');
+    if (pulp > 50) warn.push('polpa com ' + f(pulp, 0) + ' % de sólidos: acima de cerca de 40 a 50 % a argila fica pastosa e a agitação não mistura bem');
+    if (xAl > 0.6) warn.push('muito alumínio dessorvido: ele gasta sulfato de amônio e amônia na purificação; trabalhe com pH entre 4 e 5,5');
+    const ppm = v => (dry > 0 ? 1e6 * v / dry : 0);
+    const res = [{ k: 'Argila (base seca) / TR totais', v: f(dry / 1000, 1) + ' t/h com ' + f(ppm(reo0.t + resid), 0) + ' ppm de TREO, das quais ' + f(100 * reo0.t / Math.max(reo0.t + resid, 1e-12), 1) + ' % trocáveis (' + f(ppm(reo0.t), 0) + ' ppm)', u: '' },
+      { k: 'Distribuição das TR trocáveis', v: rPct(reo0), u: '' },
+      { k: 'Dessorção (X = X_máx[1 − exp(−k·t)], ' + f(tR, 0) + ' min)', v: f(100 * X * fac, 1) + ' % das TR trocáveis; ' + f(100 * xAl * fac, 0) + ' % do alumínio trocável', u: '' },
+      { k: 'Polpa nos tanques', v: f(pulp, 1) + ' % de sólidos (' + f(mL / 1000, 0) + ' t/h de solução)', u: '' },
+      { k: 'Sulfato de amônio gasto na troca (o NH₄⁺ fica na argila)', v: f(3 * nX * 132.14, 0) + ' kg/h (' + f(3 * nX * 132.14 / Math.max(dry / 1000, 1e-9), 2) + ' kg por t de argila); amônio retido: ' + f(3 * nX * 52.08 * 1000 / Math.max(dry, 1e-9), 2) + ' kg (NH₄)₂O por t', u: '' },
+      { k: 'LICOR (PLS)', v: f(V, 0) + ' m³/h com ' + f(1000 * reoP.t / Math.max(V, 1e-12), 0) + ' mg/L de TREO e ' + f(1000 * etaG(th, kP, 'al2so43') / Math.max(V, 1e-12) * 2 * 26.98 / 342.15, 0) + ' mg/L de Al; ' + f(cAS, 1) + ' g/L de (NH₄)₂SO₄', u: '' },
+      { k: 'TR no licor / no rejeito', v: f(reoP.t, 1) + ' / ' + f(reoR.t + resid, 1) + ' kg/h de óxido (recupera ' + f(100 * reoP.t / Math.max(reo0.t + resid, 1e-12), 1) + ' % do TREO e ' + f(100 * reoP.t / Math.max(reo0.t, 1e-12), 1) + ' % do trocável)', u: '' },
+      { k: 'Rejeito (argila lavada)', v: f(sum(kR) / 1000, 1) + ' t/h com ' + f(100 * sol, 0) + ' % de sólidos', u: '' }];
+    const tt = [], xx = []; for (let j = 0; j <= 60; j++) { const z = 3 * Math.max(tR, 10) * j / 60; tt.push(z); xx.push(100 * Xmax * (1 - Math.exp(-k * z))); }
+    const plots = [{ kind: 'curves', title: 'Dessorção das TR trocáveis × tempo nos tanques', data: { xLabel: 'Tempo (min)', yLabel: 'TR trocáveis dessorvidas (%)', yRange: [0, 102], series: [
+        { name: 'X(t)', x: tt, y: xx, color: '#7a3db8', width: 3.5 }, { name: 'Operação', x: [tR], y: [100 * X * fac], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }] } },
+      { kind: 'bars', title: 'Destino das TR (kg/h de óxido)', data: { categories: RG.map(g => RGN[g]).concat(['Não trocáveis']), yLabel: 'kg/h', series: [
+        { name: 'Licor', y: RG.map(g => reoP[g]).concat([0]), color: '#7a3db8' }, { name: 'Rejeito', y: RG.map(g => reoR[g]).concat([resid]), color: '#999' }] } }];
+    return { out: { pls: chOut(th, kP, T, so.P), residue: chOut(th, kR, T, so.P) }, res: decBR(decK(res)), warn: decW(warn), plots };
+  };
+
+  /* 2) remoção do alumínio: Al₂(SO₄)₃ + 6 NH₃ + 6 H₂O → 2 Al(OH)₃↓ + 3 (NH₄)₂SO₄ (pH 5 a 5,5; as TR só precipitam acima de pH 6 a 7). */
+  IMPL.ree_impurity = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'remoção de impurezas', s = ins && ins.feed, sn = ins && ins.nh3;
+    if (!connected(s)) throw new Error('conecte o licor (PLS)'); if (!connected(sn)) throw new Error('conecte a amônia');
+    urNeed(th, ['al2so43', 'aloh3', 'nh3-aq', 'ammonium-sulfate', 'water'], what);
+    const rAl = clamp(num(p.rAl, 98), 0, 100) / 100, loss = clamp(num(p.loss, 2), 0, 50) / 100, sol = clamp(num(p.sol, 25), 5, 90) / 100, etaW = clamp(num(p.etaW, 80), 0, 100) / 100;
+    const kg = urSum(th, [s, sn]), T = urT([s, sn]), nA = urN(th, kg, 'al2so43'), nN = urN(th, kg, 'nh3-aq'), reo0 = rReo(th, kg);
+    let nR = rAl * nA; if (6 * nR > nN) { warn.push('falta amônia: ela só precipita ' + f(100 * nN / 6 / Math.max(nA, 1e-12), 1) + ' % do alumínio; aumente a amônia até pH 5'); nR = nN / 6; }
+    else if (nN > 6 * nA * 1.5 + 1e-9) warn.push('amônia ' + f(nN / Math.max(6 * nA, 1e-12), 1) + ' vezes a necessária: o pH passa de 6 e as TR começam a precipitar junto');
+    urAddN(th, kg, 'al2so43', -nR, what); urAddN(th, kg, 'nh3-aq', -6 * nR, what); urAddN(th, kg, 'water', -6 * nR, what); urAddN(th, kg, 'aloh3', 2 * nR, what); urAddN(th, kg, 'ammonium-sulfate', 3 * nR, what);
+    // TR coprecipitadas: saem na torta (contadas como sulfato retido)
+    const kCo = urZ(th); RG.forEach(g => { const i = th.ids.indexOf(rId(g, 'so4')); if (i >= 0) { kCo[i] = kg[i] * loss; kg[i] -= kCo[i]; } });
+    const c = rCake(th, kg, sol, etaW), kC = c.cake.map((m, i) => m + kCo[i]), kP = c.liq, reoP = rReo(th, kP), V = urVol(th, kP);
+    const res = [{ k: 'Alumínio no licor / precipitado', v: f(nA * 2 * 26.98, 1) + ' kg Al/h / ' + f(100 * nR / Math.max(nA, 1e-12), 1) + ' % (' + f(2 * nR * 78, 0) + ' kg/h de Al(OH)₃)', u: '' },
+      { k: 'Amônia gasta / excesso', v: f(6 * nR * 17.031, 1) + ' kg/h de NH₃ / ' + f(100 * (nN / Math.max(6 * nR, 1e-12) - 1), 0) + ' %; o sulfato volta como (NH₄)₂SO₄', u: '' },
+      { k: 'pH depois da neutralização', v: 'cerca de 5 a 5,5: o Al(OH)₃ precipita e as TR continuam dissolvidas', u: '' },
+      { k: 'TR perdidas na torta (coprecipitadas e solução retida)', v: f(reo0.t - reoP.t, 2) + ' kg/h de óxido (' + f(100 * (1 - reoP.t / Math.max(reo0.t, 1e-12)), 2) + ' %)', u: '' },
+      { k: 'Licor purificado', v: f(V, 0) + ' m³/h com ' + f(1000 * reoP.t / Math.max(V, 1e-12), 0) + ' mg/L de TREO e ' + f(1000 * etaG(th, kP, 'al2so43') / Math.max(V, 1e-12) * 2 * 26.98 / 342.15, 1) + ' mg/L de Al', u: '' },
+      { k: 'Torta de hidróxido de alumínio', v: f(sum(kC), 0) + ' kg/h com ' + f(100 * sol, 0) + ' % de sólidos', u: '' }];
+    const plots = [{ kind: 'bars', title: 'Alumínio e TR antes e depois (kg/h)', data: { categories: ['Al no licor', 'Al no licor purificado', 'TREO no licor', 'TREO no licor purificado'], yLabel: 'kg/h', series: [
+      { name: 'kg/h', y: [nA * 53.96, urN(th, kP, 'al2so43') * 53.96, reo0.t, reoP.t], color: '#7a3db8' }] } }];
+    return { out: { product: chOut(th, kP, T, s.P), cake: chOut(th, kC, T, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots };
+  };
+
+  /* 3) MREC: RE₂(SO₄)₃ + 6 NH₄HCO₃ → RE₂(CO₃)₃↓ + 3 (NH₄)₂SO₄ + 3 CO₂ + 3 H₂O. O sulfato de amônio regenerado volta à lixiviação no
+     licor estéril. */
+  IMPL.ree_mrec = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'precipitação do MREC', s = ins && ins.feed, sr = ins && ins.reagent;
+    if (!connected(s)) throw new Error('conecte o licor purificado'); if (!connected(sr)) throw new Error('conecte a solução de bicarbonato de amônio');
+    rNeed(th, ['so4', 'co3'], what); urNeed(th, ['nh4hco3', 'ammonium-sulfate', 'co2', 'water'], what);
+    const yP = clamp(num(p.yP, 99.5), 0, 100) / 100, wCk = clamp(num(p.wCk, 50), 1, 90) / 100, etaW = clamp(num(p.etaW, 95), 0, 100) / 100, T = num(p.T, 30);
+    const kg = urSum(th, [s, sr]), nB = urN(th, kg, 'nh4hco3'), reo0 = rReo(th, kg);
+    const nS = RG.reduce((a, g) => a + rN(th, kg, g, 'so4'), 0); if (!(nS > 0)) throw new Error('o licor não traz TR dissolvidas');
+    let fac = yP; if (6 * fac * nS > nB) { fac = nB / (6 * nS); warn.push('falta bicarbonato de amônio: só ' + f(100 * fac, 1) + ' % das TR precipitam; use de 10 a 30 % de excesso'); }
+    else if (nB > 6 * nS * 2) warn.push('bicarbonato ' + f(nB / (6 * nS), 1) + ' vezes o estequiométrico: o excesso vai para o licor estéril');
+    RG.forEach(g => { const dn = fac * rN(th, kg, g, 'so4'); if (dn > 0) { urAddN(th, kg, rId(g, 'so4'), -dn, what); urAddN(th, kg, rId(g, 'co3'), dn, what); } });
+    const nR = fac * nS; urAddN(th, kg, 'nh4hco3', -6 * nR, what); urAddN(th, kg, 'ammonium-sulfate', 3 * nR, what); urAddN(th, kg, 'water', 3 * nR, what);
+    const kG = urZ(th); kG[th.ids.indexOf('co2')] = 3 * nR * 44.01;
+    const mC = sum(liSolid(th, kg)), c = rCake(th, kg, 1 - wCk, etaW), kM = c.cake, kB = c.liq, reoM = rReo(th, kM), mDry = sum(liSolid(th, kM));
+    const res = [{ k: 'TR no licor', v: f(reo0.t, 1) + ' kg/h de óxido (' + rPct(reo0) + ')', u: '' },
+      { k: 'Bicarbonato de amônio gasto / excesso', v: f(6 * nR * 79.06, 0) + ' kg/h / ' + f(100 * (nB / Math.max(6 * nR, 1e-12) - 1), 0) + ' %', u: '' },
+      { k: 'TR precipitadas', v: f(100 * fac, 2), u: '%' },
+      { k: 'MREC (torta com ' + f(100 * wCk, 0) + ' % de água)', v: f(sum(kM), 0) + ' kg/h; seco: ' + f(mDry, 0) + ' kg/h com ' + f(100 * reoM.t / Math.max(mDry, 1e-12), 1) + ' % de TREO = ' + f(reoM.t * LI.h / 1e6, 2) + ' mil t de TREO por ano', u: '' },
+      { k: 'Pr-Nd no MREC (o que paga a conta: ímãs)', v: f(reoM.ndpr, 1) + ' kg/h de óxido (' + f(100 * reoM.ndpr / Math.max(reoM.t, 1e-12), 1) + ' % do TREO)', u: '' },
+      { k: 'Licor estéril (volta à lixiviação)', v: f(sum(kB) / 1000, 0) + ' t/h com ' + f(etaG(th, kB, 'ammonium-sulfate') / Math.max(urVol(th, kB), 1e-12), 1) + ' g/L de (NH₄)₂SO₄ regenerado', u: '' },
+      { k: 'CO₂ liberado', v: f(sum(kG), 0), u: 'kg/h' }];
+    const plots = [{ kind: 'bars', title: 'Composição do MREC por grupo (kg/h de óxido)', data: { categories: RG.map(g => RGN[g]), yLabel: 'kg/h', series: [{ name: 'Óxido equivalente', y: RG.map(g => reoM[g]), color: '#7a3db8' }] } }];
+    return { out: { product: chOut(th, kM, T, s.P), barren: chOut(th, kB, T, s.P), gas: chOut(th, kG, T, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots };
+  };
+
+  /* 4) calcinação: RE₂(CO₃)₃ → RE₂O₃ + 3 CO₂ (o cério vira CeO₂ ao ar; aqui todos contados como RE₂O₃). */
+  IMPL.ree_calciner = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'calcinação do MREC', s = ins && ins.feed;
+    if (!connected(s)) throw new Error('conecte o MREC'); rNeed(th, ['co3', 'ox'], what); urNeed(th, ['co2', 'water'], what);
+    const Tc = num(p.Tc, 850), dHd = Math.max(0, num(p.dHd, 600)), eta = clamp(num(p.eta, 50), 5, 100) / 100, PCI = Math.max(1, num(p.PCI, 36)), Tg = num(p.Tg, 300), Tout = num(p.Tout, 60);
+    const kg = kgOf(th, s), T0 = K2C(s.T), kG = urZ(th), iw = th.ids.indexOf('water'); let mCO3 = 0;
+    RG.forEach(g => { const n = rN(th, kg, g, 'co3'); mCO3 += n * urMW(th, rId(g, 'co3')); if (n > 0) { urAddN(th, kg, rId(g, 'co3'), -n, what); urAddN(th, kg, rId(g, 'ox'), n, what); urAddN(th, kG, 'co2', 3 * n, what); } });
+    const mW = kg[iw]; kG[iw] = mW; kg[iw] = 0;
+    // os sais do licor retido na torta ficam no óxido (impurezas); o sulfato de amônio se decompõe e sai nos gases como NH₃ e SO₃ (contados juntos)
+    let imp = 0; kg.forEach((m, i) => { const id = th.ids[i]; if (m > 0 && !/^ree-.*-ox$/.test(id)) { if (id === 'ammonium-sulfate' || id === 'nh4hco3') { kG[i] += m; kg[i] = 0; } else imp += m; } });
+    if (Tc < 700) warn.push('a ' + f(Tc, 0) + ' °C sobra carbonato e oxicarbonato (RE₂O₂CO₃): calcine acima de 750 a 800 °C');
+    const reo = rReo(th, kg), mP = sum(kg), Qs = (mCO3 * 0.8 * (Tc - T0) + mCO3 * dHd + mW * (4.18 * (100 - T0) + 2257 + 2 * (Tg - 100))) / 3600, Qf = Qs / eta, Ng = Qf * 3.6 / PCI;
+    const res = [{ k: 'Carbonatos calcinados / umidade evaporada', v: f(mCO3, 0) + ' / ' + f(mW, 0) + ' kg/h', u: '' },
+      { k: 'ÓXIDOS MISTOS DE TR (REO)', v: f(mP, 1) + ' kg/h com ' + f(100 * reo.t / Math.max(mP, 1e-12), 2) + ' % de TREO = ' + f(reo.t * LI.h / 1e6, 2) + ' mil t por ano', u: '' },
+      { k: 'Distribuição', v: rPct(reo), u: '' },
+      { k: 'CO₂ dos carbonatos', v: f(etaG(th, kG, 'co2'), 0), u: 'kg/h' },
+      { k: 'Calor útil / do combustível / gás natural', v: f(Qs, 0) + ' / ' + f(Qf, 0) + ' kW / ' + f(Ng, 1) + ' Nm³/h', u: '' }];
+    if (imp > 0.01) res.splice(2, 0, { k: 'Impurezas do licor retido que ficam no óxido', v: f(imp, 2) + ' kg/h (' + f(100 * imp / Math.max(mP, 1e-12), 2) + ' %)', u: '' });
+    const plots = [{ kind: 'bars', title: 'Massa: carbonato que entra e óxido que sai (kg/h)', data: { categories: RG.map(g => RGN[g]), yLabel: 'kg/h', series: [
+      { name: 'Óxido', y: RG.map(g => reo[g]), color: '#7a3db8' }] } }];
+    return { out: { product: chOut(th, kg, Tout, s.P), gas: chOut(th, kG, Tg, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots, duty: Qf * 1000 };
+  };
+
+  /* 5) extração por solvente com P507 em meio clorídrico: os óxidos são dissolvidos em HCl; em cada corte, as TR mais pesadas (extraídas com mais
+     força) vão para o orgânico e as mais leves ficam no rafinado. Estágios mínimos de Fenske: N_mín = ln[(r/(1 − r))²]/ln β para a mesma
+     recuperação r dos dois lados do corte. Cada mol de TR extraída gasta 3 NaOH (saponificação) e 3 HCl (reextração), que viram 3 NaCl.
+     Os produtos precipitam com ácido oxálico e são calcinados: RE₂(C₂O₄)₃ + 1,5 O₂ → RE₂O₃ + 6 CO₂ (o HCl da dissolução volta no filtrado). */
+  IMPL.ree_sx = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'separação por extração por solvente', s = ins && ins.feed;
+    if (!connected(s)) throw new Error('conecte os óxidos mistos de TR'); rNeed(th, ['ox'], what); urNeed(th, ['nacl', 'water', 'co2'], what);
+    const beta = [num(p.b1, 2), num(p.b2, 10), num(p.b3, 5)], r = [num(p.r1, 99.7), num(p.r2, 99.8), num(p.r3, 99)].map(v => clamp(v, 50, 99.999) / 100);
+    if (!beta.every(v => v > 1)) throw new Error('os fatores de separação devem ser maiores que 1');
+    const fN = Math.max(1, num(p.fN, 2)), cap = Math.max(1, num(p.cap, 25)), loss = clamp(num(p.loss, 0.5), 0, 50) / 100, cNa = clamp(num(p.cNa, 30), 1, 50) / 100, cH = clamp(num(p.cH, 31), 1, 37) / 100, spec = num(p.spec, 99);
+    const kIn = kgOf(th, s), F = {}; RG.forEach(g => { F[g] = etaG(th, kIn, rId(g, 'ox')); });
+    const tot = RG.reduce((a, g) => a + F[g], 0); if (!(tot > 0)) throw new Error('a corrente não traz óxidos de TR');
+    const others = sum(kIn) - tot; if (others > 1e-3 * sum(kIn)) warn.push('chegam ' + f(others, 2) + ' kg/h de outras substâncias com os óxidos: o modelo as manda para o efluente');
+    const G = {}; RG.forEach(g => { G[g] = F[g] * (1 - loss); });
+    // corte 1 (sobre a alimentação), corte 2 (sobre o extrato 1) e corte 3 (sobre o extrato 2); os grupos longe do par-chave se separam por completo
+    const P = { lace: {}, ndpr: {}, smgd: {}, hree: {} }, E1 = {}, E2 = {};
+    RG.forEach(g => { P.lace[g] = g === 'lace' ? r[0] * G[g] : g === 'ndpr' ? (1 - r[0]) * G[g] : 0; E1[g] = G[g] - P.lace[g]; });
+    RG.forEach(g => { P.ndpr[g] = g === 'lace' ? E1[g] : g === 'ndpr' ? r[1] * E1[g] : g === 'smgd' ? (1 - r[1]) * E1[g] : 0; E2[g] = E1[g] - P.ndpr[g]; });
+    RG.forEach(g => { P.smgd[g] = g === 'lace' || g === 'ndpr' ? E2[g] : g === 'smgd' ? r[2] * E2[g] : (1 - r[2]) * E2[g]; P.hree[g] = E2[g] - P.smgd[g]; });
+    const Nmin = r.map((ri, c) => Math.log(Math.pow(ri / (1 - ri), 2)) / Math.log(beta[c])), Nr = Nmin.map(v => Math.ceil(fN * v));
+    const nOf = o => RG.reduce((a, g) => a + 2 * o[g] / urMW(th, rId(g, 'ox')), 0);   // kmol/h de átomos de TR
+    const nExt = [nOf(E1), nOf(E2), nOf(P.hree)], nE = nExt[0] + nExt[1] + nExt[2], nAll = nOf(G);
+    const mNaOH = 3 * nE * 39.997, mHCl = 3 * nE * 36.461, mOx = 1.5 * nAll * 90.03, mO2 = 0.75 * nAll * 31.999;
+    const wNa = mNaOH * (1 - cNa) / cNa, wH = mHCl * (1 - cH) / cH;
+    const kEf = urZ(th), kGs = urZ(th); etaAdd(th, kEf, 'nacl', 3 * nE * 58.443, what); etaAdd(th, kEf, 'water', 3 * nE * 18.015 + wNa + wH, what);
+    RG.forEach(g => { if (F[g] * loss > 0) etaAdd(th, kEf, rId(g, 'ox'), F[g] * loss, what); });
+    kIn.forEach((m, i) => { if (m > 0 && !/^ree-.*-ox$/.test(th.ids[i])) kEf[i] += m; });
+    etaAdd(th, kGs, 'co2', 3 * nAll * 44.01, what); etaAdd(th, kGs, 'water', 1.5 * nAll * 18.015, what);
+    const prod = (o, key) => { const k = urZ(th); RG.forEach(g => { if (o[g] > 0) etaAdd(th, k, rId(g, 'ox'), o[g], what); }); return k; };
+    const pur = key => { const o = P[key], t = RG.reduce((a, g) => a + o[g], 0); return { t, x: t > 0 ? 100 * o[key] / t : 0 }; };
+    const pN = pur('ndpr'), V = c => nExt[c] * 330 / 2 / cap;   // m³/h de orgânico carregado em cada corte (óxido equivalente médio 330)
+    if (pN.x < spec) warn.push('óxido de Pr-Nd com ' + f(pN.x, 2) + ' % de pureza, abaixo dos ' + f(spec, 1) + ' % pedidos: aumente a recuperação dos cortes 1 e 2 (mais estágios)');
+    const res = [{ k: 'Óxidos mistos que chegam', v: f(tot, 1) + ' kg/h (' + rPct(Object.assign({ t: tot }, F)) + ')', u: '' }];
+    ['lace', 'ndpr', 'smgd', 'hree'].forEach(key => { const q = pur(key); res.push({ k: (key === 'ndpr' ? 'ÓXIDO DE PR-ND' : 'Óxido de ' + RGN[key]) + ' (pureza = grupo ÷ TREO)', v: f(q.t, 2) + ' kg/h = ' + f(q.t * LI.h / 1e6, 3) + ' mil t por ano; ' + f(q.x, 3) + ' % de ' + RGN[key] + '; recupera ' + f(100 * P[key][key] / Math.max(F[key], 1e-12), 2) + ' %', u: '' }); });
+    ['La-Ce | Pr-Nd (Pr/Ce)', 'Pr-Nd | Sm-Gd (Sm/Nd)', 'Sm-Gd | pesadas (Tb/Gd)'].forEach((nm, c) => res.push({ k: 'Corte ' + (c + 1) + ': ' + nm + ', β = ' + f(beta[c], 2) + ', r = ' + f(100 * r[c], 2) + ' %', v: 'N_mín = ' + f(Nmin[c], 1) + ' → ' + Nr[c] + ' estágios; orgânico carregado ' + f(V(c), 1) + ' m³/h', u: '' }));
+    res.push({ k: 'Misturadores-decantadores no total', v: Nr.reduce((a, v) => a + v, 0) + ' estágios', u: '' },
+      { k: 'Reagentes (pelos campos): NaOH / HCl / ácido oxálico / O₂', v: f(mNaOH, 0) + ' / ' + f(mHCl, 0) + ' / ' + f(mOx, 0) + ' / ' + f(mO2, 0) + ' kg/h (NaOH a ' + f(100 * cNa, 0) + ' % e HCl a ' + f(100 * cH, 0) + ' %)', u: '' },
+      { k: 'Efluente salino (NaCl) / gases da calcinação dos oxalatos', v: f(sum(kEf) / 1000, 2) + ' t/h com ' + f(3 * nE * 58.443, 0) + ' kg/h de NaCl / ' + f(sum(kGs), 0) + ' kg/h', u: '' });
+    const rr = [], nn = [[], [], []]; for (let j = 0; j <= 60; j++) { const ri = 0.9 + 0.09999 * j / 60; rr.push(100 * ri); beta.forEach((bb, c) => nn[c].push(fN * Math.log(Math.pow(ri / (1 - ri), 2)) / Math.log(bb))); }
+    const cols = ['#d1302b', '#7a3db8', '#2e9e6b'];
+    const plots = [{ kind: 'curves', title: 'Estágios × recuperação de cada lado do corte (Fenske × ' + br(f(fN, 1)) + ')', data: { xLabel: 'Recuperação de cada lado (%)', yLabel: 'Estágios reais', yLog: true, series: [
+        { name: 'Corte 1 (β = ' + br(f(beta[0], 1)) + ')', x: rr, y: nn[0], color: cols[0], width: 3 }, { name: 'Corte 2 (β = ' + br(f(beta[1], 1)) + ')', x: rr, y: nn[1], color: cols[1], width: 3 },
+        { name: 'Corte 3 (β = ' + br(f(beta[2], 1)) + ')', x: rr, y: nn[2], color: cols[2], width: 3 }, { name: 'Operação', x: r.map(v => 100 * v), y: Nr, mode: 'markers', size: 12, symbol: 'diamond', color: '#111' }] } },
+      { kind: 'bars', title: 'Para onde vai cada grupo (kg/h de óxido)', data: { categories: ['Óxido La-Ce', 'Óxido Pr-Nd', 'Óxido Sm-Gd', 'Óxido pesadas'], yLabel: 'kg/h', series: RG.map((g, j) => ({ name: RGN[g], y: ['lace', 'ndpr', 'smgd', 'hree'].map(k => P[k][g]), color: ['#e0a100', '#7a3db8', '#2563c9', '#2e9e6b'][j] })) } }];
+    return { out: { lace: chOut(th, prod(P.lace), 25, s.P), ndpr: chOut(th, prod(P.ndpr), 25, s.P), smgd: chOut(th, prod(P.smgd), 25, s.P), hree: chOut(th, prod(P.hree), 25, s.P),
+      effluent: chOut(th, kEf, 25, s.P), gas: chOut(th, kGs, 100, s.P) }, massUtil: (mNaOH + wNa + mHCl + wH + mOx + mO2) / 3600, res: decBR(decK(res)), warn: decW(warn), plots };
+  };
+
   /* ================================================================== versão 5.4: fábrica de cimento completa
      Torre de ciclones com pré-calcinador, resfriador de clínquer de grelha e moinho de cimento (ou de cru). A torre e o resfriador
      usam as mesmas entalpias de formação e os mesmos c_p médios do forno (MET), para que os balanços dos três fechem entre si. */
@@ -16693,6 +16943,42 @@ window.SIMULAFACIL_CONFIG = {
       sym: [[sub(i('N'), '0') + ', ' + sub(i('W'), '0'), 'Na₂SO₄ e água antes do resfriamento'], [i('Y'), 'LiOH cristalizado por passe']],
       note: 'O LiOH·H₂O é o sal preferido para os cátodos ricos em níquel (NMC e NCA). A solubilidade do Na₂SO₄ cai muito perto de 0 °C, e ele sai como sal de Glauber; a do LiOH quase não muda com a temperatura, e por isso ele é cristalizado por evaporação. O sulfato que sobra limita quanto LiOH pode cristalizar por passe sem contaminar o produto.'
     }),
+    ree_leach: () => ({
+      name: 'Lixiviação da argila iônica por troca iônica',
+      eqs: [eq('[argila]≡TR + 3 NH₄⁺ ⇌ [argila]≡(NH₄)₃ + TR³⁺', 'troca do amônio pelos íons de TR adsorvidos'),
+        eq('RE₂O₃ (adsorvido) + 3 (NH₄)₂SO₄ → RE₂(SO₄)₃ + 3 (NH₄)₂O (na argila)', 'balanço com as TR contadas como óxido'),
+        eq(i('X') + ' = ' + sub(i('X'), 'máx') + '[1 − exp(−' + i('k') + '·' + i('t') + ')]', 'cinética da dessorção')],
+      sym: [[sub(i('X'), 'máx'), 'fração das TR trocáveis que sai'], [i('k'), 'constante de velocidade']],
+      note: 'Nas argilas iônicas as terras raras ficam presas à superfície da caulinita, deixadas pela alteração do granito ou do sienito. Por isso basta uma solução salina, sem moagem nem ácido forte, e o teor baixo (1 000 a 3 000 ppm) compensa. A parte das TR que está em minerais (monazita, xenotímio, cerianita) não sai. O amônio que fica na argila precisa ser controlado no rejeito.'
+    }),
+    ree_impurity: () => ({
+      name: 'Remoção do alumínio com amônia',
+      eqs: [eq('Al₂(SO₄)₃ + 6 NH₃ + 6 H₂O → 2 Al(OH)₃↓ + 3 (NH₄)₂SO₄', 'pH 5 a 5,5')],
+      sym: [['pH', 'o Al(OH)₃ precipita perto de pH 5; as TR, só acima de 6 a 7']],
+      note: 'O alumínio trocável sai junto com as TR e contaminaria o carbonato. Subindo o pH com cuidado, ele precipita como hidróxido gelatinoso, que leva um pouco das TR (coprecipitação) e retém muita solução na torta.'
+    }),
+    ree_mrec: () => ({
+      name: 'Carbonato misto de terras raras (MREC)',
+      eqs: [eq('RE₂(SO₄)₃ + 6 NH₄HCO₃ → RE₂(CO₃)₃↓ + 3 (NH₄)₂SO₄ + 3 CO₂ + 3 H₂O', 'o sulfato de amônio regenerado volta à lixiviação')],
+      sym: [['MREC', 'mixed rare earth carbonate: o produto vendido pelas minas de argila iônica']],
+      note: 'O MREC tem cerca de 70 % de óxidos de TR na base seca e é o concentrado que sai das minas de argila iônica para as refinarias de separação. O valor está quase todo no Pr-Nd e nas pesadas (Dy e Tb), usados nos ímãs permanentes.'
+    }),
+    ree_calciner: () => ({
+      name: 'Calcinação do MREC a óxidos',
+      eqs: [eq('RE₂(CO₃)₃ → RE₂O₃ + 3 CO₂', 'a 750–900 °C (o cério vira CeO₂ ao ar)'),
+        eq(sub(i('Q'), 'comb') + ' = ' + fr(sub(i('m'), 'CO₃') + '(' + sub(i('c'), 'p') + 'Δ' + i('T') + ' + Δ' + sub(i('H'), 'd') + ') + ' + sub(i('Q'), 'umidade'), 'η'), 'calor do combustível')],
+      sym: [['Δ' + sub(i('H'), 'd'), 'calor de decomposição (estimativa)']],
+      note: 'Entre 400 e 700 °C o carbonato passa por oxicarbonato (RE₂O₂CO₃); acima de cerca de 800 °C sai o óxido. Os sais de amônio retidos na torta se decompõem e saem com os gases.'
+    }),
+    ree_sx: () => ({
+      name: 'Extração por solvente das terras raras (P507)',
+      eqs: [eq('TR³⁺ + 3 HA (org) → TRA₃ (org) + 3 H⁺', 'extração; o P507 saponificado com NaOH troca Na⁺ e o H⁺ não se acumula'),
+        eq('TRA₃ (org) + 3 HCl → TRCl₃ + 3 HA (org)', 'reextração'),
+        eq(sub(i('N'), 'mín') + ' = ' + fr('ln[' + sup('(' + i('r') + '/(1 − ' + i('r') + '))', '2') + ']', 'ln β'), 'estágios mínimos de Fenske para a recuperação r de cada lado do corte'),
+        eq('2 TRCl₃ + 3 H₂C₂O₄ → TR₂(C₂O₄)₃↓ + 6 HCl,&nbsp; TR₂(C₂O₄)₃ + 1,5 O₂ → TR₂O₃ + 6 CO₂', 'precipitação com ácido oxálico e calcinação')],
+      sym: [['β', 'fator de separação do par-chave (razão dos coeficientes de distribuição)'], [i('r'), 'recuperação de cada lado do corte']],
+      note: 'As terras raras vizinhas têm química quase igual: o fator de separação entre elas fica entre 1,5 e 10, e por isso as refinarias usam dezenas a centenas de estágios de misturadores-decantadores em contracorrente. Com o P507, as mais pesadas são extraídas com mais força. O corte entre Ce e Pr (β ≈ 2) é o mais difícil; o entre Nd e Sm (β ≈ 10), o mais fácil.'
+    }),
     eta_disinfect: () => ({
       name: 'Tanque de contato: desinfecção (CT), fluoretação e correção do pH',
       eqs: [eq('Cl₂ + H₂O → HOCl + HCl,&nbsp; HOCl ⇌ H⁺ + OCl⁻ (p' + sub(i('K'), 'a') + ' ≈ 7,5)', 'cloro livre'),
@@ -17377,6 +17663,26 @@ window.SIMULAFACIL_CONFIG = {
       'Para fazer hidróxido de lítio, o licor recebe hidróxido de sódio (caustificação). O sulfato de sódio formado é tirado por resfriamento perto de 0 °C, como sal de Glauber. O licor, agora de LiOH, é evaporado até cristalizar o LiOH·H₂O, que é centrifugado, lavado e seco. É o sal usado nos cátodos ricos em níquel (NMC e NCA).',
       'O bloco calcula a caustificação, o sal de Glauber pela solubilidade do Na₂SO₄ na temperatura do resfriamento, a refrigeração, a cristalização do LiOH·H₂O pelo rendimento por passe e a solubilidade do LiOH, a água evaporada, o teor de LiOH e o sódio no produto.',
       'No exemplo, a outra metade do licor dá cerca de 9,6 mil t por ano de LiOH·H₂O com 57 % de LiOH, acima dos 56,5 % do grau bateria.'] },
+    ree_leach: { ex: ex('terras-raras-argila-ionica', 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd'), p: [
+      'A argila iônica é lavrada a céu aberto e misturada com uma solução de sulfato de amônio em tanques agitados. O amônio troca de lugar com os íons de terras raras presos na argila, que passam para a solução. Um espessador e filtros separam o licor do rejeito, que é lavado.',
+      'O bloco faz a troca iônica de cada grupo de TR e do alumínio, com uma cinética de 1ª ordem, gasta o sulfato de amônio, separa a solução retida no rejeito e calcula o licor, a recuperação e o amônio que fica na argila.',
+      'No exemplo, 400 t/h de argila com 3 000 ppm de TREO (55 % trocáveis) dão um licor com cerca de 1 g/L de TREO, que recupera 93 % das TR trocáveis.'] },
+    ree_impurity: { ex: ex('terras-raras-argila-ionica', 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd'), p: [
+      'A amônia sobe o pH do licor até cerca de 5 e precipita o alumínio como hidróxido, que é filtrado. As TR continuam dissolvidas, menos uma pequena parte que vai junto com o precipitado.',
+      'O bloco faz a reação, limita pela amônia, calcula a perda de TR na torta e o alumínio que sobra no licor.',
+      'No exemplo, 98 % do alumínio sai e se perdem cerca de 2 % das TR.'] },
+    ree_mrec: { ex: ex('terras-raras-argila-ionica', 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd'), p: [
+      'O bicarbonato de amônio precipita as terras raras do licor purificado como carbonato misto, o MREC, produto que as minas de argila iônica vendem às refinarias. O licor que sobra, o licor estéril, tem o sulfato de amônio regenerado e volta à lixiviação.',
+      'O bloco calcula o reagente, as TR precipitadas, a torta de MREC (com a água e o licor retido), a composição por grupo e o CO₂.',
+      'No exemplo saem cerca de 4,2 mil t de TREO por ano no MREC, com 25 % de Pr-Nd.'] },
+    ree_calciner: { ex: ex('terras-raras-argila-ionica', 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd'), p: [
+      'Antes da separação, o MREC é calcinado a cerca de 850 °C: a água evapora, o carbonato perde CO₂ e sobram os óxidos mistos de terras raras (REO).',
+      'O bloco faz a decomposição, manda os sais de amônio retidos para os gases e calcula o calor e o gás natural.',
+      'No exemplo, cerca de 480 kg/h de óxidos mistos seguem para a extração por solvente.'] },
+    ree_sx: { ex: ex('terras-raras-argila-ionica', 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd'), p: [
+      'Na refinaria, os óxidos são dissolvidos em ácido clorídrico e passam por baterias de misturadores-decantadores com P507, um extratante organofosforado em querosene. Em cada corte, as TR mais pesadas vão para o orgânico e as mais leves ficam no aquoso. Três cortes separam quatro grupos: La-Ce, Pr-Nd, Sm-Gd e pesadas (Dy, Tb, Y). Cada grupo é precipitado com ácido oxálico e calcinado.',
+      'O bloco distribui cada grupo pelas recuperações pedidas em cada corte, calcula a pureza de cada óxido, os estágios mínimos de Fenske e os reais, o orgânico carregado, os reagentes (NaOH, HCl, ácido oxálico) e o efluente salino.',
+      'No exemplo, cerca de 1 050 t por ano de óxido de Pr-Nd com 99,3 % de pureza, o suficiente para uns 3 mil t de ímãs NdFeB. O corte La-Ce | Pr-Nd pede 34 estágios; o Pr-Nd | Sm-Gd, só 11.'] },
     eta_filter: { ex: ex('eta-convencional', 'ETA convencional para 100 mil habitantes'), p: [
       'O filtro rápido é a barreira final contra a turbidez e os cistos de protozoários. A água desce por uma camada de antracito, que retém a maior parte dos flocos em profundidade, e por uma de areia fina, que faz o polimento. Quando a perda de carga chega ao limite, o filtro é lavado com água de baixo para cima, que expande o leito e solta o material retido.',
       'O bloco usa o modelo de Iwasaki para a remoção (C/C₀ = exp(−λL) em cada camada), a equação de Carman–Kozeny para a perda de carga do leito limpo, um aumento linear da perda de carga com a massa retida para a carreira e a equação de Richardson–Zaki para a expansão na lavagem.',
@@ -17630,6 +17936,11 @@ window.SIMULAFACIL_CONFIG = {
     li_leach: { feed: 'ustulado', water: 'água de lixiviação e lavagem', lime: 'calcário (CaCO₃)', pls: 'licor de sulfato de lítio', residue: 'resíduo (torta)', gas: 'CO₂ da neutralização' },
     li2co3_precip: { feed: 'licor de sulfato de lítio', soda: 'carbonato de sódio', product: 'carbonato de lítio (seco)', mother: 'licor-mãe e água de lavagem', vapor: 'vapor (evaporador e secador)' },
     lioh_cryst: { feed: 'licor de sulfato de lítio', naoh: 'hidróxido de sódio', product: 'LiOH·H₂O (seco)', glauber: 'sal de Glauber (Na₂SO₄·10H₂O)', mother: 'licor-mãe (volta à caustificação)', vapor: 'vapor (evaporador e secador)' },
+    ree_leach: { ore: 'argila iônica', lix: 'solução de sulfato de amônio', pls: 'licor de TR (PLS)', residue: 'rejeito (argila lavada)' },
+    ree_impurity: { feed: 'licor de TR (PLS)', nh3: 'amônia', product: 'licor purificado', cake: 'torta de Al(OH)₃' },
+    ree_mrec: { feed: 'licor purificado', reagent: 'bicarbonato de amônio', product: 'MREC (carbonato misto de TR)', barren: 'licor estéril (volta à lixiviação)', gas: 'CO₂' },
+    ree_calciner: { feed: 'MREC', product: 'óxidos mistos de TR (REO)', gas: 'gases (CO₂ e vapor)' },
+    ree_sx: { feed: 'óxidos mistos de TR', lace: 'óxido de La-Ce', ndpr: 'óxido de Pr-Nd', smgd: 'óxido de Sm-Gd', hree: 'óxido de pesadas (Dy-Tb-Y)', effluent: 'efluente salino (NaCl)', gas: 'gases da calcinação dos oxalatos' },
     eta_intake: { feed: 'água bruta do rio', product: 'água para a ETA', grit: 'areia retirada', q_in: 'bombas de água bruta' },
     eta_coag: { feed: 'água bruta', product: 'água coagulada' },
     eta_floc: { feed: 'água coagulada', product: 'água floculada' },
@@ -17848,7 +18159,12 @@ window.SIMULAFACIL_CONFIG = {
     li_acid_roast: { w: 190, h: 110, ports: { feed: P(0, 40, 'l', 'in'), acid: P(40, 0, 'u', 'in'), gas: P(150, 0, 'u', 'out'), product: P(190, 86, 'r', 'out') } },
     li_leach: { w: 210, h: 120, ports: { feed: P(0, 40, 'l', 'in'), water: P(22, 0, 'u', 'in'), lime: P(86, 0, 'u', 'in'), gas: P(118, 0, 'u', 'out'), pls: P(210, 80, 'r', 'out'), residue: P(206, 120, 'd', 'out') } },
     li2co3_precip: { w: 220, h: 120, ports: { feed: P(0, 40, 'l', 'in'), vapor: P(27, 0, 'u', 'out'), soda: P(100, 0, 'u', 'in'), mother: P(140, 120, 'd', 'out'), product: P(220, 96, 'r', 'out') } },
-    lioh_cryst: { w: 240, h: 130, ports: { feed: P(0, 40, 'l', 'in'), naoh: P(0, 100, 'l', 'in'), glauber: P(89, 130, 'd', 'out'), vapor: P(154, 0, 'u', 'out'), mother: P(206, 130, 'd', 'out'), product: P(240, 100, 'r', 'out') } }
+    lioh_cryst: { w: 240, h: 130, ports: { feed: P(0, 40, 'l', 'in'), naoh: P(0, 100, 'l', 'in'), glauber: P(89, 130, 'd', 'out'), vapor: P(154, 0, 'u', 'out'), mother: P(206, 130, 'd', 'out'), product: P(240, 100, 'r', 'out') } },
+    ree_leach: { w: 220, h: 120, ports: { ore: P(0, 40, 'l', 'in'), lix: P(40, 0, 'u', 'in'), pls: P(220, 60, 'r', 'out'), residue: P(180, 120, 'd', 'out') } },
+    ree_impurity: { w: 170, h: 110, ports: { feed: P(0, 40, 'l', 'in'), nh3: P(50, 0, 'u', 'in'), product: P(170, 40, 'r', 'out'), cake: P(130, 110, 'd', 'out') } },
+    ree_mrec: { w: 190, h: 120, ports: { feed: P(0, 40, 'l', 'in'), reagent: P(50, 0, 'u', 'in'), gas: P(90, 0, 'u', 'out'), product: P(190, 96, 'r', 'out'), barren: P(120, 120, 'd', 'out') } },
+    ree_calciner: { w: 190, h: 100, ports: { feed: P(0, 30, 'l', 'in'), gas: P(30, 0, 'u', 'out'), product: P(190, 80, 'r', 'out') } },
+    ree_sx: { w: 260, h: 150, ports: { feed: P(0, 75, 'l', 'in'), lace: P(260, 20, 'r', 'out'), ndpr: P(260, 55, 'r', 'out'), smgd: P(260, 90, 'r', 'out'), hree: P(260, 125, 'r', 'out'), effluent: P(80, 150, 'd', 'out'), gas: P(200, 0, 'u', 'out') } }
   };
 
   /* primitivas: rect (x,y,w,h,r), circ (cx,cy,r), line (polilinha aberta), poly (polígono fechado), text.
@@ -18133,6 +18449,29 @@ window.SIMULAFACIL_CONFIG = {
         L([[180, 70], [192, 70]]), C(206, 70, 14), C(206, 70, 4, 'ln'), L([[206, 84], [206, 130]], 'lnd'), L([[220, 70], [230, 70], [230, 100], [240, 100]])];
       [[76, 68], [86, 70], [98, 68], [104, 76]].forEach(([x, y]) => o.push(R(x, y, 4, 4, 0, 'bodyw')));
       [[140, 44], [160, 40], [168, 52], [146, 54]].forEach(([x, y]) => o.push(C(x, y, 2.4, 'bodyw')));
+      return o; },
+    ree_leach: () => { // três tanques agitados em cascata com a argila em polpa e o espessador que separa o licor (à direita) do rejeito (embaixo)
+      const o = [L([[0, 40], [10, 40]]), L([[40, 0], [40, 18]], 'cold')];
+      [10, 52, 94].forEach((x, k) => { o.push(R(x, 18 + 6 * k, 36, 56, 4), R(x + 13, 8 + 6 * k, 10, 8, 2, 'bodyw'), L([[x + 18, 16 + 6 * k], [x + 18, 62 + 6 * k]]), L([[x + 10, 62 + 6 * k], [x + 26, 62 + 6 * k]]));
+        [[8, 34], [26, 44], [12, 52], [28, 30]].forEach(([dx, dy]) => o.push(C(x + dx, 6 * k + dy, 1.8, 'bodyw'))); if (k < 2) o.push(L([[x + 36, 40 + 6 * k], [x + 42, 46 + 6 * k]])); });
+      o.push(L([[130, 58], [140, 58]]), Pg([[140, 40], [210, 40], [210, 64], [180, 92], [170, 92], [140, 64]]), L([[144, 48], [206, 48]], 'cold'), L([[210, 60], [220, 60]], 'cold'), L([[175, 92], [180, 104], [180, 120]]), T(175, 76, 'TR³⁺'));
+      return o; },
+    ree_impurity: () => [ // tanque de neutralização com amônia e filtro-prensa do hidróxido de alumínio
+      L([[0, 40], [16, 40]]), R(16, 20, 56, 64, 6), L([[50, 0], [50, 20]]), R(34, 6, 12, 8, 2, 'bodyw'), L([[40, 14], [40, 70]]), L([[30, 70], [50, 70]]), T(44, 54, 'pH 5'),
+      L([[72, 40], [86, 40]]), R(86, 26, 62, 40, 2), L([[94, 26], [94, 66]], 'ln'), L([[104, 26], [104, 66]], 'ln'), L([[114, 26], [114, 66]], 'ln'), L([[124, 26], [124, 66]], 'ln'), L([[134, 26], [134, 66]], 'ln'),
+      L([[148, 40], [170, 40]], 'cold'), L([[130, 66], [130, 110]], 'lnd'), T(117, 84, 'Al(OH)₃')],
+    ree_mrec: () => [ // tanque de precipitação com bicarbonato de amônio, CO₂ saindo e filtro de tambor com a torta de MREC
+      L([[0, 40], [16, 40]]), R(16, 18, 60, 68, 6), L([[50, 0], [50, 18]]), R(36, 6, 10, 8, 2, 'bodyw'), L([[41, 14], [41, 74]]), L([[31, 74], [51, 74]]), L([[90, 0], [90, 12], [70, 12], [70, 18]], 'lnd'),
+      C(26, 60, 2.4, 'bodyw'), C(60, 54, 2.4, 'bodyw'), C(30, 34, 2.4, 'bodyw'), C(64, 70, 2.4, 'bodyw'), C(54, 32, 2.4, 'bodyw'),
+      L([[76, 60], [100, 60]]), C(124, 60, 22), C(124, 60, 6, 'ln'), L([[120, 82], [120, 120]], 'cold'), L([[146, 66], [160, 80], [176, 80], [176, 96], [190, 96]]), T(160, 30, 'MREC')],
+    ree_calciner: () => [ // forno rotativo curto para o MREC com o queimador e o resfriador do óxido
+      L([[0, 30], [14, 30]]), Pg([[14, 20], [150, 46], [146, 64], [10, 38]]), L([[50, 26], [46, 46]]), L([[110, 38], [106, 58]]), L([[30, 22], [30, 0]], 'lnd'),
+      L([[176, 56], [156, 56]], 'hot'), Pg([[154, 52], [136, 55], [154, 60]], 'hot'), L([[146, 64], [146, 70]]), R(120, 70, 50, 16, 7), L([[170, 80], [190, 80]]), T(80, 88, 'REO')],
+    ree_sx: () => { // três baterias de misturadores-decantadores (um corte cada), com o orgânico em cima e o aquoso embaixo, e as quatro saídas de óxido
+      const o = [L([[0, 75], [10, 75]])];
+      for (let c = 0; c < 3; c++) { const y = 10 + 44 * c; for (let k = 0; k < 6; k++) { const x = 14 + 34 * k; o.push(R(x, y, 30, 34, 2), C(x + 8, y + 10, 4, 'bodyw'), L([[x + 2, y + 20], [x + 28, y + 20]], 'lnd')); } }
+      o.push(L([[218, 27], [240, 27], [240, 20], [260, 20]]), L([[218, 60], [240, 60], [240, 55], [260, 55]]), L([[218, 104], [240, 104], [240, 90], [260, 90]]), L([[218, 125], [260, 125]]),
+        L([[80, 144], [80, 150]], 'cold'), L([[200, 10], [200, 0]], 'lnd'), T(232, 145, 'P507'));
       return o; },
     feed: () => [Pg([[2, 6], [36, 6], [50, 15], [36, 24], [2, 24]], 'bodyb'), T(22, 19, 'F', 'lblb')],
     product: () => [Pg([[4, 6], [38, 6], [52, 15], [38, 24], [4, 24]], 'bodyw'), T(24, 19, 'P', 'lblb')],
@@ -23390,6 +23729,38 @@ def pfr_transiente(P, nome):
         S('31', 'DV', 'out1', 'PC', 'feed', 'Licor'), S('32', 'FS', 'out', 'PC', 'soda', 'Na₂CO₃'), S('33', 'PC', 'product', 'P8', 'in', 'Li₂CO₃'), S('34', 'PC', 'mother', 'P9', 'in', 'Licor-mãe'), S('35', 'PC', 'vapor', 'P10', 'in', 'Vapor'),
         S('36', 'DV', 'out2', 'CR', 'feed', 'Licor'), S('37', 'FN', 'out', 'CR', 'naoh', 'NaOH'), S('38', 'CR', 'product', 'P11', 'in', 'LiOH·H₂O'), S('39', 'CR', 'glauber', 'P12', 'in', 'Glauber'),
         S('40', 'CR', 'mother', 'P13', 'in', 'Licor-mãe'), S('41', 'CR', 'vapor', 'P14', 'in', 'Vapor')] } },
+    { key: 'terras-raras-argila-ionica', title: 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd para ímãs — lixiviação com sulfato de amônio, remoção do alumínio, carbonato misto (MREC), calcinação e separação por extração por solvente (P507) em La-Ce, Pr-Nd, Sm-Gd e pesadas', fs: {
+      name: 'Terras raras: argila iônica do planalto de Poços de Caldas até o óxido de Pr-Nd (400 t/h de argila)', theme: 'terras', fixedLayout: true,
+      components: ['water', 'clay', 'silica', 'ree-lace-ads', 'ree-ndpr-ads', 'ree-smgd-ads', 'ree-hree-ads', 'ree-resid', 'al-ads', 'nh4-clay', 'ammonium-sulfate',
+        'ree-lace-so4', 'ree-ndpr-so4', 'ree-smgd-so4', 'ree-hree-so4', 'al2so43', 'nh3-aq', 'aloh3', 'nh4hco3', 'co2',
+        'ree-lace-co3', 'ree-ndpr-co3', 'ree-smgd-co3', 'ree-hree-co3', 'ree-lace-ox', 'ree-ndpr-ox', 'ree-smgd-ox', 'ree-hree-ox', 'nacl'], model: 'IDEAL',
+      blocks: [
+        { id: 'F1', x: -110, y: 25, type: 'feed', name: 'Argila iônica', params: { T: 25, P: 1.01325, vf: '', flow: 400000, flowUnit: 'kg/h', basis: 'mássica',
+          composition: { water: 0.2, clay: 0.626, silica: 0.17, 'ree-lace-ads': 0.000686, 'ree-ndpr-ads': 0.00033, 'ree-smgd-ads': 0.0000792, 'ree-hree-ads': 0.0002244, 'ree-resid': 0.00108, 'al-ads': 0.0016 } } },
+        { id: 'F2', x: -40, y: -90, type: 'feed', name: 'Sulfato de amônio 0,3 mol/L', params: { T: 25, P: 1.01325, vf: '', flow: 515000, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 0.962, 'ammonium-sulfate': 0.038 } } },
+        { id: 'LX', x: 0, y: 0, type: 'ree_leach', name: 'LX-01 Lixiviação em tanques', params: {} },
+        { id: 'P1', x: 200, y: 160, type: 'product', name: 'Rejeito (argila lavada)' },
+        { id: 'F3', x: 260, y: -70, type: 'feed', name: 'Amônia 25 %', params: { T: 25, P: 1.01325, vf: '', flow: 1100, flowUnit: 'kg/h', basis: 'mássica', composition: { 'nh3-aq': 0.25, water: 0.75 } } },
+        { id: 'IM', x: 300, y: 20, type: 'ree_impurity', name: 'IM-01 Remoção do alumínio', params: {} },
+        { id: 'P2', x: 450, y: 160, type: 'product', name: 'Torta de Al(OH)₃' },
+        { id: 'F4', x: 510, y: -70, type: 'feed', name: 'Bicarbonato de amônio 15 %', params: { T: 25, P: 1.01325, vf: '', flow: 5800, flowUnit: 'kg/h', basis: 'mássica', composition: { nh4hco3: 0.15, water: 0.85 } } },
+        { id: 'MR', x: 550, y: 20, type: 'ree_mrec', name: 'MR-01 Precipitação do MREC', params: {} },
+        { id: 'P3', x: 680, y: -60, type: 'product', name: 'CO₂' },
+        { id: 'P11', x: 690, y: 170, type: 'product', name: 'Licor estéril (volta à lixiviação)' },
+        { id: 'CA', x: 800, y: 86, type: 'ree_calciner', name: 'FR-01 Calcinação do MREC', params: {} },
+        { id: 'P4', x: 860, y: 10, type: 'product', name: 'Gases do forno' },
+        { id: 'SX', x: 1060, y: 91, type: 'ree_sx', name: 'SX-01 Extração por solvente (P507)', params: {} },
+        { id: 'P5', x: 1390, y: 20, type: 'product', name: 'Óxido de La-Ce' },
+        { id: 'P6', x: 1390, y: 90, type: 'product', name: 'Óxido de Pr-Nd (ímãs NdFeB)' },
+        { id: 'P7', x: 1390, y: 160, type: 'product', name: 'Óxido de Sm-Gd' },
+        { id: 'P8', x: 1390, y: 230, type: 'product', name: 'Óxido de pesadas (Dy-Tb-Y)' },
+        { id: 'P9', x: 1180, y: 300, type: 'product', name: 'Efluente salino (NaCl)' },
+        { id: 'P10', x: 1310, y: -40, type: 'product', name: 'Gases da calcinação dos oxalatos' }],
+      streams: [S('1', 'F1', 'out', 'LX', 'ore', 'Argila'), S('2', 'F2', 'out', 'LX', 'lix', '(NH₄)₂SO₄'), S('4', 'LX', 'residue', 'P1', 'in', 'Rejeito'),
+        S('5', 'LX', 'pls', 'IM', 'feed', 'PLS'), S('6', 'F3', 'out', 'IM', 'nh3', 'NH₃'), S('7', 'IM', 'cake', 'P2', 'in', 'Al(OH)₃'), S('8', 'IM', 'product', 'MR', 'feed', 'Licor'),
+        S('9', 'F4', 'out', 'MR', 'reagent', 'NH₄HCO₃'), S('10', 'MR', 'gas', 'P3', 'in', 'CO₂'), S('11', 'MR', 'barren', 'P11', 'in', 'Licor estéril'), S('12', 'MR', 'product', 'CA', 'feed', 'MREC'),
+        S('13', 'CA', 'gas', 'P4', 'in', 'Gases'), S('14', 'CA', 'product', 'SX', 'feed', 'REO'), S('15', 'SX', 'lace', 'P5', 'in', 'La-Ce'), S('16', 'SX', 'ndpr', 'P6', 'in', 'Pr-Nd'),
+        S('17', 'SX', 'smgd', 'P7', 'in', 'Sm-Gd'), S('18', 'SX', 'hree', 'P8', 'in', 'Pesadas'), S('19', 'SX', 'effluent', 'P9', 'in', 'Efluente'), S('20', 'SX', 'gas', 'P10', 'in', 'Gases')] } },
     { key: 'mineracao-ferro-completo', title: 'Mineração: processo completo do minério de ferro — mina, britagem, moagem, classificador espiral, hidrociclones, sedimentadores e flotação reversa', fs: {
       name: 'Beneficiamento de itabirito: da mina ao concentrado', components: ['water', 'hematite', 'silica'], model: 'IDEAL', fixedLayout: true,
       blocks: [
@@ -25642,7 +26013,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString('pt-BR', { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
+  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
 
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
   const caps = { downloads: undefined };
@@ -25759,7 +26130,7 @@ def pfr_transiente(P, nome):
     else state.streams = state.streams.filter(s => s.id !== sel.id);
     pfd.sel = null; afterChange(true); renderProps();
   }
-  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
+  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); sv.classList.toggle('terras', state.theme === 'terras'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
   function afterChange(structural) {
     results = null; setStatus('idle', 'Alterado — simule novamente');
     $('#emptyHint').hidden = state.blocks.length > 0; $('#projName').value = state.name;
@@ -26049,6 +26420,22 @@ def pfr_transiente(P, nome):
     lioh_cryst: { ex: 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria', items: [
       ['Correntes', 'entradas <b>licor de sulfato de lítio</b> e <b>hidróxido de sódio</b> (solução); saídas <b>LiOH·H₂O</b>, <b>sal de Glauber</b>, <b>licor-mãe</b> e <b>vapor</b>.'],
       ['Operação', 'sal de Glauber a 0 °C com 8 % de licor retido; LiOH·H₂O a 95 °C, 78 % por passe, economia 3; refrigeração com COP 3; cristais com 4 % de licor e 98 % de lavagem; mínimo de 56,5 % de LiOH.']] },
+    ree_leach: { ex: 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd', items: [
+      ['Correntes', 'entradas <b>argila iônica</b> (com as TR adsorvidas, as não trocáveis e o alumínio trocável) e <b>solução de sulfato de amônio</b>; saídas <b>licor de TR</b> e <b>rejeito</b>.'],
+      ['Operação', '30 min nos tanques; k = 0,15 1/min; 95 % de dessorção máxima; 40 % do alumínio trocável; rejeito com 75 % de sólidos e lavagem de 95 %.']] },
+    ree_impurity: { ex: 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd', items: [
+      ['Correntes', 'entradas <b>licor</b> e <b>amônia</b>; saídas <b>licor purificado</b> e <b>torta de Al(OH)₃</b>.'],
+      ['Operação', '98 % do alumínio precipitado; 2 % das TR coprecipitadas; torta com 25 % de sólidos e 80 % de lavagem.']] },
+    ree_mrec: { ex: 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd', items: [
+      ['Correntes', 'entradas <b>licor purificado</b> e <b>bicarbonato de amônio</b>; saídas <b>MREC</b>, <b>licor estéril</b> e <b>CO₂</b>.'],
+      ['Operação', '99,5 % das TR precipitadas; torta com 50 % de água; 95 % de lavagem; 30 °C.']] },
+    ree_calciner: { ex: 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd', items: [
+      ['Correntes', 'entrada <b>MREC</b>; saídas <b>óxidos mistos</b> e <b>gases</b>.'],
+      ['Forno', '850 °C; 600 kJ/kg de decomposição; rendimento de 50 %; gás natural com 36 MJ/Nm³; gases a 300 °C; óxido a 60 °C.']] },
+    ree_sx: { ex: 'Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd', items: [
+      ['Correntes', 'entrada <b>óxidos mistos</b>; saídas <b>óxido de La-Ce</b>, <b>Pr-Nd</b>, <b>Sm-Gd</b> e <b>pesadas</b>, <b>efluente salino</b> e <b>gases</b>. NaOH, HCl, ácido oxálico e ar entram pelos campos.'],
+      ['Cortes', 'β = 2 (Pr/Ce), 10 (Sm/Nd) e 5 (Tb/Gd); recuperações de 99,7, 99,8 e 99 %; estágios reais = 2 × mínimo de Fenske.'],
+      ['Orgânico e reagentes', 'carga de 25 g REO/L; 0,5 % de perda; NaOH a 30 % e HCl a 31 %; pureza mínima do Pr-Nd de 99 %.']] },
     eta_disinfect: { ex: 'ETA convencional para 100 mil habitantes', items: [
       ['Correntes', 'entrada <b>água filtrada</b>; saída <b>água tratada</b> com cloro, flúor e pH corrigido. Os produtos entram pelas doses (mg/L).'],
       ['Operação', '2 mg/L de cloro gás com 0,5 mg/L de demanda; 30 min de contato com T₁₀/T = 0,5; 0,7 mg/L de fluoreto; 16 mg/L de cal depois do contato.']] },
@@ -27436,7 +27823,7 @@ def pfr_transiente(P, nome):
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa refrig cag-shopping-torre r407c-evaporador' },
     { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'eta-convencional ete-refrigerantes-daf-fosforo' },
-    { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
+    { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
     { id: 'ind', chip: 'Indústria química', name: 'Ácidos, cimento, papel, petróleo e cosméticos', keys: 'acido-sulfurico-enxofre acido-sulfurico-gas-metalurgico acido-nitrico-diluicao cimento-fabrica-completa forno-cimento papel-celulose-fabrica-integrada digestor-kraft-eucalipto refinaria-petroleo shampoo-capilar' },
     { id: 'nuc', chip: 'Nuclear', name: 'Nuclear', keys: 'ciclo-combustivel-nuclear usina-nuclear-pwr cinetica-sem-moderador cinetica-parreira-bosch-neto cinetica-triga-ufmg cinetica-scram-pwr parada-xenonio-angra2' },
     { id: 'outros', chip: 'Outros', name: 'Outros exemplos', keys: '' }
@@ -27635,8 +28022,8 @@ def pfr_transiente(P, nome):
     SF.examples.forEach(ex => {
       const main = (ex.fs.blocks.find(b => b.type !== 'feed' && b.type !== 'product') || ex.fs.blocks[0]).type;
       const b = document.createElement('button'); b.className = 'wexc'; b.type = 'button';
-      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio'; if (lit) b.classList.add('wexc-litio'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
-      b.innerHTML = IC.paletteIcon(main) + '<span>' + (lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
+      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio', ter = ex.fs.theme === 'terras'; if (lit) b.classList.add('wexc-litio'); if (ter) b.classList.add('wexc-terras'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
+      b.innerHTML = IC.paletteIcon(main) + '<span>' + (ter || lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
       b.onclick = () => { closeWelcome(); loadFlowsheet(ex.fs); runSimulation(true); chocOpen(ex); toast('Exemplo carregado: ' + ex.title); };
       grid.appendChild(b);
     });

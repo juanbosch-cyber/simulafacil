@@ -1099,6 +1099,14 @@ body.mobile .agua-ctl .ac-t { display: none; }
 .wexc.wexc-uranio { --c: #a08400; background: linear-gradient(135deg, #fffbe3, #f2e38c); }
 :root[data-theme="dark"] .wexc.wexc-uranio { background: linear-gradient(135deg, #3a3200, #1e1a00); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-uranio { background: linear-gradient(135deg, #3a3200, #1e1a00); } }
+/* versão 5.15 — exemplo do lítio: correntes verde-água (a cor do espodumênio e da chama do lítio fica para o cartão) */
+#pfd.litio { --stream: #0f7f74; }
+:root[data-theme="dark"] #pfd.litio { --stream: #4fd1c5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pfd.litio { --stream: #4fd1c5; } }
+#pfd.litio .str:not(.sel) { stroke-width: 3; stroke-linecap: round; }
+.wexc.wexc-litio { --c: #0f7f74; background: linear-gradient(135deg, #e9fbf8, #bfece5); }
+:root[data-theme="dark"] .wexc.wexc-litio { background: linear-gradient(135deg, #0b3531, #061c1a); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-litio { background: linear-gradient(135deg, #0b3531, #061c1a); } }
 @media (prefers-reduced-motion: reduce) { .ai-k, .ai-txt h2, .ai-s { animation: none; opacity: 1; transform: none; } .agua-intro { transition: none; } }
 /* exemplo com vídeo de abertura (McCabe e Thiele): botão no fluxograma */
 .vid-ctl { position: absolute; top: 10px; right: 10px; z-index: 6; }
@@ -1201,7 +1209,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.14.5</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.15.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -1356,7 +1364,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.14.5</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.15.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</p>
@@ -2974,7 +2982,7 @@ window.SIMULAFACIL_CONFIG = {
     { id: 'fragrance', name: 'Fragrância (essência: mistura de terpenos e ésteres, soluto não volátil)', formula: 'C10H16', mw: 136.24, rho: 860, nv: true, cpl: 250, tags: 'fragrância essência perfume shampoo xampu cosmético' },
     // versão 5.11: ciclo do combustível nuclear. Antes do enriquecimento o urânio é natural; depois, cada composto tem um componente para o U-235 e outro para o U-238
     { id: 'uraninite', name: 'Uraninita: dióxido de urânio natural (minério de urânio, pechblenda)', formula: 'UO2', mw: 270.027, rho: 9500, solid: true, cpl: 63.6, tags: 'urânio uraninita pechblenda minério nuclear caetité ciclo do combustível' },
-    { id: 'albite', name: 'Albita: feldspato sódico (ganga do albitito de Lagoa Real, Caetité)', formula: 'NaAlSi3O8', mw: 262.22, rho: 2620, solid: true, cpl: 205, tags: 'albita feldspato ganga albitito urânio mineração' },
+    { id: 'albite', name: 'Albita: feldspato sódico (ganga dos albititos de Caetité e dos pegmatitos de lítio)', formula: 'NaAlSi3O8', mw: 262.22, rho: 2620, solid: true, cpl: 205, tags: 'albita feldspato ganga albitito urânio mineração' },
     { id: 'pyrolusite', name: 'Pirolusita: dióxido de manganês (oxidante da lixiviação do urânio)', formula: 'MnO2', mw: 86.937, rho: 5030, solid: true, cpl: 54.1, tags: 'pirolusita manganês oxidante lixiviação urânio' },
     { id: 'mnso4', name: 'Sulfato de manganês dissolvido (soluto não volátil)', formula: 'MnSO4', mw: 151.0, rho: 3250, nv: true, cpl: 100, tags: 'manganês sulfato lixiviação urânio' },
     { id: 'uranyl-sulfate', name: 'Sulfato de uranila dissolvido (complexo [UO₂(SO₄)₃]⁴⁻ contado como UO₂SO₄)', formula: 'UO2SO4', mw: 366.09, rho: 3280, nv: true, cpl: 150, tags: 'uranila sulfato urânio lixiviação licor extração por solvente' },
@@ -2988,7 +2996,17 @@ window.SIMULAFACIL_CONFIG = {
     { id: 'uo2-235', name: 'Dióxido de urânio com U-235 (²³⁵UO₂, pó e pastilhas)', formula: '235UO2', mw: 267.042, rho: 10960, solid: true, cpl: 63.6, tags: 'uo2 dióxido de urânio 235 pastilha combustível nuclear' },
     { id: 'uo2-238', name: 'Dióxido de urânio com U-238 (²³⁸UO₂, pó e pastilhas)', formula: '238UO2', mw: 270.049, rho: 10960, solid: true, cpl: 63.6, tags: 'uo2 dióxido de urânio 238 pastilha combustível nuclear' },
     { id: 'puo2', name: 'Dióxido de plutônio (formado no combustível usado)', formula: 'PuO2', mw: 271.05, rho: 11460, solid: true, cpl: 66, tags: 'plutônio combustível usado queima reator' },
-    { id: 'fp-oxide', name: 'Produtos de fissão (óxidos e gases retidos no combustível usado)', formula: 'PF', mw: 135, rho: 7000, solid: true, cpl: 60, tags: 'produtos de fissão combustível usado rejeito radioativo' }
+    { id: 'fp-oxide', name: 'Produtos de fissão (óxidos e gases retidos no combustível usado)', formula: 'PF', mw: 135, rho: 7000, solid: true, cpl: 60, tags: 'produtos de fissão combustível usado rejeito radioativo' },
+    // versão 5.15: lítio, do espodumênio de Minas Gerais ao carbonato e ao hidróxido grau bateria
+    { id: 'muscovite', name: 'Muscovita: mica branca (ganga dos pegmatitos)', formula: 'KAl3Si3O10(OH)2', mw: 398.31, rho: 2830, solid: true, cpl: 325, tags: 'muscovita mica ganga pegmatito lítio mineração' },
+    { id: 'spodumene-beta', name: 'β-espodumênio (espodumênio calcinado, que reage com o ácido)', formula: 'LiAlSi2O6', mw: 186.09, rho: 2400, solid: true, cpl: 180, tags: 'beta espodumênio calcinado decrepitação lítio' },
+    { id: 'h-spodumene', name: 'Resíduo da lixiviação do lítio (HAlSi₂O₆, aluminossilicato de hidrogênio)', formula: 'HAlSi2O6', mw: 180.16, rho: 2400, solid: true, cpl: 170, tags: 'resíduo lixiviação lítio aluminossilicato' },
+    { id: 'li2so4', name: 'Sulfato de lítio dissolvido (soluto não volátil)', formula: 'Li2SO4', mw: 109.94, rho: 2221, nv: true, cpl: 117.6, tags: 'sulfato de lítio licor lixiviação bateria' },
+    { id: 'li2co3', name: 'Carbonato de lítio (Li₂CO₃ sólido, grau bateria)', formula: 'Li2CO3', mw: 73.89, rho: 2110, solid: true, cpl: 97.4, tags: 'carbonato de lítio lce bateria cátodo lfp' },
+    { id: 'li2co3-aq', name: 'Carbonato de lítio dissolvido (soluto não volátil)', formula: 'Li2CO3', mw: 73.89, rho: 2110, nv: true, cpl: 97.4, tags: 'carbonato de lítio dissolvido licor-mãe' },
+    { id: 'lioh-aq', name: 'Hidróxido de lítio dissolvido (soluto não volátil)', formula: 'LiOH', mw: 23.95, rho: 1460, nv: true, cpl: 49.6, tags: 'hidróxido de lítio licor bateria' },
+    { id: 'lioh-h2o', name: 'Hidróxido de lítio mono-hidratado (LiOH·H₂O, cristais grau bateria)', formula: 'LiOH·H2O', mw: 41.96, rho: 1510, solid: true, cpl: 79.5, tags: 'hidróxido de lítio mono-hidratado bateria nmc cátodo' },
+    { id: 'glauber', name: 'Sal de Glauber: sulfato de sódio deca-hidratado (Na₂SO₄·10H₂O)', formula: 'Na2SO4·10H2O', mw: 322.19, rho: 1464, solid: true, cpl: 592, tags: 'sal de glauber mirabilita sulfato de sódio lítio' }
   ];
   /* ------------------------------------------------------------------ alimentos e lodos: a matéria seca de cada um é um componente (M = 100 g/mol, como
      os "Sólidos secos do produto"), com a composição centesimal. Propriedades pelas correlações de Choi e Okos (1986), T em °C:
@@ -5287,6 +5305,24 @@ window.SIMULAFACIL_CONFIG = {
       { k: 'Wi', label: 'Índice de trabalho de Bond W_i (britagem)', u: 'kWh/t', def: 12 },
       { k: 'nRR', label: 'Módulo de Rosin–Rammler do produto (maior = distribuição mais estreita)', u: '', def: 1.0 },
       { k: 'eff', label: 'Rendimento do motor e da transmissão', u: '0–1', def: 0.90 }] },
+    // versão 5.15: peneiramento e concentração gravítica (pegmatitos de lítio do Vale do Jequitinhonha, MG)
+    vib_screen: { label: 'Peneira vibratória (conjunto de peneiramento de 1 a 3 decks): eficiência por tamanho, retidos e passante, área pela capacidade básica de Karra', cat: 'Mineração', ins: ['feed'], outs: ['over1', 'over2', 'over3', 'under'], params: [
+      { k: 'nD', label: 'Número de decks (telas sobrepostas)', type: 'select', options: ['1', '2', '3'], def: '3' },
+      { k: 'a1', label: 'Abertura da tela do deck 1 (o de cima)', u: 'mm', def: 12.5 },
+      { k: 'a2', label: 'Abertura da tela do deck 2', u: 'mm', def: 3.35, when: q => +q.nD >= 2 },
+      { k: 'a3', label: 'Abertura da tela do deck 3 (o de baixo)', u: 'mm', def: 0.5, when: q => +q.nD >= 3 },
+      { k: 'eta', label: 'Eficiência de peneiramento: fração dos grãos finos que passa pela tela (o resto sai preso aos grossos)', u: '%', type: 'range', min: 50, max: 99, step: 1, def: 92 },
+      { k: 'kS', label: 'Nitidez do corte (maior = corte mais nítido)', u: '', def: 6 },
+      { k: 'fC', label: 'Tamanho de corte ÷ abertura da tela (grãos alongados e a inclinação da tela cortam abaixo da abertura)', u: '', def: 0.85 },
+      { k: 'wSpray', label: 'Água dos chuveiros (peneiramento a úmido; 0 = a seco)', u: 'm³/t', def: 1 },
+      { k: 'wRet', label: 'Umidade dos retidos (água que sai com os grãos de cada deck)', u: '%', def: 8 },
+      { k: 'LW', label: 'Relação comprimento/largura da peneira', u: '', def: 2.5 },
+      { k: 'mF', label: 'Vazão de sólidos' + SEMC, u: 't/h', def: 100 },
+      { k: 'wSp', label: 'Espodumênio nos sólidos; o restante é quartzo (sílica)' + SEMC, u: '0–1', def: 0.18 },
+      { k: 'wSf', label: 'Fração mássica de sólidos na alimentação' + SEMC, u: '0–1', def: 0.97 },
+      { k: 'TF', label: 'Temperatura' + SEMC, u: '°C', def: 25 },
+      { k: 'F80', label: 'F80 da alimentação' + SEMG, u: 'mm', def: 10 },
+      { k: 'nF', label: 'Módulo de Rosin–Rammler da alimentação' + SEMG, u: '', def: 1.0 }] },
     ball_mill: { label: 'Moinho de bolas (moagem a úmido): energia pela lei de Bond, dimensões, velocidade crítica e carga circulante', cat: 'Mineração', ins: ['feed', 'recycle'], outs: ['product'], params: [
       { k: 'mF', label: 'Alimentação nova de minério, base seca' + SEMC, u: 't/h', def: 1000 },
       { k: 'wHem', label: 'Hematita (Fe₂O₃) no minério seco; o restante é sílica' + SEMC, u: '0–1', def: 0.64 },
@@ -5336,6 +5372,58 @@ window.SIMULAFACIL_CONFIG = {
       { k: 'F3', label: 'Fator de calibração da partição de vazão (F3)', u: '', def: 1 },
       { k: 'F4', label: 'Fator de calibração da nitidez m (F4)', u: '', def: 1 },
       { k: 'effP', label: 'Rendimento da bomba de polpa', u: '0–1', def: 0.65 }] },
+    dms: { label: 'Separador de meio denso (ciclone DMS com ferrossilício): curva de Tromp, densidade de corte, afundado (concentrado) e flutuado', cat: 'Mineração', ins: ['feed'], outs: ['sink', 'float', 'water'], params: [
+      { k: 'val', label: 'Mineral útil (vazio = Espodumênio, se existir, ou o sólido mais denso)', type: 'comp', def: '' },
+      { k: 'r50', label: 'Densidade de corte ρ50 (o grão com essa massa específica vai metade para cada produto)', u: 'g/cm³', type: 'range', min: 2.0, max: 4.0, step: 0.01, def: 2.9 },
+      { k: 'Ep', label: 'Erro provável Ep = (ρ75 − ρ25)/2 (ciclone de meio denso: 0,02 a 0,05 g/cm³)', u: 'g/cm³', def: 0.03 },
+      { k: 'df', label: 'Tamanho em que metade dos grãos pesados se perde no produto leve (finos arrastados)', u: 'mm', def: 0.4 },
+      { k: 'lib', label: 'Liberação: fração de cada mineral em grãos livres (o resto está em grãos mistos)', u: '%', type: 'range', min: 30, max: 100, step: 1, def: 85 },
+      { k: 'rhoM', label: 'Densidade do meio (ferrossilício em água)', u: 'g/cm³', def: 2.75 },
+      { k: 'MO', label: 'Meio denso que circula por tonelada de minério', u: 'm³/t', def: 2.5 },
+      { k: 'cFeSi', label: 'Perda de ferrossilício (arrastado nos produtos)', u: 'kg/t', def: 0.5 },
+      { k: 'cap', label: 'Capacidade de um ciclone de meio denso (510 mm: de 50 a 80 t/h)', u: 't/h', def: 60 },
+      { k: 'wH', label: 'Umidade dos produtos drenados (afundado e flutuado)', u: '%', def: 8 },
+      { k: 'mF', label: 'Vazão de sólidos' + SEMC, u: 't/h', def: 60 },
+      { k: 'wSp', label: 'Espodumênio nos sólidos; o restante é quartzo (sílica)' + SEMC, u: '0–1', def: 0.18 },
+      { k: 'wSf', label: 'Fração mássica de sólidos na alimentação' + SEMC, u: '0–1', def: 0.9 },
+      { k: 'TF', label: 'Temperatura' + SEMC, u: '°C', def: 25 },
+      { k: 'F80', label: 'F80 da alimentação' + SEMG, u: 'mm', def: 9 },
+      { k: 'nF', label: 'Módulo de Rosin–Rammler da alimentação' + SEMG, u: '', def: 1.5 }] },
+    jig: { label: 'Jigue (leito pulsado): estratificação por densidade, curva de Tromp, concentrado e rejeito, área do leito e água de processo', cat: 'Mineração', ins: ['feed'], outs: ['conc', 'tail'], params: [
+      { k: 'val', label: 'Mineral útil (vazio = Espodumênio, se existir, ou o sólido mais denso)', type: 'comp', def: '' },
+      { k: 'r50', label: 'Densidade de corte ρ50', u: 'g/cm³', type: 'range', min: 2.0, max: 4.5, step: 0.01, def: 2.85 },
+      { k: 'Ep', label: 'Erro provável Ep (jigue: de 0,08 a 0,20 g/cm³)', u: 'g/cm³', def: 0.12 },
+      { k: 'df', label: 'Tamanho em que metade dos grãos pesados se perde no rejeito (finos arrastados pela água)', u: 'mm', def: 0.3 },
+      { k: 'lib', label: 'Liberação: fração de cada mineral em grãos livres (o resto está em grãos mistos)', u: '%', type: 'range', min: 30, max: 100, step: 1, def: 80 },
+      { k: 'qA', label: 'Capacidade específica do leito', u: 't/(h·m²)', def: 12 },
+      { k: 'wP', label: 'Água de processo (pulsada por baixo da tela) por tonelada de minério', u: 'm³/t', def: 3 },
+      { k: 'wC', label: 'Fração de sólidos no concentrado (descarga do leito e da arca)', u: '0–1', def: 0.6 },
+      { k: 'freq', label: 'Pulsações por minuto', u: '1/min', def: 150 },
+      { k: 'curso', label: 'Curso do pulso (amplitude do diafragma)', u: 'mm', def: 15 },
+      { k: 'mF', label: 'Vazão de sólidos' + SEMC, u: 't/h', def: 20 },
+      { k: 'wSp', label: 'Espodumênio nos sólidos; o restante é quartzo (sílica)' + SEMC, u: '0–1', def: 0.18 },
+      { k: 'wSf', label: 'Fração mássica de sólidos na alimentação' + SEMC, u: '0–1', def: 0.5 },
+      { k: 'TF', label: 'Temperatura' + SEMC, u: '°C', def: 25 },
+      { k: 'F80', label: 'F80 da alimentação' + SEMG, u: 'mm', def: 2.5 },
+      { k: 'nF', label: 'Módulo de Rosin–Rammler da alimentação' + SEMG, u: '', def: 1.5 }] },
+    shaking_table: { label: 'Mesa vibratória (mesa concentradora tipo Wilfley): concentrado, mistos e rejeito por duas densidades de corte, número de mesas e água de lavagem', cat: 'Mineração', ins: ['feed'], outs: ['conc', 'middling', 'tail'], params: [
+      { k: 'val', label: 'Mineral útil (vazio = Espodumênio, se existir, ou o sólido mais denso)', type: 'comp', def: '' },
+      { k: 'rC', label: 'Densidade de corte do concentrado (grãos mais pesados vão para o concentrado)', u: 'g/cm³', type: 'range', min: 2.2, max: 5.0, step: 0.01, def: 3.0 },
+      { k: 'rT', label: 'Densidade de corte do rejeito (grãos mais leves vão para o rejeito; entre os dois cortes, mistos)', u: 'g/cm³', type: 'range', min: 2.0, max: 5.0, step: 0.01, def: 2.75 },
+      { k: 'Ep', label: 'Erro provável Ep (mesa: de 0,05 a 0,15 g/cm³)', u: 'g/cm³', def: 0.08 },
+      { k: 'df', label: 'Tamanho em que metade dos grãos pesados se perde no rejeito (lamas)', u: 'mm', def: 0.04 },
+      { k: 'dmax', label: 'Maior grão que a mesa trata bem (mesa de areia grossa: de 3 a 4 mm)', u: 'mm', def: 3.5 },
+      { k: 'lib', label: 'Liberação: fração de cada mineral em grãos livres (o resto está em grãos mistos)', u: '%', type: 'range', min: 30, max: 100, step: 1, def: 80 },
+      { k: 'capT', label: 'Capacidade de uma mesa (deque de 7,5 m²; areia: de 0,5 a 2 t/h)', u: 't/h', def: 1.5 },
+      { k: 'wW', label: 'Água de lavagem (calha d’água) por tonelada de minério', u: 'm³/t', def: 3 },
+      { k: 'wC', label: 'Fração de sólidos no concentrado', u: '0–1', def: 0.5 },
+      { k: 'wM', label: 'Fração de sólidos nos mistos', u: '0–1', def: 0.4 },
+      { k: 'mF', label: 'Vazão de sólidos' + SEMC, u: 't/h', def: 6 },
+      { k: 'wSp', label: 'Espodumênio nos sólidos; o restante é quartzo (sílica)' + SEMC, u: '0–1', def: 0.4 },
+      { k: 'wSf', label: 'Fração mássica de sólidos na alimentação' + SEMC, u: '0–1', def: 0.3 },
+      { k: 'TF', label: 'Temperatura' + SEMC, u: '°C', def: 25 },
+      { k: 'F80', label: 'F80 da alimentação' + SEMG, u: 'mm', def: 1.5 },
+      { k: 'nF', label: 'Módulo de Rosin–Rammler da alimentação' + SEMG, u: '', def: 1.5 }] },
     flotation: { label: 'Banco de células de flotação (cinética de 1ª ordem): recuperação, teor do concentrado e volume das células', cat: 'Mineração', ins: ['feed'], outs: ['froth', 'sink'], params: [
       { k: 'mode', label: 'Tipo de flotação', type: 'select', options: [FL_REV, FL_DIR], def: FL_REV },
       { k: 'val', label: 'Mineral útil (vazio = Hematita, se existir, ou o primeiro sólido)', type: 'comp', def: '' },
@@ -6002,7 +6090,54 @@ window.SIMULAFACIL_CONFIG = {
       { k: 'Lc', label: 'Comprimento do tubo de revestimento', u: 'm', def: 4.07 },
       { k: 'rZr', label: 'Massa específica do zircaloy-4', u: 'g/cm³', def: 6.55 },
       { k: 'nR', label: 'Varetas por elemento (16 × 16 menos os tubos-guia)', u: '', def: 236 },
-      { k: 'nRel', label: 'Elementos trocados por recarga do reator', u: '', def: 48 }] }
+      { k: 'nRel', label: 'Elementos trocados por recarga do reator', u: '', def: 48 }] },
+    // versão 5.15: lítio, do concentrado de espodumênio ao carbonato e ao hidróxido grau bateria (rota do ácido sulfúrico)
+    li_calciner: { label: 'Forno rotativo de calcinação do espodumênio (decrepitação α → β a cerca de 1 050 °C): conversão, gás natural e resfriador', cat: 'Lítio (do espodumênio à bateria)', ins: ['feed'], outs: ['product', 'gas', 'filtrate'], params: [
+      { k: 'wMax', label: 'Umidade do concentrado depois do filtro (a água a mais sai como filtrado antes do forno)', u: '%', def: 8 },
+      { k: 'Tc', label: 'Temperatura do leito no forno', u: '°C', type: 'range', min: 850, max: 1200, step: 5, def: 1050 },
+      { k: 'tR', label: 'Tempo de residência no forno', u: 'min', type: 'range', min: 5, max: 120, step: 1, def: 40 },
+      { k: 'kRef', label: 'Constante de velocidade da conversão α → β a 1 050 °C (1ª ordem)', u: '1/min', def: 0.13 },
+      { k: 'Ea', label: 'Energia de ativação da conversão', u: 'kJ/mol', def: 400 },
+      { k: 'dHt', label: 'Calor da transformação α → β (endotérmica; estimativa)', u: 'kJ/kg', def: 170 },
+      { k: 'fRec', label: 'Calor do calcinado recuperado no resfriador (pré-aquece o ar de combustão)', u: '%', def: 50 },
+      { k: 'eta', label: 'Rendimento térmico do forno (calor útil ÷ calor do combustível)', u: '%', def: 45 },
+      { k: 'PCI', label: 'Poder calorífico inferior do gás natural', u: 'MJ/Nm³', def: 36 },
+      { k: 'Tg', label: 'Temperatura dos gases na saída do forno', u: '°C', def: 400 },
+      { k: 'Tout', label: 'Temperatura do calcinado na saída do resfriador', u: '°C', def: 120 }] },
+    li_acid_roast: { label: 'Ustulação ácida do β-espodumênio com H₂SO₄ a 250 °C: sulfato de lítio solúvel, excesso de ácido e calor', cat: 'Lítio (do espodumênio à bateria)', ins: ['feed', 'acid'], outs: ['product', 'gas'], params: [
+      { k: 'T', label: 'Temperatura da ustulação', u: '°C', type: 'range', min: 150, max: 350, step: 5, def: 250 },
+      { k: 'tR', label: 'Tempo de ustulação', u: 'min', type: 'range', min: 5, max: 120, step: 1, def: 60 },
+      { k: 'tau', label: 'Constante de tempo da reação a 250 °C', u: 'min', def: 12 },
+      { k: 'Ea', label: 'Energia de ativação da ustulação', u: 'kJ/mol', def: 50 },
+      { k: 'Xmax', label: 'Conversão máxima do β-espodumênio (parte do lítio fica presa em grãos fechados)', u: '%', def: 97 },
+      { k: 'loss', label: 'Ácido perdido nos gases (névoa ácida e SO₃)', u: '%', def: 2 },
+      { k: 'cpS', label: 'c_p médio dos sólidos', u: 'kJ/(kg·K)', def: 0.9 }] },
+    li_leach: { label: 'Lixiviação do ustulado com água, neutralização com calcário e filtração: licor de sulfato de lítio e resíduo', cat: 'Lítio (do espodumênio à bateria)', ins: ['feed', 'water', 'lime'], outs: ['pls', 'residue', 'gas'], params: [
+      { k: 'T', label: 'Temperatura da lixiviação e do licor', u: '°C', type: 'range', min: 20, max: 95, step: 1, def: 50 },
+      { k: 'ext', label: 'Li₂SO₄ dissolvido do ustulado', u: '%', def: 99 },
+      { k: 'sol', label: 'Sólidos na torta filtrada', u: '%', def: 70 },
+      { k: 'etaW', label: 'Lavagem da torta: soluto da solução retida que volta ao licor', u: '%', def: 95 },
+      { k: 'dNaOH', label: 'Purificação (Mg e Ca): NaOH até pH 11 a 12 (estimativa, não entra nas correntes)', u: 'kg/m³', def: 0.5 },
+      { k: 'dNa2CO3', label: 'Purificação (Ca): Na₂CO₃ e troca iônica de polimento (estimativa, não entra nas correntes)', u: 'kg/m³', def: 2 }] },
+    li2co3_precip: { label: 'Carbonato de lítio grau bateria: evaporação do licor, precipitação com Na₂CO₃ a 90 °C, lavagem e secagem', cat: 'Lítio (do espodumênio à bateria)', ins: ['feed', 'soda'], outs: ['product', 'mother', 'vapor'], params: [
+      { k: 'cEv', label: 'Li₂SO₄ no licor depois da evaporação (vazio = sem evaporar)', u: 'g/L', def: 240 },
+      { k: 'econ', label: 'Economia do evaporador (kg de água evaporada por kg de vapor)', u: 'kg/kg', def: 3 },
+      { k: 'T', label: 'Temperatura da precipitação', u: '°C', type: 'range', min: 20, max: 100, step: 1, def: 90 },
+      { k: 'wCk', label: 'Água na torta centrifugada (base úmida)', u: '%', def: 20 },
+      { k: 'nW', label: 'Água quente de lavagem por kg de Li₂CO₃', u: 'kg/kg', def: 2 },
+      { k: 'etaW', label: 'Eficiência da lavagem (licor-mãe tirado da torta)', u: '%', def: 98 },
+      { k: 'Tdry', label: 'Temperatura dos gases do secador', u: '°C', def: 150 },
+      { k: 'spec', label: 'Pureza mínima do grau bateria', u: '% Li₂CO₃', def: 99.5 }] },
+    lioh_cryst: { label: 'Hidróxido de lítio grau bateria: caustificação com NaOH, sal de Glauber a frio e cristalização evaporativa do LiOH·H₂O', cat: 'Lítio (do espodumênio à bateria)', ins: ['feed', 'naoh'], outs: ['product', 'glauber', 'mother', 'vapor'], params: [
+      { k: 'Tf', label: 'Temperatura da cristalização do sal de Glauber (resfriamento)', u: '°C', type: 'range', min: -10, max: 20, step: 0.5, def: 0 },
+      { k: 'wG', label: 'Licor retido nos cristais de Glauber', u: '%', def: 8 },
+      { k: 'Tc', label: 'Temperatura da cristalização evaporativa do LiOH·H₂O', u: '°C', type: 'range', min: 40, max: 110, step: 1, def: 95 },
+      { k: 'Y', label: 'LiOH cristalizado por passe (o resto volta no licor-mãe)', u: '%', type: 'range', min: 20, max: 95, step: 1, def: 78 },
+      { k: 'econ', label: 'Economia do evaporador (kg de água por kg de vapor)', u: 'kg/kg', def: 3 },
+      { k: 'COP', label: 'COP da refrigeração do cristalizador de Glauber', u: '', def: 3 },
+      { k: 'wCk', label: 'Licor retido nos cristais de LiOH·H₂O centrifugados', u: '%', def: 4 },
+      { k: 'etaW', label: 'Eficiência da lavagem dos cristais', u: '%', def: 98 },
+      { k: 'spec', label: 'Teor mínimo de LiOH do grau bateria (o LiOH·H₂O puro tem 57,1 %)', u: '% LiOH', def: 56.5 }] }
   };
   Object.keys(TYPES).forEach(k => { TYPES[k].type = k; });
 
@@ -10150,6 +10285,8 @@ window.SIMULAFACIL_CONFIG = {
     if (wsKey) { const ws = num(p[wsKey], 0.5); return { kg: { hematite: m * w, silica: m * (1 - w), water: m * (1 - ws) / ws }, T: num(p.TF, 25) }; }
     const u = num(p.wH2O, 0.03); return { kg: { hematite: m * w, silica: m * (1 - w), water: m * u / (1 - u) }, T: num(p.TF, 25) }; };
   const feGrade = q => (q.ms > 0 ? 100 * 0.69943 * g0(q.sol, 'hematite') / q.ms : 0);   // % de Fe (Fe₂O₃ tem 69,94 % de ferro)
+  // teor mostrado na britagem e na moagem: Fe no minério de ferro; Li₂O no minério de lítio (espodumênio, 8,03 % de Li₂O), versão 5.15
+  const oreGradeTxt = q => (!g0(q.sol, 'hematite') && g0(q.sol, 'spodumene') > 0 ? (100 * 0.08025 * g0(q.sol, 'spodumene') / q.ms).toFixed(2) + ' % de Li₂O' : feGrade(q).toFixed(1) + ' % de Fe');
   const scaleKg = (o, f) => { const r = {}; Object.keys(o).forEach(k => { r[k] = o[k] * f; }); return r; };
 
   /* granulometria: distribuição em 61 classes de 1 µm a 1 m (10 por década). A distribuição acompanha a corrente (propriedade psd) de um
@@ -10200,7 +10337,7 @@ window.SIMULAFACIL_CONFIG = {
     const lim = p.tipo === BR_CONE ? 10 : p.tipo === BR_GYR ? 10 : 8, top = PSD.dq(fF, 0.98);
     if (RR > lim) warn.push('razão de redução de ' + RR.toFixed(1) + ' é alta para um ' + String(p.tipo || BR_JAW).split(' (')[0] + ' (até cerca de ' + lim + '): divida a redução em mais um estágio');
     const Tout = pulpT([{ ms: q.ms, mw: q.mw, T: I.T }], Pw);
-    const res = [{ k: 'Alimentação', v: tph(I.m) + ' t/h (' + tph(q.ms) + ' t/h de sólidos secos; ' + feGrade(q).toFixed(1) + ' % de Fe)', u: '' },
+    const res = [{ k: 'Alimentação', v: tph(I.m) + ' t/h (' + tph(q.ms) + ' t/h de sólidos secos; ' + oreGradeTxt(q) + ')', u: '' },
       { k: 'F80 / P80', v: fmtSize(F80) + ' / ' + fmtSize(P80), u: '' },
       { k: 'Razão de redução F80/P80', v: +RR.toFixed(2), u: '' },
       { k: 'Energia específica de Bond W', v: +W.toFixed(3), u: 'kWh/t' },
@@ -10242,7 +10379,7 @@ window.SIMULAFACIL_CONFIG = {
     const ms = qF.ms + qR.ms, wIn = qF.mw + qR.mw, wNeed = ms * (1 - wS) / wS, wAdd = Math.max(0, wNeed - wIn);
     if (wNeed < wIn - 1e-9) warn.push('a polpa já chega mais diluída (' + (100 * ms / (ms + wIn)).toFixed(1) + ' % de sólidos) que a descarga pedida: nenhuma água é adicionada');
     const Tout = pulpT([{ ms: qF.ms, mw: qF.mw, T: I.T }, { ms: qR.ms, mw: qR.mw, T: Rc ? Rc.T : 298.15 }, { ms: 0, mw: wAdd, T: 298.15 }], Pw), fP = PSD.rr(D80, n);
-    const res = [{ k: 'Alimentação nova', v: tph(qF.ms) + ' t/h de sólidos (' + feGrade(qF).toFixed(1) + ' % de Fe)', u: '' },
+    const res = [{ k: 'Alimentação nova', v: tph(qF.ms) + ' t/h de sólidos (' + oreGradeTxt(qF) + ')', u: '' },
       { k: 'Carga circulante', v: Rc ? tph(qR.ms) + ' t/h (' + (100 * qR.ms / qF.ms).toFixed(0) + ' % da alimentação nova)' : 'circuito aberto (sem corrente de retorno)', u: '' },
       { k: 'F80 da alimentação / P80 do circuito / d80 da descarga', v: fmtSize(F80) + ' / ' + fmtSize(P80) + ' / ' + fmtSize(D80), u: '' },
       { k: 'Energia específica de Bond W', v: +W.toFixed(2), u: 'kWh/t' },
@@ -10402,6 +10539,182 @@ window.SIMULAFACIL_CONFIG = {
     return { out: o.out, massUtil: o.ok ? wAdd + (I.conn ? 0 : I.m) : 0, res: decBR(res), warn: decW(warn), plots };
   };
 
+  /* ------------------------------------------------------------------ versão 5.15: peneiramento e concentração gravítica (lítio de Minas Gerais)
+     Peneira vibratória de 1 a 3 decks, separador de meio denso (DMS), jigue e mesa vibratória. Vazões em kg/s, como os outros equipamentos
+     de mineração; a granulometria segue com a corrente. Hipótese: todos os minerais da polpa têm a mesma distribuição de tamanhos.
+     Concentração gravítica: curva de Tromp, E(ρ) = 1/{1 + exp[ln 3·(ρ50 − ρ)/Ep]} (fração que vai para o produto pesado), vezes a perda de
+     finos S(d) = 1 − exp[−ln 2·(d/d_f)²] (os grãos muito finos são arrastados pela água para o produto leve). Liberação L: a fração L de cada
+     mineral está em grãos livres, com a massa específica do mineral; o resto, em grãos mistos, com a massa específica distribuída por igual
+     entre a do mineral mais leve e a do mais pesado da polpa. */
+  const LI2O_SPOD = 29.881 / (2 * 186.09);   // Li₂O no espodumênio puro (LiAlSi₂O₆): 8,03 %
+  const liOreFields = (p, mDef, wsDef) => () => { const m = num(p.mF, mDef) / 3.6, w = clamp(num(p.wSp, 0.18), 0, 1), ws = clamp(num(p.wSf, wsDef), 0.05, 1);
+    return { kg: { spodumene: m * w, silica: m * (1 - w), water: ws < 1 ? m * (1 - ws) / ws : 0 }, T: num(p.TF, 25) }; };
+  function grvFeed(th, p, s, mDef, wsDef, f80Def) {
+    const I = procIn(th, s, 'alimentação', null, liOreFields(p, mDef, wsDef)), q = pulpOf(th, I);
+    if (!(q.ms > 0)) throw new Error('a alimentação não tem sólidos');
+    const psd = I.psd || PSD.rr(Math.max(0.01, num(p.F80, f80Def)) * 1000, Math.max(0.3, num(p.nF, 1)));
+    return { I, q, psd, T: pulpT([{ ms: q.ms, mw: q.mw, T: I.T }], 0) };
+  }
+  const grvRho = (th, id) => { const k = th.ids.indexOf(id); return ((k >= 0 && th.c[k].rho) || RHO_DEF[id] || 2650) / 1000; };   // g/cm³
+  const shortName = (th, id) => compName(th, id).split(':')[0].split(' (')[0];
+  // mineral útil: o escolhido, ou o espodumênio, ou o sólido mais denso da polpa
+  function grvVal(th, p, ids, warn) {
+    if (p.val && ids.indexOf(p.val) >= 0) return p.val;
+    if (p.val) warn.push('o mineral útil escolhido não está na polpa: usando outro');
+    if (ids.indexOf('spodumene') >= 0) return 'spodumene';
+    return ids.slice().sort((a, b2) => grvRho(th, b2) - grvRho(th, a))[0];
+  }
+  const tromp = (rho, r50, Ep) => 1 / (1 + Math.exp(Math.log(3) * (r50 - rho) / Ep));
+  /* partição gravítica: para cada densidade de corte (da mais alta para a mais baixa), a fração de cada mineral que vai para o lado pesado */
+  function grvSplit(th, q, psd, cuts, Ep, df, lib) {
+    const ids = Object.keys(q.sol), rho = {}; ids.forEach(id => { rho[id] = grvRho(th, id); });
+    const rs = ids.map(id => rho[id]), rmin = Math.min.apply(null, rs), rmax = Math.max.apply(null, rs);
+    const S = PSD.mid.map(d => 1 - Math.exp(-Math.LN2 * Math.pow(d / (df * 1000), 2))), Sbar = sum(psd.map((f, k) => f * S[k]));
+    const lock = c => { let a = 0; for (let j = 0; j <= 20; j++) a += tromp(rmin + (rmax - rmin) * j / 20, c, Ep); return a / 21; };
+    const H = cuts.map(c => { const tl = lock(c), o = {}; ids.forEach(id => { o[id] = lib * tromp(rho[id], c, Ep) + (1 - lib) * tl; }); return o; });
+    return { ids, rho, rmin, rmax, S, Sbar, H, df, R: H.map(h => { const o = {}; ids.forEach(id => { o[id] = h[id] * Sbar; }); return o; }) };
+  }
+  // teor do mineral útil (com o Li₂O, se for o espodumênio)
+  const grvGrade = (th, val, x) => (100 * x).toFixed(2) + ' % de ' + shortName(th, val) + (val === 'spodumene' ? ' (' + (100 * x * LI2O_SPOD).toFixed(2) + ' % de Li₂O)' : '');
+  /* produtos de um concentrador gravítico: prods = [{ name, port, sol, w (água kg/s), psd }] do mais pesado ao mais leve */
+  function grvOut(th, F, val, prods, sp, warn, extra, plotsX, cutNames) {
+    const q = F.q, pc = (a, bb) => (bb > 0 ? 100 * a / bb : 0).toFixed(2), fV = q.sol[val] / q.ms;
+    const res = [{ k: 'Alimentação', v: tph(q.ms) + ' t/h de sólidos com ' + grvGrade(th, val, fV) + '; ' + pc(q.ms, q.ms + q.mw) + ' % de sólidos', u: '' },
+      { k: 'Massa específica dos minerais', v: sp.ids.map(id => shortName(th, id) + ' ' + sp.rho[id].toFixed(2)).join('; ') + ' g/cm³', u: '' }];
+    prods.forEach(o => { const m = sum(Object.values(o.sol)); o.m = m;
+      res.push({ k: o.name, v: tph(m) + ' t/h (' + pc(m, q.ms) + ' % da massa) com ' + grvGrade(th, val, m > 0 ? g0(o.sol, val) / m : 0) + '; recupera ' + pc(g0(o.sol, val), q.sol[val]) + ' % do mineral útil', u: '' }); });
+    const c0 = prods[0], RV = q.sol[val] > 0 ? g0(c0.sol, val) / q.sol[val] : 0, gIn = q.ms - q.sol[val], RG = gIn > 0 ? (c0.m - g0(c0.sol, val)) / gIn : 0;
+    res.push({ k: 'Razão de enriquecimento do concentrado (teor do concentrado ÷ teor da alimentação)', v: +((c0.m > 0 ? g0(c0.sol, val) / c0.m : 0) / Math.max(fV, 1e-12)).toFixed(3), u: '' },
+      { k: 'Eficiência de separação de Schulz (recuperação do útil − recuperação da ganga no concentrado)', v: (100 * (RV - RG)).toFixed(1), u: '%' },
+      { k: 'Grãos pesados que chegam ao concentrado pelo tamanho (perda de finos)', v: (100 * sp.Sbar).toFixed(1), u: '%' });
+    extra.forEach(x => res.push(x));
+    const cols = ['#d1302b', '#2563c9', '#2e9e6b', '#e0a100', '#7a3db8', '#555'];
+    const xr = []; for (let j = 0; j <= 80; j++) xr.push(Math.max(1.8, sp.rmin - 0.4) + (sp.rmax + 0.4 - Math.max(1.8, sp.rmin - 0.4)) * j / 80);
+    const series = cutNames.map((cn, c) => ({ name: cn.label, x: xr, y: xr.map(r => 100 * tromp(r, cn.r50, cn.Ep)), color: cols[c], width: 3 }));
+    const marks = sp.ids.map((id, j) => ({ name: shortName(th, id) + ' (' + sp.rho[id].toFixed(2) + ')', x: [sp.rho[id]], y: [100 * tromp(sp.rho[id], cutNames[0].r50, cutNames[0].Ep)], mode: 'markers', size: 12, symbol: 'diamond', color: cols[(j + 2) % 6] }));
+    const xs = [], ys = []; PSD.mid.forEach((d, k) => { if (F.psd[k] > 1e-5 || (k && F.psd[k - 1] > 1e-5)) { xs.push(d / 1000); ys.push(100 * sp.S[k]); } });
+    const plots = [{ kind: 'curves', title: 'Curva de partição de Tromp (grãos livres)', data: { xLabel: 'Massa específica do grão (g/cm³)', yLabel: 'Vai para o produto pesado (%)', yRange: [0, 102], series: series.concat(marks) } },
+      { kind: 'curves', title: 'Perda de finos: grãos pesados que ficam no produto pesado × tamanho', data: { xLabel: 'Tamanho do grão (mm)', yLabel: 'Fica no produto pesado (%)', xLog: true, yRange: [0, 102], series: [{ name: 'S(d), d_f = ' + br(df2(sp.df)) + ' mm', x: xs, y: ys, color: '#7a3db8', width: 3 }] } },
+      { kind: 'bars', title: 'Balanço de massa dos sólidos (t/h)', data: { categories: ['Alimentação'].concat(prods.map(o => o.short)), yLabel: 't/h', series: sp.ids.map((id, j) => ({ name: shortName(th, id), y: [q.sol[id]].concat(prods.map(o => g0(o.sol, id))).map(v => v * 3.6), color: cols[j % 6] })) } }].concat(plotsX || []);
+    const o = procOut(th, prods.map(o2 => { const kg = Object.assign({}, o2.sol); kg.water = o2.w; return { port: o2.port, kg, T: F.T, P: F.I.P, what: o2.short, psd: o2.psd }; }), warn, F.I.conn);
+    return { out: o.out, ok: o.ok, res: decBR(res), warn: decW(warn), plots };
+  }
+  const df2 = v => (v >= 1 ? v.toFixed(1) : v >= 0.1 ? v.toFixed(2) : v.toFixed(3));
+  // granulometria dos produtos: o pesado tem a forma psd·S; o leve, o que sobra de cada classe
+  function grvPsd(F, sp, heavyMass) {
+    const fH = F.psd.map((f, k) => f * sp.S[k] / Math.max(sp.Sbar, 1e-12)), M = F.q.ms;
+    const fL = F.psd.map((f, k) => Math.max(0, f * M - fH[k] * heavyMass)); const tL = sum(fL);
+    return { fH, fL: tL > 0 ? fL.map(v => v / tL) : F.psd.slice() };
+  }
+  const grvChk = (Ep, df, lib) => { if (!(Ep > 0 && df > 0)) throw new Error('o erro provável Ep e o tamanho d_f devem ser positivos'); if (!(lib >= 0 && lib <= 1)) throw new Error('a liberação fica entre 0 e 100 %'); };
+
+  /* peneira vibratória: em cada deck, a fração da classe de tamanho d que passa pela tela é
+     P(d) = η/[1 + (d/d_c)^k], com d_c = f·a (a = abertura); o que não passa fica retido no deck. A área vem da capacidade básica de Karra
+     (t de passante por hora e m² de tela): A = 12,13·a^0,32 − 10,3 (a < 25 mm) ou 0,34·a + 14,4, corrigida pela posição do deck e pela lavagem. */
+  const karraA = a => (a < 25 ? Math.max(12.13 * Math.pow(a, 0.32) - 10.3, 1.8 * a) : 0.34 * a + 14.4);
+  IMPL.vib_screen = function (th, b, ins) {
+    const p = b.params, warn = [], F = grvFeed(th, p, ins && ins.feed, 100, 0.97, 10), q = F.q;
+    const nD = clamp(Math.round(num(p.nD, 3)), 1, 3), ap = [num(p.a1, 12.5), num(p.a2, 3.35), num(p.a3, 0.5)].slice(0, nD);
+    const eta = clamp(num(p.eta, 92), 1, 100) / 100, kS = Math.max(1, num(p.kS, 6)), fC = clamp(num(p.fC, 0.85), 0.3, 1.5), wSp = Math.max(0, num(p.wSpray, 1)), wRet = clamp(num(p.wRet, 8), 0, 60) / 100, LW = Math.max(1, num(p.LW, 2.5));
+    if (!ap.every(a => a > 0)) throw new Error('as aberturas das telas devem ser positivas');
+    for (let j = 1; j < nD; j++) if (!(ap[j] < ap[j - 1])) throw new Error('as aberturas devem diminuir de cima para baixo (deck ' + j + ': ' + br(ap[j - 1]) + ' mm; deck ' + (j + 1) + ': ' + br(ap[j]) + ' mm)');
+    let cur = F.psd.map(f => f * q.ms);   // kg/s de sólidos por classe que chegam ao deck
+    const wet = wSp > 0, wTot = q.mw + wSp * q.ms; let wLeft = wTot;   // água dos chuveiros: m³/t × t/h = kg/s × 1
+    const decks = [], DF = [1, 0.9, 0.8], plotsP = [];
+    ap.forEach((a, j) => {
+      const dc = fC * a * 1000, P = PSD.mid.map(d => eta / (1 + Math.pow(d / dc, kS)));
+      const pass = cur.map((m, k) => m * P[k]), ret = cur.map((m, k) => m - pass[k]), mIn = sum(cur), mR = sum(ret), mP = sum(pass);
+      const trueU = cur.reduce((s, m, k) => s + (PSD.mid[k] < a * 1000 ? m : 0), 0), trueUP = pass.reduce((s, m, k) => s + (PSD.mid[k] < a * 1000 ? m : 0), 0), badR = ret.reduce((s, m, k) => s + (PSD.mid[k] < a * 1000 ? m : 0), 0);
+      const wRr = Math.min(wLeft, wet ? mR * wRet / Math.max(1 - wRet, 1e-9) : q.mw * mR / q.ms); wLeft -= wRr;   // a seco, a umidade acompanha os grãos
+      const A0 = karraA(a), W = wet && a < 25 ? 1.25 : 1, area = mP * 3.6 / (A0 * DF[j] * W);
+      decks.push({ a, ret, mR, mP, mIn, wR: wRr, effU: trueU > 0 ? trueUP / trueU : 1, effO: mR > 0 ? 1 - badR / mR : 1, area, A0, W, P, dc });
+      plotsP.push({ name: 'Deck ' + (j + 1) + ' (' + br(a) + ' mm)', x: PSD.mid.filter(d => d > dc / 20 && d < dc * 20).map(d => d / 1000), y: PSD.mid.map((d, k) => [d, 100 * (1 - P[k])]).filter(z => z[0] > dc / 20 && z[0] < dc * 20).map(z => z[1]), color: ['#d1302b', '#2563c9', '#2e9e6b'][j], width: 3 });
+      cur = pass;
+    });
+    const area = Math.max.apply(null, decks.map(d => d.area)), Wd = Math.sqrt(area / LW), Ld = Wd * LW, tot = q.ms, fr = m => sum(m) > 0 ? m.map(v => v / sum(m)) : F.psd.slice();
+    const prods = decks.map((d, j) => ({ port: 'over' + (j + 1), name: 'Retido no deck ' + (j + 1) + ' (+' + br(d.a) + ' mm)', m: d.mR, w: d.wR, psd: fr(d.ret) })).concat([{ port: 'under', name: 'Passante do deck ' + nD + ' (−' + br(ap[nD - 1]) + ' mm)', m: sum(cur), w: wLeft, psd: fr(cur) }]);
+    const res = [{ k: 'Alimentação', v: tph(q.ms) + ' t/h de sólidos, F80 = ' + fmtSize(PSD.dq(F.psd, 0.8)) + (wet ? '; ' + br(wSp) + ' m³/t de água nos chuveiros (' + tph(wSp * q.ms) + ' m³/h)' : '; peneiramento a seco'), u: '' }];
+    prods.forEach(o => res.push({ k: o.name, v: tph(o.m) + ' t/h (' + (100 * o.m / tot).toFixed(1) + ' % da alimentação), d80 = ' + fmtSize(PSD.dq(o.psd, 0.8)) + '; água ' + tph(o.w) + ' t/h', u: '' }));
+    decks.forEach((d, j) => res.push({ k: 'Deck ' + (j + 1) + ': eficiência de passagem dos finos / pureza do retido', v: (100 * d.effU).toFixed(1) + ' / ' + (100 * d.effO).toFixed(1), u: '%' },
+      { k: 'Deck ' + (j + 1) + ': capacidade básica de Karra × fatores (deck, lavagem) → área', v: d.A0.toFixed(1) + ' t/(h·m²) × ' + DF[j] + ' × ' + d.W + ' → ' + d.area.toFixed(1) + ' m²', u: '' }));
+    res.push({ k: 'Peneira escolhida pelo deck de maior área (L/W = ' + br(LW) + ')', v: area.toFixed(1) + ' m²: ' + Wd.toFixed(2) + ' m × ' + Ld.toFixed(2) + ' m', u: '' });
+    if (area > 40) warn.push('área de ' + area.toFixed(0) + ' m²: acima de cerca de 35 m² por peneira, divida a vazão em peneiras em paralelo');
+    if (ap[nD - 1] < 0.6 && !wet) warn.push('tela de ' + br(ap[nD - 1]) + ' mm a seco: abaixo de cerca de 1 mm os finos grudam e entopem a tela; use água nos chuveiros');
+    if (F.psd && PSD.dq(F.psd, 0.98) > 4 * ap[0] * 1000) warn.push('a alimentação tem blocos muito maiores que a tela de cima (98 % passante em ' + fmtSize(PSD.dq(F.psd, 0.98)) + '): ela se desgasta depressa');
+    const plots = [psdPlot('Granulometria: alimentação e produtos da peneira', [[F.psd, 'Alimentação', '#111']].concat(prods.map((o, j) => [o.psd, o.name, ['#d1302b', '#2563c9', '#2e9e6b', '#e0a100'][j]])), 1000, 'mm'),
+      { kind: 'curves', title: 'Curva de partição de cada deck', data: { xLabel: 'Tamanho da partícula (mm)', yLabel: 'Fica retido no deck (%)', xLog: true, yRange: [0, 102], series: plotsP } },
+      { kind: 'bars', title: 'Distribuição dos sólidos (t/h)', data: { categories: prods.map(o => o.name.split(' (')[0]), yLabel: 't/h', series: [{ name: 't/h', y: prods.map(o => o.m * 3.6), color: '#2563c9' }] } }];
+    const o = procOut(th, prods.map(o2 => { const kg = scaleKg(q.sol, o2.m / tot); kg.water = o2.w; return { port: o2.port, kg, T: F.T, P: F.I.P, what: o2.name.toLowerCase(), psd: o2.psd }; }), warn, F.I.conn);
+    return { out: o.out, massUtil: o.ok ? wSp * q.ms + (F.I.conn ? 0 : F.I.m) : 0, res: decBR(res), warn: decW(warn), plots };
+  };
+
+  /* separador de meio denso: o minério entra com o meio (ferrossilício em água) no ciclone; os grãos mais densos que o corte saem pelo apex
+     (afundado) e os mais leves pelo vortex finder (flutuado). O meio é recuperado nas peneiras de drenagem e no separador magnético. */
+  IMPL.dms = function (th, b, ins) {
+    const p = b.params, warn = [], F = grvFeed(th, p, ins && ins.feed, 60, 0.9, 9), q = F.q;
+    const r50 = num(p.r50, 2.9), Ep = num(p.Ep, 0.03), df = num(p.df, 0.4), lib = clamp(num(p.lib, 85), 0, 100) / 100, rhoM = num(p.rhoM, 2.75), MO = Math.max(0, num(p.MO, 2.5));
+    const cF = Math.max(0, num(p.cFeSi, 0.5)), cap = Math.max(1, num(p.cap, 60)), wH = clamp(num(p.wH, 8), 0, 60) / 100; grvChk(Ep, df, lib);
+    const sp = grvSplit(th, q, F.psd, [r50], Ep, df, lib), val = grvVal(th, p, sp.ids, warn);
+    const kS = {}, kF = {}; sp.ids.forEach(id => { kS[id] = q.sol[id] * sp.R[0][id]; kF[id] = q.sol[id] - kS[id]; });
+    const mS = sum(Object.values(kS)), mFl = sum(Object.values(kF)), wS = Math.min(q.mw, mS * wH / (1 - wH)), wF = Math.min(q.mw - wS, mFl * wH / (1 - wH)), wW = q.mw - wS - wF;
+    const ps = grvPsd(F, sp, mS), t = q.ms * 3.6, nC = Math.ceil(t / cap - 1e-9);
+    const rFe = 6.9, VFeSi = MO * (rhoM - 1) / (rFe - 1), mFeSi = VFeSi * rFe;   // t de FeSi por t de minério no meio que circula
+    if (r50 < rhoM) warn.push('densidade de corte abaixo da densidade do meio: no ciclone de meio denso o corte fica de 0,05 a 0,2 g/cm³ acima do meio');
+    else if (r50 - rhoM > 0.35) warn.push('densidade de corte ' + br((r50 - rhoM).toFixed(2)) + ' g/cm³ acima do meio: aumente a densidade do meio');
+    if (rhoM > 3.4) warn.push('meio com ' + br(rhoM) + ' g/cm³: o ferrossilício moído chega a cerca de 3,4 g/cm³; acima disso o meio fica viscoso demais');
+    if (PSD.cum(F.psd)[Math.round(10 * Math.log10(500))] > 0.08) warn.push('mais de 8 % da alimentação abaixo de 0,5 mm: deslame antes do ciclone de meio denso (os finos contaminam o meio e se perdem no flutuado)');
+    const prods = [{ port: 'sink', name: 'AFUNDADO (concentrado)', short: 'Afundado', sol: kS, w: wS, psd: ps.fH }, { port: 'float', name: 'Flutuado (rejeito)', short: 'Flutuado', sol: kF, w: wF, psd: ps.fL }];
+    const extra = [{ k: 'Densidade do meio / densidade de corte / Ep', v: br(rhoM) + ' / ' + br(r50) + ' / ' + br(Ep) + ' g/cm³', u: '' },
+      { k: 'Meio que circula / ferrossilício no meio', v: (MO * t).toFixed(0) + ' m³/h / ' + (mFeSi * t).toFixed(0) + ' t/h de FeSi (' + (100 * VFeSi / Math.max(MO, 1e-9)).toFixed(1) + ' % em volume)', u: '' },
+      { k: 'Reposição de ferrossilício', v: (cF * t).toFixed(1) + ' kg/h (' + br(cF) + ' kg/t)', u: '' },
+      { k: 'Ciclones de meio denso em paralelo', v: nC + ' (' + (t / nC).toFixed(1) + ' t/h cada)', u: '' },
+      { k: 'Água drenada dos produtos (vai ao espessador)', v: tph(wW), u: 't/h' }];
+    const r = grvOut(th, F, val, prods, sp, warn, extra, [], [{ r50, Ep, label: 'ρ50 = ' + br(r50) + ' g/cm³, Ep = ' + br(Ep) }]);
+    if (wW > 1e-12) { const sw = massStream(th, { water: wW }, F.T, F.I.P, warn, 'água drenada', F.I.conn); if (sw) r.out.water = sw; }
+    return { out: r.out, massUtil: r.ok && !F.I.conn ? F.I.m : 0, res: r.res, warn: decW(warn), plots: r.plots };
+  };
+
+  /* jigue: a água pulsada levanta e assenta o leito; os grãos densos se acumulam embaixo (concentrado, pela arca e pela comporta do leito)
+     e os leves saem por cima, com a água (rejeito). */
+  IMPL.jig = function (th, b, ins) {
+    const p = b.params, warn = [], F = grvFeed(th, p, ins && ins.feed, 20, 0.5, 2.5), q = F.q;
+    const r50 = num(p.r50, 2.85), Ep = num(p.Ep, 0.12), df = num(p.df, 0.3), lib = clamp(num(p.lib, 80), 0, 100) / 100, qA = Math.max(0.1, num(p.qA, 12)), wP = Math.max(0, num(p.wP, 3));
+    const wC = clamp(num(p.wC, 0.6), 0.05, 0.99), fq = Math.max(1, num(p.freq, 150)), st = Math.max(0, num(p.curso, 15)); grvChk(Ep, df, lib);
+    const sp = grvSplit(th, q, F.psd, [r50], Ep, df, lib), val = grvVal(th, p, sp.ids, warn);
+    const kC = {}, kT = {}; sp.ids.forEach(id => { kC[id] = q.sol[id] * sp.R[0][id]; kT[id] = q.sol[id] - kC[id]; });
+    const mC = sum(Object.values(kC)), wAll = q.mw + wP * q.ms, wCc = Math.min(wAll, mC * (1 - wC) / wC), ps = grvPsd(F, sp, mC), t = q.ms * 3.6, area = t / qA;
+    const vmax = Math.PI * fq / 60 * st / 1000;   // velocidade máxima da água pulsada (m/s), pulso senoidal
+    if (PSD.dq(F.psd, 0.98) > 30000) warn.push('grãos acima de 30 mm na alimentação: o jigue trata, em geral, de 0,5 a 25 mm');
+    if (PSD.dq(F.psd, 0.2) < 300) warn.push('mais de 20 % da alimentação abaixo de 0,3 mm: esses finos se perdem no rejeito do jigue; trate-os em mesas ou na flotação');
+    const prods = [{ port: 'conc', name: 'CONCENTRADO (camada pesada)', short: 'Concentrado', sol: kC, w: wCc, psd: ps.fH }, { port: 'tail', name: 'Rejeito (camada leve, com a água)', short: 'Rejeito', sol: kT, w: wAll - wCc, psd: ps.fL }];
+    const extra = [{ k: 'Densidade de corte / Ep', v: br(r50) + ' / ' + br(Ep) + ' g/cm³', u: '' },
+      { k: 'Área do leito (capacidade de ' + br(qA) + ' t/(h·m²))', v: area.toFixed(1) + ' m²', u: '' },
+      { k: 'Água de processo', v: tph(wP * q.ms) + ' m³/h (' + br(wP) + ' m³/t)', u: '' },
+      { k: 'Pulsação: ' + br(fq) + ' por minuto com ' + br(st) + ' mm de curso', v: 'velocidade máxima da água ≈ ' + (100 * vmax).toFixed(1) + ' cm/s', u: '' }];
+    const r = grvOut(th, F, val, prods, sp, warn, extra, [], [{ r50, Ep, label: 'ρ50 = ' + br(r50) + ' g/cm³, Ep = ' + br(Ep) }]);
+    return { out: r.out, massUtil: r.ok ? wP * q.ms + (F.I.conn ? 0 : F.I.m) : 0, res: r.res, warn: decW(warn), plots: r.plots };
+  };
+
+  /* mesa vibratória: o deque inclinado vibra no sentido longitudinal e a água corre na transversal; os grãos pesados seguem o movimento da
+     mesa entre os riffles (concentrado), os leves são levados pela água (rejeito) e os de densidade intermediária saem no meio (mistos). */
+  IMPL.shaking_table = function (th, b, ins) {
+    const p = b.params, warn = [], F = grvFeed(th, p, ins && ins.feed, 6, 0.3, 1.5), q = F.q;
+    const rC = num(p.rC, 3.0), rT = num(p.rT, 2.75), Ep = num(p.Ep, 0.08), df = num(p.df, 0.04), dmax = Math.max(0.05, num(p.dmax, 3.5)), lib = clamp(num(p.lib, 80), 0, 100) / 100;
+    const capT = Math.max(0.01, num(p.capT, 1.5)), wW = Math.max(0, num(p.wW, 3)), wC = clamp(num(p.wC, 0.5), 0.05, 0.99), wM = clamp(num(p.wM, 0.4), 0.05, 0.99); grvChk(Ep, df, lib);
+    if (!(rC > rT)) throw new Error('a densidade de corte do concentrado deve ser maior que a do rejeito (entre as duas saem os mistos)');
+    const sp = grvSplit(th, q, F.psd, [rC, rT], Ep, df, lib), val = grvVal(th, p, sp.ids, warn);
+    const kC = {}, kM = {}, kT = {}; sp.ids.forEach(id => { kC[id] = q.sol[id] * sp.R[0][id]; kM[id] = q.sol[id] * (sp.R[1][id] - sp.R[0][id]); kT[id] = q.sol[id] - kC[id] - kM[id]; });
+    const mC = sum(Object.values(kC)), mM = sum(Object.values(kM)), wAll = q.mw + wW * q.ms, wCc = Math.min(wAll, mC * (1 - wC) / wC), wMm = Math.min(wAll - wCc, mM * (1 - wM) / wM);
+    const ps = grvPsd(F, sp, mC + mM), t = q.ms * 3.6, nT = Math.ceil(t / capT - 1e-9);
+    if (PSD.dq(F.psd, 0.95) > dmax * 1000) warn.push('5 % da alimentação acima de ' + fmtSize(PSD.dq(F.psd, 0.95)) + ', maior que os ' + br(dmax) + ' mm que a mesa trata bem: os grãos grossos e leves rolam para o concentrado; peneire antes ou use o jigue');
+    const prods = [{ port: 'conc', name: 'CONCENTRADO', short: 'Concentrado', sol: kC, w: wCc, psd: ps.fH }, { port: 'middling', name: 'Mistos (voltam à moagem ou à mesa)', short: 'Mistos', sol: kM, w: wMm, psd: ps.fH },
+      { port: 'tail', name: 'Rejeito (com a água de lavagem)', short: 'Rejeito', sol: kT, w: wAll - wCc - wMm, psd: ps.fL }];
+    const extra = [{ k: 'Densidades de corte: concentrado / rejeito; Ep', v: br(rC) + ' / ' + br(rT) + ' g/cm³; ' + br(Ep) + ' g/cm³', u: '' },
+      { k: 'Mesas em paralelo (' + br(capT) + ' t/h cada, deque de 7,5 m²)', v: nT + ' (' + (t / nT).toFixed(2) + ' t/h cada)', u: '' },
+      { k: 'Água de lavagem', v: tph(wW * q.ms) + ' m³/h (' + br(wW) + ' m³/t)', u: '' }];
+    const r = grvOut(th, F, val, prods, sp, warn, extra, [], [{ r50: rC, Ep, label: 'Corte do concentrado (' + br(rC) + ' g/cm³)' }, { r50: rT, Ep, label: 'Corte do rejeito (' + br(rT) + ' g/cm³)' }]);
+    return { out: r.out, massUtil: r.ok ? wW * q.ms + (F.I.conn ? 0 : F.I.m) : 0, res: r.res, warn: decW(warn), plots: r.plots };
+  };
   /* ------------------------------------------------------------------ versão 4.8: colunas de flotação (bancada em batelada e industrial contínua)
      Modelo portado do programa MATLAB "Coluna de Flotação" e corrigido: cinética de 1ª ordem com fatores de pH, coletor (Langmuir), depressor
      (Langmuir) e hidrodinâmica (fluxo de área superficial de bolhas S_b = 60·J_g/d_b); na coluna industrial, a recuperação vem do modelo de
@@ -14239,6 +14552,265 @@ window.SIMULAFACIL_CONFIG = {
     return { out: { fuel: chOut(th, kF, 25, s.P), scrap: chOut(th, kS, 25, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots };
   };
 
+  /* ================================================================== versão 5.15: lítio, do espodumênio às baterias (rota do ácido sulfúrico)
+     Concentrado de espodumênio (SC6, cerca de 6 % de Li₂O) → calcinação α → β a cerca de 1 050 °C → ustulação com H₂SO₄ a 250 °C →
+     lixiviação com água, neutralização com calcário e filtração (licor de Li₂SO₄) → carbonato de lítio (Na₂CO₃ a 90 °C) ou hidróxido de
+     lítio (NaOH, sal de Glauber a frio e cristalização evaporativa do LiOH·H₂O). Vazões em kg/h, com os auxiliares do ciclo do urânio. */
+  const LI = { Li: 6.941, h: 8766, LCE: 73.89 / (2 * 6.941),
+    n: { spodumene: 1, 'spodumene-beta': 1, li2so4: 2, li2co3: 2, 'li2co3-aq': 2, 'lioh-aq': 1, 'lioh-h2o': 1 } };
+  const liLi = (th, kg) => Object.keys(LI.n).reduce((a, id) => a + LI.n[id] * urN(th, kg, id), 0) * LI.Li;   // kg de lítio por hora
+  const liSet = (th, kg, id, v) => { const i = th.ids.indexOf(id); if (i >= 0) kg[i] = v; };
+  const liSolid = (th, kg) => kg.map((m, i) => (th.c[i].solid ? m : 0));
+  const liLiquid = (th, kg) => kg.map((m, i) => (th.c[i].solid ? 0 : m));
+  const liInterp = (T, xs, ys) => { if (T <= xs[0]) return ys[0] + (ys[1] - ys[0]) * (T - xs[0]) / (xs[1] - xs[0]); for (let k = 1; k < xs.length; k++) if (T <= xs[k]) return ys[k - 1] + (ys[k] - ys[k - 1]) * (T - xs[k - 1]) / (xs[k] - xs[k - 1]); const n = xs.length - 1; return ys[n] + (ys[n] - ys[n - 1]) * (T - xs[n]) / (xs[n] - xs[n - 1]); };
+  // solubilidades (g de soluto anidro por 100 g de água): Li₂CO₃, Li₂SO₄, LiOH e Na₂SO₄ (sal de Glauber abaixo de 32,4 °C), dados de manuais
+  const SOL = { li2co3: T => liInterp(T, [0, 20, 40, 60, 80, 100], [1.54, 1.33, 1.17, 1.01, 0.85, 0.72]),
+    li2so4: T => liInterp(T, [0, 20, 40, 60, 80, 100], [36.1, 34.8, 33.7, 32.6, 31.4, 30.9]),
+    lioh: T => liInterp(T, [0, 20, 40, 60, 80, 100], [12.7, 12.8, 13.0, 13.8, 15.3, 17.5]),
+    na2so4: T => (T < 0 ? 4.76 * Math.exp(0.065 * T) : liInterp(T, [0, 10, 20, 30, 32.4, 40, 60, 80, 100], [4.76, 9.0, 19.4, 40.8, 49.7, 48.8, 45.3, 43.7, 42.5])) };
+  const liPpm = (a, m) => (m > 0 ? 1e6 * a / m : 0);
+  const naOf = (th, kg) => 2 * 22.99 * (urN(th, kg, 'na2so4') + urN(th, kg, 'na2co3')) + 22.99 * urN(th, kg, 'naoh');   // kg de Na por hora
+
+  /* 1) calcinação: o α-espodumênio (monoclínico, 3,15 g/cm³) vira β-espodumênio (tetragonal, 2,4 g/cm³). O volume cresce cerca de 30 %, os grãos
+     se partem (decrepitação) e só a forma β reage com o ácido. Conversão de 1ª ordem: X = 1 − exp(−k·t), k = k_ref·exp[−Ea/R·(1/T − 1/1 323 K)]. */
+  IMPL.li_calciner = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'calcinação do espodumênio', s = ins && ins.feed;
+    if (!connected(s)) throw new Error('conecte o concentrado de espodumênio');
+    urNeed(th, ['spodumene', 'spodumene-beta'], what);
+    const Tc = num(p.Tc, 1050), tR = Math.max(0.1, num(p.tR, 40)), kRef = Math.max(1e-6, num(p.kRef, 0.13)), Ea = Math.max(0, num(p.Ea, 400)), dHt = num(p.dHt, 170);
+    const fRec = clamp(num(p.fRec, 50), 0, 95) / 100, eta = clamp(num(p.eta, 45), 5, 100) / 100, PCI = Math.max(1, num(p.PCI, 36)), Tg = num(p.Tg, 400), Tout = num(p.Tout, 120);
+    const kAt = T => kRef * Math.exp(-Ea * 1000 / UR.R * (1 / (T + 273.15) - 1 / 1323.15)), X = 1 - Math.exp(-kAt(Tc) * tR);
+    const kg = kgOf(th, s), T0 = K2C(s.T), mA = etaG(th, kg, 'spodumene'), mB0 = etaG(th, kg, 'spodumene-beta'), wMax = clamp(num(p.wMax, 8), 0, 80) / 100;
+    // filtro de concentrado: a água acima da umidade pedida sai como filtrado (com os sólidos, não se perde nada)
+    const iw0 = th.ids.indexOf('water'), kFi = urZ(th), wAllow = (sum(kg) - (iw0 >= 0 ? kg[iw0] : 0)) * wMax / Math.max(1 - wMax, 1e-9);
+    if (iw0 >= 0 && kg[iw0] > wAllow) { kFi[iw0] = kg[iw0] - wAllow; kg[iw0] = wAllow; }
+    if (!(mA > 0)) throw new Error('a corrente não traz α-espodumênio (Espodumênio)');
+    const dm = X * mA; etaAdd(th, kg, 'spodumene', -dm, what); etaAdd(th, kg, 'spodumene-beta', dm, what);
+    const iw = th.ids.indexOf('water'), mW = iw >= 0 ? kg[iw] : 0, kG = urZ(th); if (iw >= 0) { kG[iw] = mW; kg[iw] = 0; }
+    const mSol = sum(kg), cpS = 1.0;   // kJ/(kg·K)
+    const Qs = mSol * cpS * (Tc - T0) / 3600, Qw = mW * (4.18 * (100 - T0) + 2257 + 2.0 * (Tg - 100)) / 3600, Qt = dm * dHt / 3600, Qrec = fRec * mSol * cpS * (Tc - Tout) / 3600;
+    const Qn = Math.max(0, Qs + Qw + Qt - Qrec), Qf = Qn / eta, Ng = Qf * 3.6 / PCI, CO2 = Ng * 1.96;   // Nm³/h de gás natural; 1,96 kg de CO₂ por Nm³
+    const VA = mA / 3.15, VB = dm / 2.4 + (mA - dm) / 3.15, Li2O = liLi(th, kg) * 29.881 / (2 * LI.Li), t = mSol / 1000;
+    if (Tc < 950) warn.push('a ' + f(Tc, 0) + ' °C a conversão α → β é lenta: os fornos trabalham entre 1 000 e 1 100 °C');
+    if (Tc > 1150) warn.push('a ' + f(Tc, 0) + ' °C o calcinado começa a sinterizar e a formar crostas: fica menos reativo ao ácido e gruda no refratário');
+    if (X < 0.95) warn.push('só ' + f(100 * X, 1) + ' % do espodumênio virou β: o α que sobra não reage na ustulação e o lítio dele se perde no resíduo; aumente a temperatura ou o tempo');
+    const res = [{ k: 'Base de cálculo', v: 'vazões médias ao longo do ano (produção do ano ÷ 8 766 h)', u: '' },
+      { k: 'Concentrado (seco) / teor', v: f(t, 2) + ' t/h com ' + f(100 * Li2O / Math.max(mSol, 1e-9), 2) + ' % de Li₂O (' + f(Li2O * LI.h / 1e6, 1) + ' mil t de Li₂O por ano)', u: '' },
+      { k: 'Conversão α → β (k = ' + f(kAt(Tc), 3) + ' 1/min a ' + f(Tc, 0) + ' °C, ' + f(tR, 0) + ' min)', v: f(100 * X, 2) + ' % (' + f(dm / 1000, 3) + ' t/h de β-espodumênio' + (mB0 > 0 ? '; ' + f(mB0 / 1000, 3) + ' t/h já chegam como β' : '') + ')', u: '' },
+      { k: 'Expansão de volume do espodumênio (3,15 → 2,4 g/cm³)', v: '+' + f(100 * (VB / VA - 1), 1) + ' %: os grãos se partem (decrepitação) e o calcinado sai como pó fino', u: '' },
+      { k: 'Calor: aquecer os sólidos / umidade / transformação / recuperado no resfriador', v: f(Qs, 0) + ' / ' + f(Qw, 0) + ' / ' + f(Qt, 0) + ' / −' + f(Qrec, 0) + ' kW', u: '' },
+      { k: 'Calor útil / do combustível (rendimento de ' + f(100 * eta, 0) + ' %)', v: f(Qn, 0) + ' / ' + f(Qf, 0) + ' kW (' + f(Qf * 3.6 / 1000 / Math.max(t, 1e-9), 2) + ' GJ por t de concentrado)', u: '' },
+      { k: 'Gás natural / CO₂ da combustão', v: f(Ng, 0) + ' Nm³/h / ' + f(CO2 / 1000, 2) + ' t/h (' + f(CO2 * LI.h / 1e6, 1) + ' mil t por ano)', u: '' },
+      { k: 'Umidade evaporada (sai com os gases a ' + f(Tg, 0) + ' °C)', v: f(mW, 0), u: 'kg/h' }];
+    const TT = [], XT = [], tt = [], Xt = []; for (let j = 0; j <= 60; j++) { const T = 850 + 350 * j / 60; TT.push(T); XT.push(100 * (1 - Math.exp(-kAt(T) * tR))); }
+    for (let j = 0; j <= 60; j++) { const z = 2 * Math.max(tR, 30) * j / 60; tt.push(z); Xt.push(100 * (1 - Math.exp(-kAt(Tc) * z))); }
+    const plots = [{ kind: 'curves', title: 'Conversão α → β × temperatura (' + br(f(tR, 0)) + ' min no forno)', data: { xLabel: 'Temperatura do leito (°C)', yLabel: 'Espodumênio convertido em β (%)', yRange: [0, 102], series: [
+        { name: 'X = 1 − exp(−k·t)', x: TT, y: XT, color: '#d1302b', width: 3.5 }, { name: 'Operação', x: [Tc], y: [100 * X], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }] } },
+      { kind: 'curves', title: 'Conversão × tempo de residência a ' + br(f(Tc, 0)) + ' °C', data: { xLabel: 'Tempo no forno (min)', yLabel: 'Espodumênio convertido em β (%)', yRange: [0, 102], series: [
+        { name: 'X(t)', x: tt, y: Xt, color: '#2563c9', width: 3.5 }, { name: 'Operação', x: [tR], y: [100 * X], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }] } },
+      { kind: 'bars', title: 'Balanço de energia do forno (kW)', data: { categories: ['Aquecer os sólidos', 'Umidade', 'Transformação α → β', 'Recuperado no resfriador', 'Perdas e gases'], yLabel: 'kW', series: [
+        { name: 'kW', y: [Qs, Qw, Qt, -Qrec, Qf - Qn], color: '#d1302b' }] } }];
+    if (sum(kFi) > 0) res.splice(2, 0, { k: 'Filtro de concentrado (umidade de ' + f(100 * wMax, 0) + ' %)', v: f(sum(kFi) / 1000, 2) + ' t/h de água saem como filtrado', u: '' });
+    const out = { product: chOut(th, kg, Tout, s.P) }; if (mW > 0) out.gas = chOut(th, kG, Tg, s.P); if (sum(kFi) > 0) out.filtrate = chOut(th, kFi, T0, s.P);
+    return { out, res: decBR(decK(res)), warn: decW(warn), plots, duty: Qf * 1000 };
+  };
+
+  /* 2) ustulação ácida: 2 LiAlSi₂O₆ (β) + H₂SO₄ → Li₂SO₄ + 2 HAlSi₂O₆. O H⁺ troca de lugar com o Li⁺ na rede do β-espodumênio, que é aberta;
+     o α-espodumênio, compacto, não reage. X = X_máx·[1 − exp(−t/τ)], com τ corrigido pela temperatura (Arrhenius). */
+  IMPL.li_acid_roast = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'ustulação ácida', s = ins && ins.feed, sa = ins && ins.acid;
+    if (!connected(s)) throw new Error('conecte o calcinado (β-espodumênio)');
+    if (!connected(sa)) throw new Error('conecte o ácido sulfúrico');
+    urNeed(th, ['spodumene-beta', 'sulfuric-acid', 'li2so4', 'h-spodumene'], what);
+    const T = num(p.T, 250), tR = Math.max(0.1, num(p.tR, 60)), tau0 = Math.max(0.1, num(p.tau, 12)), Ea = Math.max(0, num(p.Ea, 50)), Xmax = clamp(num(p.Xmax, 97), 0, 100) / 100;
+    const loss = clamp(num(p.loss, 2), 0, 50) / 100, cpS = Math.max(0.1, num(p.cpS, 0.9));
+    const kg = urSum(th, [s, sa]), T0 = urT([s, sa]), tau = tau0 * Math.exp(Ea * 1000 / UR.R * (1 / (T + 273.15) - 1 / 523.15)), Xk = Xmax * (1 - Math.exp(-tR / tau));
+    const nB = urN(th, kg, 'spodumene-beta'), nA0 = urN(th, kg, 'sulfuric-acid'), nAl = nA0 * (1 - loss);
+    if (!(nB > 0)) throw new Error('o calcinado não traz β-espodumênio: passe o concentrado pelo forno de calcinação');
+    let nR = Xk * nB; const exc = nAl / (nB / 2) - 1;
+    if (nR > 2 * nAl) { warn.push('falta ácido: ele só converte ' + f(100 * 2 * nAl / nB, 1) + ' % do β-espodumênio (a cinética permitiria ' + f(100 * Xk, 1) + ' %)'); nR = 2 * nAl; }
+    if (exc < 0.2 && exc >= 0) warn.push('excesso de ácido de só ' + f(100 * exc, 0) + ' %: as usinas usam de 30 a 40 % para garantir a conversão');
+    if (exc > 0.6) warn.push('excesso de ácido de ' + f(100 * exc, 0) + ' %: o ácido que sobra gasta calcário na neutralização e aumenta o gesso do resíduo');
+    if (T < 200) warn.push('a ' + f(T, 0) + ' °C a troca do Li⁺ pelo H⁺ é lenta; a ustulação trabalha a 200–300 °C');
+    if (T > 300) warn.push('acima de 300 °C o ácido se decompõe e evapora (SO₃ e névoa ácida): a perda de ácido cresce');
+    const mAlpha = etaG(th, kg, 'spodumene');
+    if (mAlpha > 0.02 * (mAlpha + nB * 186.09)) warn.push('chegam ' + f(mAlpha, 0) + ' kg/h de α-espodumênio não calcinado: ele não reage com o ácido');
+    // gases: a água (do ácido e do calcinado) e o ácido perdido
+    const iw = th.ids.indexOf('water'), kGas = urZ(th); if (iw >= 0) { kGas[iw] = kg[iw]; kg[iw] = 0; }
+    const iA = th.ids.indexOf('sulfuric-acid'); kGas[iA] = nA0 * loss * 98.079; kg[iA] -= kGas[iA];
+    urAddN(th, kg, 'spodumene-beta', -nR, what); urAddN(th, kg, 'sulfuric-acid', -nR / 2, what); urAddN(th, kg, 'li2so4', nR / 2, what); urAddN(th, kg, 'h-spodumene', nR, what);
+    const mS = sum(kg), Qh = (mS * cpS * (T - T0) + kGas[iw >= 0 ? iw : 0] * (iw >= 0 ? 4.18 * (100 - T0) + 2257 + 2.0 * (T - 100) : 0)) / 3600;
+    const res = [{ k: 'β-espodumênio que chega / ácido (H₂SO₄)', v: f(nB * 186.09 / 1000, 3) + ' t/h / ' + f(nA0 * 98.079 / 1000, 3) + ' t/h (' + f(nA0 * 98.079 / Math.max(nB * 186.09, 1e-9) * 1000, 0) + ' kg por t de β)', u: '' },
+      { k: 'Excesso de ácido sobre o estequiométrico (descontada a perda)', v: f(100 * exc, 1), u: '%' },
+      { k: 'Cinética: τ = ' + f(tau, 1) + ' min a ' + f(T, 0) + ' °C', v: 'em ' + f(tR, 0) + ' min converte ' + f(100 * Xk, 2) + ' % (máximo ' + f(100 * Xmax, 0) + ' %)', u: '' },
+      { k: 'Conversão do β-espodumênio / Li₂SO₄ formado', v: f(100 * nR / nB, 2) + ' % / ' + f(nR / 2 * 109.94, 0) + ' kg/h', u: '' },
+      { k: 'Ácido que sobra no ustulado (vai para a neutralização)', v: f(etaG(th, kg, 'sulfuric-acid'), 0), u: 'kg/h' },
+      { k: 'Ácido perdido nos gases (lavador de gases)', v: f(kGas[iA], 1), u: 'kg/h' },
+      { k: 'Calor para aquecer a mistura e evaporar a água', v: f(Qh, 0), u: 'kW' }];
+    const tt = [], xx = []; for (let j = 0; j <= 60; j++) { const z = 3 * Math.max(tR, tau) * j / 60; tt.push(z); xx.push(100 * Math.min(Xmax * (1 - Math.exp(-z / tau)), 2 * nAl / nB)); }
+    const plots = [{ kind: 'curves', title: 'Conversão do β-espodumênio × tempo de ustulação', data: { xLabel: 'Tempo (min)', yLabel: 'Conversão (%)', yRange: [0, 102], series: [
+        { name: 'X(t) a ' + br(f(T, 0)) + ' °C', x: tt, y: xx, color: '#7a3db8', width: 3.5 }, { name: 'Operação', x: [tR], y: [100 * nR / nB], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }] } },
+      { kind: 'bars', title: 'Destino do ácido sulfúrico (kg/h)', data: { categories: ['Reagiu (Li₂SO₄)', 'Sobra no ustulado', 'Perdido nos gases'], yLabel: 'kg/h', series: [{ name: 'kg/h', y: [nR / 2 * 98.079, etaG(th, kg, 'sulfuric-acid'), kGas[iA]], color: '#e0a100' }] } }];
+    const out = { product: chOut(th, kg, T, s.P) }; if (sum(kGas) > 0) out.gas = chOut(th, kGas, T, s.P);
+    return { out, res: decBR(decK(res)), warn: decW(warn), plots, duty: Qh * 1000 };
+  };
+
+  /* 3) lixiviação com água: o Li₂SO₄ se dissolve; o ácido que sobrou é neutralizado com calcário (H₂SO₄ + CaCO₃ + H₂O → CaSO₄·2H₂O + CO₂) até
+     pH 5,5 a 6,5, o que também precipita o ferro e o alumínio. O filtro separa a torta (resíduo + gesso) do licor; a lavagem devolve ao licor parte
+     do soluto da solução retida na torta. */
+  IMPL.li_leach = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'lixiviação e neutralização', s = ins && ins.feed, sw = ins && ins.water, sl = ins && ins.lime;
+    if (!connected(s)) throw new Error('conecte o ustulado'); if (!connected(sw)) throw new Error('conecte a água de lixiviação');
+    urNeed(th, ['li2so4', 'water'], what);
+    const T = num(p.T, 50), ext = clamp(num(p.ext, 99), 0, 100) / 100, sol = clamp(num(p.sol, 70), 10, 99) / 100, etaW = clamp(num(p.etaW, 95), 0, 100) / 100;
+    const dN = Math.max(0, num(p.dNaOH, 0.5)), dC = Math.max(0, num(p.dNa2CO3, 2));
+    const kg = urSum(th, [s, sw, sl]), Li0 = liLi(th, kg), nAc = urN(th, kg, 'sulfuric-acid'), nCa = urN(th, kg, 'caco3');
+    // neutralização do ácido livre com o calcário
+    const nN = Math.min(nAc, nCa); if (nN > 0) urNeed(th, ['gypsum', 'co2'], what);
+    urAddN(th, kg, 'sulfuric-acid', -nN, what); urAddN(th, kg, 'caco3', -nN, what); urAddN(th, kg, 'water', -nN, what); urAddN(th, kg, 'gypsum', nN, what); urAddN(th, kg, 'co2', nN, what);
+    const kGas = urZ(th), iC = th.ids.indexOf('co2'); if (iC >= 0) { kGas[iC] = kg[iC]; kg[iC] = 0; }
+    // Li₂SO₄ que não se dissolve fica preso no resíduo (contado como sólido da torta)
+    const iL = th.ids.indexOf('li2so4'), mLs = kg[iL], mUnd = (1 - ext) * mLs; kg[iL] = mLs - mUnd;
+    const kSol = liSolid(th, kg), kLiq = liLiquid(th, kg), mS = sum(kSol) + mUnd, mL = sum(kLiq);
+    const ret = Math.min(0.95 * mL, mS * (1 - sol) / sol), fR = ret / Math.max(mL, 1e-12), iw = th.ids.indexOf('water');
+    const kRes = kSol.slice(), kPLS = kLiq.slice(); kRes[iL] += mUnd;
+    kLiq.forEach((m, i) => { if (!(m > 0)) return; if (i === iw) { kRes[i] += m * fR; kPLS[i] = m * (1 - fR); } else { const stay = m * fR * (1 - etaW); kRes[i] += stay; kPLS[i] = m - stay; } });
+    // a água que substitui o soluto lavado: a torta continua com a mesma massa de solução retida
+    const sLeft = kLiq.reduce((a, m, i) => a + (i === iw ? 0 : m * fR * (1 - etaW)), 0), sOut = kLiq.reduce((a, m, i) => a + (i === iw ? 0 : m * fR), 0) - sLeft;
+    const dW = Math.min(kPLS[iw], sOut); kRes[iw] += dW; kPLS[iw] -= dW;
+    const V = urVol(th, kPLS), cLs = etaG(th, kPLS, 'li2so4') / Math.max(V, 1e-12), LiP = liLi(th, kPLS), acid = etaG(th, kPLS, 'sulfuric-acid') / Math.max(V, 1e-12);
+    const solMax = SOL.li2so4(T), solNow = 100 * etaG(th, kPLS, 'li2so4') / Math.max(kPLS[iw], 1e-12);
+    if (nCa < nAc) warn.push('falta calcário: sobram ' + f(acid, 1) + ' g/L de ácido livre no licor (pH abaixo de 2): o ferro e o alumínio continuam dissolvidos; aumente o calcário');
+    else if (nCa > 0 && !(nAc > 1e-9)) warn.push('não há ácido livre no ustulado: o calcário vai todo para o resíduo');
+    else if (nCa > 1.5 * nAc + 1e-9) warn.push('calcário ' + f(nCa / Math.max(nAc, 1e-12), 2) + ' vezes o necessário para o ácido livre: o excesso vai para o resíduo');
+    if (solNow > solMax) warn.push('o licor teria ' + f(solNow, 1) + ' g de Li₂SO₄ por 100 g de água, acima da solubilidade (' + f(solMax, 1) + ' g a ' + f(T, 0) + ' °C): use mais água de lixiviação');
+    if (cLs < 60) warn.push('licor diluído (' + f(cLs, 0) + ' g/L de Li₂SO₄): a evaporação antes da precipitação vai gastar mais vapor');
+    const res = [{ k: 'Lítio que chega no ustulado', v: f(Li0, 1) + ' kg Li/h (' + f(Li0 * LI.LCE / 1000, 3) + ' t/h de LCE, carbonato de lítio equivalente)', u: '' },
+      { k: 'Ácido livre neutralizado / calcário gasto', v: f(nN * 98.079, 0) + ' kg/h de H₂SO₄ / ' + f(nN * 100.086, 0) + ' kg/h de CaCO₃; forma ' + f(nN * 172.17, 0) + ' kg/h de gesso e ' + f(nN * 44.01, 0) + ' kg/h de CO₂', u: '' },
+      { k: 'pH depois da neutralização', v: nCa >= nAc ? 'cerca de 6 (calcário em excesso): Fe e Al precipitam como hidróxidos' : 'abaixo de 2 (falta calcário)', u: '' },
+      { k: 'LICOR DE SULFATO DE LÍTIO', v: f(V, 2) + ' m³/h com ' + f(cLs, 1) + ' g/L de Li₂SO₄ (' + f(cLs * 2 * LI.Li / 109.94, 2) + ' g Li/L)', u: '' },
+      { k: 'Lítio no licor / recuperação da lixiviação', v: f(LiP, 1) + ' kg Li/h / ' + f(100 * LiP / Math.max(Li0, 1e-12), 2) + ' %', u: '' },
+      { k: 'Torta (resíduo + gesso) / lítio perdido nela', v: f(sum(kRes) / 1000, 2) + ' t/h com ' + f(100 * sol, 0) + ' % de sólidos / ' + f(liLi(th, kRes), 2) + ' kg Li/h (não dissolvido, solução retida e espodumênio que não reagiu)', u: '' },
+      { k: 'Purificação: NaOH / Na₂CO₃ (estimativa pela dose; o Ca e o Mg não estão modelados)', v: f(dN * V, 1) + ' / ' + f(dC * V, 1) + ' kg/h', u: '' }];
+    const plots = [{ kind: 'bars', title: 'Destino do lítio (kg Li/h)', data: { categories: ['No ustulado', 'Licor', 'Torta'], yLabel: 'kg Li/h', series: [{ name: 'kg Li/h', y: [Li0, LiP, liLi(th, kRes)], color: '#2e9e6b' }] } },
+      { kind: 'curves', title: 'Solubilidade do Li₂SO₄ em água e o licor', data: { xLabel: 'Temperatura (°C)', yLabel: 'g de Li₂SO₄ por 100 g de água', series: [
+        { name: 'Solubilidade', x: [0, 20, 40, 60, 80, 100], y: [0, 20, 40, 60, 80, 100].map(SOL.li2so4), color: '#2563c9', width: 3.5 }, { name: 'Licor', x: [T], y: [solNow], mode: 'markers', size: 13, symbol: 'diamond', color: '#d1302b' }] } }];
+    const out = { pls: chOut(th, kPLS, T, s.P), residue: chOut(th, kRes, T, s.P) }; if (sum(kGas) > 0) out.gas = chOut(th, kGas, T, s.P);
+    return { out, res: decBR(decK(res)), warn: decW(warn), plots };
+  };
+
+  /* 4) carbonato de lítio: o licor é concentrado por evaporação e recebe Na₂CO₃ a quente, Li₂SO₄ + Na₂CO₃ → Li₂CO₃↓ + Na₂SO₄. O Li₂CO₃ é
+     pouco solúvel e, ao contrário da maioria dos sais, menos solúvel a quente: o que fica dissolvido no licor-mãe é o limite do rendimento.
+     A torta é lavada com água quente (tira o Na₂SO₄ do licor retido) e seca. */
+  IMPL.li2co3_precip = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'precipitação do carbonato de lítio', s = ins && ins.feed, sc = ins && ins.soda;
+    if (!connected(s)) throw new Error('conecte o licor de sulfato de lítio'); if (!connected(sc)) throw new Error('conecte a solução de carbonato de sódio');
+    urNeed(th, ['li2so4', 'na2co3', 'na2so4', 'li2co3', 'li2co3-aq', 'water'], what);
+    const cEv = p.cEv === '' || p.cEv == null ? null : Math.max(1, num(p.cEv, 240)), econ = Math.max(0.5, num(p.econ, 3)), T = num(p.T, 90);
+    const wCk = clamp(num(p.wCk, 20), 1, 80) / 100, nW = Math.max(0, num(p.nW, 2)), etaW = clamp(num(p.etaW, 98), 0, 100) / 100, Tdry = num(p.Tdry, 150), spec = num(p.spec, 99.5);
+    const kF = kgOf(th, s), iw = th.ids.indexOf('water'), T0 = urT([s, sc]), Li0 = liLi(th, kF);
+    // evaporação: tira água até a concentração pedida de Li₂SO₄
+    const V0 = urVol(th, kF), c0 = etaG(th, kF, 'li2so4') / Math.max(V0, 1e-12); let E1 = 0;
+    if (cEv != null) { const Vs = V0 - kF[iw] / 997, W2 = (etaG(th, kF, 'li2so4') / cEv - Vs) * 997; E1 = kF[iw] - W2;
+      if (E1 < 0) { warn.push('o licor já chega com ' + f(c0, 0) + ' g/L de Li₂SO₄, acima dos ' + f(cEv, 0) + ' g/L pedidos: nada é evaporado'); E1 = 0; } }
+    kF[iw] -= E1;
+    if (100 * etaG(th, kF, 'li2so4') / Math.max(kF[iw], 1e-12) > SOL.li2so4(T)) warn.push('a evaporação passa da solubilidade do Li₂SO₄ (' + f(SOL.li2so4(T), 1) + ' g por 100 g de água a ' + f(T, 0) + ' °C): o sal cristaliza no evaporador; peça menos g/L');
+    const kg = kF.map((m, i) => m + kgOf(th, sc)[i]);
+    const nL = urN(th, kg, 'li2so4'), nC = urN(th, kg, 'na2co3');
+    if (!(nL > 0)) throw new Error('o licor não traz sulfato de lítio');
+    const nR = Math.min(nL, nC);
+    if (nC < nL) warn.push('falta carbonato de sódio: só ' + f(100 * nC / nL, 1) + ' % do Li₂SO₄ pode reagir; use de 5 a 15 % de excesso');
+    else if (nC > 1.3 * nL) warn.push('carbonato de sódio ' + f(100 * (nC / nL - 1), 0) + ' % acima do estequiométrico: o excesso sai no licor-mãe');
+    urAddN(th, kg, 'li2so4', -nR, what); urAddN(th, kg, 'na2co3', -nR, what); urAddN(th, kg, 'na2so4', nR, what);
+    const mLC = nR * 73.89, sT = SOL.li2co3(T), dMax = sT * kg[iw] / 100, mP = Math.max(0, mLC - dMax), mD = mLC - mP;
+    etaAdd(th, kg, 'li2co3', mP, what); etaAdd(th, kg, 'li2co3-aq', mD, what);
+    // torta: Li₂CO₃ com licor-mãe retido; a lavagem tira o licor e dissolve um pouco de Li₂CO₃ (água a 50 % da saturação)
+    const iLC = th.ids.indexOf('li2co3'), kML = kg.slice(); kML[iLC] = 0; const mML = sum(kML), mRet = Math.min(0.9 * mML, mP * wCk / (1 - wCk)), fR = mRet / Math.max(mML, 1e-12);
+    const mWash = nW * mP, dWash = Math.min(0.5 * SOL.li2co3(T) * mWash / 100, mP);
+    const kCake = urZ(th), kMother = kML.map((m, i) => m * (1 - fR));
+    kML.forEach((m, i) => { const r = m * fR; if (i === iw) kCake[i] += r; else { kCake[i] += r * (1 - etaW); kMother[i] += r * etaW; } });
+    kCake[iLC] = mP - dWash; kMother[th.ids.indexOf('li2co3-aq')] += dWash; kMother[iw] += mWash;
+    // secagem: a água da torta evapora; o Li₂CO₃ dissolvido no licor retido fica no produto
+    const wDry = kCake[iw], kProd = kCake.slice(); kProd[iw] = 0; const iLA = th.ids.indexOf('li2co3-aq'); kProd[iLC] += kProd[iLA]; kProd[iLA] = 0;
+    const kVap = urZ(th); kVap[iw] = E1 + wDry;
+    const mProd = sum(kProd), pur = 100 * kProd[iLC] / Math.max(mProd, 1e-12), Na = naOf(th, kProd), SO4 = (urN(th, kProd, 'na2so4') + urN(th, kProd, 'li2so4')) * 96.06;
+    const LiP = liLi(th, kProd), Qev = E1 * 2257 / econ / 3600, Qh = sum(kg) * 3.6 * (T - T0) / 3600, Qd = wDry * (4.18 * (100 - T) + 2257 + 2.0 * (Tdry - 100)) / 3600;
+    if (pur < spec) warn.push('pureza de ' + f(pur, 2) + ' %, abaixo dos ' + f(spec, 1) + ' % do grau bateria: lave melhor a torta (mais água, maior eficiência) ou recristalize (bicarbonatação)');
+    if (T < 70) warn.push('a ' + f(T, 0) + ' °C o Li₂CO₃ é mais solúvel: o rendimento cai; a precipitação trabalha de 85 a 95 °C');
+    const res = [{ k: 'Licor de Li₂SO₄ que chega', v: f(V0, 2) + ' m³/h com ' + f(c0, 1) + ' g/L (' + f(Li0, 1) + ' kg Li/h)', u: '' },
+      { k: 'Evaporação antes da precipitação', v: cEv != null && E1 > 0 ? f(E1 / 1000, 2) + ' t/h de água até ' + f(cEv, 0) + ' g/L; vapor ' + f(E1 / econ / 1000, 2) + ' t/h (economia ' + f(econ, 1) + ')' : 'nenhuma', u: '' },
+      { k: 'Na₂CO₃ gasto / excesso', v: f(nR * 105.988, 0) + ' kg/h / ' + f(100 * (nC / nL - 1), 1) + ' %', u: '' },
+      { k: 'Solubilidade do Li₂CO₃ a ' + f(T, 0) + ' °C', v: f(sT, 2) + ' g por 100 g de água: ficam ' + f(mD, 0) + ' kg/h dissolvidos no licor-mãe', u: '' },
+      { k: 'Rendimento da precipitação (por passe)', v: f(100 * mP / Math.max(mLC, 1e-12), 2), u: '%' },
+      { k: 'Lavagem da torta', v: f(mWash, 0) + ' kg/h de água quente; dissolve ' + f(dWash, 1) + ' kg/h de Li₂CO₃', u: '' },
+      { k: 'CARBONATO DE LÍTIO (seco)', v: f(mProd / 1000, 3) + ' t/h = ' + f(mProd * LI.h / 1e6, 2) + ' mil t por ano, com ' + f(pur, 3) + ' % de Li₂CO₃', u: '' },
+      { k: 'Impurezas: Na / SO₄ no produto', v: f(liPpm(Na, mProd), 0) + ' / ' + f(liPpm(SO4, mProd), 0) + ' ppm (especificações típicas de grau bateria: Na de 250 a 500 ppm; SO₄ de 500 a 1 000 ppm; variam por cliente)', u: '' },
+      { k: 'Grau bateria (mínimo de ' + f(spec, 1) + ' %)', v: pur >= spec ? 'atende' : 'não atende', u: '' },
+      { k: 'Lítio: no produto / no licor-mãe (volta ao processo)', v: f(LiP, 1) + ' kg/h (' + f(100 * LiP / Math.max(Li0, 1e-12), 1) + ' %) / ' + f(liLi(th, kMother), 1) + ' kg/h', u: '' },
+      { k: 'Calor: evaporação (vapor) / aquecer a ' + f(T, 0) + ' °C / secagem', v: f(Qev, 0) + ' / ' + f(Math.max(0, Qh), 0) + ' / ' + f(Qd, 0) + ' kW', u: '' }];
+    const TT = [], ss = [], yy = []; for (let j = 0; j <= 50; j++) { const z = 2 * j; TT.push(z); ss.push(SOL.li2co3(z)); yy.push(100 * Math.max(0, mLC - SOL.li2co3(z) * kg[iw] / 100) / Math.max(mLC, 1e-12)); }
+    const plots = [{ kind: 'curves', title: 'Solubilidade do Li₂CO₃: menor a quente (solubilidade inversa)', data: { xLabel: 'Temperatura (°C)', yLabel: 'g de Li₂CO₃ por 100 g de água', series: [
+        { name: 'Solubilidade', x: TT, y: ss, color: '#2563c9', width: 3.5 }, { name: 'Precipitação', x: [T], y: [sT], mode: 'markers', size: 13, symbol: 'diamond', color: '#d1302b' }] } },
+      { kind: 'curves', title: 'Rendimento da precipitação × temperatura', data: { xLabel: 'Temperatura (°C)', yLabel: 'Li₂CO₃ precipitado (%)', series: [
+        { name: 'Rendimento', x: TT, y: yy, color: '#2e9e6b', width: 3.5 }, { name: 'Operação', x: [T], y: [100 * mP / Math.max(mLC, 1e-12)], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }] } },
+      { kind: 'bars', title: 'Destino do lítio (kg Li/h)', data: { categories: ['No licor', 'Produto', 'Licor-mãe e lavagem'], yLabel: 'kg Li/h', series: [{ name: 'kg Li/h', y: [Li0, LiP, liLi(th, kMother)], color: '#2e9e6b' }] } }];
+    return { out: { product: chOut(th, kProd, 40, s.P), mother: chOut(th, kMother, T, s.P), vapor: chOut(th, kVap, 100, s.P) }, massUtil: mWash / 3600, res: decBR(decK(res)), warn: decW(warn), plots, duty: (Qev + Math.max(0, Qh) + Qd) * 1000 };
+  };
+
+  /* 5) hidróxido de lítio: Li₂SO₄ + 2 NaOH → 2 LiOH + Na₂SO₄ (caustificação). Resfriado perto de 0 °C, o Na₂SO₄ cristaliza como sal de Glauber
+     (Na₂SO₄·10H₂O), que leva junto 10 moléculas de água. O licor volta a esquentar e evapora até cristalizar o LiOH·H₂O; o licor-mãe volta
+     à caustificação. */
+  IMPL.lioh_cryst = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'hidróxido de lítio', s = ins && ins.feed, sn = ins && ins.naoh;
+    if (!connected(s)) throw new Error('conecte o licor de sulfato de lítio'); if (!connected(sn)) throw new Error('conecte a solução de hidróxido de sódio');
+    urNeed(th, ['li2so4', 'naoh', 'na2so4', 'lioh-aq', 'lioh-h2o', 'glauber', 'water'], what);
+    const Tf = num(p.Tf, 0), wG = clamp(num(p.wG, 8), 0, 60) / 100, Tc = num(p.Tc, 95), Y = clamp(num(p.Y, 78), 1, 99) / 100, econ = Math.max(0.5, num(p.econ, 3)), COP = Math.max(0.5, num(p.COP, 3));
+    const wCk = clamp(num(p.wCk, 4), 0, 60) / 100, etaW = clamp(num(p.etaW, 98), 0, 100) / 100, spec = num(p.spec, 56.5);
+    const kg = urSum(th, [s, sn]), T0 = urT([s, sn]), iw = th.ids.indexOf('water'), Li0 = liLi(th, kg);
+    const nL = urN(th, kg, 'li2so4'), nN = urN(th, kg, 'naoh'); if (!(nL > 0)) throw new Error('o licor não traz sulfato de lítio');
+    const nR = Math.min(nL, nN / 2);
+    if (nN < 2 * nL) warn.push('falta NaOH: só ' + f(100 * nN / (2 * nL), 1) + ' % do Li₂SO₄ vira LiOH; o resto sai no licor-mãe');
+    else if (nN > 2.2 * nL) warn.push('NaOH ' + f(100 * (nN / (2 * nL) - 1), 0) + ' % acima do estequiométrico: o excesso contamina o LiOH·H₂O');
+    urAddN(th, kg, 'li2so4', -nR, what); urAddN(th, kg, 'naoh', -2 * nR, what); urAddN(th, kg, 'lioh-aq', 2 * nR, what); urAddN(th, kg, 'na2so4', nR, what);
+    // sal de Glauber: x kg de Na₂SO₄ cristalizam e levam 1,268·x kg de água; o que fica dissolvido é a solubilidade a T_f
+    const iN = th.ids.indexOf('na2so4'), sN = SOL.na2so4(Tf), N0 = kg[iN], W0 = kg[iw], rH = 10 * 18.015 / 142.04;
+    let x = (N0 - sN * W0 / 100) / (1 - rH * sN / 100); if (!(x > 0)) { x = 0; warn.push('o licor não satura em Na₂SO₄ a ' + f(Tf, 1) + ' °C: o sal de Glauber não cristaliza; resfrie mais ou concentre o licor antes'); }
+    if (Tf < -1.2) warn.push('abaixo de −1,2 °C (eutético da água pura com o sal de Glauber) o LiOH dissolvido ainda evita o gelo, mas a solubilidade do Na₂SO₄ foi extrapolada');
+    const kGl = urZ(th); kGl[th.ids.indexOf('glauber')] = x * 322.19 / 142.04; kg[iN] -= x; kg[iw] -= rH * x;
+    // licor retido nos cristais de Glauber (perde lítio)
+    const kLq1 = kg.slice(), mL1 = sum(kLq1), mRG = Math.min(0.5 * mL1, wG * sum(kGl)), fG = mRG / Math.max(mL1, 1e-12);
+    kLq1.forEach((m, i) => { kGl[i] += m * fG; kg[i] = m * (1 - fG); });
+    const Qcool = (sum(kLq1) * 3.6 * Math.max(0, T0 - Tf) + x / 142.04 * 78500) / 3600;   // kW (c_p do licor 3,6 kJ/(kg·K); cristalização do sal de Glauber: 78,5 kJ/mol)
+    // cristalização evaporativa do LiOH·H₂O
+    const iLA = th.ids.indexOf('lioh-aq'), L0 = kg[iLA], sL = SOL.lioh(Tc), W1 = kg[iw], rB = 18.015 / 23.95;
+    let c = Y * L0, W2 = 100 * (L0 - c) / sL, E = W1 - rB * c - W2;
+    if (E < 0) { c = Math.max(0, (L0 - sL * W1 / 100) / (1 - rB * sL / 100)); E = 0; warn.push('o licor já está saturado em LiOH: cristaliza ' + f(100 * c / Math.max(L0, 1e-12), 1) + ' % sem evaporar'); }
+    kg[iLA] -= c; kg[iw] -= rB * c + E;
+    const nNa = 100 * kg[iN] / Math.max(kg[iw], 1e-12); if (nNa > SOL.na2so4(Tc)) warn.push('o Na₂SO₄ que sobrou passa da solubilidade a ' + f(Tc, 0) + ' °C (' + f(nNa, 1) + ' contra ' + f(SOL.na2so4(Tc), 1) + ' g por 100 g de água): ele cristaliza junto com o LiOH·H₂O; resfrie mais no Glauber ou cristalize menos LiOH por passe');
+    const mHy = c * 41.96 / 23.95, kLq2 = kg.slice(), mL2 = sum(kLq2), mR2 = Math.min(0.5 * mL2, mHy * wCk / Math.max(1 - wCk, 1e-9)), f2 = mR2 / Math.max(mL2, 1e-12);
+    const kProd = urZ(th), kMot = urZ(th), kVap = urZ(th); kProd[th.ids.indexOf('lioh-h2o')] = mHy;
+    kLq2.forEach((m, i) => { const r = m * f2; kMot[i] = m - r; if (i === iw) kVap[i] += r; else { kProd[i] += r * (1 - etaW); kMot[i] += r * etaW; } });
+    kVap[iw] += E; kVap[iw] -= Math.min(kVap[iw], kProd[iLA] * rB); kProd[th.ids.indexOf('lioh-h2o')] += kProd[iLA] * 41.96 / 23.95; kProd[iLA] = 0;   // o LiOH do licor retido seca como LiOH·H₂O
+    const mProd = sum(kProd), LiOHp = urN(th, kProd, 'lioh-h2o') * 23.95, pur = 100 * LiOHp / Math.max(mProd, 1e-12), Na = naOf(th, kProd), LiP = liLi(th, kProd);
+    const Qev = E * 2257 / econ / 3600, Wref = Qcool / COP;
+    if (pur < spec) warn.push('LiOH de ' + f(pur, 2) + ' %, abaixo dos ' + f(spec, 1) + ' % do grau bateria: lave melhor os cristais ou recristalize');
+    const res = [{ k: 'Licor de Li₂SO₄ que chega', v: f(Li0, 1) + ' kg Li/h (' + f(urVol(th, kgOf(th, s)), 2) + ' m³/h)', u: '' },
+      { k: 'Caustificação: NaOH gasto / excesso', v: f(2 * nR * 39.997, 0) + ' kg/h / ' + f(100 * (nN / (2 * nL) - 1), 1) + ' %; forma ' + f(2 * nR * 23.95, 0) + ' kg/h de LiOH e ' + f(nR * 142.04, 0) + ' kg/h de Na₂SO₄', u: '' },
+      { k: 'Sal de Glauber a ' + f(Tf, 1) + ' °C (solubilidade do Na₂SO₄: ' + f(sN, 2) + ' g por 100 g de água)', v: f(x * 322.19 / 142.04, 0) + ' kg/h de Na₂SO₄·10H₂O (' + f(100 * x / Math.max(N0, 1e-12), 1) + ' % do sulfato; leva ' + f(rH * x, 0) + ' kg/h de água de cristalização)', u: '' },
+      { k: 'Refrigeração do cristalizador de Glauber / compressor (COP ' + f(COP, 1) + ')', v: f(Qcool, 0) + ' / ' + f(Wref, 0) + ' kW', u: '' },
+      { k: 'Cristalização do LiOH·H₂O a ' + f(Tc, 0) + ' °C (solubilidade do LiOH: ' + f(sL, 1) + ' g por 100 g de água)', v: f(100 * c / Math.max(L0, 1e-12), 1) + ' % por passe; evapora ' + f(E / 1000, 2) + ' t/h de água (vapor ' + f(E / econ / 1000, 2) + ' t/h)', u: '' },
+      { k: 'HIDRÓXIDO DE LÍTIO MONO-HIDRATADO (seco)', v: f(mProd / 1000, 3) + ' t/h = ' + f(mProd * LI.h / 1e6, 2) + ' mil t por ano, com ' + f(pur, 2) + ' % de LiOH (' + f(100 * urN(th, kProd, 'lioh-h2o') * 41.96 / Math.max(mProd, 1e-12), 2) + ' % de LiOH·H₂O)', u: '' },
+      { k: 'Impureza: Na no produto', v: f(liPpm(Na, mProd), 0) + ' ppm (grau bateria típico: abaixo de cerca de 50 a 200 ppm; varia por cliente)', u: '' },
+      { k: 'Grau bateria (mínimo de ' + f(spec, 1) + ' % de LiOH)', v: pur >= spec ? 'atende' : 'não atende', u: '' },
+      { k: 'Lítio: no produto / no licor-mãe / no sal de Glauber', v: f(LiP, 1) + ' (' + f(100 * LiP / Math.max(Li0, 1e-12), 1) + ' %) / ' + f(liLi(th, kMot), 1) + ' / ' + f(liLi(th, kGl), 1) + ' kg Li/h', u: '' }];
+    const TT = [], sN2 = [], sL2 = []; for (let j = 0; j <= 55; j++) { const z = -10 + 2 * j; TT.push(z); sN2.push(SOL.na2so4(z)); sL2.push(SOL.lioh(Math.max(0, z))); }
+    const plots = [{ kind: 'curves', title: 'Solubilidade do Na₂SO₄ e do LiOH em água', data: { xLabel: 'Temperatura (°C)', yLabel: 'g de soluto anidro por 100 g de água', series: [
+        { name: 'Na₂SO₄ (sal de Glauber abaixo de 32,4 °C)', x: TT, y: sN2, color: '#2563c9', width: 3.5 }, { name: 'LiOH', x: TT, y: sL2, color: '#d1302b', width: 3.5 },
+        { name: 'Cristalizador de Glauber', x: [Tf], y: [sN], mode: 'markers', size: 13, symbol: 'diamond', color: '#2563c9' }, { name: 'Cristalizador de LiOH·H₂O', x: [Tc], y: [sL], mode: 'markers', size: 13, symbol: 'diamond', color: '#d1302b' }] } },
+      { kind: 'bars', title: 'Destino do lítio (kg Li/h)', data: { categories: ['No licor', 'Produto', 'Licor-mãe', 'Sal de Glauber'], yLabel: 'kg Li/h', series: [{ name: 'kg Li/h', y: [Li0, LiP, liLi(th, kMot), liLi(th, kGl)], color: '#2e9e6b' }] } }];
+    return { out: { product: chOut(th, kProd, 40, s.P), glauber: chOut(th, kGl, Tf, s.P), mother: chOut(th, kMot, Tc, s.P), vapor: chOut(th, kVap, 100, s.P) }, res: decBR(decK(res)), warn: decW(warn), plots, duty: (Qev + Wref) * 1000 };
+  };
+
   /* ================================================================== versão 5.4: fábrica de cimento completa
      Torre de ciclones com pré-calcinador, resfriador de clínquer de grelha e moinho de cimento (ou de cru). A torre e o resfriador
      usam as mesmas entalpias de formação e os mesmos c_p médios do forno (MET), para que os balanços dos três fechem entre si. */
@@ -16052,6 +16624,75 @@ window.SIMULAFACIL_CONFIG = {
       sym: [[sub('ρ', 'v') + ', ' + sub('ρ', 's'), 'densidade a verde e sinterizada'], [sub(i('f'), 'ret') + ', ' + sub(i('f'), 'rej'), 'fração retificada e rejeitada'], [sub(i('f'), 'reb'), 'volume dos rebaixos e chanfros']],
       note: 'A pastilha é a primeira barreira contra a liberação dos produtos de fissão. A sinterização em hidrogênio a cerca de 1 750 °C leva o UO₂ a 95 % da densidade teórica: a porosidade que sobra acomoda parte dos gases de fissão. A retífica deixa o diâmetro com tolerância de centésimos de milímetro, porque a folga para o revestimento de zircaloy controla a temperatura no centro da pastilha.'
     }),
+    vib_screen: () => ({
+      name: 'Peneira vibratória: partição por tamanho e área pela capacidade básica',
+      eqs: [eq(i('P') + '(' + i('d') + ') = ' + fr('η', '1 + ' + sup('(' + i('d') + '/' + sub(i('d'), 'c') + ')', i('k'))) + ',&nbsp; ' + sub(i('d'), 'c') + ' = ' + i('f') + '·' + i('a'), 'fração da classe de tamanho d que passa pela tela de abertura a'),
+        eq(sub(i('ṁ'), 'retido') + ' = ' + sum('') + ' ' + sub(i('ṁ'), i('d')) + '[1 − ' + i('P') + '(' + i('d') + ')],&nbsp; o passante alimenta o deck de baixo', 'balanço de cada deck'),
+        eq(i('A') + ' = ' + fr(sub(i('Q'), 'passante'), sub(i('A'), 'b') + '·' + i('D') + '·' + i('W')) + ',&nbsp; ' + sub(i('A'), 'b') + ' = 12,13·' + sup(i('a'), '0,32') + ' − 10,3 (' + i('a') + ' < 25 mm)', 'área de tela (capacidade básica de Karra, t/(h·m²))')],
+      sym: [['η', 'eficiência de peneiramento: fração dos grãos finos que passa'], [i('k'), 'nitidez do corte'], [i('f'), 'tamanho de corte ÷ abertura'], [i('D') + ', ' + i('W'), 'fatores do deck (1; 0,9; 0,8) e da lavagem (1,25)']],
+      note: 'Grãos bem menores que a abertura passam quase todos, mas uma fração 1 − η fica presa aos grossos (a peneira nunca é perfeita). Grãos perto da abertura passam com dificuldade, e os maiores ficam retidos. O método completo de dimensionamento usa mais fatores (meio tamanho, retido, inclinação, umidade); aqui ficam os principais.'
+    }),
+    dms: () => ({
+      name: 'Separação em meio denso: curva de Tromp',
+      eqs: [eq(i('E') + '(ρ) = ' + fr('1', '1 + exp[ln 3·(' + sub('ρ', '50') + ' − ρ)/' + sub(i('E'), 'p') + ']') + ',&nbsp; ' + sub(i('E'), 'p') + ' = ' + fr(sub('ρ', '75') + ' − ' + sub('ρ', '25'), '2'), 'fração do grão de massa específica ρ que vai para o afundado'),
+        eq(sub(i('R'), i('j')) + ' = [' + i('L') + '·' + i('E') + '(' + sub('ρ', i('j')) + ') + (1 − ' + i('L') + ')·' + sub(i('E'), 'mistos') + ']·' + sub(i('S'), 'médio') + ',&nbsp; ' + i('S') + '(' + i('d') + ') = 1 − exp[−ln 2·' + sup('(' + i('d') + '/' + sub(i('d'), 'f') + ')', '2') + ']', 'recuperação de cada mineral: grãos livres, grãos mistos e perda de finos'),
+        eq(sub(i('V'), 'FeSi') + ' = ' + sub(i('V'), 'meio') + '·' + fr(sub('ρ', 'meio') + ' − 1', sub('ρ', 'FeSi') + ' − 1'), 'ferrossilício no meio (ρ_FeSi ≈ 6,9 g/cm³)')],
+      sym: [[sub('ρ', '50'), 'densidade de corte'], [sub(i('E'), 'p'), 'erro provável (menor = separação mais nítida)'], [i('L'), 'liberação'], [sub(i('d'), 'f'), 'tamanho em que metade dos grãos pesados se perde nos produtos leves']],
+      note: 'O espodumênio (3,15 g/cm³) é mais denso que o quartzo (2,65), a albita (2,62) e a mica (2,83). Num meio de ferrossilício com 2,7 a 2,9 g/cm³ ele afunda e a ganga flutua. No ciclone a força centrífuga acelera a separação e permite tratar grãos de 0,5 a 12 mm. O mesmo modelo de Tromp serve para o jigue e a mesa, com Ep maior.'
+    }),
+    jig: () => ({
+      name: 'Jigue: estratificação no leito pulsado',
+      eqs: [eq(i('E') + '(ρ) = ' + fr('1', '1 + exp[ln 3·(' + sub('ρ', '50') + ' − ρ)/' + sub(i('E'), 'p') + ']'), 'curva de Tromp do jigue (Ep de 0,08 a 0,2 g/cm³)'),
+        eq(i('A') + ' = ' + fr(sub(i('ṁ'), 's'), sub(i('q'), 'A')) + ',&nbsp; ' + sub(i('v'), 'máx') + ' = π·' + i('f') + '·' + i('s'), 'área do leito e velocidade máxima da água pulsada (pulso senoidal de curso s e frequência f)')],
+      sym: [[sub(i('q'), 'A'), 'capacidade específica do leito, t/(h·m²)'], [i('f') + ', ' + i('s'), 'frequência e curso do pulso']],
+      note: 'A cada pulso a água levanta o leito e, na volta, os grãos assentam: os densos chegam ao fundo primeiro (aceleração inicial maior) e escorregam pelos vãos (consolidação intersticial). A camada pesada sai pela comporta e pela arca; a leve transborda com a água. O jigue trata grãos de 0,5 a 25 mm; para o espodumênio a diferença de densidade é pequena, e o concentrado costuma ir para uma limpeza em mesa.'
+    }),
+    shaking_table: () => ({
+      name: 'Mesa vibratória: concentrado, mistos e rejeito',
+      eqs: [eq(sub(i('R'), 'conc') + ' = ' + i('E') + '(ρ; ' + sub('ρ', 'c') + ')·' + i('S') + ',&nbsp; ' + sub(i('R'), 'mistos') + ' = [' + i('E') + '(ρ; ' + sub('ρ', 'r') + ') − ' + i('E') + '(ρ; ' + sub('ρ', 'c') + ')]·' + i('S'), 'duas curvas de Tromp, com cortes ρ_c > ρ_r'),
+        eq(sub(i('n'), 'mesas') + ' = ' + fr(sub(i('ṁ'), 's'), sub(i('q'), 'mesa')), 'mesas em paralelo')],
+      sym: [[sub('ρ', 'c') + ', ' + sub('ρ', 'r'), 'cortes do concentrado e do rejeito'], [i('S'), 'perda de finos (lamas)']],
+      note: 'O deque vibra devagar para a frente e depressa para trás: os grãos pesados, presos entre os riffles, andam na direção do movimento; a água que corre na transversal leva os leves para a borda de baixo. Na borda do deque forma-se um leque de faixas: concentrado, mistos e rejeito. A mesa trata grãos de cerca de 0,05 a 3 mm e é usada para limpar concentrados.'
+    }),
+    li_calciner: () => ({
+      name: 'Calcinação do espodumênio: α → β',
+      eqs: [eq('α-LiAlSi₂O₆ (3,15 g/cm³) → β-LiAlSi₂O₆ (2,4 g/cm³)', 'transformação de fase a cerca de 1 050 °C, endotérmica, com 30 % de aumento de volume'),
+        eq(i('X') + ' = 1 − exp(−' + i('k') + '·' + i('t') + '),&nbsp; ' + i('k') + ' = ' + sub(i('k'), 'ref') + '·exp[−' + fr(sub(i('E'), 'a'), i('R')) + '(' + fr('1', i('T')) + ' − ' + fr('1', '1 323 K') + ')]', 'conversão de 1ª ordem com Arrhenius'),
+        eq(sub(i('Q'), 'comb') + ' = ' + fr(sub(i('ṁ'), 's') + sub(i('c'), 'p') + 'Δ' + i('T') + ' + ' + sub(i('Q'), 'umidade') + ' + ' + sub(i('ṁ'), 'β') + 'Δ' + sub(i('H'), 't') + ' − ' + sub(i('Q'), 'resfriador'), 'η'), 'calor do combustível (gás natural)')],
+      sym: [[i('X'), 'fração do espodumênio convertida em β'], ['η', 'rendimento térmico do forno']],
+      note: 'O α-espodumênio, natural, é compacto e quase não reage com ácidos. O β-espodumênio tem uma rede aberta, em que o H⁺ troca de lugar com o Li⁺. Na conversão os grãos aumentam de volume e se partem (decrepitação): o calcinado sai como um pó fino, pronto para a ustulação. Acima de cerca de 1 150 °C ele começa a sinterizar e perde reatividade.'
+    }),
+    li_acid_roast: () => ({
+      name: 'Ustulação ácida: sulfato de lítio solúvel',
+      eqs: [eq('2 LiAlSi₂O₆ (β) + H₂SO₄ → Li₂SO₄ + 2 HAlSi₂O₆', 'troca do Li⁺ pelo H⁺ a 200–300 °C'),
+        eq(i('X') + ' = ' + sub(i('X'), 'máx') + '[1 − exp(−' + i('t') + '/τ)],&nbsp; excesso = ' + fr(sub(i('n'), 'H₂SO₄'), sub(i('n'), 'β') + '/2') + ' − 1', 'conversão e excesso de ácido (as usinas usam de 30 a 40 %)')],
+      sym: [['τ', 'constante de tempo da reação (Arrhenius)']],
+      note: 'O calcinado é misturado com ácido sulfúrico concentrado num misturador de pás e aquecido a cerca de 250 °C. A água evapora e o lítio troca de lugar com o hidrogênio na rede do β-espodumênio. O ácido em excesso garante a conversão e é neutralizado depois, na lixiviação.'
+    }),
+    li_leach: () => ({
+      name: 'Lixiviação, neutralização e filtração',
+      eqs: [eq('H₂SO₄ + CaCO₃ + H₂O → CaSO₄·2H₂O + CO₂', 'neutralização do ácido livre com calcário (pH 5,5 a 6,5)'),
+        eq(sub(i('m'), 'retida') + ' = ' + sub(i('m'), 'sólidos') + fr('1 − ' + i('s'), i('s')) + ',&nbsp; soluto perdido = ' + sub(i('m'), 'retida') + '·' + i('w') + '·(1 − ' + sub('η', 'L') + ')', 'solução retida na torta e lavagem')],
+      sym: [[i('s'), 'fração de sólidos da torta'], [sub('η', 'L'), 'eficiência da lavagem'], [i('w'), 'fração de soluto na solução']],
+      note: 'O Li₂SO₄ do ustulado se dissolve em água. Com o pH perto de 6, o ferro e o alumínio que o ácido dissolveu precipitam como hidróxidos e saem com o gesso e o resíduo (HAlSi₂O₆). Depois, a purificação tira o cálcio e o magnésio (NaOH e Na₂CO₃ e troca iônica): o bloco só estima esses reagentes, sem modelar essas impurezas.'
+    }),
+    li2co3_precip: () => ({
+      name: 'Precipitação do carbonato de lítio',
+      eqs: [eq('Li₂SO₄ + Na₂CO₃ → Li₂CO₃↓ + Na₂SO₄', 'a 85–95 °C'),
+        eq(sub(i('m'), 'dissolvido') + ' = ' + i('s') + '(' + i('T') + ')·' + sub(i('m'), 'água') + '/100,&nbsp; rendimento = 1 − ' + fr(sub(i('m'), 'dissolvido'), sub(i('m'), 'Li₂CO₃ formado')), 'o que fica dissolvido no licor-mãe limita o rendimento'),
+        eq('pureza = ' + fr(sub(i('m'), 'Li₂CO₃'), sub(i('m'), 'Li₂CO₃') + ' + impurezas do licor retido'), 'grau bateria: 99,5 % ou mais')],
+      sym: [[i('s') + '(' + i('T') + ')', 'solubilidade do Li₂CO₃: 1,33 g/100 g de água a 20 °C e 0,72 a 100 °C']],
+      note: 'O carbonato de lítio é um dos poucos sais menos solúveis a quente. Por isso a precipitação é feita perto de 90 °C e a torta é lavada com água quente. O licor-mãe, com o lítio que não precipitou, volta ao processo; o Na₂SO₄ pode ser recuperado como subproduto.'
+    }),
+    lioh_cryst: () => ({
+      name: 'Hidróxido de lítio: caustificação, sal de Glauber e LiOH·H₂O',
+      eqs: [eq('Li₂SO₄ + 2 NaOH → 2 LiOH + Na₂SO₄', 'caustificação'),
+        eq('Na₂SO₄ + 10 H₂O → Na₂SO₄·10H₂O↓ (perto de 0 °C)', 'sal de Glauber: tira o sulfato e também água'),
+        eq(sub(i('x'), 'G') + ' = ' + fr(sub(i('N'), '0') + ' − ' + i('s') + '·' + sub(i('W'), '0') + '/100', '1 − 1,268·' + i('s') + '/100'), 'Na₂SO₄ cristalizado (s = solubilidade a T_f)'),
+        eq('LiOH + H₂O → LiOH·H₂O↓,&nbsp; ' + sub(i('W'), 'final') + ' = ' + fr('100(1 − ' + i('Y') + ')' + sub(i('L'), '0'), sub(i('s'), 'LiOH')), 'água que fica para o rendimento Y por passe')],
+      sym: [[sub(i('N'), '0') + ', ' + sub(i('W'), '0'), 'Na₂SO₄ e água antes do resfriamento'], [i('Y'), 'LiOH cristalizado por passe']],
+      note: 'O LiOH·H₂O é o sal preferido para os cátodos ricos em níquel (NMC e NCA). A solubilidade do Na₂SO₄ cai muito perto de 0 °C, e ele sai como sal de Glauber; a do LiOH quase não muda com a temperatura, e por isso ele é cristalizado por evaporação. O sulfato que sobra limita quanto LiOH pode cristalizar por passe sem contaminar o produto.'
+    }),
     eta_disinfect: () => ({
       name: 'Tanque de contato: desinfecção (CT), fluoretação e correção do pH',
       eqs: [eq('Cl₂ + H₂O → HOCl + HCl,&nbsp; HOCl ⇌ H⁺ + OCl⁻ (p' + sub(i('K'), 'a') + ' ≈ 7,5)', 'cloro livre'),
@@ -16700,6 +17341,42 @@ window.SIMULAFACIL_CONFIG = {
       'Na fábrica de combustível o pó de UO₂ é compactado em pastilhas a verde, sinterizado em hidrogênio a cerca de 1 750 °C e retificado até o diâmetro final. As pastilhas aprovadas na inspeção enchem tubos de zircaloy, que recebem hélio e são soldados; 236 varetas formam um elemento combustível 16 × 16 de Angra 2.',
       'O bloco calcula as dimensões a verde, sinterizada e retificada, a contração, a força de compactação, a massa de cada pastilha, as pastilhas por vareta, as varetas e os elementos por ano, o zircaloy, a folga entre a pastilha e o revestimento e o refugo, que volta ao processo.',
       'No exemplo, pastilhas de 9,11 mm × 11 mm com 7,4 g de UO₂ enchem 354 por vareta; a fábrica entrega cerca de 48 elementos por ano, com 546 kg de urânio cada: uma recarga de Angra 2.'] },
+    vib_screen: { ex: ex('litio-espodumenio-bateria', 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria'), p: [
+      'A peneira vibratória separa os grãos por tamanho. Telas sobrepostas (os decks) vibram inclinadas: os grãos maiores que a abertura andam sobre a tela e saem pela ponta baixa (retidos); os menores caem para o deck de baixo. Um conjunto de três decks dá quatro produtos de tamanhos diferentes. Chuveiros de água lavam os finos presos aos grossos.',
+      'O bloco usa uma curva de partição por tamanho em cada deck, com a eficiência de peneiramento (a fração dos finos que realmente passa) e a nitidez do corte. Calcula os produtos, a granulometria de cada um, as eficiências de cada deck e a área de tela pela capacidade básica de Karra.',
+      'No exemplo do lítio, a peneira de 12,5, 3 e 0,5 mm fecha o circuito com o britador cônico (o retido de cima volta a ele) e manda cada faixa de tamanho para o concentrador certo: de 3 a 12,5 mm para o meio denso, de 0,5 a 3 mm para o jigue e os finos para a flotação.'] },
+    dms: { ex: ex('litio-espodumenio-bateria', 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria'), p: [
+      'No separador de meio denso o minério entra num ciclone junto com uma suspensão de ferrossilício em água, o meio denso, de 2,7 a 2,9 g/cm³. Os grãos mais densos que o meio vão para a parede e saem pelo apex (afundado); os mais leves saem pelo vortex finder (flutuado). O meio é recuperado nas peneiras de drenagem e por separadores magnéticos.',
+      'O bloco usa a curva de Tromp: cada grão vai para o afundado com probabilidade que depende da massa específica dele, da densidade de corte ρ50 e do erro provável Ep. Considera a liberação (grãos mistos com massa específica intermediária) e a perda dos finos. Calcula o teor e a recuperação, o meio e o ferrossilício e o número de ciclones.',
+      'No exemplo, o meio denso trata a fração de 3 a 12,5 mm e dá um concentrado com cerca de 5,8 % de Li₂O, recuperando cerca de 91 % do espodumênio dessa fração. Nos pegmatitos do Vale do Jequitinhonha (MG) o meio denso é a principal etapa de concentração do espodumênio.'] },
+    jig: { ex: ex('litio-espodumenio-bateria', 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria'), p: [
+      'O jigue separa os grãos por densidade num leito que a água sobe e desce em pulsos. Depois de cada pulso os grãos densos assentam primeiro e ficam embaixo; os leves ficam em cima e transbordam com a água. É um dos concentradores mais antigos e baratos, sem reagentes.',
+      'O bloco usa a mesma curva de Tromp do meio denso, com o erro provável maior do jigue, a liberação e a perda dos finos. Calcula a área do leito pela capacidade específica, a água de processo e a velocidade da água pulsada.',
+      'No exemplo, o jigue trata a fração de 0,5 a 3 mm e faz uma concentração grosseira (cerca de 3,5 % de Li₂O), limpa depois nas mesas vibratórias.'] },
+    shaking_table: { ex: ex('litio-espodumenio-bateria', 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria'), p: [
+      'A mesa vibratória é um deque levemente inclinado, com riffles, que vibra no sentido do comprimento enquanto uma lâmina de água corre na largura. Os grãos pesados ficam entre os riffles e andam com a vibração até a ponta da mesa; os leves são levados pela água. Na borda forma-se um leque: concentrado, mistos e rejeito.',
+      'O bloco usa duas curvas de Tromp, uma para o corte do concentrado e outra para o do rejeito; o que fica entre as duas são os mistos. Calcula as três saídas, as mesas em paralelo e a água de lavagem, e avisa quando a alimentação tem grãos grossos demais para a mesa.',
+      'No exemplo, as mesas limpam o concentrado do jigue de cerca de 3,5 % para cerca de 7 % de Li₂O. Os mistos voltam à remoagem.'] },
+    li_calciner: { ex: ex('litio-espodumenio-bateria', 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria'), p: [
+      'O concentrado de espodumênio (o SC6, com cerca de 6 % de Li₂O) é filtrado e entra num forno rotativo a cerca de 1 050 °C, aquecido com gás natural. Ali o α-espodumênio natural vira β-espodumênio, menos denso: os grãos incham e se partem, e só essa forma reage com o ácido.',
+      'O bloco tira a água a mais no filtro, calcula a conversão α → β por uma cinética de 1ª ordem com Arrhenius, o calor para aquecer os sólidos, evaporar a umidade e fazer a transformação, o calor recuperado no resfriador, o gás natural e o CO₂.',
+      'No exemplo, cerca de 18 t/h de concentrado com 6 % de Li₂O ficam 40 min a 1 050 °C: 99,5 % do espodumênio vira β, com cerca de 2,1 GJ de gás natural por tonelada.'] },
+    li_acid_roast: { ex: ex('litio-espodumenio-bateria', 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria'), p: [
+      'Na ustulação ácida o β-espodumênio é misturado com ácido sulfúrico concentrado e aquecido a cerca de 250 °C. O hidrogênio do ácido troca de lugar com o lítio da rede cristalina, e o lítio sai como sulfato de lítio, solúvel em água.',
+      'O bloco calcula o excesso de ácido, a conversão pela cinética (limitada pelo ácido), o Li₂SO₄ formado, o ácido que sobra e o que se perde nos gases, e o calor para aquecer a mistura.',
+      'No exemplo, cerca de 5 t/h de H₂SO₄ (35 % de excesso) convertem cerca de 96 % do β-espodumênio.'] },
+    li_leach: { ex: ex('litio-espodumenio-bateria', 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria'), p: [
+      'O ustulado é dissolvido em água: o sulfato de lítio vai para a solução. O ácido que sobrou é neutralizado com calcário, o que forma gesso e CO₂ e precipita o ferro e o alumínio. Um filtro separa o licor de sulfato de lítio da torta de resíduo, que é lavada para devolver o lítio da solução retida.',
+      'O bloco faz a neutralização, a dissolução, a separação no filtro com a solução retida e a lavagem, e calcula a concentração do licor, a recuperação do lítio e a torta. Os reagentes da purificação (Ca e Mg) são estimados pela dose.',
+      'No exemplo, o licor sai com cerca de 200 g/L de Li₂SO₄ e cerca de 93 % do lítio do ustulado.'] },
+    li2co3_precip: { ex: ex('litio-espodumenio-bateria', 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria'), p: [
+      'Para fazer carbonato de lítio, o licor é concentrado num evaporador e recebe carbonato de sódio a quente. O Li₂CO₃, pouco solúvel, precipita; a torta é centrifugada, lavada com água quente e seca. É o sal usado nos cátodos de fosfato de ferro e lítio (LFP).',
+      'O bloco calcula a evaporação, a reação, o que fica dissolvido pela solubilidade do Li₂CO₃ na temperatura da precipitação, a lavagem (que tira o sódio e dissolve um pouco de produto), a pureza, o sódio e o sulfato no produto e o calor.',
+      'No exemplo, metade do licor dá cerca de 10 mil t por ano de Li₂CO₃ com mais de 99,9 % de pureza, acima dos 99,5 % do grau bateria.'] },
+    lioh_cryst: { ex: ex('litio-espodumenio-bateria', 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria'), p: [
+      'Para fazer hidróxido de lítio, o licor recebe hidróxido de sódio (caustificação). O sulfato de sódio formado é tirado por resfriamento perto de 0 °C, como sal de Glauber. O licor, agora de LiOH, é evaporado até cristalizar o LiOH·H₂O, que é centrifugado, lavado e seco. É o sal usado nos cátodos ricos em níquel (NMC e NCA).',
+      'O bloco calcula a caustificação, o sal de Glauber pela solubilidade do Na₂SO₄ na temperatura do resfriamento, a refrigeração, a cristalização do LiOH·H₂O pelo rendimento por passe e a solubilidade do LiOH, a água evaporada, o teor de LiOH e o sódio no produto.',
+      'No exemplo, a outra metade do licor dá cerca de 9,6 mil t por ano de LiOH·H₂O com 57 % de LiOH, acima dos 56,5 % do grau bateria.'] },
     eta_filter: { ex: ex('eta-convencional', 'ETA convencional para 100 mil habitantes'), p: [
       'O filtro rápido é a barreira final contra a turbidez e os cistos de protozoários. A água desce por uma camada de antracito, que retém a maior parte dos flocos em profundidade, e por uma de areia fina, que faz o polimento. Quando a perda de carga chega ao limite, o filtro é lavado com água de baixo para cima, que expande o leito e solta o material retido.',
       'O bloco usa o modelo de Iwasaki para a remoção (C/C₀ = exp(−λL) em cada camada), a equação de Carman–Kozeny para a perda de carga do leito limpo, um aumento linear da perda de carga com a massa retida para a carreira e a equação de Richardson–Zaki para a expansão na lavagem.',
@@ -16769,7 +17446,7 @@ window.SIMULAFACIL_CONFIG = {
     bioreactor_tosetto: ['feed', 'side'], bioreactor_1: ['feed'], bioreactor_2: ['feed', 'side'], bioreactor_monod: ['feed'], bioreactor_verhulst: ['feed'],
     biodiesel_reactor: ['oil', 'alcohol'], pid_cstr: ['feed'],
     blast_furnace: ['ore', 'coke', 'flux', 'blast'], cement_kiln: ['meal', 'fuel', 'air'], cyclone_preheater: ['meal', 'kiln_gas', 'fuel', 'ter_air'], clinker_cooler: ['air'], cement_mill: ['gypsum', 'slag', 'filler'], acid_tower: ['liq_in'], silo: ['feed'], thickener: ['feed'], kraft_digester: ['chips', 'white_liquor'],
-    crusher: ['feed'], ball_mill: ['feed', 'recycle'], spiral_classifier: ['feed'], hydrocyclone: ['feed'], flotation: ['feed'], flot_col_bench: ['feed'], flot_col_ind: ['feed'],
+    crusher: ['feed'], ball_mill: ['feed', 'recycle'], spiral_classifier: ['feed'], hydrocyclone: ['feed'], flotation: ['feed'], vib_screen: ['feed'], dms: ['feed'], jig: ['feed'], shaking_table: ['feed'], flot_col_bench: ['feed'], flot_col_ind: ['feed'],
     coke_oven: ['coal'], sinter_plant: ['ore', 'flux', 'fuel'], bof: ['hot_metal', 'scrap'], caster: ['steel'], rolling_mill: ['billet'], wire_drawing: ['rod'],
     wood_yard: ['logs'], pulp_washer: ['pulp'], bleach_plant: ['pulp'], paper_machine: ['stock'], recovery_boiler: ['liquor'], causticizing: ['smelt'], steam_gen: ['water'], steam_turbine: ['steam'], cooling_tower: ['hot_in'],
     nuclear_reactor: ['cold_leg', 'fuel'], pwr_steam_gen: ['primary_in', 'feedwater'], msr: ['heating'], steam_condenser: ['cw_in', 'drain'], deaerator: ['drain1', 'drain2'], shampoo_tank: ['water_hot', 'water_cold', 'anionic', 'amphoteric', 'glycerin', 'pearl', 'additives'], cocoa_alkalizer: ['alkali'], conche: ['fat', 'emulsifier'], eta_washtank: ['feed2', 'feed3'], eta_thickener: ['feed2'] };
@@ -16944,6 +17621,15 @@ window.SIMULAFACIL_CONFIG = {
     u_enrichment: { feed: 'UF₆ natural', product: 'UF₆ enriquecido', tails: 'UF₆ empobrecido (rejeito)' },
     u_auc: { feed: 'UF₆ enriquecido', product: 'pó de UO₂', effluent: 'efluente com NH₄F' },
     u_pellets: { feed: 'pó de UO₂', fuel: 'elementos combustíveis (pastilhas)', scrap: 'refugo (pó da retífica e rejeitos)' },
+    vib_screen: { feed: 'alimentação', over1: 'retido no deck 1 (o mais grosso)', over2: 'retido no deck 2', over3: 'retido no deck 3', under: 'passante do último deck (finos)' },
+    dms: { feed: 'alimentação deslamada', sink: 'afundado (concentrado)', float: 'flutuado (rejeito)', water: 'água drenada dos produtos' },
+    jig: { feed: 'alimentação', conc: 'concentrado (camada pesada)', tail: 'rejeito (camada leve)' },
+    shaking_table: { feed: 'alimentação', conc: 'concentrado', middling: 'mistos', tail: 'rejeito' },
+    li_calciner: { feed: 'concentrado de espodumênio (α)', product: 'calcinado (β-espodumênio)', gas: 'gases do forno (umidade)', filtrate: 'filtrado do filtro de concentrado' },
+    li_acid_roast: { feed: 'calcinado (β-espodumênio)', acid: 'ácido sulfúrico', product: 'ustulado (Li₂SO₄ solúvel)', gas: 'gases (vapor e névoa ácida)' },
+    li_leach: { feed: 'ustulado', water: 'água de lixiviação e lavagem', lime: 'calcário (CaCO₃)', pls: 'licor de sulfato de lítio', residue: 'resíduo (torta)', gas: 'CO₂ da neutralização' },
+    li2co3_precip: { feed: 'licor de sulfato de lítio', soda: 'carbonato de sódio', product: 'carbonato de lítio (seco)', mother: 'licor-mãe e água de lavagem', vapor: 'vapor (evaporador e secador)' },
+    lioh_cryst: { feed: 'licor de sulfato de lítio', naoh: 'hidróxido de sódio', product: 'LiOH·H₂O (seco)', glauber: 'sal de Glauber (Na₂SO₄·10H₂O)', mother: 'licor-mãe (volta à caustificação)', vapor: 'vapor (evaporador e secador)' },
     eta_intake: { feed: 'água bruta do rio', product: 'água para a ETA', grit: 'areia retirada', q_in: 'bombas de água bruta' },
     eta_coag: { feed: 'água bruta', product: 'água coagulada' },
     eta_floc: { feed: 'água coagulada', product: 'água floculada' },
@@ -17153,7 +17839,16 @@ window.SIMULAFACIL_CONFIG = {
     u_conversion: { w: 210, h: 120, ports: { feed: P(0, 62, 'l', 'in'), uf6: P(210, 62, 'r', 'out'), offgas: P(150, 0, 'u', 'out'), waste: P(30, 120, 'd', 'out') } },
     u_enrichment: { w: 230, h: 130, ports: { feed: P(0, 65, 'l', 'in'), product: P(230, 28, 'r', 'out'), tails: P(230, 104, 'r', 'out') } },
     u_auc: { w: 190, h: 120, ports: { feed: P(0, 40, 'l', 'in'), product: P(190, 96, 'r', 'out'), effluent: P(50, 120, 'd', 'out') } },
-    u_pellets: { w: 230, h: 120, ports: { feed: P(0, 40, 'l', 'in'), fuel: P(230, 61, 'r', 'out'), scrap: P(110, 120, 'd', 'out') } }
+    u_pellets: { w: 230, h: 120, ports: { feed: P(0, 40, 'l', 'in'), fuel: P(230, 61, 'r', 'out'), scrap: P(110, 120, 'd', 'out') } },
+    vib_screen: { w: 170, h: 130, ports: { feed: P(0, 14, 'l', 'in'), over1: P(170, 58, 'r', 'out'), over2: P(170, 78, 'r', 'out'), over3: P(170, 98, 'r', 'out'), under: P(86, 130, 'd', 'out') } },
+    dms: { w: 150, h: 130, ports: { feed: P(0, 30, 'l', 'in'), float: P(150, 12, 'r', 'out'), sink: P(150, 100, 'r', 'out'), water: P(96, 130, 'd', 'out') } },
+    jig: { w: 150, h: 120, ports: { feed: P(0, 24, 'l', 'in'), tail: P(150, 34, 'r', 'out'), conc: P(75, 120, 'd', 'out') } },
+    shaking_table: { w: 170, h: 110, ports: { feed: P(0, 20, 'l', 'in'), conc: P(170, 40, 'r', 'out'), middling: P(170, 66, 'r', 'out'), tail: P(120, 110, 'd', 'out') } },
+    li_calciner: { w: 220, h: 110, ports: { feed: P(0, 30, 'l', 'in'), gas: P(34, 0, 'u', 'out'), filtrate: P(14, 110, 'd', 'out'), product: P(220, 92, 'r', 'out') } },
+    li_acid_roast: { w: 190, h: 110, ports: { feed: P(0, 40, 'l', 'in'), acid: P(40, 0, 'u', 'in'), gas: P(150, 0, 'u', 'out'), product: P(190, 86, 'r', 'out') } },
+    li_leach: { w: 210, h: 120, ports: { feed: P(0, 40, 'l', 'in'), water: P(22, 0, 'u', 'in'), lime: P(86, 0, 'u', 'in'), gas: P(118, 0, 'u', 'out'), pls: P(210, 80, 'r', 'out'), residue: P(206, 120, 'd', 'out') } },
+    li2co3_precip: { w: 220, h: 120, ports: { feed: P(0, 40, 'l', 'in'), vapor: P(27, 0, 'u', 'out'), soda: P(100, 0, 'u', 'in'), mother: P(140, 120, 'd', 'out'), product: P(220, 96, 'r', 'out') } },
+    lioh_cryst: { w: 240, h: 130, ports: { feed: P(0, 40, 'l', 'in'), naoh: P(0, 100, 'l', 'in'), glauber: P(89, 130, 'd', 'out'), vapor: P(154, 0, 'u', 'out'), mother: P(206, 130, 'd', 'out'), product: P(240, 100, 'r', 'out') } }
   };
 
   /* primitivas: rect (x,y,w,h,r), circ (cx,cy,r), line (polilinha aberta), poly (polígono fechado), text.
@@ -17386,6 +18081,58 @@ window.SIMULAFACIL_CONFIG = {
         R(170, 56, 56, 10, 5, 'bodyw'), L([[226, 61], [230, 61]]), L([[140, 55], [140, 92], [110, 92], [110, 120]], 'lnd'), T(82, 74, 'sinterização'), T(198, 82, 'vareta')];
       [60, 72, 84, 96].forEach(x => o.push(R(x, 42, 8, 10, 1, 'bodyw')));
       [182, 194, 206].forEach(x => o.push(L([[x, 56], [x, 66]])));
+      return o; },
+    vib_screen: () => { // peneira vibratória inclinada com três telas, grãos de três tamanhos, motor vibrador e molas; os retidos saem pela ponta baixa de cada tela
+      const o = [L([[0, 14], [22, 14], [22, 24]]), Pg([[18, 22], [154, 44], [154, 112], [18, 90]]), C(118, 26, 7, 'bodyw'), C(118, 26, 2, 'ln')];
+      [0, 1, 2].forEach(j => { const y0 = 36 + 20 * j; o.push(L([[18, y0], [154, y0 + 22]], 'lnd'), L([[154, y0 + 22], [170, y0 + 22]]));
+        const r = [4.2, 2.8, 1.7][j]; [44, 76, 108, 136].forEach(x => o.push(C(x, y0 + 22 * (x - 18) / 136 - r - 1, r, 'bodyw'))); });
+      o.push(L([[86, 101], [86, 130]]), L([[30, 92], [25, 96], [35, 100], [25, 104], [35, 108], [30, 112]]), L([[142, 110], [137, 113], [147, 116], [137, 119], [147, 122], [142, 125]]),
+        L([[20, 112], [40, 112]]), L([[132, 125], [152, 125]]));
+      return o; },
+    dms: () => { // ciclone de meio denso: entrada da polpa com o ferrossilício, vortex finder (flutuado), apex (afundado) e peneira de drenagem do afundado
+      const o = [L([[0, 30], [20, 30]]), R(20, 18, 44, 26, 3), Pg([[20, 44], [64, 44], [46, 98], [38, 98]]), R(36, 2, 12, 24, 1, 'bodyw'), L([[48, 12], [150, 12]]),
+        L([[42, 98], [42, 100], [150, 100]]), R(76, 104, 46, 10, 2, 'bodyw'), L([[78, 109], [120, 109]], 'lnd'), L([[96, 114], [96, 130]], 'cold'), T(42, 36, 'DMS')];
+      [[30, 52], [52, 54], [36, 64], [48, 70], [40, 80], [45, 88], [56, 50], [27, 50]].forEach(([x, y]) => o.push(C(x, y, 1.6, 'bodyb')));
+      o.push(C(42, 92, 3.2, 'bodyb'), C(104, 8, 3, 'bodyw'), C(120, 96, 3.2, 'bodyb'));
+      return o; },
+    jig: () => { // jigue: tanque com a água, leito sobre a tela (grãos pesados embaixo, leves em cima), arca em funil e o pulso da água
+      const o = [L([[0, 24], [24, 24]]), R(20, 14, 110, 46, 3), L([[22, 22], [128, 22]], 'cold'), L([[20, 50], [130, 50]], 'lnd'), Pg([[20, 60], [130, 60], [88, 100], [62, 100]]),
+        L([[75, 100], [75, 120]]), L([[130, 34], [150, 34]]), L([[48, 68], [48, 90]], 'hot'), L([[44, 72], [48, 68], [52, 72]], 'hot'), L([[44, 86], [48, 90], [52, 86]], 'hot')];
+      for (let x = 28; x <= 122; x += 11) o.push(C(x, 45, 3.2, 'bodyb'));
+      for (let x = 33; x <= 118; x += 12) o.push(C(x, 37, 3.2, 'bodyw'));
+      return o; },
+    shaking_table: () => { // mesa vibratória vista de cima: mecanismo de vibração, deque inclinado com riffles, calha d'água e as três saídas
+      const o = [L([[0, 20], [30, 20], [30, 26]]), R(2, 46, 18, 24, 2, 'bodyw'), L([[20, 58], [24, 58]]), Pg([[24, 22], [152, 34], [152, 96], [24, 84]]), L([[30, 14], [152, 26]], 'cold')];
+      [44, 70, 96, 122].forEach(x => o.push(L([[x, 16 + 12 * (x - 30) / 122], [x, 24 + 12 * (x - 30) / 122]], 'cold')));
+      for (let k = 0; k < 6; k++) { const y = 36 + 8 * k, x2 = 84 + 10 * k; o.push(L([[30, y], [x2, y + 12 * (x2 - 30) / 128]], 'ln')); }
+      o.push(C(140, 42, 3, 'bodyb'), C(144, 50, 3, 'bodyb'), C(140, 64, 3, 'bodyw'), C(132, 80, 3, 'bodyw'), C(110, 84, 3, 'bodyw'),
+        L([[152, 40], [170, 40]]), L([[152, 66], [170, 66]]), L([[120, 93], [120, 110]]));
+      return o; },
+    li_calciner: () => [ // forno rotativo inclinado com os anéis de rodagem, queimador na ponta baixa, gases saindo na ponta alta, filtro antes e resfriador depois
+      L([[0, 30], [16, 30]]), Pg([[16, 20], [180, 50], [176, 70], [12, 40]]), L([[58, 26], [54, 48]]), L([[132, 40], [128, 62]]), L([[34, 22], [34, 0]], 'lnd'),
+      L([[14, 44], [14, 110]], 'lnd'), L([[204, 60], [184, 60]], 'hot'), Pg([[182, 56], [160, 59], [182, 64]], 'hot'),
+      L([[176, 70], [176, 82]]), R(150, 82, 56, 18, 8), L([[206, 92], [220, 92]]), T(96, 100, 'α → β')],
+    li_acid_roast: () => [ // misturador de pás (ácido + calcinado) e forno de ustulação aquecido por fora
+      L([[0, 40], [14, 40]]), R(14, 26, 56, 30, 4), L([[22, 34], [30, 48], [38, 34], [46, 48], [54, 34], [62, 48]], 'ln'), L([[40, 0], [40, 26]]), T(66, 14, 'H₂SO₄'),
+      L([[70, 46], [80, 52]]), R(78, 46, 96, 28, 12), L([[150, 46], [150, 0]], 'lnd'), L([[90, 84], [162, 84]], 'hot'), L([[100, 88], [104, 80], [108, 88], [112, 80], [116, 88]], 'hot'),
+      L([[170, 70], [170, 86], [190, 86]]), T(126, 64, '250 °C')],
+    li_leach: () => [ // tanque de lixiviação (água), tanque de neutralização (calcário, sai CO₂) e filtro de esteira: licor embaixo, torta na ponta
+      L([[0, 40], [14, 40]]), R(14, 24, 50, 62, 6), L([[22, 0], [22, 24]], 'cold'), R(34, 12, 10, 8, 2, 'bodyw'), L([[39, 20], [39, 70]]), L([[30, 70], [48, 70]]), T(39, 54, 'H₂O'),
+      L([[64, 40], [76, 40]]), R(76, 24, 50, 62, 6), L([[86, 0], [86, 24]]), R(96, 12, 10, 8, 2, 'bodyw'), L([[101, 20], [101, 70]]), L([[92, 70], [110, 70]]), L([[118, 24], [118, 0]], 'lnd'), T(101, 54, 'CaCO₃'),
+      L([[126, 40], [136, 40]]), R(136, 30, 64, 16, 8), L([[142, 38], [194, 38]], 'lnd'), L([[200, 38], [206, 38], [206, 120]]), L([[168, 46], [168, 80], [210, 80]], 'cold'), T(168, 100, 'licor')],
+    li2co3_precip: () => [ // evaporador, reator de precipitação aquecido com agitador, centrífuga e secador do carbonato de lítio
+      L([[0, 40], [10, 40]]), R(10, 20, 34, 70, 8), L([[27, 20], [27, 0]], 'lnd'), L([[16, 60], [38, 60]], 'hot'), L([[44, 60], [58, 60]]),
+      R(58, 26, 52, 62, 6), R(78, 12, 12, 8, 2, 'bodyw'), L([[84, 20], [84, 72]]), L([[74, 72], [94, 72]]), L([[100, 0], [100, 26]]), L([[56, 40], [56, 84]], 'hot'),
+      C(68, 50, 2.4, 'bodyw'), C(98, 48, 2.4, 'bodyw'), C(70, 80, 2.4, 'bodyw'), C(100, 80, 2.4, 'bodyw'), C(92, 60, 2.4, 'bodyw'),
+      L([[110, 60], [124, 60]]), C(140, 60, 16), C(140, 60, 5, 'ln'), L([[140, 76], [140, 120]], 'lnd'), L([[156, 60], [162, 60]]),
+      Pg([[160, 52], [206, 64], [204, 76], [158, 64]]), L([[205, 72], [205, 96], [220, 96]]), T(178, 92, 'Li₂CO₃')],
+    lioh_cryst: () => { // caustificação com NaOH, cristalizador resfriado do sal de Glauber, cristalizador evaporativo do LiOH·H₂O e centrífuga
+      const o = [L([[0, 40], [12, 40]]), R(12, 22, 40, 56, 6), L([[0, 100], [32, 100], [32, 78]]), L([[52, 50], [64, 50]]), R(64, 22, 50, 64, 6),
+        L([[70, 34], [108, 40], [70, 46], [108, 52], [70, 58]], 'cold'), L([[89, 86], [89, 130]]), T(89, 76, 'Na₂SO₄'),
+        L([[114, 50], [128, 50]]), R(128, 26, 52, 66, 10), L([[154, 26], [154, 0]], 'lnd'), L([[134, 84], [174, 84]], 'hot'), T(154, 64, 'LiOH'),
+        L([[180, 70], [192, 70]]), C(206, 70, 14), C(206, 70, 4, 'ln'), L([[206, 84], [206, 130]], 'lnd'), L([[220, 70], [230, 70], [230, 100], [240, 100]])];
+      [[76, 68], [86, 70], [98, 68], [104, 76]].forEach(([x, y]) => o.push(R(x, y, 4, 4, 0, 'bodyw')));
+      [[140, 44], [160, 40], [168, 52], [146, 54]].forEach(([x, y]) => o.push(C(x, y, 2.4, 'bodyw')));
       return o; },
     feed: () => [Pg([[2, 6], [36, 6], [50, 15], [36, 24], [2, 24]], 'bodyb'), T(22, 19, 'F', 'lblb')],
     product: () => [Pg([[4, 6], [38, 6], [52, 15], [38, 24], [4, 24]], 'bodyw'), T(24, 19, 'P', 'lblb')],
@@ -22588,6 +23335,61 @@ def pfr_transiente(P, nome):
         S('17', 'EN', 'tails', 'P8', 'in', 'UF₆ 0,25 %'), S('18', 'EN', 'product', 'RC', 'feed', 'UF₆ 4 %'), S('19', 'RC', 'effluent', 'P9', 'in', 'Efluente'),
         S('20', 'RC', 'product', 'PF', 'feed', 'Pó de UO₂'), S('21', 'PF', 'scrap', 'P10', 'in', 'Refugo'), S('22', 'PF', 'fuel', 'RN', 'fuel', 'Elementos'),
         S('23', 'RN', 'hot_leg', 'P11', 'in', 'Perna quente'), S('24', 'RN', 'spent', 'P12', 'in', 'Combustível usado')] } },
+    { key: 'litio-espodumenio-bateria', title: 'Lítio de Minas Gerais: do espodumênio ao carbonato e ao hidróxido de lítio grau bateria — britagem em circuito fechado, conjunto de peneiramento, separador de meio denso, jigue, mesa vibratória, flotação, calcinação α → β, ustulação ácida, lixiviação e cristalização', fs: {
+      name: 'Lítio: do pegmatito de espodumênio aos sais grau bateria (100 t/h de minério)', theme: 'litio', fixedLayout: true,
+      components: ['water', 'spodumene', 'silica', 'albite', 'muscovite', 'spodumene-beta', 'sulfuric-acid', 'h-spodumene', 'li2so4', 'caco3', 'gypsum', 'co2',
+        'na2co3', 'na2so4', 'li2co3', 'li2co3-aq', 'naoh', 'lioh-aq', 'lioh-h2o', 'glauber'], model: 'IDEAL',
+      blocks: [
+        { id: 'F1', x: -100, y: -5, type: 'feed', name: 'ROM: pegmatito com espodumênio (1,4 % de Li₂O)', params: { T: 25, P: 1.01325, vf: '', flow: 100000, flowUnit: 'kg/h', basis: 'mássica',
+          composition: { spodumene: 0.17, silica: 0.30, albite: 0.42, muscovite: 0.08, water: 0.03 } } },
+        { id: 'BR1', x: 20, y: 0, type: 'crusher', name: 'BR-01 Britador de mandíbulas', params: { tipo: 'britador de mandíbulas (primário)', F80: 400, P80: 100, Wi: 14 } },
+        { id: 'MX1', x: 170, y: 84, type: 'mixer', name: 'MIX-01 Retorno da peneira', params: {} },
+        { id: 'BR2', x: 270, y: 106, type: 'crusher', name: 'BR-02 Britador cônico (circuito fechado)', params: { tipo: 'britador cônico (secundário ou terciário)', F80: 60, P80: 8, Wi: 14 } },
+        { id: 'PN', x: 420, y: 186, type: 'vib_screen', name: 'PN-01 Peneira vibratória de 3 decks', params: { nD: '3', a1: 12.5, a2: 3, a3: 0.5, eta: 92, wSpray: 0.6 } },
+        { id: 'DMS', x: 660, y: 100, type: 'dms', name: 'DMS-01 Ciclone de meio denso', params: { r50: 2.9, Ep: 0.03, lib: 85 } },
+        { id: 'JG', x: 660, y: 260, type: 'jig', name: 'JG-01 Jigue', params: {} },
+        { id: 'MV', x: 860, y: 380, type: 'shaking_table', name: 'MV-01 Mesas vibratórias', params: {} },
+        { id: 'FL', x: 660, y: 420, type: 'flotation', name: 'FL-01 Flotação dos finos', params: { mode: 'direta: o mineral útil flota (sulfetos com xantato, fosfato com ácido graxo)', val: 'spodumene', N: 6, tau: 12, kF: 1.0, RF: 0.92, kS: 0.05, RS: 0.2, wFr: 0.35, dosC: 800, dosD: 300 } },
+        { id: 'MXC', x: 1110, y: 190, type: 'mixer', name: 'MIX-02 Concentrado SC6', params: {} },
+        { id: 'MXT', x: 1110, y: 480, type: 'mixer', name: 'MIX-03 Rejeitos', params: {} },
+        { id: 'P1', x: 1220, y: 497, type: 'product', name: 'Rejeitos (pilha a seco)' },
+        { id: 'P2', x: 790, y: 232, type: 'product', name: 'Água drenada (espessador)' },
+        { id: 'P3', x: 1110, y: 431, type: 'product', name: 'Mistos (remoagem)' },
+        { id: 'CA', x: 0, y: 740, type: 'li_calciner', name: 'FR-01 Forno de calcinação α → β', params: {} },
+        { id: 'P4', x: 70, y: 665, type: 'product', name: 'Gases do forno' },
+        { id: 'P15', x: 40, y: 880, type: 'product', name: 'Filtrado (água de processo)' },
+        { id: 'FA', x: 200, y: 700, type: 'feed', name: 'Ácido sulfúrico 93 %', params: { T: 25, P: 1.01325, vf: '', flow: 5400, flowUnit: 'kg/h', basis: 'mássica', composition: { 'sulfuric-acid': 0.93, water: 0.07 } } },
+        { id: 'UA', x: 280, y: 792, type: 'li_acid_roast', name: 'UA-01 Ustulação ácida (250 °C)', params: {} },
+        { id: 'P5', x: 460, y: 710, type: 'product', name: 'Gases (lavador)' },
+        { id: 'FW', x: 480, y: 760, type: 'feed', name: 'Água de lixiviação e lavagem', params: { T: 50, P: 1.01325, vf: '', flow: 26000, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 1 } } },
+        { id: 'FC', x: 560, y: 720, type: 'feed', name: 'Calcário moído', params: { T: 25, P: 1.01325, vf: '', flow: 1450, flowUnit: 'kg/h', basis: 'mássica', composition: { caco3: 1 } } },
+        { id: 'LX', x: 540, y: 838, type: 'li_leach', name: 'LX-01 Lixiviação, neutralização e filtração', params: {} },
+        { id: 'P6', x: 690, y: 760, type: 'product', name: 'CO₂' },
+        { id: 'P7', x: 780, y: 985, type: 'product', name: 'Resíduo (aluminossilicato e gesso)' },
+        { id: 'DV', x: 800, y: 886, type: 'splitter', name: 'DIV-01 Licor para as duas rotas', params: { f1: 0.5, f2: 0.5 } },
+        { id: 'FS', x: 960, y: 670, type: 'feed', name: 'Carbonato de sódio 28 %', params: { T: 60, P: 1.01325, vf: '', flow: 7000, flowUnit: 'kg/h', basis: 'mássica', composition: { na2co3: 0.28, water: 0.72 } } },
+        { id: 'PC', x: 920, y: 740, type: 'li2co3_precip', name: 'PC-01 Carbonato de lítio', params: {} },
+        { id: 'FN', x: 780, y: 1045, type: 'feed', name: 'Hidróxido de sódio 32 %', params: { T: 25, P: 1.01325, vf: '', flow: 4400, flowUnit: 'kg/h', basis: 'mássica', composition: { naoh: 0.32, water: 0.68 } } },
+        { id: 'CR', x: 920, y: 960, type: 'lioh_cryst', name: 'CR-01 Hidróxido de lítio', params: {} },
+        { id: 'P8', x: 1200, y: 821, type: 'product', name: 'Li₂CO₃ grau bateria' },
+        { id: 'P9', x: 1180, y: 870, type: 'product', name: 'Licor-mãe (Na₂SO₄)' },
+        { id: 'P10', x: 990, y: 600, type: 'product', name: 'Vapor (condensado)' },
+        { id: 'P11', x: 1210, y: 1045, type: 'product', name: 'LiOH·H₂O grau bateria' },
+        { id: 'P12', x: 1040, y: 1115, type: 'product', name: 'Sal de Glauber' },
+        { id: 'P13', x: 1160, y: 1115, type: 'product', name: 'Licor-mãe (volta à caustificação)' },
+        { id: 'P14', x: 1110, y: 910, type: 'product', name: 'Vapor (condensado)' }],
+      streams: [S('1', 'F1', 'out', 'BR1', 'feed', 'ROM'), S('2', 'BR1', 'product', 'MX1', 'in1', 'Britado'), S('3', 'MX1', 'out', 'BR2', 'feed', 'Alimentação'), S('4', 'BR2', 'product', 'PN', 'feed', '−8 mm'),
+        S('5', 'PN', 'over1', 'MX1', 'in2', '+12,5 mm'), S('6', 'PN', 'over2', 'DMS', 'feed', '−12,5 +3 mm'), S('7', 'PN', 'over3', 'JG', 'feed', '−3 +0,5 mm'), S('8', 'PN', 'under', 'FL', 'feed', '−0,5 mm'),
+        S('9', 'DMS', 'sink', 'MXC', 'in1', 'Afundado'), S('10', 'DMS', 'float', 'MXT', 'in1', 'Flutuado'), S('11', 'DMS', 'water', 'P2', 'in', 'Água'),
+        S('12', 'JG', 'conc', 'MV', 'feed', 'Concentrado'), S('13', 'JG', 'tail', 'MXT', 'in2', 'Rejeito'),
+        S('14', 'MV', 'conc', 'MXC', 'in2', 'Concentrado'), S('15', 'MV', 'middling', 'P3', 'in', 'Mistos'), S('16', 'MV', 'tail', 'MXT', 'in3', 'Rejeito'),
+        S('17', 'FL', 'froth', 'MXC', 'in3', 'Espuma'), S('18', 'FL', 'sink', 'MXT', 'in4', 'Afundado'), S('19', 'MXT', 'out', 'P1', 'in', 'Rejeitos'),
+        S('20', 'MXC', 'out', 'CA', 'feed', 'SC6'), S('21', 'CA', 'gas', 'P4', 'in', 'Gases'), S('42', 'CA', 'filtrate', 'P15', 'in', 'Filtrado'), S('22', 'CA', 'product', 'UA', 'feed', 'β-espodumênio'), S('23', 'FA', 'out', 'UA', 'acid', 'H₂SO₄'),
+        S('24', 'UA', 'gas', 'P5', 'in', 'Gases'), S('25', 'UA', 'product', 'LX', 'feed', 'Ustulado'), S('26', 'FW', 'out', 'LX', 'water', 'Água'), S('27', 'FC', 'out', 'LX', 'lime', 'CaCO₃'),
+        S('28', 'LX', 'gas', 'P6', 'in', 'CO₂'), S('29', 'LX', 'residue', 'P7', 'in', 'Torta'), S('30', 'LX', 'pls', 'DV', 'in', 'Licor de Li₂SO₄'),
+        S('31', 'DV', 'out1', 'PC', 'feed', 'Licor'), S('32', 'FS', 'out', 'PC', 'soda', 'Na₂CO₃'), S('33', 'PC', 'product', 'P8', 'in', 'Li₂CO₃'), S('34', 'PC', 'mother', 'P9', 'in', 'Licor-mãe'), S('35', 'PC', 'vapor', 'P10', 'in', 'Vapor'),
+        S('36', 'DV', 'out2', 'CR', 'feed', 'Licor'), S('37', 'FN', 'out', 'CR', 'naoh', 'NaOH'), S('38', 'CR', 'product', 'P11', 'in', 'LiOH·H₂O'), S('39', 'CR', 'glauber', 'P12', 'in', 'Glauber'),
+        S('40', 'CR', 'mother', 'P13', 'in', 'Licor-mãe'), S('41', 'CR', 'vapor', 'P14', 'in', 'Vapor')] } },
     { key: 'mineracao-ferro-completo', title: 'Mineração: processo completo do minério de ferro — mina, britagem, moagem, classificador espiral, hidrociclones, sedimentadores e flotação reversa', fs: {
       name: 'Beneficiamento de itabirito: da mina ao concentrado', components: ['water', 'hematite', 'silica'], model: 'IDEAL', fixedLayout: true,
       blocks: [
@@ -24840,7 +25642,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString('pt-BR', { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
+  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
 
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
   const caps = { downloads: undefined };
@@ -24957,7 +25759,7 @@ def pfr_transiente(P, nome):
     else state.streams = state.streams.filter(s => s.id !== sel.id);
     pfd.sel = null; afterChange(true); renderProps();
   }
-  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
+  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
   function afterChange(structural) {
     results = null; setStatus('idle', 'Alterado — simule novamente');
     $('#emptyHint').hidden = state.blocks.length > 0; $('#projName').value = state.name;
@@ -25215,6 +26017,38 @@ def pfr_transiente(P, nome):
     u_pellets: { ex: 'Ciclo do combustível nuclear: da uraninita às pastilhas', items: [
       ['Correntes', 'entrada <b>pó de UO₂</b>; saídas <b>elementos combustíveis</b> (as pastilhas boas, que podem ir para o reator) e <b>refugo</b>.'],
       ['Operação', 'densidade a verde de 50 % e sinterizada de 95,5 %; pastilha de 9,11 × 11 mm; 0,12 mm de retífica; 2 % rejeitadas; varetas de 10,75 × 0,725 mm; 236 varetas por elemento; recarga de 48.']] },
+    vib_screen: { ex: 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria', items: [
+      ['Correntes', 'entrada <b>alimentação</b>; saídas <b>retido no deck 1</b>, <b>2</b> e <b>3</b> e <b>passante</b>. Com 1 ou 2 decks, as saídas que sobram ficam vazias. A granulometria de cada produto segue com a corrente.'],
+      ['Telas', '3 decks de 12,5, 3 e 0,5 mm; eficiência de 92 %; nitidez 6; corte a 0,85 da abertura.'],
+      ['Água e área', '0,6 m³/t de água nos chuveiros; retidos com 8 % de umidade; peneira com comprimento 2,5 vezes a largura.']] },
+    dms: { ex: 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria', items: [
+      ['Correntes', 'entrada <b>alimentação</b> deslamada (acima de 0,5 mm); saídas <b>afundado</b> (concentrado), <b>flutuado</b> (rejeito) e <b>água drenada</b>. O meio de ferrossilício circula por dentro do bloco.'],
+      ['Separação', 'ρ50 = 2,9 g/cm³ (barra deslizante), Ep = 0,03 g/cm³, 85 % de liberação; os finos abaixo de 0,4 mm se perdem no flutuado.'],
+      ['Meio', 'meio de 2,75 g/cm³, 2,5 m³ por tonelada; 0,5 kg/t de reposição de ferrossilício; ciclones de 60 t/h.']] },
+    jig: { ex: 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria', items: [
+      ['Correntes', 'entrada <b>alimentação</b>; saídas <b>concentrado</b> (camada pesada) e <b>rejeito</b> (camada leve, com a água).'],
+      ['Separação', 'ρ50 = 2,85 g/cm³, Ep = 0,12 g/cm³, 80 % de liberação; finos abaixo de 0,3 mm se perdem.'],
+      ['Leito e água', '12 t/(h·m²); 3 m³ de água por tonelada; concentrado com 60 % de sólidos; 150 pulsos por minuto com 15 mm de curso.']] },
+    shaking_table: { ex: 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria', items: [
+      ['Correntes', 'entrada <b>alimentação</b>; saídas <b>concentrado</b>, <b>mistos</b> e <b>rejeito</b>.'],
+      ['Separação', 'cortes de 3,0 g/cm³ (concentrado) e 2,75 g/cm³ (rejeito), Ep = 0,08 g/cm³, 80 % de liberação; lamas abaixo de 40 µm se perdem; grãos até 3,5 mm.'],
+      ['Mesas', '1,5 t/h por mesa; 3 m³ de água de lavagem por tonelada; concentrado com 50 % e mistos com 40 % de sólidos.']] },
+    li_calciner: { ex: 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria', items: [
+      ['Correntes', 'entrada <b>concentrado</b> (Espodumênio e a ganga, com a umidade como Água); saídas <b>calcinado</b> (β-espodumênio), <b>gases</b> (a umidade) e <b>filtrado</b>. Inclua <b>β-espodumênio</b> na lista.'],
+      ['Forno', '1 050 °C por 40 min; k = 0,13 1/min a 1 050 °C e Ea = 400 kJ/mol; 170 kJ/kg de transformação; filtro até 8 % de umidade.'],
+      ['Energia', 'rendimento térmico de 45 %; 50 % do calor do calcinado recuperado no resfriador; gás natural com 36 MJ/Nm³; gases a 400 °C; calcinado a 120 °C.']] },
+    li_acid_roast: { ex: 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria', items: [
+      ['Correntes', 'entradas <b>calcinado</b> e <b>ácido sulfúrico</b> (93 a 98 %); saídas <b>ustulado</b> e <b>gases</b>. Inclua <b>Sulfato de lítio</b> e o <b>Resíduo da lixiviação do lítio</b> na lista.'],
+      ['Reação', '250 °C por 60 min; τ = 12 min a 250 °C; Ea = 50 kJ/mol; conversão máxima de 97 %; 2 % do ácido perdido nos gases.']] },
+    li_leach: { ex: 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria', items: [
+      ['Correntes', 'entradas <b>ustulado</b>, <b>água</b> e <b>calcário</b>; saídas <b>licor de sulfato de lítio</b>, <b>resíduo</b> e <b>CO₂</b>. Com ácido livre, inclua <b>Gipsita</b> e <b>Dióxido de carbono</b>.'],
+      ['Operação', '50 °C; 99 % do Li₂SO₄ dissolvido; torta com 70 % de sólidos; lavagem que devolve 95 % do soluto retido.']] },
+    li2co3_precip: { ex: 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria', items: [
+      ['Correntes', 'entradas <b>licor de sulfato de lítio</b> e <b>carbonato de sódio</b> (solução); saídas <b>carbonato de lítio</b>, <b>licor-mãe</b> e <b>vapor</b>. A água de lavagem entra pelo campo.'],
+      ['Operação', 'evaporação até 240 g/L de Li₂SO₄ com economia 3; precipitação a 90 °C; torta com 20 % de água; 2 kg de água quente de lavagem por kg de Li₂CO₃ com 98 % de eficiência; mínimo de 99,5 %.']] },
+    lioh_cryst: { ex: 'Lítio de Minas Gerais: do espodumênio aos sais grau bateria', items: [
+      ['Correntes', 'entradas <b>licor de sulfato de lítio</b> e <b>hidróxido de sódio</b> (solução); saídas <b>LiOH·H₂O</b>, <b>sal de Glauber</b>, <b>licor-mãe</b> e <b>vapor</b>.'],
+      ['Operação', 'sal de Glauber a 0 °C com 8 % de licor retido; LiOH·H₂O a 95 °C, 78 % por passe, economia 3; refrigeração com COP 3; cristais com 4 % de licor e 98 % de lavagem; mínimo de 56,5 % de LiOH.']] },
     eta_disinfect: { ex: 'ETA convencional para 100 mil habitantes', items: [
       ['Correntes', 'entrada <b>água filtrada</b>; saída <b>água tratada</b> com cloro, flúor e pH corrigido. Os produtos entram pelas doses (mg/L).'],
       ['Operação', '2 mg/L de cloro gás com 0,5 mg/L de demanda; 30 min de contato com T₁₀/T = 0,5; 0,7 mg/L de fluoreto; 16 mg/L de cal depois do contato.']] },
@@ -26602,7 +27436,7 @@ def pfr_transiente(P, nome):
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa refrig cag-shopping-torre r407c-evaporador' },
     { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'eta-convencional ete-refrigerantes-daf-fosforo' },
-    { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'mineracao-ferro-completo siderurgia-usina-integrada alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
+    { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
     { id: 'ind', chip: 'Indústria química', name: 'Ácidos, cimento, papel, petróleo e cosméticos', keys: 'acido-sulfurico-enxofre acido-sulfurico-gas-metalurgico acido-nitrico-diluicao cimento-fabrica-completa forno-cimento papel-celulose-fabrica-integrada digestor-kraft-eucalipto refinaria-petroleo shampoo-capilar' },
     { id: 'nuc', chip: 'Nuclear', name: 'Nuclear', keys: 'ciclo-combustivel-nuclear usina-nuclear-pwr cinetica-sem-moderador cinetica-parreira-bosch-neto cinetica-triga-ufmg cinetica-scram-pwr parada-xenonio-angra2' },
     { id: 'outros', chip: 'Outros', name: 'Outros exemplos', keys: '' }
@@ -26801,8 +27635,8 @@ def pfr_transiente(P, nome):
     SF.examples.forEach(ex => {
       const main = (ex.fs.blocks.find(b => b.type !== 'feed' && b.type !== 'product') || ex.fs.blocks[0]).type;
       const b = document.createElement('button'); b.className = 'wexc'; b.type = 'button';
-      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio'; if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
-      b.innerHTML = IC.paletteIcon(main) + '<span>' + (ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
+      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio'; if (lit) b.classList.add('wexc-litio'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
+      b.innerHTML = IC.paletteIcon(main) + '<span>' + (lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
       b.onclick = () => { closeWelcome(); loadFlowsheet(ex.fs); runSimulation(true); chocOpen(ex); toast('Exemplo carregado: ' + ex.title); };
       grid.appendChild(b);
     });

@@ -55,7 +55,8 @@ function pareceCodigo(s) {
   if (/^[a-z_$][\w$-]*$/.test(t)) return true;                        // identificador ou id
   if (/^[#.][\w-]/.test(t) || /^\[[\w-]+/.test(t)) return true;          // seletor CSS
   if (/^(https?:|mailto:|data:|\.\/|\/)/.test(t) || /\.(html|js|json|png|jpg|svg|mp4|pdf|zip|m|py|csv|txt)$/i.test(t)) return true;
-  if (/[{};]/.test(t) && /:\s*[\w#-]/.test(t) && !/\s{2}|[.!?]$/.test(t) && /(px|em|rgba?\(|var\(--|;)/.test(t)) return true;   // CSS
+  // CSS: só declarações "propriedade: valor" (propriedade sem espaço) separadas por ";" — descrições com ":" e ";" são texto
+  if (/[:;{}]/.test(t) && t.replace(/[{}]/g, ';').split(';').map(x => x.trim()).filter(Boolean).every(x => /^-?[a-z][\w-]*\s*:\s*\S/i.test(x) && !/^[^:]*\s[^:]*:/.test(x))) return true;
   if (/^[\w-]+(\s+[\w-]+)*$/.test(t) && /[-_]/.test(t) && !/\s/.test(t)) return true;
   return false;
 }
@@ -321,7 +322,7 @@ for (const lg of IDIOMAS) {
     out = {};
     for (const k of Object.keys(final)) {
       if (/_(one|other)$/.test(k) && lg === 'zh-CN' && /_one$/.test(k)) continue;            // chinês: só a forma "other"
-      out[k] = antigo[k] && ptAntigo[k] === final[k] ? antigo[k] : (porTexto.get(final[k]) || antigo[k] || '');
+      out[k] = antigo[k] && ptAntigo[k] === final[k] ? antigo[k] : (porTexto.get(final[k]) || '');   // texto em português mudou: tradução antiga fica de fora
     }
   }
   fs.writeFileSync(arq, JSON.stringify(aninha(out), null, 1) + '\n');

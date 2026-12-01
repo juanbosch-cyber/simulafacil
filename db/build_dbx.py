@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only (ver LICENSE e README.md na raiz do repositório)
 # Banco ampliado do SIMULA FÁCIL IA: milhares de compostos a partir dos dados abertos reunidos na biblioteca
 # "chemicals" (Caleb Bell, licença MIT; fontes: IUPAC, CRC Handbook, Yaws, Landolt-Börnstein, Poling, Perry/DIPPR,
 # VDI, TRC, NIST WebBook, JANAF, ATcT, API, Joback, Wilson-Jasperson, PubChem). Saída no formato do ChemSep do simulador:

@@ -1001,7 +1001,8 @@ body.mobile #btnAlunos { display: none !important; } /* no celular o botão fica
 .food-tab tr.on td { background: rgba(37, 99, 201, .08); font-weight: 600; }
 .food-tab button.mini { padding: 1px 8px; font-size: 12px; line-height: 1.5; }
 
-/* versão 5.2 — exemplo da fábrica de chocolate: correntes cor de chocolate, botões do improviso e do vídeo e abertura animada */
+/* versão 5.2 — exemplo da fábrica de chocolate: correntes cor de chocolate, botão da abertura e abertura animada
+   (5.18.2: sem música; o improviso ao piano, o vídeo e os botões de música saíram) */
 #pfd.choc { --stream: #7a3e17; }
 :root[data-theme="dark"] #pfd.choc { --stream: #e3a468; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pfd.choc { --stream: #e3a468; } }
@@ -1013,24 +1014,11 @@ body.mobile #btnAlunos { display: none !important; } /* no celular o botão fica
 body.mobile .choc-ctl { top: auto; right: auto; left: 10px; bottom: 12px; }
 body.mobile .choc-ctl button { width: var(--tap); padding: 0; justify-content: center; font-size: 18px; }
 body.mobile .choc-ctl .cc-t { display: none; }
-.choc-pip { position: fixed; right: 18px; bottom: 18px; z-index: 9000; width: 240px; background: #1e0e06; border: 1px solid #b07a3c; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 28px rgba(0, 0, 0, .35); }
-.choc-pip .cp-h { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-left: 12px; color: #ffe2b8; font: 700 12.5px/1.25 var(--font); }
-.choc-pip .cp-x { width: var(--tap); height: var(--tap); border: 0; background: transparent; color: #ffe2b8; font-size: 26px; line-height: 1; cursor: pointer; }
-.choc-pip .cp-x:focus-visible { outline: 3px solid #e0a12f; outline-offset: -4px; }
-.choc-pip video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; background: #000; }
-body.mobile .choc-pip { width: 168px; right: 8px; bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
 body.mobile .choc-ctl { flex-direction: column; }
-.choc-ctl button[aria-pressed="true"].cc-video { background: linear-gradient(180deg, #ffe7b0, #efc274); }
-.ci-vid { background: rgba(255, 240, 220, .12); color: #ffe7c4; border: 1px solid rgba(255, 220, 170, .5); }
 .wopen { justify-self: start; align-self: start; margin: 6px 0 4px; min-height: 58px; padding: 0 34px; border: 0; border-radius: 99px; background: var(--sun, #ffc93c); color: #2a1b00; font: 900 21px/1 var(--font); letter-spacing: .06em; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, .22); }
 .wopen:hover { filter: brightness(1.05); transform: translateY(-1px); }
 .wopen:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 body.mobile .wopen { grid-column: 1 / -1; width: 100%; min-height: 54px; font-size: 19px; margin-top: 10px; }
-.music-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 99px; border: 1.5px solid #b07a3c; background: linear-gradient(180deg, #fff4de, #f4d6a2); color: #4a230c; font: 800 14px var(--font); cursor: pointer; white-space: nowrap; flex: none; }
-.music-btn[hidden] { display: none; }
-.music-btn:focus-visible { outline: 3px solid #e0a12f; outline-offset: 2px; }
-body.mobile .music-btn { width: var(--tap); height: var(--tap); min-height: var(--tap); padding: 0; justify-content: center; font-size: 18px; border-radius: var(--r-md); }
-body.mobile .music-btn .mu-t { display: none; }
 .choc-ctl button:hover { background: linear-gradient(180deg, #fff8ea, #f7dfb3); }
 .choc-ctl button:focus-visible { outline: 3px solid #e0a12f; outline-offset: 2px; }
 :root[data-theme="dark"] .choc-ctl button { background: linear-gradient(180deg, #4a2610, #2e1608); color: #ffe2b8; border-color: #a8682f; }
@@ -1043,19 +1031,17 @@ body.mobile .music-btn .mu-t { display: none; }
 .ci-txt h2 { margin: 0; font: italic 700 clamp(34px, 7vw, 84px)/1.06 Georgia, "Times New Roman", serif; background: linear-gradient(100deg, #f2c661 0%, #fff3c4 20%, #d9a441 40%, #fff3c4 60%, #f2c661 80%); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .6)); opacity: 0; transform: scale(.92); animation: ciIn 1.4s 1s ease forwards, ciShine 5s 1.2s linear infinite; }
 .ci-txt h2 em { font-size: .8em; }
 .ci-s { margin: 18px auto 0; max-width: 640px; font: 500 clamp(16px, 2.2vw, 19px)/1.45 var(--font); color: #f8e3c3; opacity: 0; animation: ciIn 1s 2.6s ease forwards; }
-.ci-m { margin: 10px 0 0; font: 600 15px var(--font); color: #f3cf9a; opacity: 0; animation: ciIn 1s 3.6s ease forwards; }
 @keyframes ciIn { to { opacity: 1; transform: none; } }
 @keyframes ciShine { from { background-position: 100% 0; } to { background-position: -140% 0; } }
 .ci-btns { position: absolute; left: 16px; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
 .ci-btns button { min-height: var(--tap); padding: 0 18px; border-radius: 999px; font: 700 16px var(--font); cursor: pointer; }
-.ci-mute { background: rgba(255, 240, 220, .12); color: #ffe7c4; border: 1px solid rgba(255, 220, 170, .5); }
 .ci-go { background: linear-gradient(180deg, #ffd978, #e5a93a); color: #3a1a06; border: 0; box-shadow: 0 4px 16px rgba(0, 0, 0, .4); }
 .ci-btns button:focus-visible { outline: 3px solid #fff3c4; outline-offset: 3px; }
 .wexc.wexc-choc { --c: #b8742f; background: linear-gradient(135deg, #fff5e2, #f6deb2); }
 :root[data-theme="dark"] .wexc.wexc-choc { background: linear-gradient(135deg, #3b1e0c, #22110a); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-choc { background: linear-gradient(135deg, #3b1e0c, #22110a); } }
 .wex-new { display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 999px; background: #e0a12f; color: #2c1505; font-size: 11px; letter-spacing: .06em; vertical-align: 2px; }
-@media (prefers-reduced-motion: reduce) { .ci-k, .ci-txt h2, .ci-s, .ci-m { animation: none; opacity: 1; transform: none; } .choc-intro { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ci-k, .ci-txt h2, .ci-s { animation: none; opacity: 1; transform: none; } .choc-intro { transition: none; } }
 /* versão 5.3 — exemplo da ETA: correntes cor de água, botão da abertura e abertura animada (rio, ETA, reservatório e cidade) */
 #pfd.agua { --stream: #1d8fd1; }
 :root[data-theme="dark"] #pfd.agua { --stream: #6cc8ff; }
@@ -1242,7 +1228,6 @@ body.kb .m-fab-ex { display: none; }
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
   <label class="projname"><span class="sr">Nome do projeto</span><input id="projName" value="Novo processo" aria-label="Nome do projeto"></label>
-  <button id="btnMusic" class="music-btn" type="button" hidden title="Parar a música (improviso sobre o tema Pure Imagination)" aria-label="Parar a música"><span aria-hidden="true">⏹</span><span class="mu-t"> Parar a música</span></button>
   <button id="btnAlunos" class="alunos-btn" type="button" hidden title="Vídeos feitos pelos alunos de Engenharia Química da UFSJ (YouTube)"><span class="al-new">NOVO</span>🎓 <span class="al-t">Vídeos dos alunos</span><span class="al-tm">Alunos</span> <span class="al-n"></span></button>
   <div class="tools" id="tools">
     <button id="btnNew" title="Novo fluxograma">Novo</button>
@@ -26335,9 +26320,8 @@ def pfr_transiente(P, nome):
 
 </script>
 <script>/* js/chocolate.js */
-/* SIMULA FÁCIL IA — exemplo "A Fábrica de Chocolate dos Sonhos" (versão 5.2): abertura animada em canvas, improviso ao piano
-   sobre o tema Pure Imagination ao fundo (midia/improviso-piano.mp3, em repetição com emenda suave), janelinha com o vídeo
-   (midia/improviso-piano.mp4) e correntes do fluxograma cor de chocolate. */
+/* SIMULA FÁCIL IA — exemplo "A Fábrica de Chocolate dos Sonhos" (versão 5.2): abertura animada em canvas e correntes do
+   fluxograma cor de chocolate. Desde a 5.18.2 o exemplo não tem música: o improviso ao piano e o vídeo dele foram retirados. */
 (function (root) {
   'use strict';
   const SF = root.SF = root.SF || {};
@@ -26346,99 +26330,21 @@ def pfr_transiente(P, nome):
   const reduced = () => !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const $ = s => doc.querySelector(s);
 
-  /* ---------------------------------------------------------------- música: improviso ao piano (MP3 em repetição) */
-  // Duas cópias do áudio: perto do fim, a outra começa do início e os volumes se cruzam em XF segundos (emenda suave).
-  // No iPhone o volume é só do aparelho: aí o áudio repete sozinho (loop), sem a emenda.
-  const SRC = 'midia/improviso-piano.mp3', VID = 'midia/improviso-piano.mp4', VOL = 0.8, XF = 3;
-  let els = null, cur = 0, on = false, tick = null, canVol = true;
-  function ramp(a, to, sec, then) {
-    clearInterval(a._r); a._r = null;
-    if (!canVol) { if (then) then(); return; }
-    const from = a.volume, n = Math.max(1, Math.round(sec * 20)); let k = 0;
-    a._r = setInterval(() => { k++; a.volume = Math.max(0, Math.min(1, from + (to - from) * k / n)); if (k >= n) { clearInterval(a._r); a._r = null; if (then) then(); } }, 50);
-  }
-  function ensure() {
-    if (els) return true;
-    try { els = [new Audio(SRC), new Audio(SRC)]; } catch (e) { els = null; return false; }
-    els[0].volume = 0.5; canVol = Math.abs(els[0].volume - 0.5) < 0.01;
-    els.forEach(a => { a.preload = 'auto'; a.volume = canVol ? 0 : 1; a.loop = !canVol; });
-    return true;
-  }
-  function watch() {
-    if (!on || !canVol) return;
-    const a = els[cur];
-    if (a.duration && a.currentTime > a.duration - XF && !a._x) {
-      a._x = true; const b = els[1 - cur]; b._x = false; try { b.currentTime = 0; } catch (e) { /* */ } b.volume = 0;
-      const p = b.play(); if (p && p.catch) p.catch(() => {});
-      ramp(b, VOL, XF); ramp(a, 0, XF, () => { a.pause(); a._x = false; }); cur = 1 - cur;
-    }
-  }
-  function start(fromStart) {
-    if (!ensure()) return false;
-    if (on) return true;
-    on = true; const a = els[cur];
-    if (fromStart) { els.forEach(x => { x.pause(); x._x = false; }); try { a.currentTime = 0; } catch (e) { /* */ } }
-    const p = a.play(); if (p && p.catch) p.catch(() => { on = false; clearInterval(tick); paint(); });
-    ramp(a, VOL, 1.2); clearInterval(tick); tick = setInterval(watch, 250); paint(); return true;
-  }
-  function stop() {
-    if (!on) return; on = false; clearInterval(tick); tick = null;
-    els.forEach(a => { if (!a.paused) ramp(a, 0, 0.8, () => a.pause()); });
-    paint();
-  }
-
-  /* ---------------------------------------------------------------- vídeo do improviso, numa janelinha no canto */
-  let pip = null, resumeAfter = false, pipKey = null;
-  function closeVideo() {
-    if (!pip) return;
-    const v = pip.querySelector('video'); try { v.pause(); } catch (e) { /* */ }
-    pip.remove(); pip = null; doc.removeEventListener('keydown', pipKey, true); paint();
-    if (resumeAfter && active) start(); resumeAfter = false;
-  }
-  function video() {
-    if (pip) { closeVideo(); return; }
-    resumeAfter = on; stop();   // a música de fundo pausa enquanto o vídeo toca e volta quando ele fecha
-    pip = doc.createElement('div'); pip.className = 'choc-pip'; pip.setAttribute('role', 'dialog'); pip.setAttribute('aria-label', 'Vídeo do improviso sobre o tema Pure Imagination');
-    pip.innerHTML = '<div class="cp-h"><span>Improviso sobre o tema <i>Pure Imagination</i></span><button type="button" class="cp-x" aria-label="Fechar o vídeo" title="Fechar o vídeo">×</button></div>' +
-      '<video src="' + VID + '" controls playsinline preload="metadata"></video>';
-    doc.body.appendChild(pip);
-    const v = pip.querySelector('video'); v.onended = closeVideo;
-    pip.querySelector('.cp-x').onclick = closeVideo;
-    pipKey = e => { if (e.key === 'Escape' && !lay) { e.preventDefault(); closeVideo(); } };
-    doc.addEventListener('keydown', pipKey, true);
-    const p = v.play(); if (p && p.catch) p.catch(() => {});
-    paint();
-  }
-
-  /* ---------------------------------------------------------------- botões no fluxograma */
+  /* ---------------------------------------------------------------- botão no fluxograma */
   let ctl = null, active = false;
-  const hdrBtn = $('#btnMusic');
-  if (hdrBtn) hdrBtn.onclick = () => stop();
-  function paint() {
-    if (hdrBtn) hdrBtn.hidden = !on;   // "Parar a música" no cabeçalho, só enquanto toca
-    if (!ctl) return;
-    const bm = ctl.querySelector('.cc-music');
-    bm.setAttribute('aria-pressed', on ? 'true' : 'false');
-    bm.innerHTML = (on ? '<span aria-hidden="true">⏸</span><span class="cc-t"> Pausar o improviso</span>' : '<span aria-hidden="true">🎹</span><span class="cc-t"> Tocar o improviso</span>');
-    bm.title = on ? 'Pausar o improviso sobre o tema Pure Imagination' : 'Tocar o improviso sobre o tema Pure Imagination'; bm.setAttribute('aria-label', bm.title);
-    const bv = ctl.querySelector('.cc-video'); bv.setAttribute('aria-pressed', pip ? 'true' : 'false');
-    bv.title = pip ? 'Fechar o vídeo do improviso' : 'Ver o vídeo do improviso sobre o tema Pure Imagination, numa janelinha'; bv.setAttribute('aria-label', bv.title);
-  }
   function makeCtl() {
     if (ctl) return ctl;
     const wrap = $('#canvasWrap'); if (!wrap) return null;
-    ctl = doc.createElement('div'); ctl.className = 'choc-ctl'; ctl.hidden = true; ctl.setAttribute('role', 'group'); ctl.setAttribute('aria-label', 'Música e abertura do exemplo da fábrica de chocolate');
-    ctl.innerHTML = '<button type="button" class="cc-music" aria-pressed="false"></button><button type="button" class="cc-video" aria-pressed="false"><span aria-hidden="true">🎬</span><span class="cc-t"> Vídeo</span></button><button type="button" class="cc-intro" title="Ver de novo a abertura animada" aria-label="Ver de novo a abertura animada"><span aria-hidden="true">✨</span><span class="cc-t"> Abertura</span></button>';
-    ctl.querySelector('.cc-music').onclick = () => { if (on) stop(); else start(); };
-    ctl.querySelector('.cc-video').onclick = () => video();
-    ctl.querySelector('.cc-intro').onclick = () => { closeVideo(); start(); intro(); };
-    wrap.appendChild(ctl); paint(); return ctl;
+    ctl = doc.createElement('div'); ctl.className = 'choc-ctl'; ctl.hidden = true; ctl.setAttribute('role', 'group'); ctl.setAttribute('aria-label', 'Abertura do exemplo da fábrica de chocolate');
+    ctl.innerHTML = '<button type="button" class="cc-intro" title="Ver de novo a abertura animada" aria-label="Ver de novo a abertura animada"><span aria-hidden="true">✨</span><span class="cc-t"> Abertura</span></button>';
+    ctl.querySelector('.cc-intro').onclick = () => intro();
+    wrap.appendChild(ctl); return ctl;
   }
   function sync(isChoc) {
     active = !!isChoc;
     const svg = $('#pfd'); if (svg) svg.classList.toggle('choc', active);
     const c = makeCtl(); if (c) c.hidden = !active;
-    if (!active) { resumeAfter = false; closeVideo(); stop(); closeIntro(true); }
+    if (!active) closeIntro(true);
   }
 
   /* ---------------------------------------------------------------- abertura animada */
@@ -26448,7 +26354,7 @@ def pfr_transiente(P, nome):
     if (!lay || closing) return;
     const l = lay; closing = true;
     const done = () => { cancelAnimationFrame(raf); raf = 0; if (l.parentNode) l.parentNode.removeChild(l); lay = null; closing = false;
-      root.removeEventListener('resize', resizeFn); doc.removeEventListener('keydown', keyFn, true); const b = ctl && ctl.querySelector('.cc-music'); if (b && active && !now) b.focus({ preventScroll: true }); };
+      root.removeEventListener('resize', resizeFn); doc.removeEventListener('keydown', keyFn, true); const b = ctl && ctl.querySelector('.cc-intro'); if (b && active && !now) b.focus({ preventScroll: true }); };
     if (now || reduced()) done(); else { l.classList.add('out'); setTimeout(done, 650); }
   }
   function intro() {
@@ -26456,14 +26362,11 @@ def pfr_transiente(P, nome):
     lay = doc.createElement('div'); lay.className = 'choc-intro'; lay.setAttribute('role', 'dialog'); lay.setAttribute('aria-modal', 'true'); lay.setAttribute('aria-labelledby', 'ciTitle');
     lay.innerHTML = '<canvas aria-hidden="true"></canvas><div class="ci-txt"><p class="ci-k">SIMULA FÁCIL IA apresenta</p>' +
       '<h2 id="ciTitle">A Fábrica de Chocolate<br><em>dos Sonhos</em></h2><p class="ci-s">do cacau à barra: torra, alcalinização, prensa, refino, conchagem e temperagem</p>' +
-      '<p class="ci-m"><span aria-hidden="true">🎹</span> improviso ao piano sobre o tema <i>Pure Imagination</i></p></div>' +
-      '<div class="ci-btns"><button type="button" class="ci-mute"></button><button type="button" class="ci-vid"><span aria-hidden="true">🎬</span> Vídeo do improviso</button><button type="button" class="ci-go">Entrar na fábrica <span aria-hidden="true">▸</span></button></div>';
+      '</div>' +
+      '<div class="ci-btns"><button type="button" class="ci-go">Entrar na fábrica <span aria-hidden="true">▸</span></button></div>';
     doc.body.appendChild(lay);
-    const cv = lay.querySelector('canvas'), cx = cv.getContext('2d'), mute = lay.querySelector('.ci-mute');
-    const paintMute = () => { mute.innerHTML = on ? '<span aria-hidden="true">🔇</span> Sem música' : '<span aria-hidden="true">🎹</span> Com música'; };
-    mute.onclick = () => { if (on) stop(); else start(); paintMute(); }; paintMute();
+    const cv = lay.querySelector('canvas'), cx = cv.getContext('2d');
     lay.querySelector('.ci-go').onclick = () => closeIntro();
-    lay.querySelector('.ci-vid').onclick = () => { closeIntro(true); video(); };
     keyFn = e => { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); closeIntro(); } };
     doc.addEventListener('keydown', keyFn, true);
     setTimeout(() => { const g = lay && lay.querySelector('.ci-go'); if (g) g.focus({ preventScroll: true }); }, 60);
@@ -26564,8 +26467,8 @@ def pfr_transiente(P, nome):
   }
 
   // abre o exemplo pelo clique do usuário: liga a música do início (o navegador só permite som depois de um gesto) e mostra a abertura
-  function open() { sync(true); closeVideo(); stop(); start(true); intro(); }
-  SF.choc = { open, sync, start, stop, intro, video, closeVideo, isPlaying: () => on, hasVideo: () => !!pip };
+  function open() { sync(true); intro(); }
+  SF.choc = { open, sync, intro };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>/* js/agua.js */
@@ -26843,7 +26746,7 @@ def pfr_transiente(P, nome):
   function afterChange(structural) {
     results = null; setStatus('idle', 'Alterado — simule novamente');
     $('#emptyHint').hidden = state.blocks.length > 0; $('#projName').value = state.name;
-    if (SF.choc) SF.choc.sync(state.theme === 'chocolate');   // exemplo da fábrica de chocolate: correntes de chocolate e botões do improviso
+    if (SF.choc) SF.choc.sync(state.theme === 'chocolate');   // exemplo da fábrica de chocolate: correntes de chocolate e botão da abertura
     if (SF.agua) SF.agua.sync(state.theme === 'agua');   // exemplo da ETA: correntes cor de água e botão da abertura
     shampooSync();   // exemplo da fábrica de shampoo: correntes cor de pérola
     vidSync();   // exemplo com vídeo de abertura: botão no fluxograma
@@ -28510,7 +28413,7 @@ def pfr_transiente(P, nome):
   }
 
   /* ------------------------------------------------------------------ projeto: novo, exemplos, salvar, abrir */
-  // a abertura animada e o improviso ao piano só começam com o clique do usuário (o navegador só libera o som depois de um gesto)
+  // a abertura animada da fábrica de chocolate e a da ETA começam ao escolher o exemplo
   const chocOpen = ex => { if (SF.choc && ex && ex.fs && ex.fs.theme === 'chocolate') SF.choc.open(); if (SF.agua && ex && ex.fs && ex.fs.theme === 'agua') SF.agua.open(); vidOpen(ex && ex.fs && ex.fs.video); };
   // exemplo com vídeo de abertura (McCabe e Thiele): o vídeo abre no player dos tutoriais, com o botão Pular; o botão "Vídeo" no fluxograma mostra de novo.
   // exemplo com vídeo de aluno (fs.alunoVideo = link do YouTube que está em videosAlunos): o botão "🎓 Vídeo" no fluxograma abre o vídeo, sem abrir sozinho
@@ -28775,7 +28678,7 @@ def pfr_transiente(P, nome):
     $('#welcome').hidden = false; $('#welcome').scrollTop = 0; setTimeout(() => { ($('#wOpen') || $('#wClaude')).focus({ preventScroll: true }); $('#welcome').scrollTop = 0; }, 30);
   }
   function closeWelcome() { $('#welcome').hidden = true; setTimeout(() => pfd.fit(), 30); }
-  // ABRIR SIMULADOR: abre a Fábrica de Chocolate dos Sonhos com a abertura e o improviso (o clique libera o som). Se o
+  // ABRIR SIMULADOR: abre a Fábrica de Chocolate dos Sonhos com a abertura animada. Se o
   // aluno estiver com um projeto próprio na tela, o projeto fica como está e a tela inicial só fecha.
   if ($('#wOpen')) $('#wOpen').onclick = () => {
     closeWelcome();

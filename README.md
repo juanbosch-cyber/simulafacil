@@ -102,7 +102,7 @@ desta versão (5.18.2), que inclui esta declaração. As datas são as do commit
 | 5.17.0 | sem tag | 28/11/2026 | `2d63292e2d466a74ea5a12d63572c78e70f55056` | `2d63292e2d466a74ea5a12d63572c78e70f55056` | 1 |
 | 5.18.0 | sem tag | 28/11/2026 | `811127c21b0541ab2eca3053803a4358808ac3a7` | `811127c21b0541ab2eca3053803a4358808ac3a7` | 1 |
 | 5.18.1 | sem tag | 29/11/2026 | `6f748b34a7a8901fee158cc7d3aaab1fed718181` | `6f748b34a7a8901fee158cc7d3aaab1fed718181` | 1 |
-| 5.18.2 | sem tag | 01/12/2026 | o commit desta declaração | — | — |
+| 5.18.2 | sem tag | 01/12/2026 | commits do pull request #67, que traz esta declaração | — | — |
 
 Observações sobre a identificação das versões:
 
@@ -125,8 +125,9 @@ Observações sobre a identificação das versões:
 | Item | Onde | Desde | Motivo |
 |---|---|---|---|
 | Componentes de terceiros | ver [Componentes de terceiros](#componentes-de-terceiros) | — | Seguem a licença de cada autor, preservada no repositório. |
-| Improviso ao piano sobre o tema *Pure Imagination* | `midia/improviso-piano.mp3`, `midia/improviso-piano.mp4` | 5.2 (`3e5348cc9fffb9f0b8aa513e4021da055eed7ab4`) | É uma interpretação de uma composição de terceiros (Leslie Bricusse e Anthony Newley, 1971). A composição não pertence ao titular e não pode ser licenciada por ele sob a GPL. **Possível incompatibilidade:** distribuir a gravação pode exigir licença dos titulares da obra musical. Ver a pendência 6. |
-| Arquivos de configuração do Claude Code | `.claude/` | 4.3 (`9499cf321b0efe1a03fd4046ae89f44adc0e25f0`) | A pasta `.claude/skills/design-taste-frontend` é a *taste-skill*, de terceiros (repositório `Leonxlnx/taste-skill`). É uma ferramenta de desenvolvimento, não faz parte do aplicativo e sua licença não foi verificada. Ver a pendência 7. |
+| Improviso ao piano sobre o tema *Pure Imagination* | `midia/improviso-piano.mp3`, `midia/improviso-piano.mp4` | da 5.2 (`3e5348cc9fffb9f0b8aa513e4021da055eed7ab4`) à 5.18.1 | É uma interpretação de uma composição de terceiros (Leslie Bricusse e Anthony Newley, 1971), que não pertence ao titular e não pode ser licenciada por ele sob a GPL. **Retirado na 5.18.2** por decisão do autor: o exemplo da fábrica de chocolate ficou sem música. Os arquivos continuam nos commits antigos, que foram preservados. O manual em PDF publicado ainda descreve o improviso. |
+| Arquivos de configuração do Claude Code | `.claude/` | 4.3 (`9499cf321b0efe1a03fd4046ae89f44adc0e25f0`) | Fora da licença por decisão do autor (01/12/2026). A pasta `.claude/skills/design-taste-frontend` é a *taste-skill*, de terceiros (repositório `Leonxlnx/taste-skill`), uma ferramenta de desenvolvimento que não faz parte do aplicativo. A licença de origem não foi verificada nem copiada para o repositório. |
+| Script soft-SAFT recebido | `softSAFT_Completo.m` | 4.6 (`87b1676ac1847257cf0c478168a471477fd75c68`) | Fora da licença por decisão do autor (01/12/2026). Segundo o próprio cabeçalho e o `LEIA-ME.txt` da 4.6, é um "script MATLAB recebido, conferido e corrigido", e não há registro de quem o escreveu. Em `simulador.html`, segundo o mesmo `LEIA-ME.txt`, a calculadora soft-SAFT só usa os valores numéricos do script como ponto de partida, e a precipitação de fósforo (WWP) trocou a reta por trechos do código recebido por uma curva de Hill. Esses trechos de `simulador.html` ficam cobertos. |
 | `google3336f8d1b1e34009.html` | raiz | 11/11/2026 | Arquivo de verificação gerado pelo Google Search Console. |
 
 ### Componentes de terceiros
@@ -138,7 +139,7 @@ Observações sobre a identificação das versões:
 | plotly.js 2.35.2, © Plotly, Inc., com dependências empacotadas | `plotly-2.35.2.min.js` | arquivo desde a 4.8 (`f5dc871c57d6ab9826561dcfdc37d6d3a116f4ab`); antes, carregado de `cdn.plot.ly`, sem cópia no repositório | MIT (dependências: MIT e BSD-3-Clause) | Cabeçalho do arquivo (inalterado, idêntico ao do pacote oficial no npm). **Novo nesta versão:** `LICENCA-PLOTLY-MIT.txt` e `plotly-2.35.2.min.js.LICENSE.txt`, copiados sem alteração do pacote `plotly.js@2.35.2` | Sim. |
 | qrcodejs 1.0.0 | carregado de `cdnjs.cloudflare.com` por `index.html` | todas | MIT | Não há cópia no repositório | Sim (e não é distribuído pelo projeto). |
 | Fontes IBM Plex Sans, IBM Plex Mono, IBM Plex Sans Condensed e Nunito | carregadas do Google Fonts | todas | SIL Open Font License 1.1 | Não há cópia no repositório | Sim (e não são distribuídas pelo projeto). |
-| *taste-skill* (`design-taste-frontend`) | `.claude/skills/` | desde a 4.3 | não verificada | nenhum arquivo de licença no repositório | Pendente (pendência 7). |
+| *taste-skill* (`design-taste-frontend`) | `.claude/skills/` | desde a 4.3 | não verificada | nenhum arquivo de licença no repositório | Fora da licença do projeto, por decisão do autor; licença de origem não verificada. |
 
 O plugin *ponytail* só é referenciado em `.claude/settings.json` e não tem cópia no repositório.
 
@@ -148,19 +149,28 @@ declaração). A partir da 5.18.2, os avisos acompanham o arquivo.
 
 ### Pendências (confirmações que faltam)
 
+Por decisão do autor, as pendências abaixo ficam visíveis e a declaração é publicada assim mesmo. Onde a dúvida se
+confirmar contra o titular, a cobertura daquela parte não vale, porque a declaração só alcança o código sobre o qual
+ele detém direitos ou autorização.
+
 | # | Dúvida | Cobertura afetada | Confirmação que falta | De quem |
 |---|---|---|---|---|
 | 1 | **Titularidade institucional.** Todos os avisos de autoria citam a UFSJ e o PPGEQ-DEQUI-CAP-UFSJ, e o programa é usado com alunos da UFSJ. Pela Lei 9.609/1998 (art. 4º), salvo estipulação em contrário, os direitos sobre programa desenvolvido no âmbito de vínculo estatutário cuja atividade o preveja, ou que decorra da natureza dos encargos, pertencem ao órgão público; o § 3º prevê a exceção do programa feito sem relação com o vínculo e sem usar recursos, informações, materiais, instalações ou equipamentos do empregador. Esta verificação não encontrou nenhum documento sobre o assunto. | **Todas as versões** (pendente) | Que a UFSJ não reivindica os direitos sobre o programa ou que autoriza o licenciamento sob a GPL-3.0-only; ou o documento que sustente a exceção do § 3º | UFSJ (setor responsável pela propriedade intelectual, como o Núcleo de Inovação Tecnológica, ou a Reitoria) e o autor |
 | 2 | **Contribuições geradas com o Claude.** 65 commits sem mesclagem no `main` têm como autor "Claude <noreply@anthropic.com>", e o crédito "& CLAUDE" aparece em todas as páginas. A autoria de um commit não comprova titularidade, e o crédito ao Claude não indica um titular de direitos. A titularidade desse material depende dos termos de uso da Anthropic vigentes para o plano usado e da proteção de conteúdo gerado por IA pela lei aplicável. | Partes do código de todas as versões (pendente) | Conferência dos termos de uso da Anthropic aplicáveis ao plano usado e parecer sobre a proteção do conteúdo gerado | O autor, com revisão jurídica |
-| 3 | **Script soft-SAFT recebido.** `softSAFT_Completo.m` é, segundo o próprio cabeçalho e o `LEIA-ME.txt` da 4.6, um "script MATLAB recebido, conferido e corrigido". A calculadora soft-SAFT e a precipitação química de fósforo (equipamento WWP) partiram do "código recebido". Não há registro de quem o escreveu. | `softSAFT_Completo.m` e os trechos derivados em `simulador.html`, **da 4.6 em diante** (pendente). O arquivo `.m` fica sem o cabeçalho SPDX até a confirmação. | Quem escreveu o script e o código recebidos e, se não foi o titular, a autorização dessa pessoa para licenciar sob a GPL-3.0-only | O autor, que deve identificar a origem, e a pessoa que escreveu o código |
-| 4 | **Programa da dissertação.** A cinética do reator (5.1) foi feita "como no programa Octave dos Anexos E e G" da dissertação de C. C. A. Parreira (PPGEQ/UFSJ, 2022), orientada pelo autor, com dados digitalizados da Figura 28. As equações e o modelo não são objeto de direito autoral, mas o texto do programa pode ser. | Trechos de cinética do reator em `simulador.html`, **da 5.1 em diante** (pendente, se houver código traduzido do programa da dissertação) | Se o código foi traduzido do programa da dissertação e, nesse caso, a autorização de C. C. A. Parreira (e da UFSJ, conforme a pendência 1) | O autor e C. C. A. Parreira |
-| 5 | **Figuras do artigo de 1925.** O vídeo `midia/mccabe-thiele.mp4` (e `midia/mccabe-thiele.jpg`) mostra a primeira página e figuras de McCabe e Thiele, *Ind. Eng. Chem.* 17 (1925). O `LEIA-ME.txt` informa domínio público nos Estados Unidos desde 2021. A situação em outros países, inclusive no Brasil, não foi verificada. | O vídeo e a imagem, **da 5.3 em diante** (pendente). O restante do vídeo, se for do titular, é coberto. | Situação das figuras fora dos Estados Unidos | Revisão jurídica |
-| 6 | **Improviso ao piano.** Ver [Exceções](#exceções-não-cobertas-pela-gpl-30-only). O manual publicado com o improviso (commit `155aa8f45f4d6dbe83a0bc3e36e460fb4a7d2493`, 21/11/2026) dizia que, "por direitos autorais, o programa não usa músicas, nomes nem personagens de filmes". *Pure Imagination* é uma canção composta para um filme, o que contradiz esse aviso. | `midia/improviso-piano.*`, **da 5.2 em diante** (excluído) | Quem tocou e gravou, e se há licença dos titulares da composição para gravar e distribuir | O autor e os titulares da obra musical |
-| 7 | **taste-skill.** Ver [Exceções](#exceções-não-cobertas-pela-gpl-30-only). | `.claude/skills/`, **da 4.3 em diante** (excluído) | A licença do repositório de origem, para incluir o aviso, ou a remoção da pasta | O autor |
-| 8 | **Números das versões anteriores à 3.0 e versões publicadas como artefatos do Claude.** Ver [Versões e commits cobertos](#versões-e-commits-cobertos). | Identificação, não o código dos commits | Que números de versão correspondem a quais commits, e o conteúdo dos artefatos | O autor |
+| 3 | **Figuras do artigo de 1925.** O vídeo `midia/mccabe-thiele.mp4` (e `midia/mccabe-thiele.jpg`) mostra a primeira página e figuras de McCabe e Thiele, *Ind. Eng. Chem.* 17 (1925). O `LEIA-ME.txt` informa domínio público nos Estados Unidos desde 2021. A situação em outros países, inclusive no Brasil, não foi verificada. | O vídeo e a imagem, **da 5.3 em diante** (pendente). O restante do vídeo, se for do titular, é coberto. | Situação das figuras fora dos Estados Unidos | Revisão jurídica |
+| 4 | **Números das versões anteriores à 3.0 e versões publicadas como artefatos do Claude.** Ver [Versões e commits cobertos](#versões-e-commits-cobertos). | Identificação, não o código dos commits | Que números de versão correspondem a quais commits, e o conteúdo dos artefatos | O autor |
 
-Se as pendências 1 e 2 forem resolvidas a favor do titular, a declaração passa a valer sem ressalvas para todo o
-código próprio. As pendências 3 a 5 afetam só os trechos indicados.
+### Decisões do autor em 01/12/2026
+
+- **Improviso ao piano:** retirado. O exemplo da fábrica de chocolate ficou sem música (ver [Exceções](#exceções-não-cobertas-pela-gpl-30-only)).
+- **`softSAFT_Completo.m`:** fora da licença.
+- **taste-skill (`.claude/`):** fora da licença.
+- **Programa da dissertação:** a cinética do reator (5.1) foi feita "como no programa Octave dos Anexos E e G" da
+  dissertação de Carla C. A. Parreira (PPGEQ/UFSJ, 2022). O autor declara que fez esse programa junto com Carla Parreira
+  e que não há impedimento para o licenciamento. Não há no repositório uma autorização escrita de Carla Parreira, e a
+  parte da UFSJ, se houver, segue a pendência 1.
+- **UFSJ:** as pendências ficam visíveis e a declaração é publicada.
+
 
 ### Questão separada: atos anteriores à data efetiva
 

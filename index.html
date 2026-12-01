@@ -61,7 +61,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.19.1';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.19.2';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -665,7 +665,7 @@
         "price": "0",
         "priceCurrency": "BRL"
       },
-      "softwareVersion": "5.19.1",
+      "softwareVersion": "5.19.2",
       "license": "https://www.gnu.org/licenses/gpl-3.0.html",
       "description": "Simulador de processos químicos e bioprocessos no navegador, com mais de 40 mil compostos químicos e termodinâmica NRTL, UNIQUAC, UNIFAC, Peng-Robinson, PC-SAFT e soft-SAFT (líquidos iônicos), refrigerador com fluidos refrigerantes, colunas de destilação rigorosas e McCabe-Thiele, reatores CSTR e PFR transientes, biorreatores de Tosetto, Monod e Verhulst, reator de biodiesel, alto-forno, forno de cimento, silo, sedimentador e digestor kraft contínuos, secadores, cristalizador, trocadores de calor, extração, agente de inteligência artificial e geração de código MATLAB, Octave e Python.",
       "featureList": [
@@ -1398,7 +1398,7 @@ nav.bar .links { order: 1; }
     <div class="hero">
       <div class="hero-txt">
         <p class="eyebrow">Engenharia Química · UFSJ</p>
-        <h1>SIMULA FÁCIL IA <em class="ver">VERSÃO 5.19.1</em><a class="test-pill" href="#aviso" title="Uso acadêmico e de ensino · versão em fase de testes (ler o aviso)"><b>EM TESTES</b></a><span>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</span></h1>
+        <h1>SIMULA FÁCIL IA <em class="ver">VERSÃO 5.19.2</em><a class="test-pill" href="#aviso" title="Uso acadêmico e de ensino · versão em fase de testes (ler o aviso)"><b>EM TESTES</b></a><span>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</span></h1>
         <a class="new-pill" href="#novo-5-18"><span aria-hidden="true">🔩</span> <b>Novo na 5.18:</b> alumínio, da bauxita à alumina pelo processo Bayer e ao metal nas cubas Hall-Héroult, com quatro equipamentos novos <span aria-hidden="true">→</span></a>
         <a class="new-pill" href="#novo-5-17"><span aria-hidden="true">🌾</span> <b>Novo na 5.17:</b> usina de açúcar, etanol e energia, da cana ao açúcar VHP, ao etanol anidro e hidratado e à eletricidade do bagaço, com sete equipamentos novos <span aria-hidden="true">→</span></a>
         <a class="new-pill" href="#novo-5-16"><span aria-hidden="true">🧲</span> <b>Novo na 5.16:</b> terras raras de Minas Gerais, da argila iônica ao óxido de Pr-Nd dos ímãs, com lixiviação por troca iônica, carbonato misto (MREC) e extração por solvente com P507 <span aria-hidden="true">→</span></a>
@@ -1951,6 +1951,7 @@ window.SIMULAFACIL_CONFIG = {
 .tut-head b{font-size:18px}.tut-head span{flex:1;font-size:13px;opacity:.9}
 .tut-x{flex:none;background:rgba(255,255,255,.18);border:0;color:#fff;font-size:18px;width:44px;height:44px;padding:0;border-radius:50%;cursor:pointer;justify-content:center}
 .tut-video{display:block;width:100%;background:#000;aspect-ratio:16/9}
+.tut-vbox{position:relative;container-type:inline-size}.tut-sub{position:absolute;left:16.4%;right:0;bottom:6%;pointer-events:none;display:flex;align-items:center;padding:0 2.6% 0 1.4%;color:#fff;font-weight:600;line-height:1.28;font-size:clamp(10px,1.9cqw,24px);font-family:Poppins,Inter,'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',system-ui,sans-serif;overflow:hidden}.tut-sub[hidden]{display:none}
 .tut-imgbox{background:#eef5f5;max-height:70vh;overflow:auto;text-align:center}.tut-imgbox img{display:block;width:100%;height:auto}
 .tut-pp-btn{min-height:44px;background:#e10600;color:#fff;border:0;border-radius:99px;padding:7px 16px;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(225,6,0,.35)}
 .tut-pp-btn:hover{filter:brightness(1.08)}.tut-dl{font-weight:600;color:#0a6f86}
@@ -1966,13 +1967,51 @@ window.SIMULAFACIL_CONFIG = {
 @media (max-width:640px){.tut-ov{padding:0;align-items:stretch}.tut-card{border-radius:0;width:100%;max-height:none}.tut-head{position:sticky;top:0;z-index:2;padding:calc(8px + env(safe-area-inset-top)) 10px 8px 16px}.tut-head b{flex:1;font-size:16px}.tut-head span{display:none}.tut-list{grid-template-columns:1fr 1fr;padding-bottom:calc(14px + env(safe-area-inset-bottom))}.tut-imgbox{max-height:62vh}.tut-bar label{min-height:44px}}`;
   let ov = null, video = null, imgMode = false, cur = 0, voice = null, spoken = new Set(), speaking = false, waiting = false, active = -1, raf = 0;
   const synth = root.speechSynthesis;
+  /* idiomas: a narração é lida na voz do idioma escolhido e a legenda traduzida cobre a faixa gravada no vídeo;
+     sem voz no idioma, o vídeo segue só com a legenda traduzida */
+  let voiceLang = 'pt-BR', subTxt = null;
+  function lingua() { return root.sfI18n && sfI18n.idioma ? sfI18n.idioma() : 'pt-BR'; }
+  function fala(c) {
+    const l = lingua(); if (l === 'pt-BR' || !root.sfI18n || !sfI18n.tx) return { txt: c.say, lang: 'pt-BR' };
+    const t = sfI18n.tx(c.say); return t && t !== c.say ? { txt: t, lang: l } : { txt: c.say, lang: 'pt-BR' };
+  }
+  const FAIXA = { 'midia/mccabe-thiele.mp4': { top: '79.5%', bg: '#0a4a60' } }, FAIXA0 = { top: '82.3%', bg: 'linear-gradient(90deg,#074356,#086d83)' };
+  function legenda() {
+    const sb = ov && ov.querySelector('.tut-sub'), T = LIST[cur]; if (!sb || !video || !T) return;
+    if (lingua() === 'pt-BR' || imgMode || video.style.display === 'none') { if (!sb.hidden) sb.hidden = true; subTxt = null; return; }
+    const f = FAIXA[T.file] || FAIXA0; if (sb.dataset.f !== T.file) { sb.style.top = f.top; sb.style.background = f.bg; sb.dataset.f = T.file; }
+    const t = video.currentTime; let k = active;
+    if (k < 0) for (let i = T.cues.length - 1; i >= 0; i--) if (t >= T.cues[i].start - 0.05) { if (t < T.cues[i].end + 1.5) k = i; break; }
+    const s = k >= 0 ? fala(T.cues[k]) : null;
+    if (s && s.lang === 'pt-BR') { if (!sb.hidden) sb.hidden = true; subTxt = null; return; }   // fala sem tradução: fica a legenda gravada
+    if (sb.hidden) sb.hidden = false;
+    const txt = s ? s.txt : ''; if (txt !== subTxt) { sb.textContent = txt; subTxt = txt; }
+  }
+  const VOZES = {
+    es: [/Alvaro|Álvaro|Jorge|Pablo|Ra[uú]l|Dario|Diego|Enrique|Carlos|Gonzalo|Tom[aá]s|Arnau|Saul|male|masculin/i, /Elvira|Helena|Laura|Luc[ií]a|M[oó]nica|Paulina|Sabina|Elena|Esperanza|Marisol|Abril|Ximena|Triana|female|feminin|Google/i],
+    zh: [/Yunxi|Yunyang|Yunjian|Yunfeng|Yunhao|Yunze|Kangkang|male/i, /Xiaoxiao|Xiaoyi|Xiaochen|Xiaohan|Xiaomo|Huihui|Yaoyao|Tingting|Ting-Ting|Lili|female|Google/i],
+    en: [/Guy|Davis|Andrew|Brian|Christopher|Eric|Roger|Steffan|Tony|Jason|David|Mark|Alex|Fred|Aaron|male/i, /Jenny|Aria|Ava|Emma|Michelle|Samantha|Zira|Susan|Karen|Moira|Tessa|Allison|female|Google/i]
+  };
+  function vozesDe(lg) {
+    if (!synth) return []; const vs = synth.getVoices(), norm = x => String(x || '').replace('_', '-').toLowerCase();
+    let a = vs.filter(v => norm(v.lang) === lg.toLowerCase()); if (!a.length) a = vs.filter(v => norm(v.lang).slice(0, 2) === lg.slice(0, 2).toLowerCase());
+    return a;
+  }
+  function temVoz(lg) { return !!synth && (!synth.getVoices().length || vozesDe(lg).length > 0); }
   let narr = true; try { narr = localStorage.getItem('simulafacil.narracao') !== '0'; } catch (e) { /* */ }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function cfg() { return root.SIMULAFACIL_CONFIG || {}; }
   function ytId(u) { const m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; }
   function src(file) { return file; }   // vídeos na mesma pasta da página (site e Claude)
-  function pickVoice(g) {
+  function pickVoice(g, lg) {
     if (!synth) return null;
+    lg = lg || 'pt-BR';
+    if (lg.slice(0, 2) !== 'pt') {
+      const cand = vozesDe(lg), par = VOZES[lg.slice(0, 2)] || [/male/i, /female/i], re = g === 'm' ? par[0] : par[1];
+      const boa = cand.filter(v => re.test(v.name) && !(g === 'm' && /female|feminin/i.test(v.name)));
+      const nota = v => (/Natural|Online|Neural/i.test(v.name) ? 0 : 1); boa.sort((a, b) => nota(a) - nota(b));
+      return boa[0] || cand[0] || null;
+    }
     const vs = synth.getVoices(); let pt = vs.filter(v => /^pt[-_]?BR/i.test(v.lang)); if (!pt.length) pt = vs.filter(v => /^pt/i.test(v.lang));
     const re = g === 'm' ? /Antonio|Daniel|Donato|Fabio|Humberto|Julio|Nicolau|Valerio|Ricardo|male|masculin/i : /Francisca|Thalita|Maria|Luciana|Brenda|Elza|Giovanna|Leila|Leticia|Manuela|Yara|Vit[oó]ria|Raquel|female|feminin|Google/i;
     const good = pt.filter(v => re.test(v.name) && !(g === 'm' && /female|feminin/i.test(v.name)));
@@ -1985,8 +2024,9 @@ window.SIMULAFACIL_CONFIG = {
   function speak(k) {
     const T = LIST[cur], c = T.cues[k]; spoken.add(k);
     if (!synth || !narr) return;
-    if (!voice) voice = pickVoice(T.voice);
-    const u = new SpeechSynthesisUtterance(c.say); u.lang = 'pt-BR'; if (voice) u.voice = voice;
+    const s = fala(c); if (s.lang !== 'pt-BR' && !temVoz(s.lang)) return;   // sem voz no idioma: só a legenda traduzida
+    if (!voice || voiceLang !== s.lang) { voice = pickVoice(T.voice, s.lang); voiceLang = s.lang; }
+    const u = new SpeechSynthesisUtterance(s.txt); u.lang = s.lang; if (voice) u.voice = voice;
     u.rate = 0.97; u.pitch = T.voice === 'm' ? 0.95 : 1.06;
     u.onend = u.onerror = () => { if (active !== k) return; speaking = false; active = -1; duck(false); if (waiting && video) { waiting = false; video.play().catch(() => {}); } };
     speaking = true; active = k; duck(true); synth.speak(u);
@@ -1994,6 +2034,7 @@ window.SIMULAFACIL_CONFIG = {
   function tick() {
     raf = requestAnimationFrame(tick);
     if (!video || !ov) return;
+    legenda();
     const T = LIST[cur], t = video.currentTime;
     if (imgMode) return;
     if (narr && !speaking && !video.paused) {
@@ -2021,11 +2062,19 @@ window.SIMULAFACIL_CONFIG = {
     voiceInfo();
     video.play().catch(() => {});
   }
+  root.addEventListener('sf-idioma', () => {   // troca de idioma com o vídeo aberto: refaz voz, legenda e aviso
+    if (!ov || !video) return;
+    const eraEspera = waiting; stopSpeech(); waiting = false; voice = null; subTxt = null;
+    const T = LIST[cur]; if (T) spoken = new Set(T.cues.map((c, i) => i).filter(i => T.cues[i].start < video.currentTime - 0.3));
+    if (eraEspera) video.play().catch(() => {});
+    voiceInfo();
+  });
   function voiceInfo() {
     const el = ov && ov.querySelector('.tut-voice'); if (!el) return;
     if (!synth) { el.textContent = 'Seu navegador não tem leitura em voz alta; as legendas aparecem no vídeo.'; return; }
-    const v = pickVoice(LIST[cur].voice);
-    el.textContent = v ? 'Voz: ' + v.name.replace(/Microsoft |Google | - Portuguese \(Brazil\)| \(Natural\)| Online/gi, '') : 'Sem voz em português neste navegador: as legendas aparecem no vídeo.';
+    const lg = lingua(), v = pickVoice(LIST[cur].voice, lg);
+    if (v) el.textContent = 'Voz: ' + v.name.replace(/Microsoft |Google | \(Natural\)| Online/gi, '').replace(/\s+-\s+.*$/, '');
+    else el.textContent = lg === 'pt-BR' ? 'Sem voz em português neste navegador: as legendas aparecem no vídeo.' : 'Sem voz neste idioma no navegador: o vídeo segue com a legenda traduzida. Para ouvir a narração, instale a voz do idioma no sistema.';
   }
   function open(k, mode) {
     if (!document.getElementById('tutCss')) { const st = document.createElement('style'); st.id = 'tutCss'; st.textContent = css; document.head.appendChild(st); }
@@ -2033,7 +2082,7 @@ window.SIMULAFACIL_CONFIG = {
     ov = document.createElement('div'); ov.className = 'tut-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Tutoriais em vídeo');
     const al = (cfg().videosAlunos || []).filter(v => v && v.url);
     ov.innerHTML = '<div class="tut-card"><div class="tut-head"><b></b><span></span><button type="button" class="tut-x" title="Fechar (Esc)" aria-label="Fechar">✕</button></div>' +
-      '<video class="tut-video" controls playsinline preload="metadata"></video><div class="tut-imgbox" hidden><img alt=""></div>' +
+      '<div class="tut-vbox"><video class="tut-video" controls playsinline preload="metadata"></video><div class="tut-sub" data-i18n-ignorar hidden></div></div><div class="tut-imgbox" hidden><img alt=""></div>' +
       '<div class="tut-ytbox" hidden><iframe title="Vídeo do YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="tut-ytnote"></p></div>' +
       '<div class="tut-bar"><button type="button" class="tut-pp-btn"></button><a class="tut-dl" hidden>⬇ Baixar a imagem</a><span class="tut-narrw" style="display:contents"><label><input type="checkbox" class="tut-narr"' + (narr ? ' checked' : '') + '> 🔊 Narração por voz</label><small class="tut-voice"></small></span><small style="margin-left:auto">Legendas no vídeo · setas vermelhas na imagem</small></div>' +
       '<div class="tut-list">' + LIST.map((T, i) => '<div class="tut-item" data-k="' + i + '"><button type="button" class="tut-play" data-k="' + i + '" title="Assistir ao vídeo"><img alt="" src="' + esc(src(T.poster)) + '"><b>' + (i + 1) + '. ' + esc(T.title) + '</b><small>🎬 ' + esc(T.narr) + ' · ' + esc(T.dur) + '</small></button>' + (T.img ? '<button type="button" class="tut-pp" data-k="' + i + '" title="Imagem com o passo a passo">🧭 Passo a passo</button>' : '') + '</div>').join('') + '</div>' +

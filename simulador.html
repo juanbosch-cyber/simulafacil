@@ -33,6 +33,589 @@
   document.addEventListener('DOMContentLoaded', mostra);
 })();
 </script>
+<!-- i18n:inicio (gerado por tools/i18n/embutir.js: não edite aqui) -->
+<script>/* js/i18next.min.js — i18next 23.16.8, licença MIT, https://www.i18next.com */
+!function(e,t){"object"==typeof exports&&"undefined"!=typeof module?module.exports=t():"function"==typeof define&&define.amd?define(t):(e="undefined"!=typeof globalThis?globalThis:e||self).i18next=t()}(this,(function(){"use strict";const e=e=>"string"==typeof e,t=()=>{let e,t;const s=new Promise(((s,i)=>{e=s,t=i}));return s.resolve=e,s.reject=t,s},s=e=>null==e?"":""+e,i=/###/g,o=e=>e&&e.indexOf("###")>-1?e.replace(i,"."):e,n=t=>!t||e(t),r=(t,s,i)=>{const r=e(s)?s.split("."):s;let a=0;for(;a<r.length-1;){if(n(t))return{};const e=o(r[a]);!t[e]&&i&&(t[e]=new i),t=Object.prototype.hasOwnProperty.call(t,e)?t[e]:{},++a}return n(t)?{}:{obj:t,k:o(r[a])}},a=(e,t,s)=>{const{obj:i,k:o}=r(e,t,Object);if(void 0!==i||1===t.length)return void(i[o]=s);let n=t[t.length-1],a=t.slice(0,t.length-1),l=r(e,a,Object);for(;void 0===l.obj&&a.length;)n=`${a[a.length-1]}.${n}`,a=a.slice(0,a.length-1),l=r(e,a,Object),l&&l.obj&&void 0!==l.obj[`${l.k}.${n}`]&&(l.obj=void 0);l.obj[`${l.k}.${n}`]=s},l=(e,t)=>{const{obj:s,k:i}=r(e,t);if(s)return s[i]},h=(t,s,i)=>{for(const o in s)"__proto__"!==o&&"constructor"!==o&&(o in t?e(t[o])||t[o]instanceof String||e(s[o])||s[o]instanceof String?i&&(t[o]=s[o]):h(t[o],s[o],i):t[o]=s[o]);return t},u=e=>e.replace(/[\-\[\]\/\{\}\(\)\*\+\?\.\\\^\$\|]/g,"\\$&");var p={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","/":"&#x2F;"};const c=t=>e(t)?t.replace(/[&<>"'\/]/g,(e=>p[e])):t;const g=[" ",",","?","!",";"],d=new class{constructor(e){this.capacity=e,this.regExpMap=new Map,this.regExpQueue=[]}getRegExp(e){const t=this.regExpMap.get(e);if(void 0!==t)return t;const s=new RegExp(e);return this.regExpQueue.length===this.capacity&&this.regExpMap.delete(this.regExpQueue.shift()),this.regExpMap.set(e,s),this.regExpQueue.push(e),s}}(20),f=function(e,t){let s=arguments.length>2&&void 0!==arguments[2]?arguments[2]:".";if(!e)return;if(e[t])return e[t];const i=t.split(s);let o=e;for(let e=0;e<i.length;){if(!o||"object"!=typeof o)return;let t,n="";for(let r=e;r<i.length;++r)if(r!==e&&(n+=s),n+=i[r],t=o[n],void 0!==t){if(["string","number","boolean"].indexOf(typeof t)>-1&&r<i.length-1)continue;e+=r-e+1;break}o=t}return o},m=e=>e&&e.replace("_","-"),y={type:"logger",log(e){this.output("log",e)},warn(e){this.output("warn",e)},error(e){this.output("error",e)},output(e,t){console&&console[e]&&console[e].apply(console,t)}};class v{constructor(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{};this.init(e,t)}init(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{};this.prefix=t.prefix||"i18next:",this.logger=e||y,this.options=t,this.debug=t.debug}log(){for(var e=arguments.length,t=new Array(e),s=0;s<e;s++)t[s]=arguments[s];return this.forward(t,"log","",!0)}warn(){for(var e=arguments.length,t=new Array(e),s=0;s<e;s++)t[s]=arguments[s];return this.forward(t,"warn","",!0)}error(){for(var e=arguments.length,t=new Array(e),s=0;s<e;s++)t[s]=arguments[s];return this.forward(t,"error","")}deprecate(){for(var e=arguments.length,t=new Array(e),s=0;s<e;s++)t[s]=arguments[s];return this.forward(t,"warn","WARNING DEPRECATED: ",!0)}forward(t,s,i,o){return o&&!this.debug?null:(e(t[0])&&(t[0]=`${i}${this.prefix} ${t[0]}`),this.logger[s](t))}create(e){return new v(this.logger,{prefix:`${this.prefix}:${e}:`,...this.options})}clone(e){return(e=e||this.options).prefix=e.prefix||this.prefix,new v(this.logger,e)}}var b=new v;class x{constructor(){this.observers={}}on(e,t){return e.split(" ").forEach((e=>{this.observers[e]||(this.observers[e]=new Map);const s=this.observers[e].get(t)||0;this.observers[e].set(t,s+1)})),this}off(e,t){this.observers[e]&&(t?this.observers[e].delete(t):delete this.observers[e])}emit(e){for(var t=arguments.length,s=new Array(t>1?t-1:0),i=1;i<t;i++)s[i-1]=arguments[i];if(this.observers[e]){Array.from(this.observers[e].entries()).forEach((e=>{let[t,i]=e;for(let e=0;e<i;e++)t(...s)}))}if(this.observers["*"]){Array.from(this.observers["*"].entries()).forEach((t=>{let[i,o]=t;for(let t=0;t<o;t++)i.apply(i,[e,...s])}))}}}class k extends x{constructor(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{ns:["translation"],defaultNS:"translation"};super(),this.data=e||{},this.options=t,void 0===this.options.keySeparator&&(this.options.keySeparator="."),void 0===this.options.ignoreJSONStructure&&(this.options.ignoreJSONStructure=!0)}addNamespaces(e){this.options.ns.indexOf(e)<0&&this.options.ns.push(e)}removeNamespaces(e){const t=this.options.ns.indexOf(e);t>-1&&this.options.ns.splice(t,1)}getResource(t,s,i){let o=arguments.length>3&&void 0!==arguments[3]?arguments[3]:{};const n=void 0!==o.keySeparator?o.keySeparator:this.options.keySeparator,r=void 0!==o.ignoreJSONStructure?o.ignoreJSONStructure:this.options.ignoreJSONStructure;let a;t.indexOf(".")>-1?a=t.split("."):(a=[t,s],i&&(Array.isArray(i)?a.push(...i):e(i)&&n?a.push(...i.split(n)):a.push(i)));const h=l(this.data,a);return!h&&!s&&!i&&t.indexOf(".")>-1&&(t=a[0],s=a[1],i=a.slice(2).join(".")),!h&&r&&e(i)?f(this.data&&this.data[t]&&this.data[t][s],i,n):h}addResource(e,t,s,i){let o=arguments.length>4&&void 0!==arguments[4]?arguments[4]:{silent:!1};const n=void 0!==o.keySeparator?o.keySeparator:this.options.keySeparator;let r=[e,t];s&&(r=r.concat(n?s.split(n):s)),e.indexOf(".")>-1&&(r=e.split("."),i=t,t=r[1]),this.addNamespaces(t),a(this.data,r,i),o.silent||this.emit("added",e,t,s,i)}addResources(t,s,i){let o=arguments.length>3&&void 0!==arguments[3]?arguments[3]:{silent:!1};for(const o in i)(e(i[o])||Array.isArray(i[o]))&&this.addResource(t,s,o,i[o],{silent:!0});o.silent||this.emit("added",t,s,i)}addResourceBundle(e,t,s,i,o){let n=arguments.length>5&&void 0!==arguments[5]?arguments[5]:{silent:!1,skipCopy:!1},r=[e,t];e.indexOf(".")>-1&&(r=e.split("."),i=s,s=t,t=r[1]),this.addNamespaces(t);let u=l(this.data,r)||{};n.skipCopy||(s=JSON.parse(JSON.stringify(s))),i?h(u,s,o):u={...u,...s},a(this.data,r,u),n.silent||this.emit("added",e,t,s)}removeResourceBundle(e,t){this.hasResourceBundle(e,t)&&delete this.data[e][t],this.removeNamespaces(t),this.emit("removed",e,t)}hasResourceBundle(e,t){return void 0!==this.getResource(e,t)}getResourceBundle(e,t){return t||(t=this.options.defaultNS),"v1"===this.options.compatibilityAPI?{...this.getResource(e,t)}:this.getResource(e,t)}getDataByLanguage(e){return this.data[e]}hasLanguageSomeTranslations(e){const t=this.getDataByLanguage(e);return!!(t&&Object.keys(t)||[]).find((e=>t[e]&&Object.keys(t[e]).length>0))}toJSON(){return this.data}}var S={processors:{},addPostProcessor(e){this.processors[e.name]=e},handle(e,t,s,i,o){return e.forEach((e=>{this.processors[e]&&(t=this.processors[e].process(t,s,i,o))})),t}};const O={};class L extends x{constructor(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{};var s,i;super(),s=e,i=this,["resourceStore","languageUtils","pluralResolver","interpolator","backendConnector","i18nFormat","utils"].forEach((e=>{s[e]&&(i[e]=s[e])})),this.options=t,void 0===this.options.keySeparator&&(this.options.keySeparator="."),this.logger=b.create("translator")}changeLanguage(e){e&&(this.language=e)}exists(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{interpolation:{}};if(null==e)return!1;const s=this.resolve(e,t);return s&&void 0!==s.res}extractFromKey(t,s){let i=void 0!==s.nsSeparator?s.nsSeparator:this.options.nsSeparator;void 0===i&&(i=":");const o=void 0!==s.keySeparator?s.keySeparator:this.options.keySeparator;let n=s.ns||this.options.defaultNS||[];const r=i&&t.indexOf(i)>-1,a=!(this.options.userDefinedKeySeparator||s.keySeparator||this.options.userDefinedNsSeparator||s.nsSeparator||((e,t,s)=>{t=t||"",s=s||"";const i=g.filter((e=>t.indexOf(e)<0&&s.indexOf(e)<0));if(0===i.length)return!0;const o=d.getRegExp(`(${i.map((e=>"?"===e?"\\?":e)).join("|")})`);let n=!o.test(e);if(!n){const t=e.indexOf(s);t>0&&!o.test(e.substring(0,t))&&(n=!0)}return n})(t,i,o));if(r&&!a){const s=t.match(this.interpolator.nestingRegexp);if(s&&s.length>0)return{key:t,namespaces:e(n)?[n]:n};const r=t.split(i);(i!==o||i===o&&this.options.ns.indexOf(r[0])>-1)&&(n=r.shift()),t=r.join(o)}return{key:t,namespaces:e(n)?[n]:n}}translate(t,s,i){if("object"!=typeof s&&this.options.overloadTranslationOptionHandler&&(s=this.options.overloadTranslationOptionHandler(arguments)),"object"==typeof s&&(s={...s}),s||(s={}),null==t)return"";Array.isArray(t)||(t=[String(t)]);const o=void 0!==s.returnDetails?s.returnDetails:this.options.returnDetails,n=void 0!==s.keySeparator?s.keySeparator:this.options.keySeparator,{key:r,namespaces:a}=this.extractFromKey(t[t.length-1],s),l=a[a.length-1],h=s.lng||this.language,u=s.appendNamespaceToCIMode||this.options.appendNamespaceToCIMode;if(h&&"cimode"===h.toLowerCase()){if(u){const e=s.nsSeparator||this.options.nsSeparator;return o?{res:`${l}${e}${r}`,usedKey:r,exactUsedKey:r,usedLng:h,usedNS:l,usedParams:this.getUsedParamsDetails(s)}:`${l}${e}${r}`}return o?{res:r,usedKey:r,exactUsedKey:r,usedLng:h,usedNS:l,usedParams:this.getUsedParamsDetails(s)}:r}const p=this.resolve(t,s);let c=p&&p.res;const g=p&&p.usedKey||r,d=p&&p.exactUsedKey||r,f=Object.prototype.toString.apply(c),m=void 0!==s.joinArrays?s.joinArrays:this.options.joinArrays,y=!this.i18nFormat||this.i18nFormat.handleAsObject,v=!e(c)&&"boolean"!=typeof c&&"number"!=typeof c;if(!(y&&c&&v&&["[object Number]","[object Function]","[object RegExp]"].indexOf(f)<0)||e(m)&&Array.isArray(c))if(y&&e(m)&&Array.isArray(c))c=c.join(m),c&&(c=this.extendTranslation(c,t,s,i));else{let o=!1,a=!1;const u=void 0!==s.count&&!e(s.count),g=L.hasDefaultValue(s),d=u?this.pluralResolver.getSuffix(h,s.count,s):"",f=s.ordinal&&u?this.pluralResolver.getSuffix(h,s.count,{ordinal:!1}):"",m=u&&!s.ordinal&&0===s.count&&this.pluralResolver.shouldUseIntlApi(),y=m&&s[`defaultValue${this.options.pluralSeparator}zero`]||s[`defaultValue${d}`]||s[`defaultValue${f}`]||s.defaultValue;!this.isValidLookup(c)&&g&&(o=!0,c=y),this.isValidLookup(c)||(a=!0,c=r);const v=(s.missingKeyNoValueFallbackToKey||this.options.missingKeyNoValueFallbackToKey)&&a?void 0:c,b=g&&y!==c&&this.options.updateMissing;if(a||o||b){if(this.logger.log(b?"updateKey":"missingKey",h,l,r,b?y:c),n){const e=this.resolve(r,{...s,keySeparator:!1});e&&e.res&&this.logger.warn("Seems the loaded translations were in flat JSON format instead of nested. Either set keySeparator: false on init or make sure your translations are published in nested format.")}let e=[];const t=this.languageUtils.getFallbackCodes(this.options.fallbackLng,s.lng||this.language);if("fallback"===this.options.saveMissingTo&&t&&t[0])for(let s=0;s<t.length;s++)e.push(t[s]);else"all"===this.options.saveMissingTo?e=this.languageUtils.toResolveHierarchy(s.lng||this.language):e.push(s.lng||this.language);const i=(e,t,i)=>{const o=g&&i!==c?i:v;this.options.missingKeyHandler?this.options.missingKeyHandler(e,l,t,o,b,s):this.backendConnector&&this.backendConnector.saveMissing&&this.backendConnector.saveMissing(e,l,t,o,b,s),this.emit("missingKey",e,l,t,c)};this.options.saveMissing&&(this.options.saveMissingPlurals&&u?e.forEach((e=>{const t=this.pluralResolver.getSuffixes(e,s);m&&s[`defaultValue${this.options.pluralSeparator}zero`]&&t.indexOf(`${this.options.pluralSeparator}zero`)<0&&t.push(`${this.options.pluralSeparator}zero`),t.forEach((t=>{i([e],r+t,s[`defaultValue${t}`]||y)}))})):i(e,r,y))}c=this.extendTranslation(c,t,s,p,i),a&&c===r&&this.options.appendNamespaceToMissingKey&&(c=`${l}:${r}`),(a||o)&&this.options.parseMissingKeyHandler&&(c="v1"!==this.options.compatibilityAPI?this.options.parseMissingKeyHandler(this.options.appendNamespaceToMissingKey?`${l}:${r}`:r,o?c:void 0):this.options.parseMissingKeyHandler(c))}else{if(!s.returnObjects&&!this.options.returnObjects){this.options.returnedObjectHandler||this.logger.warn("accessing an object - but returnObjects options is not enabled!");const e=this.options.returnedObjectHandler?this.options.returnedObjectHandler(g,c,{...s,ns:a}):`key '${r} (${this.language})' returned an object instead of string.`;return o?(p.res=e,p.usedParams=this.getUsedParamsDetails(s),p):e}if(n){const e=Array.isArray(c),t=e?[]:{},i=e?d:g;for(const e in c)if(Object.prototype.hasOwnProperty.call(c,e)){const o=`${i}${n}${e}`;t[e]=this.translate(o,{...s,joinArrays:!1,ns:a}),t[e]===o&&(t[e]=c[e])}c=t}}return o?(p.res=c,p.usedParams=this.getUsedParamsDetails(s),p):c}extendTranslation(t,s,i,o,n){var r=this;if(this.i18nFormat&&this.i18nFormat.parse)t=this.i18nFormat.parse(t,{...this.options.interpolation.defaultVariables,...i},i.lng||this.language||o.usedLng,o.usedNS,o.usedKey,{resolved:o});else if(!i.skipInterpolation){i.interpolation&&this.interpolator.init({...i,interpolation:{...this.options.interpolation,...i.interpolation}});const a=e(t)&&(i&&i.interpolation&&void 0!==i.interpolation.skipOnVariables?i.interpolation.skipOnVariables:this.options.interpolation.skipOnVariables);let l;if(a){const e=t.match(this.interpolator.nestingRegexp);l=e&&e.length}let h=i.replace&&!e(i.replace)?i.replace:i;if(this.options.interpolation.defaultVariables&&(h={...this.options.interpolation.defaultVariables,...h}),t=this.interpolator.interpolate(t,h,i.lng||this.language||o.usedLng,i),a){const e=t.match(this.interpolator.nestingRegexp);l<(e&&e.length)&&(i.nest=!1)}!i.lng&&"v1"!==this.options.compatibilityAPI&&o&&o.res&&(i.lng=this.language||o.usedLng),!1!==i.nest&&(t=this.interpolator.nest(t,(function(){for(var e=arguments.length,t=new Array(e),o=0;o<e;o++)t[o]=arguments[o];return n&&n[0]===t[0]&&!i.context?(r.logger.warn(`It seems you are nesting recursively key: ${t[0]} in key: ${s[0]}`),null):r.translate(...t,s)}),i)),i.interpolation&&this.interpolator.reset()}const a=i.postProcess||this.options.postProcess,l=e(a)?[a]:a;return null!=t&&l&&l.length&&!1!==i.applyPostProcessor&&(t=S.handle(l,t,s,this.options&&this.options.postProcessPassResolved?{i18nResolved:{...o,usedParams:this.getUsedParamsDetails(i)},...i}:i,this)),t}resolve(t){let s,i,o,n,r,a=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{};return e(t)&&(t=[t]),t.forEach((t=>{if(this.isValidLookup(s))return;const l=this.extractFromKey(t,a),h=l.key;i=h;let u=l.namespaces;this.options.fallbackNS&&(u=u.concat(this.options.fallbackNS));const p=void 0!==a.count&&!e(a.count),c=p&&!a.ordinal&&0===a.count&&this.pluralResolver.shouldUseIntlApi(),g=void 0!==a.context&&(e(a.context)||"number"==typeof a.context)&&""!==a.context,d=a.lngs?a.lngs:this.languageUtils.toResolveHierarchy(a.lng||this.language,a.fallbackLng);u.forEach((e=>{this.isValidLookup(s)||(r=e,!O[`${d[0]}-${e}`]&&this.utils&&this.utils.hasLoadedNamespace&&!this.utils.hasLoadedNamespace(r)&&(O[`${d[0]}-${e}`]=!0,this.logger.warn(`key "${i}" for languages "${d.join(", ")}" won't get resolved as namespace "${r}" was not yet loaded`,"This means something IS WRONG in your setup. You access the t function before i18next.init / i18next.loadNamespace / i18next.changeLanguage was done. Wait for the callback or Promise to resolve before accessing it!!!")),d.forEach((t=>{if(this.isValidLookup(s))return;n=t;const i=[h];if(this.i18nFormat&&this.i18nFormat.addLookupKeys)this.i18nFormat.addLookupKeys(i,h,t,e,a);else{let e;p&&(e=this.pluralResolver.getSuffix(t,a.count,a));const s=`${this.options.pluralSeparator}zero`,o=`${this.options.pluralSeparator}ordinal${this.options.pluralSeparator}`;if(p&&(i.push(h+e),a.ordinal&&0===e.indexOf(o)&&i.push(h+e.replace(o,this.options.pluralSeparator)),c&&i.push(h+s)),g){const t=`${h}${this.options.contextSeparator}${a.context}`;i.push(t),p&&(i.push(t+e),a.ordinal&&0===e.indexOf(o)&&i.push(t+e.replace(o,this.options.pluralSeparator)),c&&i.push(t+s))}}let r;for(;r=i.pop();)this.isValidLookup(s)||(o=r,s=this.getResource(t,e,r,a))})))}))})),{res:s,usedKey:i,exactUsedKey:o,usedLng:n,usedNS:r}}isValidLookup(e){return!(void 0===e||!this.options.returnNull&&null===e||!this.options.returnEmptyString&&""===e)}getResource(e,t,s){let i=arguments.length>3&&void 0!==arguments[3]?arguments[3]:{};return this.i18nFormat&&this.i18nFormat.getResource?this.i18nFormat.getResource(e,t,s,i):this.resourceStore.getResource(e,t,s,i)}getUsedParamsDetails(){let t=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};const s=["defaultValue","ordinal","context","replace","lng","lngs","fallbackLng","ns","keySeparator","nsSeparator","returnObjects","returnDetails","joinArrays","postProcess","interpolation"],i=t.replace&&!e(t.replace);let o=i?t.replace:t;if(i&&void 0!==t.count&&(o.count=t.count),this.options.interpolation.defaultVariables&&(o={...this.options.interpolation.defaultVariables,...o}),!i){o={...o};for(const e of s)delete o[e]}return o}static hasDefaultValue(e){const t="defaultValue";for(const s in e)if(Object.prototype.hasOwnProperty.call(e,s)&&t===s.substring(0,12)&&void 0!==e[s])return!0;return!1}}const w=e=>e.charAt(0).toUpperCase()+e.slice(1);class N{constructor(e){this.options=e,this.supportedLngs=this.options.supportedLngs||!1,this.logger=b.create("languageUtils")}getScriptPartFromCode(e){if(!(e=m(e))||e.indexOf("-")<0)return null;const t=e.split("-");return 2===t.length?null:(t.pop(),"x"===t[t.length-1].toLowerCase()?null:this.formatLanguageCode(t.join("-")))}getLanguagePartFromCode(e){if(!(e=m(e))||e.indexOf("-")<0)return e;const t=e.split("-");return this.formatLanguageCode(t[0])}formatLanguageCode(t){if(e(t)&&t.indexOf("-")>-1){if("undefined"!=typeof Intl&&void 0!==Intl.getCanonicalLocales)try{let e=Intl.getCanonicalLocales(t)[0];if(e&&this.options.lowerCaseLng&&(e=e.toLowerCase()),e)return e}catch(e){}const e=["hans","hant","latn","cyrl","cans","mong","arab"];let s=t.split("-");return this.options.lowerCaseLng?s=s.map((e=>e.toLowerCase())):2===s.length?(s[0]=s[0].toLowerCase(),s[1]=s[1].toUpperCase(),e.indexOf(s[1].toLowerCase())>-1&&(s[1]=w(s[1].toLowerCase()))):3===s.length&&(s[0]=s[0].toLowerCase(),2===s[1].length&&(s[1]=s[1].toUpperCase()),"sgn"!==s[0]&&2===s[2].length&&(s[2]=s[2].toUpperCase()),e.indexOf(s[1].toLowerCase())>-1&&(s[1]=w(s[1].toLowerCase())),e.indexOf(s[2].toLowerCase())>-1&&(s[2]=w(s[2].toLowerCase()))),s.join("-")}return this.options.cleanCode||this.options.lowerCaseLng?t.toLowerCase():t}isSupportedCode(e){return("languageOnly"===this.options.load||this.options.nonExplicitSupportedLngs)&&(e=this.getLanguagePartFromCode(e)),!this.supportedLngs||!this.supportedLngs.length||this.supportedLngs.indexOf(e)>-1}getBestMatchFromCodes(e){if(!e)return null;let t;return e.forEach((e=>{if(t)return;const s=this.formatLanguageCode(e);this.options.supportedLngs&&!this.isSupportedCode(s)||(t=s)})),!t&&this.options.supportedLngs&&e.forEach((e=>{if(t)return;const s=this.getLanguagePartFromCode(e);if(this.isSupportedCode(s))return t=s;t=this.options.supportedLngs.find((e=>e===s?e:e.indexOf("-")<0&&s.indexOf("-")<0?void 0:e.indexOf("-")>0&&s.indexOf("-")<0&&e.substring(0,e.indexOf("-"))===s||0===e.indexOf(s)&&s.length>1?e:void 0))})),t||(t=this.getFallbackCodes(this.options.fallbackLng)[0]),t}getFallbackCodes(t,s){if(!t)return[];if("function"==typeof t&&(t=t(s)),e(t)&&(t=[t]),Array.isArray(t))return t;if(!s)return t.default||[];let i=t[s];return i||(i=t[this.getScriptPartFromCode(s)]),i||(i=t[this.formatLanguageCode(s)]),i||(i=t[this.getLanguagePartFromCode(s)]),i||(i=t.default),i||[]}toResolveHierarchy(t,s){const i=this.getFallbackCodes(s||this.options.fallbackLng||[],t),o=[],n=e=>{e&&(this.isSupportedCode(e)?o.push(e):this.logger.warn(`rejecting language code not found in supportedLngs: ${e}`))};return e(t)&&(t.indexOf("-")>-1||t.indexOf("_")>-1)?("languageOnly"!==this.options.load&&n(this.formatLanguageCode(t)),"languageOnly"!==this.options.load&&"currentOnly"!==this.options.load&&n(this.getScriptPartFromCode(t)),"currentOnly"!==this.options.load&&n(this.getLanguagePartFromCode(t))):e(t)&&n(this.formatLanguageCode(t)),i.forEach((e=>{o.indexOf(e)<0&&n(this.formatLanguageCode(e))})),o}}let R=[{lngs:["ach","ak","am","arn","br","fil","gun","ln","mfe","mg","mi","oc","pt","pt-BR","tg","tl","ti","tr","uz","wa"],nr:[1,2],fc:1},{lngs:["af","an","ast","az","bg","bn","ca","da","de","dev","el","en","eo","es","et","eu","fi","fo","fur","fy","gl","gu","ha","hi","hu","hy","ia","it","kk","kn","ku","lb","mai","ml","mn","mr","nah","nap","nb","ne","nl","nn","no","nso","pa","pap","pms","ps","pt-PT","rm","sco","se","si","so","son","sq","sv","sw","ta","te","tk","ur","yo"],nr:[1,2],fc:2},{lngs:["ay","bo","cgg","fa","ht","id","ja","jbo","ka","km","ko","ky","lo","ms","sah","su","th","tt","ug","vi","wo","zh"],nr:[1],fc:3},{lngs:["be","bs","cnr","dz","hr","ru","sr","uk"],nr:[1,2,5],fc:4},{lngs:["ar"],nr:[0,1,2,3,11,100],fc:5},{lngs:["cs","sk"],nr:[1,2,5],fc:6},{lngs:["csb","pl"],nr:[1,2,5],fc:7},{lngs:["cy"],nr:[1,2,3,8],fc:8},{lngs:["fr"],nr:[1,2],fc:9},{lngs:["ga"],nr:[1,2,3,7,11],fc:10},{lngs:["gd"],nr:[1,2,3,20],fc:11},{lngs:["is"],nr:[1,2],fc:12},{lngs:["jv"],nr:[0,1],fc:13},{lngs:["kw"],nr:[1,2,3,4],fc:14},{lngs:["lt"],nr:[1,2,10],fc:15},{lngs:["lv"],nr:[1,2,0],fc:16},{lngs:["mk"],nr:[1,2],fc:17},{lngs:["mnk"],nr:[0,1,2],fc:18},{lngs:["mt"],nr:[1,2,11,20],fc:19},{lngs:["or"],nr:[2,1],fc:2},{lngs:["ro"],nr:[1,2,20],fc:20},{lngs:["sl"],nr:[5,1,2,3],fc:21},{lngs:["he","iw"],nr:[1,2,20,21],fc:22}],C={1:e=>Number(e>1),2:e=>Number(1!=e),3:e=>0,4:e=>Number(e%10==1&&e%100!=11?0:e%10>=2&&e%10<=4&&(e%100<10||e%100>=20)?1:2),5:e=>Number(0==e?0:1==e?1:2==e?2:e%100>=3&&e%100<=10?3:e%100>=11?4:5),6:e=>Number(1==e?0:e>=2&&e<=4?1:2),7:e=>Number(1==e?0:e%10>=2&&e%10<=4&&(e%100<10||e%100>=20)?1:2),8:e=>Number(1==e?0:2==e?1:8!=e&&11!=e?2:3),9:e=>Number(e>=2),10:e=>Number(1==e?0:2==e?1:e<7?2:e<11?3:4),11:e=>Number(1==e||11==e?0:2==e||12==e?1:e>2&&e<20?2:3),12:e=>Number(e%10!=1||e%100==11),13:e=>Number(0!==e),14:e=>Number(1==e?0:2==e?1:3==e?2:3),15:e=>Number(e%10==1&&e%100!=11?0:e%10>=2&&(e%100<10||e%100>=20)?1:2),16:e=>Number(e%10==1&&e%100!=11?0:0!==e?1:2),17:e=>Number(1==e||e%10==1&&e%100!=11?0:1),18:e=>Number(0==e?0:1==e?1:2),19:e=>Number(1==e?0:0==e||e%100>1&&e%100<11?1:e%100>10&&e%100<20?2:3),20:e=>Number(1==e?0:0==e||e%100>0&&e%100<20?1:2),21:e=>Number(e%100==1?1:e%100==2?2:e%100==3||e%100==4?3:0),22:e=>Number(1==e?0:2==e?1:(e<0||e>10)&&e%10==0?2:3)};const $=["v1","v2","v3"],P=["v4"],j={zero:0,one:1,two:2,few:3,many:4,other:5};class E{constructor(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{};this.languageUtils=e,this.options=t,this.logger=b.create("pluralResolver"),this.options.compatibilityJSON&&!P.includes(this.options.compatibilityJSON)||"undefined"!=typeof Intl&&Intl.PluralRules||(this.options.compatibilityJSON="v3",this.logger.error("Your environment seems not to be Intl API compatible, use an Intl.PluralRules polyfill. Will fallback to the compatibilityJSON v3 format handling.")),this.rules=(()=>{const e={};return R.forEach((t=>{t.lngs.forEach((s=>{e[s]={numbers:t.nr,plurals:C[t.fc]}}))})),e})(),this.pluralRulesCache={}}addRule(e,t){this.rules[e]=t}clearCache(){this.pluralRulesCache={}}getRule(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{};if(this.shouldUseIntlApi()){const s=m("dev"===e?"en":e),i=t.ordinal?"ordinal":"cardinal",o=JSON.stringify({cleanedCode:s,type:i});if(o in this.pluralRulesCache)return this.pluralRulesCache[o];let n;try{n=new Intl.PluralRules(s,{type:i})}catch(s){if(!e.match(/-|_/))return;const i=this.languageUtils.getLanguagePartFromCode(e);n=this.getRule(i,t)}return this.pluralRulesCache[o]=n,n}return this.rules[e]||this.rules[this.languageUtils.getLanguagePartFromCode(e)]}needsPlural(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{};const s=this.getRule(e,t);return this.shouldUseIntlApi()?s&&s.resolvedOptions().pluralCategories.length>1:s&&s.numbers.length>1}getPluralFormsOfKey(e,t){let s=arguments.length>2&&void 0!==arguments[2]?arguments[2]:{};return this.getSuffixes(e,s).map((e=>`${t}${e}`))}getSuffixes(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{};const s=this.getRule(e,t);return s?this.shouldUseIntlApi()?s.resolvedOptions().pluralCategories.sort(((e,t)=>j[e]-j[t])).map((e=>`${this.options.prepend}${t.ordinal?`ordinal${this.options.prepend}`:""}${e}`)):s.numbers.map((s=>this.getSuffix(e,s,t))):[]}getSuffix(e,t){let s=arguments.length>2&&void 0!==arguments[2]?arguments[2]:{};const i=this.getRule(e,s);return i?this.shouldUseIntlApi()?`${this.options.prepend}${s.ordinal?`ordinal${this.options.prepend}`:""}${i.select(t)}`:this.getSuffixRetroCompatible(i,t):(this.logger.warn(`no plural rule found for: ${e}`),"")}getSuffixRetroCompatible(e,t){const s=e.noAbs?e.plurals(t):e.plurals(Math.abs(t));let i=e.numbers[s];this.options.simplifyPluralSuffix&&2===e.numbers.length&&1===e.numbers[0]&&(2===i?i="plural":1===i&&(i=""));const o=()=>this.options.prepend&&i.toString()?this.options.prepend+i.toString():i.toString();return"v1"===this.options.compatibilityJSON?1===i?"":"number"==typeof i?`_plural_${i.toString()}`:o():"v2"===this.options.compatibilityJSON||this.options.simplifyPluralSuffix&&2===e.numbers.length&&1===e.numbers[0]?o():this.options.prepend&&s.toString()?this.options.prepend+s.toString():s.toString()}shouldUseIntlApi(){return!$.includes(this.options.compatibilityJSON)}}const I=function(t,s,i){let o=arguments.length>3&&void 0!==arguments[3]?arguments[3]:".",n=!(arguments.length>4&&void 0!==arguments[4])||arguments[4],r=((e,t,s)=>{const i=l(e,s);return void 0!==i?i:l(t,s)})(t,s,i);return!r&&n&&e(i)&&(r=f(t,i,o),void 0===r&&(r=f(s,i,o))),r},F=e=>e.replace(/\$/g,"$$$$");class A{constructor(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};this.logger=b.create("interpolator"),this.options=e,this.format=e.interpolation&&e.interpolation.format||(e=>e),this.init(e)}init(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};e.interpolation||(e.interpolation={escapeValue:!0});const{escape:t,escapeValue:s,useRawValueToEscape:i,prefix:o,prefixEscaped:n,suffix:r,suffixEscaped:a,formatSeparator:l,unescapeSuffix:h,unescapePrefix:p,nestingPrefix:g,nestingPrefixEscaped:d,nestingSuffix:f,nestingSuffixEscaped:m,nestingOptionsSeparator:y,maxReplaces:v,alwaysFormat:b}=e.interpolation;this.escape=void 0!==t?t:c,this.escapeValue=void 0===s||s,this.useRawValueToEscape=void 0!==i&&i,this.prefix=o?u(o):n||"{{",this.suffix=r?u(r):a||"}}",this.formatSeparator=l||",",this.unescapePrefix=h?"":p||"-",this.unescapeSuffix=this.unescapePrefix?"":h||"",this.nestingPrefix=g?u(g):d||u("$t("),this.nestingSuffix=f?u(f):m||u(")"),this.nestingOptionsSeparator=y||",",this.maxReplaces=v||1e3,this.alwaysFormat=void 0!==b&&b,this.resetRegExp()}reset(){this.options&&this.init(this.options)}resetRegExp(){const e=(e,t)=>e&&e.source===t?(e.lastIndex=0,e):new RegExp(t,"g");this.regexp=e(this.regexp,`${this.prefix}(.+?)${this.suffix}`),this.regexpUnescape=e(this.regexpUnescape,`${this.prefix}${this.unescapePrefix}(.+?)${this.unescapeSuffix}${this.suffix}`),this.nestingRegexp=e(this.nestingRegexp,`${this.nestingPrefix}(.+?)${this.nestingSuffix}`)}interpolate(t,i,o,n){let r,a,l;const h=this.options&&this.options.interpolation&&this.options.interpolation.defaultVariables||{},u=e=>{if(e.indexOf(this.formatSeparator)<0){const t=I(i,h,e,this.options.keySeparator,this.options.ignoreJSONStructure);return this.alwaysFormat?this.format(t,void 0,o,{...n,...i,interpolationkey:e}):t}const t=e.split(this.formatSeparator),s=t.shift().trim(),r=t.join(this.formatSeparator).trim();return this.format(I(i,h,s,this.options.keySeparator,this.options.ignoreJSONStructure),r,o,{...n,...i,interpolationkey:s})};this.resetRegExp();const p=n&&n.missingInterpolationHandler||this.options.missingInterpolationHandler,c=n&&n.interpolation&&void 0!==n.interpolation.skipOnVariables?n.interpolation.skipOnVariables:this.options.interpolation.skipOnVariables;return[{regex:this.regexpUnescape,safeValue:e=>F(e)},{regex:this.regexp,safeValue:e=>this.escapeValue?F(this.escape(e)):F(e)}].forEach((i=>{for(l=0;r=i.regex.exec(t);){const o=r[1].trim();if(a=u(o),void 0===a)if("function"==typeof p){const s=p(t,r,n);a=e(s)?s:""}else if(n&&Object.prototype.hasOwnProperty.call(n,o))a="";else{if(c){a=r[0];continue}this.logger.warn(`missed to pass in variable ${o} for interpolating ${t}`),a=""}else e(a)||this.useRawValueToEscape||(a=s(a));const h=i.safeValue(a);if(t=t.replace(r[0],h),c?(i.regex.lastIndex+=a.length,i.regex.lastIndex-=r[0].length):i.regex.lastIndex=0,l++,l>=this.maxReplaces)break}})),t}nest(t,i){let o,n,r,a=arguments.length>2&&void 0!==arguments[2]?arguments[2]:{};const l=(e,t)=>{const s=this.nestingOptionsSeparator;if(e.indexOf(s)<0)return e;const i=e.split(new RegExp(`${s}[ ]*{`));let o=`{${i[1]}`;e=i[0],o=this.interpolate(o,r);const n=o.match(/'/g),a=o.match(/"/g);(n&&n.length%2==0&&!a||a.length%2!=0)&&(o=o.replace(/'/g,'"'));try{r=JSON.parse(o),t&&(r={...t,...r})}catch(t){return this.logger.warn(`failed parsing options string in nesting for key ${e}`,t),`${e}${s}${o}`}return r.defaultValue&&r.defaultValue.indexOf(this.prefix)>-1&&delete r.defaultValue,e};for(;o=this.nestingRegexp.exec(t);){let h=[];r={...a},r=r.replace&&!e(r.replace)?r.replace:r,r.applyPostProcessor=!1,delete r.defaultValue;let u=!1;if(-1!==o[0].indexOf(this.formatSeparator)&&!/{.*}/.test(o[1])){const e=o[1].split(this.formatSeparator).map((e=>e.trim()));o[1]=e.shift(),h=e,u=!0}if(n=i(l.call(this,o[1].trim(),r),r),n&&o[0]===t&&!e(n))return n;e(n)||(n=s(n)),n||(this.logger.warn(`missed to resolve ${o[1]} for nesting ${t}`),n=""),u&&(n=h.reduce(((e,t)=>this.format(e,t,a.lng,{...a,interpolationkey:o[1].trim()})),n.trim())),t=t.replace(o[0],n),this.regexp.lastIndex=0}return t}}const V=e=>{const t={};return(s,i,o)=>{let n=o;o&&o.interpolationkey&&o.formatParams&&o.formatParams[o.interpolationkey]&&o[o.interpolationkey]&&(n={...n,[o.interpolationkey]:void 0});const r=i+JSON.stringify(n);let a=t[r];return a||(a=e(m(i),o),t[r]=a),a(s)}};class D{constructor(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{};this.logger=b.create("formatter"),this.options=e,this.formats={number:V(((e,t)=>{const s=new Intl.NumberFormat(e,{...t});return e=>s.format(e)})),currency:V(((e,t)=>{const s=new Intl.NumberFormat(e,{...t,style:"currency"});return e=>s.format(e)})),datetime:V(((e,t)=>{const s=new Intl.DateTimeFormat(e,{...t});return e=>s.format(e)})),relativetime:V(((e,t)=>{const s=new Intl.RelativeTimeFormat(e,{...t});return e=>s.format(e,t.range||"day")})),list:V(((e,t)=>{const s=new Intl.ListFormat(e,{...t});return e=>s.format(e)}))},this.init(e)}init(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{interpolation:{}};this.formatSeparator=t.interpolation.formatSeparator||","}add(e,t){this.formats[e.toLowerCase().trim()]=t}addCached(e,t){this.formats[e.toLowerCase().trim()]=V(t)}format(e,t,s){let i=arguments.length>3&&void 0!==arguments[3]?arguments[3]:{};const o=t.split(this.formatSeparator);if(o.length>1&&o[0].indexOf("(")>1&&o[0].indexOf(")")<0&&o.find((e=>e.indexOf(")")>-1))){const e=o.findIndex((e=>e.indexOf(")")>-1));o[0]=[o[0],...o.splice(1,e)].join(this.formatSeparator)}return o.reduce(((e,t)=>{const{formatName:o,formatOptions:n}=(e=>{let t=e.toLowerCase().trim();const s={};if(e.indexOf("(")>-1){const i=e.split("(");t=i[0].toLowerCase().trim();const o=i[1].substring(0,i[1].length-1);"currency"===t&&o.indexOf(":")<0?s.currency||(s.currency=o.trim()):"relativetime"===t&&o.indexOf(":")<0?s.range||(s.range=o.trim()):o.split(";").forEach((e=>{if(e){const[t,...i]=e.split(":"),o=i.join(":").trim().replace(/^'+|'+$/g,""),n=t.trim();s[n]||(s[n]=o),"false"===o&&(s[n]=!1),"true"===o&&(s[n]=!0),isNaN(o)||(s[n]=parseInt(o,10))}}))}return{formatName:t,formatOptions:s}})(t);if(this.formats[o]){let t=e;try{const r=i&&i.formatParams&&i.formatParams[i.interpolationkey]||{},a=r.locale||r.lng||i.locale||i.lng||s;t=this.formats[o](e,a,{...n,...i,...r})}catch(e){this.logger.warn(e)}return t}return this.logger.warn(`there was no format function for ${o}`),e}),e)}}class U extends x{constructor(e,t,s){let i=arguments.length>3&&void 0!==arguments[3]?arguments[3]:{};super(),this.backend=e,this.store=t,this.services=s,this.languageUtils=s.languageUtils,this.options=i,this.logger=b.create("backendConnector"),this.waitingReads=[],this.maxParallelReads=i.maxParallelReads||10,this.readingCalls=0,this.maxRetries=i.maxRetries>=0?i.maxRetries:5,this.retryTimeout=i.retryTimeout>=1?i.retryTimeout:350,this.state={},this.queue=[],this.backend&&this.backend.init&&this.backend.init(s,i.backend,i)}queueLoad(e,t,s,i){const o={},n={},r={},a={};return e.forEach((e=>{let i=!0;t.forEach((t=>{const r=`${e}|${t}`;!s.reload&&this.store.hasResourceBundle(e,t)?this.state[r]=2:this.state[r]<0||(1===this.state[r]?void 0===n[r]&&(n[r]=!0):(this.state[r]=1,i=!1,void 0===n[r]&&(n[r]=!0),void 0===o[r]&&(o[r]=!0),void 0===a[t]&&(a[t]=!0)))})),i||(r[e]=!0)})),(Object.keys(o).length||Object.keys(n).length)&&this.queue.push({pending:n,pendingCount:Object.keys(n).length,loaded:{},errors:[],callback:i}),{toLoad:Object.keys(o),pending:Object.keys(n),toLoadLanguages:Object.keys(r),toLoadNamespaces:Object.keys(a)}}loaded(e,t,s){const i=e.split("|"),o=i[0],n=i[1];t&&this.emit("failedLoading",o,n,t),!t&&s&&this.store.addResourceBundle(o,n,s,void 0,void 0,{skipCopy:!0}),this.state[e]=t?-1:2,t&&s&&(this.state[e]=0);const a={};this.queue.forEach((s=>{((e,t,s,i)=>{const{obj:o,k:n}=r(e,t,Object);o[n]=o[n]||[],o[n].push(s)})(s.loaded,[o],n),((e,t)=>{void 0!==e.pending[t]&&(delete e.pending[t],e.pendingCount--)})(s,e),t&&s.errors.push(t),0!==s.pendingCount||s.done||(Object.keys(s.loaded).forEach((e=>{a[e]||(a[e]={});const t=s.loaded[e];t.length&&t.forEach((t=>{void 0===a[e][t]&&(a[e][t]=!0)}))})),s.done=!0,s.errors.length?s.callback(s.errors):s.callback())})),this.emit("loaded",a),this.queue=this.queue.filter((e=>!e.done))}read(e,t,s){let i=arguments.length>3&&void 0!==arguments[3]?arguments[3]:0,o=arguments.length>4&&void 0!==arguments[4]?arguments[4]:this.retryTimeout,n=arguments.length>5?arguments[5]:void 0;if(!e.length)return n(null,{});if(this.readingCalls>=this.maxParallelReads)return void this.waitingReads.push({lng:e,ns:t,fcName:s,tried:i,wait:o,callback:n});this.readingCalls++;const r=(r,a)=>{if(this.readingCalls--,this.waitingReads.length>0){const e=this.waitingReads.shift();this.read(e.lng,e.ns,e.fcName,e.tried,e.wait,e.callback)}r&&a&&i<this.maxRetries?setTimeout((()=>{this.read.call(this,e,t,s,i+1,2*o,n)}),o):n(r,a)},a=this.backend[s].bind(this.backend);if(2!==a.length)return a(e,t,r);try{const s=a(e,t);s&&"function"==typeof s.then?s.then((e=>r(null,e))).catch(r):r(null,s)}catch(e){r(e)}}prepareLoading(t,s){let i=arguments.length>2&&void 0!==arguments[2]?arguments[2]:{},o=arguments.length>3?arguments[3]:void 0;if(!this.backend)return this.logger.warn("No backend was added via i18next.use. Will not load resources."),o&&o();e(t)&&(t=this.languageUtils.toResolveHierarchy(t)),e(s)&&(s=[s]);const n=this.queueLoad(t,s,i,o);if(!n.toLoad.length)return n.pending.length||o(),null;n.toLoad.forEach((e=>{this.loadOne(e)}))}load(e,t,s){this.prepareLoading(e,t,{},s)}reload(e,t,s){this.prepareLoading(e,t,{reload:!0},s)}loadOne(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:"";const s=e.split("|"),i=s[0],o=s[1];this.read(i,o,"read",void 0,void 0,((s,n)=>{s&&this.logger.warn(`${t}loading namespace ${o} for language ${i} failed`,s),!s&&n&&this.logger.log(`${t}loaded namespace ${o} for language ${i}`,n),this.loaded(e,s,n)}))}saveMissing(e,t,s,i,o){let n=arguments.length>5&&void 0!==arguments[5]?arguments[5]:{},r=arguments.length>6&&void 0!==arguments[6]?arguments[6]:()=>{};if(this.services.utils&&this.services.utils.hasLoadedNamespace&&!this.services.utils.hasLoadedNamespace(t))this.logger.warn(`did not save key "${s}" as the namespace "${t}" was not yet loaded`,"This means something IS WRONG in your setup. You access the t function before i18next.init / i18next.loadNamespace / i18next.changeLanguage was done. Wait for the callback or Promise to resolve before accessing it!!!");else if(null!=s&&""!==s){if(this.backend&&this.backend.create){const a={...n,isUpdate:o},l=this.backend.create.bind(this.backend);if(l.length<6)try{let o;o=5===l.length?l(e,t,s,i,a):l(e,t,s,i),o&&"function"==typeof o.then?o.then((e=>r(null,e))).catch(r):r(null,o)}catch(e){r(e)}else l(e,t,s,i,r,a)}e&&e[0]&&this.store.addResource(e[0],t,s,i)}}}const T=()=>({debug:!1,initImmediate:!0,ns:["translation"],defaultNS:["translation"],fallbackLng:["dev"],fallbackNS:!1,supportedLngs:!1,nonExplicitSupportedLngs:!1,load:"all",preload:!1,simplifyPluralSuffix:!0,keySeparator:".",nsSeparator:":",pluralSeparator:"_",contextSeparator:"_",partialBundledLanguages:!1,saveMissing:!1,updateMissing:!1,saveMissingTo:"fallback",saveMissingPlurals:!0,missingKeyHandler:!1,missingInterpolationHandler:!1,postProcess:!1,postProcessPassResolved:!1,returnNull:!1,returnEmptyString:!0,returnObjects:!1,joinArrays:!1,returnedObjectHandler:!1,parseMissingKeyHandler:!1,appendNamespaceToMissingKey:!1,appendNamespaceToCIMode:!1,overloadTranslationOptionHandler:t=>{let s={};if("object"==typeof t[1]&&(s=t[1]),e(t[1])&&(s.defaultValue=t[1]),e(t[2])&&(s.tDescription=t[2]),"object"==typeof t[2]||"object"==typeof t[3]){const e=t[3]||t[2];Object.keys(e).forEach((t=>{s[t]=e[t]}))}return s},interpolation:{escapeValue:!0,format:e=>e,prefix:"{{",suffix:"}}",formatSeparator:",",unescapePrefix:"-",nestingPrefix:"$t(",nestingSuffix:")",nestingOptionsSeparator:",",maxReplaces:1e3,skipOnVariables:!0}}),K=t=>(e(t.ns)&&(t.ns=[t.ns]),e(t.fallbackLng)&&(t.fallbackLng=[t.fallbackLng]),e(t.fallbackNS)&&(t.fallbackNS=[t.fallbackNS]),t.supportedLngs&&t.supportedLngs.indexOf("cimode")<0&&(t.supportedLngs=t.supportedLngs.concat(["cimode"])),t),M=()=>{};class z extends x{constructor(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},t=arguments.length>1?arguments[1]:void 0;var s;if(super(),this.options=K(e),this.services={},this.logger=b,this.modules={external:[]},s=this,Object.getOwnPropertyNames(Object.getPrototypeOf(s)).forEach((e=>{"function"==typeof s[e]&&(s[e]=s[e].bind(s))})),t&&!this.isInitialized&&!e.isClone){if(!this.options.initImmediate)return this.init(e,t),this;setTimeout((()=>{this.init(e,t)}),0)}}init(){var s=this;let i=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},o=arguments.length>1?arguments[1]:void 0;this.isInitializing=!0,"function"==typeof i&&(o=i,i={}),!i.defaultNS&&!1!==i.defaultNS&&i.ns&&(e(i.ns)?i.defaultNS=i.ns:i.ns.indexOf("translation")<0&&(i.defaultNS=i.ns[0]));const n=T();this.options={...n,...this.options,...K(i)},"v1"!==this.options.compatibilityAPI&&(this.options.interpolation={...n.interpolation,...this.options.interpolation}),void 0!==i.keySeparator&&(this.options.userDefinedKeySeparator=i.keySeparator),void 0!==i.nsSeparator&&(this.options.userDefinedNsSeparator=i.nsSeparator);const r=e=>e?"function"==typeof e?new e:e:null;if(!this.options.isClone){let e;this.modules.logger?b.init(r(this.modules.logger),this.options):b.init(null,this.options),this.modules.formatter?e=this.modules.formatter:"undefined"!=typeof Intl&&(e=D);const t=new N(this.options);this.store=new k(this.options.resources,this.options);const i=this.services;i.logger=b,i.resourceStore=this.store,i.languageUtils=t,i.pluralResolver=new E(t,{prepend:this.options.pluralSeparator,compatibilityJSON:this.options.compatibilityJSON,simplifyPluralSuffix:this.options.simplifyPluralSuffix}),!e||this.options.interpolation.format&&this.options.interpolation.format!==n.interpolation.format||(i.formatter=r(e),i.formatter.init(i,this.options),this.options.interpolation.format=i.formatter.format.bind(i.formatter)),i.interpolator=new A(this.options),i.utils={hasLoadedNamespace:this.hasLoadedNamespace.bind(this)},i.backendConnector=new U(r(this.modules.backend),i.resourceStore,i,this.options),i.backendConnector.on("*",(function(e){for(var t=arguments.length,i=new Array(t>1?t-1:0),o=1;o<t;o++)i[o-1]=arguments[o];s.emit(e,...i)})),this.modules.languageDetector&&(i.languageDetector=r(this.modules.languageDetector),i.languageDetector.init&&i.languageDetector.init(i,this.options.detection,this.options)),this.modules.i18nFormat&&(i.i18nFormat=r(this.modules.i18nFormat),i.i18nFormat.init&&i.i18nFormat.init(this)),this.translator=new L(this.services,this.options),this.translator.on("*",(function(e){for(var t=arguments.length,i=new Array(t>1?t-1:0),o=1;o<t;o++)i[o-1]=arguments[o];s.emit(e,...i)})),this.modules.external.forEach((e=>{e.init&&e.init(this)}))}if(this.format=this.options.interpolation.format,o||(o=M),this.options.fallbackLng&&!this.services.languageDetector&&!this.options.lng){const e=this.services.languageUtils.getFallbackCodes(this.options.fallbackLng);e.length>0&&"dev"!==e[0]&&(this.options.lng=e[0])}this.services.languageDetector||this.options.lng||this.logger.warn("init: no languageDetector is used and no lng is defined");["getResource","hasResourceBundle","getResourceBundle","getDataByLanguage"].forEach((e=>{this[e]=function(){return s.store[e](...arguments)}}));["addResource","addResources","addResourceBundle","removeResourceBundle"].forEach((e=>{this[e]=function(){return s.store[e](...arguments),s}}));const a=t(),l=()=>{const e=(e,t)=>{this.isInitializing=!1,this.isInitialized&&!this.initializedStoreOnce&&this.logger.warn("init: i18next is already initialized. You should call init just once!"),this.isInitialized=!0,this.options.isClone||this.logger.log("initialized",this.options),this.emit("initialized",this.options),a.resolve(t),o(e,t)};if(this.languages&&"v1"!==this.options.compatibilityAPI&&!this.isInitialized)return e(null,this.t.bind(this));this.changeLanguage(this.options.lng,e)};return this.options.resources||!this.options.initImmediate?l():setTimeout(l,0),a}loadResources(t){let s=arguments.length>1&&void 0!==arguments[1]?arguments[1]:M;const i=e(t)?t:this.language;if("function"==typeof t&&(s=t),!this.options.resources||this.options.partialBundledLanguages){if(i&&"cimode"===i.toLowerCase()&&(!this.options.preload||0===this.options.preload.length))return s();const e=[],t=t=>{if(!t)return;if("cimode"===t)return;this.services.languageUtils.toResolveHierarchy(t).forEach((t=>{"cimode"!==t&&e.indexOf(t)<0&&e.push(t)}))};if(i)t(i);else{this.services.languageUtils.getFallbackCodes(this.options.fallbackLng).forEach((e=>t(e)))}this.options.preload&&this.options.preload.forEach((e=>t(e))),this.services.backendConnector.load(e,this.options.ns,(e=>{e||this.resolvedLanguage||!this.language||this.setResolvedLanguage(this.language),s(e)}))}else s(null)}reloadResources(e,s,i){const o=t();return"function"==typeof e&&(i=e,e=void 0),"function"==typeof s&&(i=s,s=void 0),e||(e=this.languages),s||(s=this.options.ns),i||(i=M),this.services.backendConnector.reload(e,s,(e=>{o.resolve(),i(e)})),o}use(e){if(!e)throw new Error("You are passing an undefined module! Please check the object you are passing to i18next.use()");if(!e.type)throw new Error("You are passing a wrong module! Please check the object you are passing to i18next.use()");return"backend"===e.type&&(this.modules.backend=e),("logger"===e.type||e.log&&e.warn&&e.error)&&(this.modules.logger=e),"languageDetector"===e.type&&(this.modules.languageDetector=e),"i18nFormat"===e.type&&(this.modules.i18nFormat=e),"postProcessor"===e.type&&S.addPostProcessor(e),"formatter"===e.type&&(this.modules.formatter=e),"3rdParty"===e.type&&this.modules.external.push(e),this}setResolvedLanguage(e){if(e&&this.languages&&!(["cimode","dev"].indexOf(e)>-1))for(let e=0;e<this.languages.length;e++){const t=this.languages[e];if(!(["cimode","dev"].indexOf(t)>-1)&&this.store.hasLanguageSomeTranslations(t)){this.resolvedLanguage=t;break}}}changeLanguage(s,i){var o=this;this.isLanguageChangingTo=s;const n=t();this.emit("languageChanging",s);const r=e=>{this.language=e,this.languages=this.services.languageUtils.toResolveHierarchy(e),this.resolvedLanguage=void 0,this.setResolvedLanguage(e)},a=(e,t)=>{t?(r(t),this.translator.changeLanguage(t),this.isLanguageChangingTo=void 0,this.emit("languageChanged",t),this.logger.log("languageChanged",t)):this.isLanguageChangingTo=void 0,n.resolve((function(){return o.t(...arguments)})),i&&i(e,(function(){return o.t(...arguments)}))},l=t=>{s||t||!this.services.languageDetector||(t=[]);const i=e(t)?t:this.services.languageUtils.getBestMatchFromCodes(t);i&&(this.language||r(i),this.translator.language||this.translator.changeLanguage(i),this.services.languageDetector&&this.services.languageDetector.cacheUserLanguage&&this.services.languageDetector.cacheUserLanguage(i)),this.loadResources(i,(e=>{a(e,i)}))};return s||!this.services.languageDetector||this.services.languageDetector.async?!s&&this.services.languageDetector&&this.services.languageDetector.async?0===this.services.languageDetector.detect.length?this.services.languageDetector.detect().then(l):this.services.languageDetector.detect(l):l(s):l(this.services.languageDetector.detect()),n}getFixedT(t,s,i){var o=this;const n=function(e,t){let s;if("object"!=typeof t){for(var r=arguments.length,a=new Array(r>2?r-2:0),l=2;l<r;l++)a[l-2]=arguments[l];s=o.options.overloadTranslationOptionHandler([e,t].concat(a))}else s={...t};s.lng=s.lng||n.lng,s.lngs=s.lngs||n.lngs,s.ns=s.ns||n.ns,""!==s.keyPrefix&&(s.keyPrefix=s.keyPrefix||i||n.keyPrefix);const h=o.options.keySeparator||".";let u;return u=s.keyPrefix&&Array.isArray(e)?e.map((e=>`${s.keyPrefix}${h}${e}`)):s.keyPrefix?`${s.keyPrefix}${h}${e}`:e,o.t(u,s)};return e(t)?n.lng=t:n.lngs=t,n.ns=s,n.keyPrefix=i,n}t(){return this.translator&&this.translator.translate(...arguments)}exists(){return this.translator&&this.translator.exists(...arguments)}setDefaultNamespace(e){this.options.defaultNS=e}hasLoadedNamespace(e){let t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:{};if(!this.isInitialized)return this.logger.warn("hasLoadedNamespace: i18next was not initialized",this.languages),!1;if(!this.languages||!this.languages.length)return this.logger.warn("hasLoadedNamespace: i18n.languages were undefined or empty",this.languages),!1;const s=t.lng||this.resolvedLanguage||this.languages[0],i=!!this.options&&this.options.fallbackLng,o=this.languages[this.languages.length-1];if("cimode"===s.toLowerCase())return!0;const n=(e,t)=>{const s=this.services.backendConnector.state[`${e}|${t}`];return-1===s||0===s||2===s};if(t.precheck){const e=t.precheck(this,n);if(void 0!==e)return e}return!!this.hasResourceBundle(s,e)||(!(this.services.backendConnector.backend&&(!this.options.resources||this.options.partialBundledLanguages))||!(!n(s,e)||i&&!n(o,e)))}loadNamespaces(s,i){const o=t();return this.options.ns?(e(s)&&(s=[s]),s.forEach((e=>{this.options.ns.indexOf(e)<0&&this.options.ns.push(e)})),this.loadResources((e=>{o.resolve(),i&&i(e)})),o):(i&&i(),Promise.resolve())}loadLanguages(s,i){const o=t();e(s)&&(s=[s]);const n=this.options.preload||[],r=s.filter((e=>n.indexOf(e)<0&&this.services.languageUtils.isSupportedCode(e)));return r.length?(this.options.preload=n.concat(r),this.loadResources((e=>{o.resolve(),i&&i(e)})),o):(i&&i(),Promise.resolve())}dir(e){if(e||(e=this.resolvedLanguage||(this.languages&&this.languages.length>0?this.languages[0]:this.language)),!e)return"rtl";const t=this.services&&this.services.languageUtils||new N(T());return["ar","shu","sqr","ssh","xaa","yhd","yud","aao","abh","abv","acm","acq","acw","acx","acy","adf","ads","aeb","aec","afb","ajp","apc","apd","arb","arq","ars","ary","arz","auz","avl","ayh","ayl","ayn","ayp","bbz","pga","he","iw","ps","pbt","pbu","pst","prp","prd","ug","ur","ydd","yds","yih","ji","yi","hbo","men","xmn","fa","jpr","peo","pes","prs","dv","sam","ckb"].indexOf(t.getLanguagePartFromCode(e))>-1||e.toLowerCase().indexOf("-arab")>1?"rtl":"ltr"}static createInstance(){return new z(arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},arguments.length>1?arguments[1]:void 0)}cloneInstance(){let e=arguments.length>0&&void 0!==arguments[0]?arguments[0]:{},t=arguments.length>1&&void 0!==arguments[1]?arguments[1]:M;const s=e.forkResourceStore;s&&delete e.forkResourceStore;const i={...this.options,...e,isClone:!0},o=new z(i);void 0===e.debug&&void 0===e.prefix||(o.logger=o.logger.clone(e));return["store","services","language"].forEach((e=>{o[e]=this[e]})),o.services={...this.services},o.services.utils={hasLoadedNamespace:o.hasLoadedNamespace.bind(o)},s&&(o.store=new k(this.store.data,i),o.services.resourceStore=o.store),o.translator=new L(o.services,i),o.translator.on("*",(function(e){for(var t=arguments.length,s=new Array(t>1?t-1:0),i=1;i<t;i++)s[i-1]=arguments[i];o.emit(e,...s)})),o.init(i,t),o.translator.options=i,o.translator.backendConnector.services.utils={hasLoadedNamespace:o.hasLoadedNamespace.bind(o)},o}toJSON(){return{options:this.options,store:this.store,language:this.language,languages:this.languages,resolvedLanguage:this.resolvedLanguage}}}const H=z.createInstance();return H.createInstance=z.createInstance,H}));
+</script>
+<script>/* js/i18n.js — idiomas do SIMULA FÁCIL IA: português do Brasil (base), espanhol da Espanha,
+   chinês simplificado (mandarim padrão da China continental) e inglês dos Estados Unidos.
+   Fonte: tools/i18n/fonte/i18n.js. Para mudar, edite a fonte e rode `node tools/i18n/embutir.js`,
+   que copia este bloco para index.html e simulador.html (as duas páginas ficam com o mesmo código).
+
+   Como funciona
+   - Os textos ficam em locales/<idioma>.json (exatamente quatro catálogos). O i18next (embutido logo acima)
+     carrega o catálogo escolhido e usa o pt-BR como reserva (fallback).
+   - O HTML das páginas e o JavaScript continuam escritos em português. Esta camada procura cada texto exibido
+     (nós de texto, frases com <b>/<a>, atributos title/aria-label/placeholder/alt, opções de listas, título da
+     página, alert/confirm e gráficos do Plotly) no catálogo pt-BR, acha a chave e mostra o valor no idioma
+     escolhido. Frases montadas com valores (ex.: "Fração para saída 2") são achadas por modelos com {{v0}}.
+   - O texto original em português de cada nó fica guardado: trocar de idioma de novo, ou voltar ao português,
+     refaz a tradução a partir do original. Os valores dos campos (input, select, textarea) não são tocados;
+     numa <option> sem value, o texto original vira o value antes da tradução, para o programa ler o mesmo valor.
+   - A escolha fica em localStorage ('sf-idioma') e vale para todas as páginas; ?lang=en-US na URL também escolhe.
+   - Diagnóstico: sfI18n.relatorio() lista as chaves cobertas pelo fallback e os textos exibidos sem tradução. */
+(function (root) {
+  'use strict';
+  var IDIOMAS = [
+    { cod: 'pt-BR', nome: 'Português (Brasil)', curto: 'PT', pais: 'Brasil', band: 'br', intl: 'pt-BR' },
+    { cod: 'es-ES', nome: 'Español', curto: 'ES', pais: 'España', band: 'es', intl: 'es-ES' },
+    { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
+    { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
+  ];
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.19.0';
+  var doc = document, html = doc.documentElement;
+  var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
+  var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
+  var ATOMO = /^(BR|WBR|IMG|SVG|INPUT|SELECT|TEXTAREA|BUTTON|CANVAS|VIDEO|AUDIO|IFRAME|OBJECT|PICTURE|METER|PROGRESS|KBD|USE|PATH|CIRCLE|RECT)$/;
+  var PULA = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|PRE|TEMPLATE|IFRAME|OBJECT|HEAD)$/;
+
+  function achaIdioma(c) {
+    if (!c) return null;
+    c = String(c).toLowerCase();
+    for (var i = 0; i < IDIOMAS.length; i++) if (IDIOMAS[i].cod.toLowerCase() === c || IDIOMAS[i].cod.slice(0, 2).toLowerCase() === c) return IDIOMAS[i].cod;
+    return null;
+  }
+  function guarda(c) { try { localStorage.setItem(CHAVE, c); } catch (e) { /* navegação privada: vale só nesta página */ } }
+  function inicial() {
+    try { var q = achaIdioma(new URLSearchParams(location.search).get('lang')); if (q) { guarda(q); return q; } } catch (e) {}
+    try { var s = achaIdioma(localStorage.getItem(CHAVE)); if (s) return s; } catch (e) {}
+    return BASE;
+  }
+  var lng = inicial();
+  html.setAttribute('lang', lng);
+  // enquanto o catálogo não chega, esconde a página (no máximo 2,5 s) para não piscar o português
+  var estilo = doc.createElement('style');
+  // estilo dos botões de idioma (as páginas ajustam a posição com .top-idiomas / .nav-idiomas)
+  estilo.textContent = 'html.i18n-carregando body{visibility:hidden}' +
+    '.sf-idiomas{display:inline-flex;gap:4px;align-items:center;flex:none;min-height:34px}' +
+    '.sf-id{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;margin:0;padding:3px 10px 3px 7px;border-radius:99px;' +
+    'border:1px solid var(--sf-id-borda,rgba(255,255,255,.34));background:var(--sf-id-fundo,rgba(255,255,255,.1));color:inherit;' +
+    'font-family:inherit;font-size:13px;font-weight:600;line-height:1.1;cursor:pointer;white-space:nowrap;box-shadow:none}' +
+    '.sf-id img{width:22px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.28);flex:none;object-fit:cover;display:block}' +
+    '.sf-id:hover{background:var(--sf-id-fundo-hover,rgba(255,255,255,.24));border-color:currentColor}' +
+    '.sf-id:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}' +
+    '.sf-id.on{background:#fff;color:#073b4c;border-color:#fff;box-shadow:0 0 0 2px #ffd23f;font-weight:800}' +
+    '.sf-id-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}' +
+    '.sf-id-curto{display:none}' +
+    '.sf-idiomas.compacto .sf-id-nome{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
+    '.sf-idiomas.compacto .sf-id-curto{display:inline}' +
+    '@media (max-width:1180px){.sf-id-nome{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.sf-id-curto{display:inline}}' +
+    '@media (max-width:720px),(pointer:coarse){.sf-id{min-height:44px;min-width:44px;font-size:14px}.sf-idiomas{min-height:44px}}';
+  (doc.head || html).appendChild(estilo);
+  if (lng !== BASE) { html.classList.add('i18n-carregando'); setTimeout(function () { html.classList.remove('i18n-carregando'); }, 2500); }
+
+  /* ------------------------------------------------------------ catálogos */
+  var cat = {};          // cod → mapa plano chave → texto
+  var exato = null;      // texto pt normalizado → chave
+  var modelos = [];      // { k, re, vars }
+  var cache = {};        // cod → Map(texto pt → tradução | null)
+  var faltaChave = new Set(), semTraducao = new Set(), carregando = {};
+  function norm(s) { return String(s).replace(/[\s ]+/g, ' ').trim(); }
+  function achata(o, pre, out) {
+    out = out || {};
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) {
+      var c = pre ? pre + '.' + k : k;
+      if (o[k] && typeof o[k] === 'object') achata(o[k], c, out); else out[c] = o[k];
+    }
+    return out;
+  }
+  function urlCatalogo(c) { return new URL('locales/' + c + '.json?v=' + VERSAO_CAT, doc.baseURI).href; }
+  function carrega(c) {
+    if (cat[c]) return Promise.resolve(cat[c]);
+    if (carregando[c]) return carregando[c];
+    carregando[c] = fetch(urlCatalogo(c)).then(function (r) {
+      if (!r.ok) throw new Error('catálogo ' + c + ': HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      cat[c] = achata(j);
+      if (root.i18next) {
+        if (root.i18next.isInitialized) root.i18next.addResourceBundle(c, 'translation', j, true, true);
+        else root.i18next.init({ lng: lng, fallbackLng: BASE, supportedLngs: IDIOMAS.map(function (x) { return x.cod; }), load: 'currentOnly',
+          resources: (function () { var r = {}; r[c] = { translation: j }; return r; })(), returnEmptyString: false, returnNull: false,
+          interpolation: { escapeValue: false }, initImmediate: false });
+      }
+      return cat[c];
+    }).catch(function (e) { delete carregando[c]; throw e; });
+    return carregando[c];
+  }
+  var reEsc = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+  function indexa() {
+    var pt = cat[BASE]; exato = new Map(); modelos = [];
+    Object.keys(pt).forEach(function (k) {
+      var v = pt[k]; if (typeof v !== 'string' || !v) return;
+      if (/_(one|other|many|few|zero|two)$/.test(k)) return;       // plurais: só pelo t() com count
+      if (/\{\{\s*v\d+\s*\}\}/.test(v)) {
+        var partes = v.split(/\{\{\s*(v\d+)\s*\}\}/), src = '^', vars = [];
+        for (var i = 0; i < partes.length; i++) {
+          if (i % 2) { vars.push(partes[i]); src += '(.*?)'; } else src += reEsc(norm(partes[i]) === '' ? partes[i].replace(/\s+/g, ' ') : partes[i].replace(/[\s ]+/g, ' '));
+        }
+        var lit = v.replace(/\{\{\s*v\d+\s*\}\}/g, '').replace(/[^A-Za-zÀ-ÿ]/g, '');
+        if (lit.length < 3) return;                                   // modelo sem texto fixo pegaria qualquer coisa
+        try { modelos.push({ k: k, re: new RegExp(src.replace(/^\^ /, '^').replace(/ \$$/, '$') + '$'), vars: vars, n: lit.length }); } catch (e) {}
+      } else {
+        var n = norm(v); if (!exato.has(n)) exato.set(n, k);
+      }
+    });
+    modelos.sort(function (a, b) { return b.n - a.n; });             // o modelo mais específico ganha
+  }
+  function valor(k, l) {
+    var c = cat[l || lng], v = c && c[k];
+    if (typeof v === 'string' && v !== '') return v;
+    if ((l || lng) !== BASE) faltaChave.add(k);
+    return null;
+  }
+  function interpola(s, vars) { return s.replace(/\{\{\s*(v\d+)\s*\}\}/g, function (m, n) { return vars[n] != null ? vars[n] : m; }); }
+  /* tradução de um texto em português (já normalizado); null = sem tradução (fica o português) */
+  function trNorm(s, semPartes) {
+    if (lng === BASE || !exato || !s) return null;
+    var C = cache[lng] || (cache[lng] = new Map());
+    if (C.has(s)) return C.get(s);
+    if (semPartes && !exato.has(s)) { var cand = null; for (var q = 0; q < modelos.length && cand == null; q++) if (modelos[q].re.test(s)) cand = 1; if (cand == null) return null; }
+    var r = null, k = exato.get(s);
+    if (k) r = valor(k);
+    else if (/[A-Za-zÀ-ÿ]{2}/.test(s)) {
+      for (var i = 0; i < modelos.length; i++) {
+        var m = modelos[i].re.exec(s);
+        if (!m) continue;
+        if (/<[a-z\/]/i.test(m.slice(1).join(''))) continue;   // variável não engole marcação HTML (títulos do Plotly com <br><span>)
+        var alvo = valor(modelos[i].k); if (alvo == null) { r = null; break; }
+        var vars = {};
+        for (var j = 0; j < modelos[i].vars.length; j++) { var p = m[j + 1], t = trNorm(norm(p)); vars[modelos[i].vars[j]] = t != null ? p.replace(norm(p), t) : p; }
+        r = interpola(alvo, vars); break;
+      }
+      if (r == null && !semPartes && SEP.test(s)) r = porPartes(s);
+      if (r == null && !semPartes) r = porPalavras(s);
+      if (semPartes && r == null) return null;
+      if (r == null && /[A-Za-zÀ-ÿ]{3}/.test(s) && !jaTraduzido(s) && semTraducao.size < 5000) semTraducao.add(s);
+    }
+    C.set(s, r); return r;
+  }
+  /* frase composta por partes ("Título — subtítulo", "a · b"): traduz cada parte conhecida */
+  var SEP = / — | · | – |; |: | \| /;
+  function porPartes(s) {
+    var p = s.split(/( — | · | – |; |: | \| )/), out = '', mudou = false, i = 0;
+    if (p.length < 3) return null;
+    while (i < p.length) {                       // o maior trecho que o catálogo conhece, a partir de cada parte
+      var achou = false;
+      for (var j = p.length - 1; j >= i; j -= 2) {
+        if (i === 0 && j === p.length - 1) continue;   // a frase inteira já foi tentada
+        var trecho = p.slice(i, j + 1).join(''), t = trNorm(norm(trecho), true);
+        if (t != null) { out += t; mudou = true; i = j + 1; achou = true; break; }
+      }
+      if (!achou) { out += p[i]; i++; }
+      if (i < p.length && i % 2 === 1) { out += p[i]; i++; }   // separador
+    }
+    return mudou ? out : null;
+  }
+  /* "x Etanol", "Etanol (fase líquida)": termo conhecido com uma ou duas palavras curtas em volta */
+  function porPalavras(s) {
+    var w = s.split(' ');
+    if (w.length < 2 || w.length > 12) return null;
+    for (var k = 1; k <= 2 && k < w.length; k++) {
+      var pre = w.slice(0, k).join(' '), resto = w.slice(k).join(' ');
+      if (pre.length <= 6 && exato.has(resto)) { var t = valor(exato.get(resto)); if (t != null) return pre + ' ' + t; }
+      var fim = w.slice(w.length - k).join(' '), ini = w.slice(0, w.length - k).join(' ');
+      if (fim.length <= 6 && exato.has(ini)) { var t2 = valor(exato.get(ini)); if (t2 != null) return t2 + ' ' + fim; }
+    }
+    return null;
+  }
+  /* texto que já está no idioma escolhido (escrito pelo próprio programa a partir de sfI18n.tx): não é falta */
+  var alvos = {};
+  function jaTraduzido(s) {
+    if (!alvos[lng]) { alvos[lng] = new Set(); var c = cat[lng] || {}; for (var k in c) if (typeof c[k] === 'string' && c[k]) alvos[lng].add(norm(c[k])); }
+    return alvos[lng].has(s);
+  }
+  function tx(s) { if (s == null) return s; var t = trNorm(norm(s)); return t == null ? s : t; }
+
+  /* ------------------------------------------------------------ tradução do DOM */
+  var ptTexto = new WeakMap();   // nó de texto → texto original
+  var ptAtr = new WeakMap();     // elemento → { atributo: original }
+  var unidades = new WeakMap();  // elemento → { pt, els }
+  var nossos = new WeakMap();    // nó de texto → último texto que nós escrevemos
+  function pulado(el) {
+    if (PULA.test(el.nodeName.toUpperCase())) return true;
+    if (el.isContentEditable || (el.hasAttribute && (el.hasAttribute('data-i18n-ignorar') || el.hasAttribute('translate') && el.getAttribute('translate') === 'no'))) return true;
+    if (el.classList && (el.classList.contains('js-plotly-plot') || el.classList.contains('sf-idiomas'))) return true;
+    return false;
+  }
+  /* elemento em linha "com texto": modo 1 = qualquer texto (é o modo do extrator, em que  marca um valor
+     calculado); modo 2 = só com letras (números que o programa preenche depois, como contadores, viram <n/>) */
+  var modoTxt = 1;
+  function eTextual(el) {
+    var t = el.textContent || '';
+    return modoTxt === 2 ? /[A-Za-zÀ-ÿ一-鿿]/.test(t) : /[^\s ]/.test(t);
+  }
+  function soEmLinha(el) {             // todos os descendentes são texto ou elementos em linha
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3 || c.nodeType === 8) continue;
+      if (c.nodeType !== 1) return false;
+      var n = c.nodeName.toUpperCase();
+      if (ATOMO.test(n)) continue;
+      if (!INLINE.test(n) || pulado(c) || !soEmLinha(c)) return false;
+    }
+    return true;
+  }
+  function textoOriginal(n) { return ptTexto.has(n) ? ptTexto.get(n) : n.data; }
+  function escP(s) { return s.replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function desescP(s) { return s.replace(/&lt;/g, '<').replace(/&gt;/g, '>'); }
+  /* fichas de um contêiner: texto, átomo (<n/>) ou elemento com texto (<n>…</n>) */
+  function fichas(el) {
+    var out = [];
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) out.push({ t: 'x', n: c });
+      else if (c.nodeType === 1) {
+        var n = c.nodeName.toUpperCase();
+        if (ATOMO.test(n) || !eTextual(c)) out.push({ t: 'a', n: c });
+        else out.push({ t: 'e', n: c, f: fichas(c) });
+      }
+    }
+    return out;
+  }
+  function vazio(f) { return f.t === 'a' || (f.t === 'x' && !/\S/.test(f.n.data)); }
+  function meio(fs) {
+    var i = 0, j = fs.length;
+    while (i < j && vazio(fs[i])) i++;
+    while (j > i && vazio(fs[j - 1])) j--;
+    return { ini: i, fim: j };
+  }
+  function padrao(fs, els, original) {
+    var s = '';
+    fs.forEach(function (f) {
+      if (f.t === 'x') s += escP(original ? textoOriginal(f.n) : f.n.data);
+      else if (f.t === 'a') { s += '<' + els.length + '/>'; els.push(f.n); }
+      else { var k = els.length; els.push(f.n); s += '<' + k + '>' + padrao(f.f, els, original) + '</' + k + '>'; }
+    });
+    return s;
+  }
+  /* padrão de um contêiner (o mesmo cálculo é usado pelo extrator de textos) */
+  function padraoDe(el, original, modo) {
+    modoTxt = modo || 1;
+    var fs = fichas(el), m = meio(fs), els = [];
+    modoTxt = 1;
+    var meioFs = fs.slice(m.ini, m.fim), p = padrao(meioFs, els, original);
+    // só é "frase" se tiver texto com letras no próprio nível (não só dentro dos filhos): evita juntar barras inteiras
+    var direto = meioFs.some(function (f) { return f.t === 'x' && /[A-Za-zÀ-ÿ\u4e00-\u9fff]/.test(original ? textoOriginal(f.n) : f.n.data); });
+    return { p: norm(p), els: els, temTag: els.length > 0 && direto };
+  }
+  function analisa(s) {                // "a <0>b</0> <1/>" → árvore
+    var re = /<(\d+)\/>|<(\d+)>|<\/(\d+)>/g, pilha = [{ filhos: [] }], i = 0, m;
+    while ((m = re.exec(s))) {
+      if (m.index > i) pilha[pilha.length - 1].filhos.push(desescP(s.slice(i, m.index)));
+      if (m[1] != null) pilha[pilha.length - 1].filhos.push({ k: +m[1], filhos: null });
+      else if (m[2] != null) { var no = { k: +m[2], filhos: [] }; pilha[pilha.length - 1].filhos.push(no); pilha.push(no); }
+      else { var fe = pilha.pop(); if (!fe || fe.k !== +m[3]) return null; }
+      i = re.lastIndex;
+    }
+    if (i < s.length) pilha[pilha.length - 1].filhos.push(desescP(s.slice(i)));
+    return pilha.length === 1 ? pilha[0].filhos : null;
+  }
+  function usados(arv, set) { arv.forEach(function (x) { if (typeof x !== 'string') { if (set.has(x.k)) set.dup = true; set.add(x.k); if (x.filhos) usados(x.filhos, set); } }); return set; }
+  function monta(arv, els) {
+    var nos = [];
+    arv.forEach(function (x) {
+      if (typeof x === 'string') { var t = doc.createTextNode(x); nossos.set(t, x); nos.push(t); }
+      else {
+        var el = els[x.k];
+        if (x.filhos) { while (el.firstChild) el.removeChild(el.firstChild); monta(x.filhos, els).forEach(function (n) { el.appendChild(n); }); }
+        nos.push(el);
+      }
+    });
+    return nos;
+  }
+  function aplicaUnidade(el, alvo, els, modo) {
+    var arv = analisa(alvo); if (!arv) return false;
+    var u = usados(arv, new Set()); if (u.dup || u.size !== els.length) return false;
+    modoTxt = modo || 1; var fs = fichas(el); modoTxt = 1;
+    var m = meio(fs), ref = m.fim < fs.length ? fs[m.fim].n : null;
+    for (var i = m.ini; i < m.fim; i++) el.removeChild(fs[i].n);
+    var nos = monta(arv, els);
+    // espaços nas pontas ficam como estavam no original (ex.: "📘 Manual")
+    nos.forEach(function (n) { el.insertBefore(n, ref); });
+    return true;
+  }
+  function trTextoNo(n, novo) {
+    if (nossos.get(n) === n.data && !novo) { /* já é nosso */ }
+    var pt = novo != null ? novo : textoOriginal(n);
+    if (!ptTexto.has(n) || novo != null) ptTexto.set(n, pt);
+    var s = norm(pt); if (!s) return;
+    var t = lng === BASE ? null : trNorm(s);
+    var alvo = t == null ? pt : pt.replace(/^([\s ]*)[\s\S]*?([\s ]*)$/, function (m, a, b) { return a + t + b; });
+    if (n.data !== alvo) { n.data = alvo; nossos.set(n, alvo); }
+  }
+  function trAtributos(el) {
+    if (!el.getAttribute) return;
+    var o = ptAtr.get(el);
+    for (var i = 0; i < ATRS.length; i++) {
+      var a = ATRS[i]; if (!el.hasAttribute(a)) continue;
+      if (a === 'label' && el.nodeName.toUpperCase() !== 'OPTGROUP' && el.nodeName.toUpperCase() !== 'OPTION' && el.nodeName.toUpperCase() !== 'TRACK') continue;
+      var cur = el.getAttribute(a);
+      if (!o) { o = {}; ptAtr.set(el, o); }
+      if (!(a in o) || (o['$' + a] !== cur)) o[a] = cur;        // mudou por fora: o novo valor é o original
+      var t = lng === BASE ? null : trNorm(norm(o[a]));
+      var alvo = t == null ? o[a] : t;
+      if (cur !== alvo) el.setAttribute(a, alvo);
+      o['$' + a] = alvo;
+    }
+    if (el.nodeName.toUpperCase() === 'META' && /^(description|og:title|og:description|twitter:title|twitter:description|og:image:alt)$/.test(el.getAttribute('name') || el.getAttribute('property') || '')) {
+      if (!o) { o = {}; ptAtr.set(el, o); }
+      if (!('content' in o)) o.content = el.getAttribute('content');
+      var tc = lng === BASE ? null : trNorm(norm(o.content));
+      el.setAttribute('content', tc == null ? o.content : tc);
+    }
+  }
+  function opcaoComValor(el) {        // <option>Texto</option>: o texto é o valor; guarda-o antes de traduzir
+    if (el.nodeName.toUpperCase() === 'OPTION' && !el.hasAttribute('value')) el.setAttribute('value', textoOriginalDe(el));
+  }
+  function textoOriginalDe(el) { var s = ''; for (var c = el.firstChild; c; c = c.nextSibling) s += c.nodeType === 3 ? textoOriginal(c) : (c.textContent || ''); return s.replace(/[\s ]+/g, ' ').trim(); }
+  function processa(el) {
+    if (el.nodeType === 3) { if (el.parentNode && !pulado(el.parentNode)) trTextoNo(el); return; }
+    if (el.nodeType !== 1 || pulado(el)) return;
+    trAtributos(el);
+    if (el.hasAttribute('data-i18n')) { trChave(el); return; }
+    opcaoComValor(el);
+    var reg = unidades.get(el);
+    if (reg) {
+      var alvo = lng === BASE ? reg.pt : (trNorm(reg.pt) || reg.pt);
+      if (!aplicaUnidade(el, alvo, reg.els, reg.modo)) aplicaUnidade(el, reg.pt, reg.els, reg.modo);
+      subUnidade(reg.els);
+      return;
+    }
+    if (lng !== BASE && soEmLinha(el) && el.firstChild) {
+      for (var modo = 1; modo <= 2; modo++) {
+        var pd = padraoDe(el, true, modo);
+        if (!pd.temTag || !/[A-Za-zÀ-ÿ]/.test(pd.p.replace(/<\/?\d+\/?>/g, ''))) break;
+        var tr = lng === BASE ? null : trNorm(pd.p);
+        if (tr != null || conhecido(pd.p)) {
+          unidades.set(el, { pt: pd.p, els: pd.els, modo: modo });
+          if (tr != null && !aplicaUnidade(el, tr, pd.els, modo)) unidades.delete(el);
+          if (unidades.has(el)) { subUnidade(pd.els); return; }
+        }
+      }
+    }
+    for (var c = el.firstChild; c; c = c.nextSibling) processa(c);
+  }
+  var conhecidos = new Map();
+  function conhecido(p) {             // o padrão está no catálogo (texto exato ou modelo com {{v0}})
+    if (!exato) return false;
+    if (exato.has(p)) return true;
+    if (conhecidos.has(p)) return conhecidos.get(p);
+    var r = false;
+    for (var i = 0; i < modelos.length; i++) if (modelos[i].re.test(p)) { r = true; break; }
+    conhecidos.set(p, r); return r;
+  }
+  function subUnidade(els) {          // dentro da frase: atributos de todos e o conteúdo dos átomos (botões, ícones)
+    els.forEach(function (x) { if (x.nodeType === 1) { trAtributos(x); if (ATOMO.test(x.nodeName.toUpperCase())) processa(x); } });
+  }
+  function trChave(el) {             // elementos com data-i18n="chave": o texto vem direto do catálogo
+    var k = el.getAttribute('data-i18n'), v = lng === BASE ? null : valor(k);
+    if (!ptTexto.has(el)) ptTexto.set(el, el.textContent);
+    var pt = ptTexto.get(el);
+    el.textContent = v == null ? (valor(k, BASE) || pt) : v;
+  }
+
+  /* ------------------------------------------------------------ observador: textos criados depois pelo JavaScript */
+  var obs = null, adiadas = [];
+  function emPulado(n) { for (var p = n.nodeType === 1 ? n : n.parentNode; p && p !== doc; p = p.parentNode) if (p.nodeType === 1 && pulado(p)) return true; return false; }
+  function soltaUnidade(n) {          // o programa mudou algo dentro de uma frase traduzida: a frase deixa de ser refeita pelo original
+    for (var p = n, i = 0; p && p.nodeType === 1 && i < 6; p = p.parentNode, i++) if (unidades.has(p)) { unidades.delete(p); return; }
+  }
+  function trataRegistros(rs) {
+    var feitos = new Set();
+    rs.forEach(function (r) {
+      if (r.type === 'characterData') {
+        var n = r.target; if (nossos.get(n) === n.data || emPulado(n)) return;
+        soltaUnidade(n.parentNode);
+        trTextoNo(n, n.data);
+      } else if (r.type === 'attributes') {
+        var el = r.target; if (emPulado(el)) return;
+        var o = ptAtr.get(el); if (o && o['$' + r.attributeName] === el.getAttribute(r.attributeName)) return;
+        trAtributos(el);
+      } else {
+        var alvo = r.target;
+        if (!unidades.has(alvo)) soltaUnidade(alvo);
+        if (unidades.has(alvo)) {               // o programa mexeu numa frase já traduzida: refaz pelo novo conteúdo
+          var proprios = true;
+          r.addedNodes.forEach(function (x) { if (!(x.nodeType === 3 && nossos.get(x) === x.data) && !(x.nodeType === 1 && unidades.get(alvo).els.indexOf(x) >= 0)) proprios = false; });
+          if (proprios) return;
+          unidades.delete(alvo);
+        }
+        r.addedNodes.forEach(function (x) {
+          if (feitos.has(x) || emPulado(x)) return;
+          if (x.nodeType === 3 && nossos.get(x) === x.data) return;
+          feitos.add(x);
+          if (x.nodeType === 1 && x.parentNode && soEmLinha(x.parentNode) && INLINE.test(x.nodeName.toUpperCase()) && !feitos.has(x.parentNode)) { feitos.add(x.parentNode); processa(x.parentNode); }
+          else processa(x);
+        });
+      }
+    });
+  }
+  function semObservar(fn) {
+    if (obs) trataRegistros(obs.takeRecords());
+    try { fn(); } finally { if (obs) obs.takeRecords(); }
+  }
+  function liga() {
+    if (obs || !root.MutationObserver) return;
+    obs = new MutationObserver(function (rs) { semObservar(function () { trataRegistros(rs); }); });
+    obs.observe(html, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ATRS.concat(['content']) });
+  }
+  function traduzTudo() {
+    semObservar(function () {
+      var t = doc.querySelector('title'); if (t) { if (!ptTexto.has(t)) ptTexto.set(t, t.textContent); var s = lng === BASE ? null : trNorm(norm(ptTexto.get(t))); t.textContent = s == null ? ptTexto.get(t) : s; }
+      doc.querySelectorAll('meta[name="description"],meta[property^="og:"]').forEach(trAtributos);
+      if (doc.body) processa(doc.body);
+    });
+    plotlyTodos();
+  }
+
+  /* ------------------------------------------------------------ gráficos do Plotly (traduz antes de desenhar) */
+  var ptFig = new WeakMap();
+  var CAMPOS = { text: 1, name: 1, title: 1, hovertemplate: 1, ticktext: 1, legendgrouptitle: 1 };
+  function trObj(o, prof) {
+    if (!o || typeof o !== 'object' || prof > 6) return;
+    if (Array.isArray(o)) { for (var i = 0; i < o.length && i < 400; i++) if (o[i] && typeof o[i] === 'object') trObj(o[i], prof + 1); return; }
+    var orig = ptFig.get(o); if (!orig) { orig = {}; ptFig.set(o, orig); }
+    Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      if (typeof v === 'string' && CAMPOS[k]) {
+        if (!(k in orig) || orig['$' + k] !== v) orig[k] = v;
+        var t = lng === BASE ? null : trHtmlCurto(orig[k]);
+        o[k] = t == null ? orig[k] : t; orig['$' + k] = o[k];
+      } else if (k === 'ticktext' && Array.isArray(v)) {
+        if (!orig.ticktext) orig.ticktext = v.slice();
+        o[k] = orig.ticktext.map(function (s) { return typeof s === 'string' ? tx(s) : s; });
+      } else if (k === 'separators' && typeof v === 'string') {
+        if (!('separators' in orig)) orig.separators = v;
+        o[k] = orig.separators === ',.' ? separadores() : orig.separators;
+      } else if (v && typeof v === 'object' && !(v instanceof Float64Array) && !(v instanceof Float32Array)) trObj(v, prof + 1);
+    });
+  }
+  function trHtmlCurto(s) {           // título com <br><span>…</span>: traduz cada parte
+    var t = trNorm(norm(s)); if (t != null) return t;
+    if (!/<[a-z/][^>]*>|%\{/i.test(s)) return null;
+    // partes entre tags e entre marcadores do Plotly (%{y:.4f}); a pontuação das pontas fica como está
+    var mudou = false, r = s.split(/(<[^>]+>|%\{[^}]*\})/).map(function (p) {
+      if (!p || p[0] === '<' || /^%\{/.test(p) || !/[A-Za-zÀ-ÿ]/.test(p)) return p;
+      var q = trNorm(norm(p));
+      if (q != null) { mudou = true; return p.replace(norm(p), q); }
+      var m = p.match(/^([\s:;,·=()]*)([\s\S]*?)([\s:;,·=()]*)$/);
+      if (!m || !m[2]) return p;
+      q = trNorm(norm(m[2])); if (q == null) return p;
+      mudou = true; return m[1] + q + (lng === 'zh-CN' ? m[3].replace(/^:\s*$/, '：') : m[3]);
+    }).join('');
+    return mudou ? r : null;
+  }
+  function separadores() { return lng === 'pt-BR' || lng === 'es-ES' ? ',.' : '.,'; }
+  function plotlyTodos() {
+    var P = root.Plotly; if (!P || !P.__sfOrig) return;
+    doc.querySelectorAll('.js-plotly-plot').forEach(function (gd) {
+      if (!gd.data || !gd.layout) return;
+      try { trObj(gd.data, 0); trObj(gd.layout, 0); P.__sfOrig.react.call(P, gd, gd.data, gd.layout); } catch (e) { /* gráfico fechado */ }
+    });
+  }
+  function plotly() {
+    var P = root.Plotly; if (!P || P.__sfOrig) return;
+    var o = P.__sfOrig = { newPlot: P.newPlot, react: P.react, toImage: P.toImage };
+    function fig(args) {
+      var a = Array.prototype.slice.call(args);
+      if (a[1] && typeof a[1] === 'object' && !Array.isArray(a[1]) && a[1].data) { trObj(a[1].data, 0); trObj(a[1].layout, 0); }   // toImage({data, layout})
+      else { if (Array.isArray(a[1])) trObj(a[1], 0); if (a[2] && typeof a[2] === 'object') trObj(a[2], 0); }
+      return a;
+    }
+    P.newPlot = function () { return o.newPlot.apply(P, fig(arguments)); };
+    P.react = function () { return o.react.apply(P, fig(arguments)); };
+    P.toImage = function (gd, opts) { if (gd && gd.data && !gd.nodeType) fig([null, gd]); return o.toImage.apply(P, arguments); };
+  }
+
+  /* ------------------------------------------------------------ alert / confirm / prompt */
+  ['alert', 'confirm', 'prompt'].forEach(function (f) {
+    var orig = root[f]; if (!orig) return;
+    root[f] = function (msg) {
+      var a = Array.prototype.slice.call(arguments);
+      if (typeof msg === 'string' && lng !== BASE) a[0] = tx(msg) !== msg ? tx(msg) : msg.split('\n').map(function (l) { return tx(l); }).join('\n');
+      return orig.apply(root, a);
+    };
+  });
+
+  /* ------------------------------------------------------------ botões de idioma (bandeiras) */
+  function botoes() {
+    var base = new URL('img/bandeiras/', doc.baseURI).href;
+    doc.querySelectorAll('[data-sf-idiomas]').forEach(function (lugar) {
+      if (lugar.querySelector('.sf-id')) return;
+      lugar.classList.add('sf-idiomas');
+      lugar.setAttribute('role', 'group');
+      IDIOMAS.forEach(function (x) {
+        var b = doc.createElement('button');
+        b.type = 'button'; b.className = 'sf-id'; b.setAttribute('data-idioma', x.cod); b.setAttribute('lang', x.cod);
+        b.title = x.pais + ' — ' + x.nome;
+        b.innerHTML = '<img src="' + base + x.band + '.svg" alt="" width="24" height="16" decoding="async">' +
+          '<span class="sf-id-sr">' + x.pais + ' — </span><span class="sf-id-nome">' + x.nome + '</span><span class="sf-id-curto" aria-hidden="true">' + x.curto + '</span>';
+        b.addEventListener('click', function () { muda(x.cod); });
+        lugar.appendChild(b);
+      });
+    });
+    marca();
+  }
+  function marca() {
+    doc.querySelectorAll('.sf-idiomas').forEach(function (g) {
+      g.setAttribute('aria-label', tChave('idioma.grupo') || 'Idioma');
+      g.querySelectorAll('.sf-id').forEach(function (b) { var on = b.getAttribute('data-idioma') === lng; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('on', on); });
+    });
+  }
+  function tChave(k, o) { var v = valor(k) || valor(k, BASE); if (v == null) return null; return o ? interpola(v, o) : v; }
+
+  /* ------------------------------------------------------------ troca de idioma */
+  var pronto = false, ouvintes = [];
+  function muda(c, opc) {
+    c = achaIdioma(c) || BASE;
+    if (!(opc && opc.semGuardar)) guarda(c);
+    return Promise.all([carrega(BASE), c === BASE ? null : carrega(c)]).then(function () {
+      var mudou = c !== lng; lng = c;
+      html.setAttribute('lang', c);
+      if (!exato) indexa();
+      if (root.i18next && root.i18next.isInitialized) root.i18next.changeLanguage(c);
+      traduzTudo(); marca();
+      if (mudou || opc && opc.forca) { try { root.dispatchEvent(new CustomEvent('sf-idioma', { detail: c })); } catch (e) {} }
+      return c;
+    }).catch(function (e) {
+      if (root.console) console.warn('[i18n] ' + e.message + ' — fica o português.');
+      if (c !== BASE) return muda(BASE, { semGuardar: true });
+    }).then(function (r) { html.classList.remove('i18n-carregando'); return r; });
+  }
+  function inicia() {
+    botoes(); liga();
+    var c = lng; lng = BASE;                // começa do português do HTML
+    muda(c, { semGuardar: true, forca: c !== BASE }).then(function () { pronto = true; ouvintes.splice(0).forEach(function (f) { try { f(); } catch (e) {} }); });
+  }
+  // outra aba mudou o idioma: acompanha
+  root.addEventListener('storage', function (e) { if (e.key === CHAVE && achaIdioma(e.newValue) && achaIdioma(e.newValue) !== lng) muda(e.newValue, { semGuardar: true }); });
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', inicia); else inicia();
+
+  /* ------------------------------------------------------------ API */
+  root.sfLocale = function () { for (var i = 0; i < IDIOMAS.length; i++) if (IDIOMAS[i].cod === lng) return IDIOMAS[i].intl; return 'pt-BR'; };
+  root.sfSepDec = function () { return lng === 'pt-BR' || lng === 'es-ES' ? ',' : '.'; };
+  root.sfI18n = {
+    IDIOMAS: IDIOMAS, BASE: BASE,
+    idioma: function () { return lng; },
+    muda: muda,
+    pronto: function (f) { if (pronto) f(); else ouvintes.push(f); },
+    t: function (k, o) {                       // chave explícita (com plural: { count: n })
+      if (root.i18next && root.i18next.isInitialized && (valor(k) != null || o && o.count != null)) return root.i18next.t(k, o);
+      return tChave(k, o) || k;
+    },
+    tx: tx,                                    // texto em português → idioma atual
+    traduzHTML: function (s, tipo) {           // para arquivos exportados (relatório HTML, SVG)
+      if (lng === BASE || !s) return s;
+      var d = new DOMParser().parseFromString(s, tipo || 'text/html'), raiz = d.documentElement;
+      if (tipo === 'image/svg+xml') processa(raiz); else { processa(d.body); var t = d.querySelector('title'); if (t) t.textContent = tx(t.textContent); raiz.setAttribute('lang', lng); }
+      return tipo === 'image/svg+xml' ? new XMLSerializer().serializeToString(raiz) : '<!DOCTYPE html>' + raiz.outerHTML;
+    },
+    plotly: plotly, figura: function (data, layout) { trObj(data, 0); trObj(layout, 0); },
+    relatorio: function () { return { idioma: lng, chavesNoFallback: Array.from(faltaChave).sort(), textosSemTraducao: Array.from(semTraducao).sort() }; },
+    _padraoDe: padraoDe, _soEmLinha: soEmLinha, _norm: norm, _pulado: pulado, _ATOMO: ATOMO, _INLINE: INLINE, _ATRS: ATRS
+  };
+})(window);
+</script>
+<!-- i18n:fim -->
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SIMULA FÁCIL IA">
 <meta name="format-detection" content="telephone=no">
@@ -514,6 +1097,13 @@ body.mobile.mmenu .m-menu { background: #fff; color: #073b4c; }
 .top .theme-btn:hover { background: rgba(255,255,255,.24); border-color: #fff; }
 .top .theme-btn:active { transform: scale(.94); }
 .theme-btn svg { width: 20px; height: 20px; }
+/* idiomas: quatro botões de bandeira no cabeçalho (o estilo dos botões vem do bloco js/i18n.js) */
+.top .top-idiomas { flex: none; }
+.top .top-idiomas .sf-id { min-height: 36px; }
+body.mobile .top:has(.top-idiomas) { flex-wrap: wrap; row-gap: 6px; }
+body.mobile .top:has(.top-idiomas) .brand { flex: 1 1 0; }
+body.mobile .top .top-idiomas { order: 50; flex: 1 0 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+body.mobile .top .top-idiomas .sf-id { min-height: var(--tap); padding: 0 6px; }
 :root[data-theme="dark"] .theme-btn .i-moon, :root:not([data-theme="dark"]) .theme-btn .i-sun { display: none; }
 body.mobile .top .theme-btn { width: var(--tap); height: var(--tap); border-radius: var(--r-md); background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.4); }
 body.mobile .top .theme-btn svg { width: 22px; height: 22px; }
@@ -685,6 +1275,12 @@ body.mobile .whero-txt { display: contents; }
 body.mobile .wlogo { width: 52px; height: 52px; grid-row: 1 / span 2; }
 body.mobile .weyebrow { grid-column: 2; margin: 0; font-size: 11px; padding-right: 48px; }
 body.mobile .whero h1 { grid-column: 2; font-size: 25px; line-height: 1.05; padding-right: 92px; }
+/* idiomas na tela de boas-vindas e no aviso de celular (os modais cobrem o cabeçalho) */
+.wcard-idiomas { display: flex !important; justify-content: flex-start; padding: 10px 112px 10px 16px; background: #073b4c; color: #fff; }
+body.mobile .wcard-idiomas { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 120px 8px 10px; }
+.mob-idiomas { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: -6px 0 12px; color: var(--ink); --sf-id-borda: var(--line); --sf-id-fundo: transparent; --sf-id-fundo-hover: rgba(10,111,134,.1); }
+.mob-idiomas .sf-id { padding: 0 4px; }
+.mob-idiomas .sf-id.on { background: #073b4c; color: #fff; border-color: #073b4c; }
 .wtheme { position: absolute; top: 12px; right: 50px; z-index: 2; background: rgba(255,255,255,.2); color: #fff; border-color: rgba(255,255,255,.4); border-radius: 50%; }
 .wtheme:hover { background: rgba(255,255,255,.3); border-color: #fff; }
 .wtheme svg { width: 17px; height: 17px; }
@@ -1223,7 +1819,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.18.2</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.19.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -1252,6 +1848,7 @@ body.kb .m-fab-ex { display: none; }
     <button id="btnViewMode" type="button" hidden>📱 Versão para celular</button>
     <input type="file" id="fileOpen" accept=".json,application/json" hidden>
   </div>
+  <div class="top-idiomas" id="idiomas" data-sf-idiomas></div>
   <button type="button" class="theme-btn" id="themeBtn" data-theme-toggle aria-pressed="false" aria-label="Modo escuro" title="Ligar o modo escuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.7A8.4 8.4 0 0 1 9.3 3.8a8.4 8.4 0 1 0 10.9 10.9z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M5.2 18.8l1.7-1.7M17.1 6.9l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <button id="mRun" class="m-only m-run" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="currentColor"/></svg>Simular</button>
   <button id="mMenuBtn" class="m-only m-menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
@@ -1371,13 +1968,14 @@ body.kb .m-fab-ex { display: none; }
 
 <div class="welcome" id="welcome" hidden>
   <div class="wcard" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+    <div class="wcard-idiomas" data-sf-idiomas></div>
     <button type="button" class="icon wtheme theme-btn" id="wTheme" data-theme-toggle aria-pressed="false" aria-label="Modo escuro" title="Ligar o modo escuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.7A8.4 8.4 0 0 1 9.3 3.8a8.4 8.4 0 1 0 10.9 10.9z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M5.2 18.8l1.7-1.7M17.1 6.9l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button class="icon wclose" id="wClose" type="button" title="Fechar e ir para o simulador" aria-label="Fechar e ir para o simulador">✕</button>
     <section class="whero">
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.18.2</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.19.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -1462,6 +2060,7 @@ body.kb .m-fab-ex { display: none; }
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="mobwarn" id="mobWarn" role="dialog" aria-modal="true" aria-labelledby="mobWarnT" hidden>
   <div class="mobcard">
+    <div class="mob-idiomas" data-sf-idiomas></div>
     <div class="mobico" aria-hidden="true">📱</div>
     <h2 id="mobWarnT">Você está no celular</h2>
     <p>O SIMULA FÁCIL IA tem uma <b>versão para celular</b>, com abas embaixo e toque para montar o fluxograma. Para projetos grandes, a tela completa no notebook ou no computador é mais confortável.</p>
@@ -1473,6 +2072,7 @@ body.kb .m-fab-ex { display: none; }
 
 <script src="plotly-2.35.2.min.js"></script>
 <script>if (!window.Plotly) document.write('<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"><\/script>');</script>
+<script>/* gráficos: textos traduzidos para o idioma escolhido */ if (window.sfI18n) sfI18n.plotly();</script>
 <button id="scrollFab" class="scroll-fab" type="button" hidden title="Rolar a tela (também funciona com as teclas Page Down, Page Up e as setas)">▼ Descer a tela</button>
 <script>/* js/site-config.js */
 /* SIMULA FÁCIL IA — configuração do site.
@@ -1521,7 +2121,7 @@ window.SIMULAFACIL_CONFIG = {
 
   function fmt(v) {
     const n = parseInt(String(v == null ? '' : v).replace(/[^\d]/g, ''), 10);
-    return isFinite(n) && n >= 0 ? n.toLocaleString('pt-BR') : null;
+    return isFinite(n) && n >= 0 ? n.toLocaleString(sfLocale()) : null;
   }
 
   // Preenche todos os elementos com a classe "visitas" (o número vai no filho ".vis-n").
@@ -4241,6 +4841,8 @@ window.SIMULAFACIL_CONFIG = {
 
 </script>
 <script>/* js/units.js */
+/* nome do componente no idioma escolhido (títulos de gráficos montados aqui) */
+function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.tx(s) : s; }
 /* SIMULA FÁCIL IA — Operações unitárias (regime permanente e transiente)
    Cada operação recebe (th, bloco, entradas{porta: corrente}) e devolve {out:{porta: corrente}, res:[], plots:[], warn:[]}.
    Unidades internas SI (mol/s, K, Pa, W). Parâmetros do usuário em °C, bar, kmol/h, kW, m³, s. */
@@ -6308,7 +6910,7 @@ window.SIMULAFACIL_CONFIG = {
   const idxOf = (th, list) => { for (const id of list) { const i = th.ids.indexOf(id); if (i >= 0) return i; } return -1; };
   const isNV = (th, i) => !!(th.c[i].nv || th.c[i].solid);
   const connected = s => !!(s && s.F > 0);
-  const br = v => String(v).replace('.', ',');   // vírgula decimal nos rótulos
+  const br = v => String(v).replace('.', sfSepDec());   // vírgula decimal nos rótulos
   // ar seco nas correntes: componente Air (banco ChemSep) ou N₂ + O₂ (79/21 em mol); null se não houver
   function airSplit(th) {
     const ia = th.ids.indexOf('cs-air'); if (ia >= 0) return kg => { const f = new Array(th.n).fill(0); f[ia] = kg; return f; };
@@ -6371,12 +6973,12 @@ window.SIMULAFACIL_CONFIG = {
     if (Hout >= HsO) warn.push('o ar sairia saturado a ' + Tao + ' °C (H = ' + Hout.toFixed(4) + ' > ' + HsO.toFixed(4) + ' kg/kg): aumente a temperatura do ar na saída ou na entrada');
     if (Xi <= Xc) warn.push('X_i ≤ X_c: não há período de taxa constante, a secagem começa na taxa decrescente');
     if (Tao <= air.Tw) warn.push('a temperatura de saída do ar está abaixo do bulbo úmido do ar de entrada (' + air.Tw.toFixed(1) + ' °C): impossível num secador adiabático');
-    const ub = (100 * fd.Xi / (1 + fd.Xi)).toFixed(1).replace('.', ',');
+    const ub = (100 * fd.Xi / (1 + fd.Xi)).toFixed(1).replace('.', sfSepDec());
     const res = [{ k: 'Operação', v: 'contínua: túnel de bandejas' + (fd.conn ? ' (alimentação pela corrente)' : ' (alimentação pelos campos)'), u: '' },
       { k: 'Alimentação: produto úmido / sólido seco / água', v: fd.M.toFixed(2) + ' / ' + Ss.toFixed(2) + ' / ' + fd.W.toFixed(2) + ' kg/h', u: '' },
       { k: 'Umidade inicial X_i (base seca) / base úmida', v: Xi.toFixed(4) + ' kg/kg / ' + ub + ' %', u: '' },
       { k: 'Água evaporada', v: +E.toFixed(3), u: 'kg/h' },
-      { k: 'Produto seco (X_f = ' + String(Xf).replace('.', ',') + ' kg/kg)', v: +Mp.toFixed(3), u: 'kg/h' },
+      { k: 'Produto seco (X_f = ' + String(Xf).replace('.', sfSepDec()) + ' kg/kg)', v: +Mp.toFixed(3), u: 'kg/h' },
       { k: 'Taxa de secagem no período constante N_c' + (NcIn != null ? ' (informada)' : ' (calculada pela convecção do ar)'), v: +Nc.toFixed(4), u: 'kg/(h·m²)' }];
     if (NcIn != null) res.push({ k: 'Taxa prevista pela convecção do ar, h·(T − T_w)/λ_w (comparação)', v: +air.Rc.toFixed(4), u: 'kg/(h·m²)' });
     res.push({ k: 'Tempo no período de taxa constante t_c', v: +m.tc.toFixed(4), u: 'h' },
@@ -6395,8 +6997,8 @@ window.SIMULAFACIL_CONFIG = {
     for (let i = 0; i <= 300; i++) { const t = tau * i / 300, X = m.Xat(t); ts.push(t); Xs.push(X); Ns.push(m.Rof(X)); }
     const plots = [{ kind: 'curves', title: 'Curva de secagem: umidade em base seca × tempo', data: { xLabel: 'Tempo de secagem t (h)', yLabel: 'X (kg de água / kg de sólido seco)', xRange: [0, tau], series: [
         { name: 'X(t)', x: ts, y: Xs, color: col.X, width: 3.5 },
-        { name: 'Transição: t_c = ' + m.tc.toFixed(2).replace('.', ',') + ' h (X_c)', x: [m.tc, m.tc], y: [0, Xi], color: '#111', dash: 'dash', width: 1.6 },
-        { name: 'Saída: X_f em τ = ' + tau.toFixed(2).replace('.', ',') + ' h', x: [tau], y: [Xf], mode: 'markers', size: 12, symbol: 'square', color: col.m }],
+        { name: 'Transição: t_c = ' + m.tc.toFixed(2).replace('.', sfSepDec()) + ' h (X_c)', x: [m.tc, m.tc], y: [0, Xi], color: '#111', dash: 'dash', width: 1.6 },
+        { name: 'Saída: X_f em τ = ' + tau.toFixed(2).replace('.', sfSepDec()) + ' h', x: [tau], y: [Xf], mode: 'markers', size: 12, symbol: 'square', color: col.m }],
         hlines: [{ y: Xe, name: 'Umidade de equilíbrio X_e', color: col.k }] } }];
     const XX = [], NN = []; for (let i = 0; i <= 300; i++) { const X = Xe + (Xi - Xe) * i / 300; XX.push(X); NN.push(m.Rof(X)); }
     plots.push({ kind: 'curves', title: 'Taxa de secagem × umidade em base seca', data: { xLabel: 'X (kg de água / kg de sólido seco)', yLabel: 'N (kg de água/(h·m²))', xRange: [0, Xi * 1.05], series: [
@@ -6436,7 +7038,7 @@ window.SIMULAFACIL_CONFIG = {
     const res = [{ k: 'Operação', v: 'contínua: túnel com esteira' + (fd.conn ? ' (alimentação pela corrente)' : ' (alimentação pelos campos)') + ', secagem ' + (two ? 'pelos dois lados (L_ef = L/2)' : 'por um lado (L_ef = L)'), u: '' },
       { k: 'Alimentação: produto congelado / sólido seco / água', v: fd.M.toFixed(2) + ' / ' + Ss.toFixed(2) + ' / ' + fd.W.toFixed(2) + ' kg/h', u: '' },
       { k: 'Água sublimada (vai para o condensador)', v: +msub.toFixed(3), u: 'kg/h' },
-      { k: 'Produto liofilizado (X_f = ' + String(Xf).replace('.', ',') + ' kg/kg)', v: +Mp.toFixed(3), u: 'kg/h' },
+      { k: 'Produto liofilizado (X_f = ' + String(Xf).replace('.', sfSepDec()) + ' kg/kg)', v: +Mp.toFixed(3), u: 'kg/h' },
       { k: 'Força motriz p_gelo − p_s (gelo a ' + br(Tice.toFixed(1)) + ' °C; superfície em equilíbrio com gelo a ' + br(Tsur.toFixed(1)) + ' °C)', v: +dP.toFixed(2), u: 'Pa' },
       { k: 'Sólido seco por volume ρ_s = ρ/(1 + X_i)', v: +rhos.toFixed(2), u: 'kg/m³' },
       { k: 'Tempo de residência necessário t = ρ_s ΔX L_ef²/(2 K_g Δp)', v: th_.toFixed(4) + ' h (' + (th_ * 60).toFixed(1) + ' min)', u: '' },
@@ -6513,7 +7115,7 @@ window.SIMULAFACIL_CONFIG = {
     const tmax = Math.max(50, tau * 1.5), Ts = [], Xs = []; for (let i = 0; i <= 300; i++) { const t = 0.1 + (tmax - 0.1) * i / 300; Ts.push(t); Xs.push(Xof(t)); }
     const plots = [{ kind: 'curves', title: 'Conversão do triglicerídeo × tempo de residência (CSTR)', data: { xLabel: 'Tempo de residência τ (h)', yLabel: 'Conversão de TG (%)', xRange: [0, tmax], yRange: [0, 100], series: [
         { name: 'Conversão X(τ)', x: Ts, y: Xs.map(x => 100 * x), color: '#2563c9', width: 3.5 },
-        { name: 'Ponto de operação (τ = ' + tau.toFixed(2).replace('.', ',') + ' h)', x: [tau], y: [100 * X], mode: 'markers', size: 12, symbol: 'circle', color: '#d1302b' }] } },
+        { name: 'Ponto de operação (τ = ' + tau.toFixed(2).replace('.', sfSepDec()) + ' h)', x: [tau], y: [100 * X], mode: 'markers', size: 12, symbol: 'circle', color: '#d1302b' }] } },
       { kind: 'curves', title: 'Concentrações na saída × tempo de residência', data: { xLabel: 'Tempo de residência τ (h)', yLabel: 'Concentração (kmol/m³)', xRange: [0, tmax], series: [
         { name: 'C_TG (triglicerídeo)', x: Ts, y: Xs.map(x => C0 * (1 - x)), color: '#111', width: 2.6 },
         { name: 'C_MeOH (metanol)', x: Ts, y: Xs.map(x => CA0 - 3 * C0 * x), color: '#2563c9', width: 2.6, dash: 'dash' },
@@ -6624,7 +7226,7 @@ window.SIMULAFACIL_CONFIG = {
       const iu = fl => { const kg = kgOf(th, { flows: fl }), w = th.ids.indexOf('water'), S = sum(kg) - (w >= 0 ? kg[w] : 0); return S > 0 ? 1e6 * kg[th.ids.indexOf('sugar-color')] / S : 0; };
       const bx = fl => { const kg = kgOf(th, { flows: fl }), w = th.ids.indexOf('water'), M = sum(kg); return M > 0 ? 100 * (M - (w >= 0 ? kg[w] : 0)) / M : 0; };
       res.push({ k: 'Cor ICUMSA da entrada', v: iu(s.flows), u: 'UI' }, { k: 'Cor ICUMSA da saída 1', v: iu(f1), u: 'UI' }, { k: 'Cor ICUMSA da saída 2', v: iu(f2), u: 'UI' },
-        { k: '°Brix (sólidos, % em massa) da saída 1 / saída 2', v: bx(f1).toFixed(2).replace('.', ',') + ' / ' + bx(f2).toFixed(2).replace('.', ','), u: '°Bx' });
+        { k: '°Brix (sólidos, % em massa) da saída 1 / saída 2', v: bx(f1).toFixed(2).replace('.', sfSepDec()) + ' / ' + bx(f2).toFixed(2).replace('.', sfSepDec()), u: '°Bx' });
     }
     return { out: { out1: o1, out2: o2 }, res };
   };
@@ -7198,7 +7800,7 @@ window.SIMULAFACIL_CONFIG = {
       const yp = eqY(xp); Rmin = (xD - yp) / (yp - xp);
     } catch (e) { /* sem pinch definido */ }
     let az = null; try { az = th.azeotrope(i1, i2, P); } catch (e) { /* */ }
-    return { kind: 'mccabe', title: 'McCabe-Thiele (' + th.c[i1].name + '/' + th.c[i2].name + ') | R = ' + R_.toFixed(2), data: { eq, path, xD, xB, zF, q, xi, yi, R: R_, Rmin, nStages: Ns, az, light: th.c[i1].name, heavy: th.c[i2].name } };
+    return { kind: 'mccabe', title: 'McCabe-Thiele (' + nomeIdioma(th.c[i1].name) + '/' + nomeIdioma(th.c[i2].name) + ') | R = ' + R_.toFixed(2), data: { eq, path, xD, xB, zF, q, xi, yi, R: R_, Rmin, nStages: Ns, az, light: th.c[i1].name, heavy: th.c[i2].name } };
   }
 
   /* ---------------- absorvedora / esgotadora (Kremser) */
@@ -7695,11 +8297,11 @@ window.SIMULAFACIL_CONFIG = {
     const W = isFinite(Pshaft) ? Pshaft : Phid;
     const out = streamPH(th, s.flows, o.Pd, s.H + W - s.mass * g * (o.zd - o.zs), s.T);
     const fx = (v, k) => (+v).toFixed(k);
-    const res = [{ k: 'Material da tubulação', v: PIPE_MAT[mat].name + ' (ε = ' + String(PIPE_MAT[mat].eps * 1000).replace('.', ',') + ' mm)', u: '' },
+    const res = [{ k: 'Material da tubulação', v: PIPE_MAT[mat].name + ' (ε = ' + String(PIPE_MAT[mat].eps * 1000).replace('.', sfSepDec()) + ' mm)', u: '' },
       { k: 'Vazão de projeto (da corrente de entrada)', v: +Q.toFixed(3), u: 'm³/h' },
       { k: 'Líquido: ρ / μ / pressão de vapor P_v', v: rho.toFixed(1) + ' kg/m³ / ' + (mu * 1000).toFixed(3) + ' cP / ' + (Pv / 1000).toFixed(3) + ' kPa', u: '' },
       { k: 'Velocidade na sucção / no recalque', v: fx(d.s.V, 3) + ' / ' + fx(d.d.V, 3), u: 'm/s' },
-      { k: 'Reynolds na sucção / no recalque', v: Math.round(d.s.Re).toLocaleString('pt-BR') + ' / ' + Math.round(d.d.Re).toLocaleString('pt-BR'), u: '' },
+      { k: 'Reynolds na sucção / no recalque', v: Math.round(d.s.Re).toLocaleString(sfLocale()) + ' / ' + Math.round(d.d.Re).toLocaleString(sfLocale()), u: '' },
       { k: 'Fator de atrito f (Colebrook) sucção / recalque', v: fx(d.s.f, 5) + ' / ' + fx(d.d.f, 5), u: '' },
       { k: 'ΣK dos acessórios: sucção / recalque', v: fx(S.Ks, 2) + ' / ' + fx(S.Kd, 2), u: '' },
       { k: 'Altura estática ΔP/(ρg) + Δz', v: +S.Hstat.toFixed(3), u: 'm' },
@@ -7834,7 +8436,7 @@ window.SIMULAFACIL_CONFIG = {
     if (reaches(Rhi)) { let lo = Rmin * 1.0005, hi = Rhi; if (reaches(lo)) Rop = lo; else { for (let it = 0; it < 50; it++) { const mid = 0.5 * (lo + hi); if (reaches(mid)) hi = mid; else lo = mid; } Rop = hi; } }
     const Lop = Rop != null ? loads(Rop, qe, Qpre) : null;
     const cNow = cost(R_, Qpre), cOpt = Ropt != null ? cost(Ropt, Qpre) : null;
-    const nm1 = th.c[i1].name, nm2 = th.c[i2].name, f2 = (v, k) => (+v).toFixed(k).replace('.', ','), kW1 = v => f2(v / 1000, 1), brl = v => 'R$ ' + Math.round(v).toLocaleString('pt-BR').replace(/\./g, ' ');
+    const nm1 = th.c[i1].name, nm2 = th.c[i2].name, f2 = (v, k) => (+v).toFixed(k).replace('.', sfSepDec()), kW1 = v => f2(v / 1000, 1), brl = v => 'R$ ' + Math.round(v).toLocaleString(sfLocale()).replace(/\./g, ' ');
     const dzD = vec(xD), bz = vec(xB), fD = th.flashPVF(dzD, P, 0), fB = th.flashPVF(bz, P, 0);
     const dist = mkStream(th, dzD.map(v => v * D), fD.T, P, fD), bot = mkStream(th, bz.map(v => v * B), fB.T, P, fB);
     const res = [{ k: 'Razão de refluxo R (barra deslizante)', v: +R_.toFixed(3), u: '' },
@@ -7857,7 +8459,7 @@ window.SIMULAFACIL_CONFIG = {
     if (az) res.push({ k: 'Azeótropo (y = x)', v: +az.x.toFixed(4), u: 'fração de ' + nm1 });
     if (cNow && cOpt && Math.abs(R_ - Ropt) > 0.02) res.splice(16, 0, { k: 'Diferença de custo entre o R atual e o R ótimo do projeto', v: brl(cNow.total - cOpt.total) + ' por ano', u: '' });
     // gráficos
-    const o = fx.o, plots = [{ kind: 'mccabe', title: 'McCabe-Thiele (' + nm1 + '/' + nm2 + ') | R = ' + R_.toFixed(2) + (Qpre ? ' | Q_pré = ' + (Qpre / 1000).toFixed(0) + ' kW' : ''), data: { eq: { x: eqx, y: eqy }, path: fx.path, xD, xB, zF: xF, q: qe, xi: o.xi, yi: o.yi, R: R_, Rmin, nStages: fx.xs.length, az, light: nm1, heavy: nm2 } }];
+    const o = fx.o, plots = [{ kind: 'mccabe', title: 'McCabe-Thiele (' + nomeIdioma(nm1) + '/' + nomeIdioma(nm2) + ') | R = ' + R_.toFixed(2) + (Qpre ? ' | Q_pré = ' + (Qpre / 1000).toFixed(0) + ' kW' : ''), data: { eq: { x: eqx, y: eqy }, path: fx.path, xD, xB, zF: xF, q: qe, xi: o.xi, yi: o.yi, R: R_, Rmin, nStages: fx.xs.length, az, light: nm1, heavy: nm2 } }];
     const Rl = N.linspace(1, Rhi, 80), Lr = Rl.map(R => loads(R, qe, Qpre)), mk = (name, y, color, dash, w) => ({ name, x: Rl, y, color, dash: dash || 'solid', width: w || 2.6 });
     plots.push({ kind: 'curves', title: 'Energia × razão de refluxo (com Q_pré = ' + (Qpre / 1000).toFixed(0) + ' kW no pré-aquecedor)', data: { xLabel: 'Razão de refluxo R', yLabel: 'Carga térmica (kW)', series: [
       mk('Refervedor Q_r', Lr.map(l => l.Qr / 1000), '#d1302b'), mk('Condensador |Q_c|', Lr.map(l => -l.Qc / 1000), '#2563c9'), mk('Pré-aquecedor Q_pré', Lr.map(() => Qpre / 1000), '#e88b2e', 'dot'),
@@ -7974,7 +8576,7 @@ window.SIMULAFACIL_CONFIG = {
     if (S.some(v => v < -1e-6)) warn.push('substrato negativo durante a integração: reduza o passo ou revise os rendimentos');
     if (!batch && art) { const dq = Fe.slice(1, Nr).reduce((a, v) => a + v, 0); if (dq > 0 || o.Fc !== o.Fs || o.Fp !== o.Fs) warn.push('modo do artigo: o mosto extra (' + dq + ' L/h) dilui só o substrato; células e etanol seguem com Fc e Fp. Para um balanço de volume consistente, escolha "vazão volumétrica única"'); }
     const res = [{ k: 'Operação', v: batch ? 'batelada (1 biorreator)' : (Nr === 1 ? '1 biorreator contínuo' : Nr + ' biorreatores contínuos em série') + (art ? ' (vazões como no artigo)' : ' (vazão única)'), u: '' }];
-    for (let i = 0; i < Nr; i++) res.push({ k: 'Reator ' + (i + 1) + ' (V = ' + (V[i] / 1000).toFixed(0) + ' m³' + (batch ? '' : ', τ = ' + (V[i] / qS[i]).toFixed(2).replace('.', ',') + ' h') + '): X / S / P', v: X[i].toFixed(2) + ' / ' + S[i].toFixed(2) + ' / ' + P[i].toFixed(2), u: 'g/L' });
+    for (let i = 0; i < Nr; i++) res.push({ k: 'Reator ' + (i + 1) + ' (V = ' + (V[i] / 1000).toFixed(0) + ' m³' + (batch ? '' : ', τ = ' + (V[i] / qS[i]).toFixed(2).replace('.', sfSepDec()) + ' h') + '): X / S / P', v: X[i].toFixed(2) + ' / ' + S[i].toFixed(2) + ' / ' + P[i].toFixed(2), u: 'g/L' });
     res.push({ k: 'Conversão do açúcar', v: +(conv * 100).toFixed(2), u: '%' },
       { k: batch ? 'Etanol produzido na batelada' : 'Produção de etanol na saída', v: +prodEt.toFixed(1), u: batch ? 'kg' : 'kg/h' },
       { k: 'Produtividade volumétrica em etanol', v: +prodVol.toFixed(3), u: 'g/(L·h)' },
@@ -8052,7 +8654,7 @@ window.SIMULAFACIL_CONFIG = {
       { k: 'Conversão do triglicerídeo', v: +(100 * (1 - last[0] / r.C0)).toFixed(2), u: '%' },
       { k: 'Rendimento em ésteres metílicos (biodiesel)', v: +yieldE(last).toFixed(2), u: '% do máximo' },
       { k: 'Teor de ésteres na fase biodiesel (sem metanol e glicerina)', v: +ester(last).toFixed(2), u: '% massa' },
-      { k: 'Tempo para atingir ' + String(spec).replace('.', ',') + ' % de ésteres', v: tSpec != null ? +tSpec.toFixed(1) : 'não atinge', u: tSpec != null ? 'min' : '' },
+      { k: 'Tempo para atingir ' + String(spec).replace('.', sfSepDec()) + ' % de ésteres', v: tSpec != null ? +tSpec.toFixed(1) : 'não atinge', u: tSpec != null ? 'min' : '' },
       { k: 'Ésteres produzidos / glicerina total formada', v: mE.toFixed(1) + ' / ' + mGL.toFixed(1), u: 'kg' },
       { k: 'Massa molar média do éster (calculada)', v: +MWE.toFixed(1), u: 'g/mol' }];
     if (stages > 1) res.splice(4, 0, { k: 'Etapas', v: stages + ' × ' + tEnd + ' min, com retirada da glicerina e reposição do metanol', u: '' });
@@ -8155,7 +8757,7 @@ window.SIMULAFACIL_CONFIG = {
       // sensibilidade: tempo total × temperatura do ar, para três velocidades
       const vs = [v / 2, v, v * 2], pal = ['#7a3db8', '#2563c9', '#e07b39'], series = [];
       vs.forEach((vv, j) => { const x = [], y = []; for (let T = Math.max(30, Math.ceil(air.Tw + 6)); T <= 150; T += 2) { try { const a = dryerRc(T, H, P, vv, perp); x.push(T); y.push(dryModel({ LsA: Ls / A, Rc: a.Rc, X0, Xc, Xe, Xf, n }).tt); } catch (e) { /* fora da faixa */ } }
-        series.push({ name: 'v = ' + vv.toFixed(2).replace('.', ',') + ' m/s', x, y, color: pal[j], width: j === 1 ? 3.5 : 2.5 }); });
+        series.push({ name: 'v = ' + vv.toFixed(2).replace('.', sfSepDec()) + ' m/s', x, y, color: pal[j], width: j === 1 ? 3.5 : 2.5 }); });
       series.push({ name: 'Condição atual', x: [Ta], y: [m.tt], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' });
       plots.push({ kind: 'curves', title: 'Efeito da temperatura e da velocidade do ar no tempo total de secagem', data: { xLabel: 'Temperatura do ar (°C)', yLabel: 'Tempo total (h)', series } });
       return { out: {}, res: decBR(res), warn: decW(warn), plots, dry: { lab: false, Ta, H, P: P / 1000, v, perp, A, Ls, X0, Xc, Xe, Xf, n, Rc: air.Rc, h: air.h, Tw: air.Tw, lw: air.lw, tt: m.tt, t1c: m.t1c } };
@@ -8182,7 +8784,7 @@ window.SIMULAFACIL_CONFIG = {
     plots.push({ kind: 'curves', title: 'Curva de taxa de secagem × umidade em base seca (dados de laboratório)', data: { xLabel: 'X (kg de água / kg de sólido seco)', yLabel: 'R = −(Ls/A)·ΔX/Δt  (kg/(h·m²))', xRange: [0, Math.max(X0, Xc) * 1.05], series: [
       { name: 'Taxa em cada intervalo (X médio)', x: d.Xm, y: d.R, mode: 'markers', size: 9, color: col.R },
       { name: 'Modelo: Rc constante e queda linear até X*', x: XX, y: RR, color: col.X, width: 2.5, dash: 'dash' }],
-      hlines: [{ y: air.Rc, name: 'Rc previsto pelo ar = ' + air.Rc.toFixed(2).replace('.', ',') + ' kg/(h·m²)', color: col.m }] } });
+      hlines: [{ y: air.Rc, name: 'Rc previsto pelo ar = ' + air.Rc.toFixed(2).replace('.', sfSepDec()) + ' kg/(h·m²)', color: col.m }] } });
     return { out: {}, res: decBR(res), warn: decW(warn), plots, dry: { lab: true, Ta, H, P: P / 1000, v, perp, A, Ls, tare, rows, Rc: d.Rc, RcAir: air.Rc, Xc, Xe: XeFit, h: air.h, Tw: air.Tw, lw: air.lw } };
   };
 
@@ -8262,7 +8864,7 @@ window.SIMULAFACIL_CONFIG = {
       const ser = [{ name: 'Solubilidade (tabela)', x: tab.map(q => q[0]), y: tab.map(q => q[1]), mode: 'markers', size: 8, color: '#2563c9' },
         { name: 'Curva de solubilidade C*(T)', x: Tg, y: Cg, color: '#2563c9', width: 3 },
         { name: 'Limite da zona metaestável (ΔT = ' + dTm + ' °C)', x: Tg.filter((T, i) => Tg[i] + dTm <= Thi), y: Cms.filter((c, i) => Tg[i] + dTm <= Thi), color: '#8a8f98', dash: 'dash', width: 2 }, path];
-      if (Tsat != null) ser.push({ name: 'Saturação da carga: ' + Tsat.toFixed(1).replace('.', ',') + ' °C', x: [Tsat], y: [Ceff], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' });
+      if (Tsat != null) ser.push({ name: 'Saturação da carga: ' + Tsat.toFixed(1).replace('.', sfSepDec()) + ' °C', x: [Tsat], y: [Ceff], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' });
       plots.push({ kind: 'curves', title: 'Diagrama de solubilidade: caminho do resfriamento', data: { xLabel: 'Temperatura (°C)', yLabel: 'kg de soluto anidro / 100 kg de água', xRange: [Tlo, Math.max(Thi, T0)], series: ser } });
       const Ty = [], Cy = []; for (let i = 0; i <= 100; i++) { const T = Tlo + (Math.min(Thi, T0) - Tlo) * i / 100, rr = crystBal(o, T); Ty.push(T); Cy.push(rr.C); }
       plots.push({ kind: 'curves', title: 'Cristais produzidos × temperatura de operação', data: { xLabel: 'Temperatura de operação (°C)', yLabel: 'Cristais (kg/h)', xRange: [Tlo, Math.min(Thi, T0)], series: [
@@ -8508,7 +9110,7 @@ window.SIMULAFACIL_CONFIG = {
         if (kin === 'monod') {
           const Ss = [], mus = [], Smax = Math.max(o.Si, 10 * o.Ks); for (let i = 0; i <= 200; i++) { const s = Smax * i / 200; Ss.push(s); mus.push(o.mumax * s / (o.Ks + s)); }
           plots.push({ kind: 'curves', title: 'Equação de Monod: μ × S', data: { xLabel: 'Substrato S (g/L)', yLabel: 'μ (1/h)', xRange: [0, Smax], series: [{ name: 'μ = μmáx S/(Ks + S)', x: Ss, y: mus, color: cols.X, width: 3.5 },
-            { name: 'S = Ks → μ = μmáx/2', x: [o.Ks], y: [o.mumax / 2], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' }], hlines: [{ y: o.mumax, name: 'μmáx = ' + String(o.mumax).replace('.', ','), color: cols.k }] } });
+            { name: 'S = Ks → μ = μmáx/2', x: [o.Ks], y: [o.mumax / 2], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' }], hlines: [{ y: o.mumax, name: 'μmáx = ' + String(o.mumax).replace('.', sfSepDec()), color: cols.k }] } });
         } else {
           const rate = tg.X.map(x => o.mumax * x * (1 - x / o.Xmax));
           plots.push({ kind: 'curves', title: 'Verhulst: velocidade de crescimento dX/dt × tempo (máximo em X = Xmáx/2)', data: { xLabel: 'Tempo (h)', yLabel: 'dX/dt (g/(L·h))', series: [{ name: 'dX/dt = μmáx X (1 − X/Xmáx)', x: t, y: rate, color: cols.X, width: 3.5 }] } });
@@ -8588,7 +9190,7 @@ window.SIMULAFACIL_CONFIG = {
     const dfin = d0 * Math.cbrt(rhoF / rhoP * r.Pm / o.F);   // partícula final: massa do pó por gota (com a umidade) / ρ do pó
     if (tc > tres / 4) warn.push('o tempo de secagem da gota (' + tc.toFixed(2) + ' s) é grande diante do tempo de residência do ar (' + tres + ' s): use gotas menores');
     const res = [{ k: 'Alimentação: sólidos / água', v: r.Fs.toFixed(1) + ' / ' + r.Wf.toFixed(1) + ' kg/h', u: '' },
-      { k: 'Pó produzido (com ' + (100 * o.xp).toFixed(1).replace('.', ',') + ' % de umidade)', v: +r.Pm.toFixed(1), u: 'kg/h' },
+      { k: 'Pó produzido (com ' + (100 * o.xp).toFixed(1).replace('.', sfSepDec()) + ' % de umidade)', v: +r.Pm.toFixed(1), u: 'kg/h' },
       { k: 'Água evaporada', v: +r.E.toFixed(1), u: 'kg/h' },
       { k: 'Ar seco necessário G_a', v: r.Ga.toFixed(0) + ' kg/h (' + (r.Ga * r.vHin).toFixed(0) + ' m³/h na entrada, ' + (r.Ga * r.vHout).toFixed(0) + ' m³/h na saída)', u: '' },
       { k: 'Umidade do ar: entrada / saída', v: o.Hin.toFixed(4) + ' / ' + r.Hout.toFixed(4) + ' kg/kg (UR na saída = ' + r.UR.toFixed(1) + ' %)', u: '' },
@@ -8614,7 +9216,7 @@ window.SIMULAFACIL_CONFIG = {
       { name: 'Eficiência térmica (% ÷ 10)', x: Ts, y: Es.map(v => v / 10), color: '#2e9e6b', width: 3, dash: 'dash' }] } });
     const tt = [], dd = []; for (let i = 0; i <= 100; i++) { const t = tc * i / 100; tt.push(t * 1000); dd.push(1e6 * Math.sqrt(Math.max(0, d0 * d0 - 8 * kA * dTlm * t / (rhoF * lw)))); }
     plots.push({ kind: 'curves', title: 'Encolhimento da gota no período de taxa constante (lei do d²)', data: { xLabel: 'Tempo (ms)', yLabel: 'Diâmetro da gota (µm)', series: [{ name: 'd(t)', x: tt, y: dd, color: '#7a3db8', width: 3.5 }],
-      hlines: [{ y: dc * 1e6, name: 'Formação da crosta (d_c = ' + (dc * 1e6).toFixed(1).replace('.', ',') + ' µm)', color: '#8a8f98' }] } });
+      hlines: [{ y: dc * 1e6, name: 'Formação da crosta (d_c = ' + (dc * 1e6).toFixed(1).replace('.', sfSepDec()) + ' µm)', color: '#8a8f98' }] } });
     if (bat) {   // batelada: o lote do tanque é atomizado na vazão do atomizador; os resultados por hora valem durante o lote
       const Ml = num(p.Mlot, 200); if (!(Ml > 0)) throw new Error('a massa do lote deve ser positiva');
       const tl = Ml / o.F;
@@ -9259,7 +9861,7 @@ window.SIMULAFACIL_CONFIG = {
       sT.push({ name: 'P_c = ' + pc + ' Pa', x, y, color: pal[j], width: 3 }); sP.push({ name: 'P_c = ' + pc + ' Pa', x, y: z, color: pal[j], width: 3 }); });
     sT.push({ name: 'Condição atual', x: [o.Ts], y: [r.tpd / 3600], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' });
     plots.push({ kind: 'curves', title: 'Espaço de projeto: tempo de secagem primária × temperatura da prateleira', data: { xLabel: 'Temperatura da prateleira T_s (°C)', yLabel: 'Tempo de secagem primária (h)', series: sT } });
-    plots.push({ kind: 'curves', title: 'Espaço de projeto: temperatura máxima do produto × T_s (fique abaixo do colapso)', data: { xLabel: 'Temperatura da prateleira T_s (°C)', yLabel: 'T_p máxima (°C)', series: sP, hlines: [{ y: Tcol, name: 'Colapso (' + String(Tcol).replace('.', ',') + ' °C)', color: '#111' }] } });
+    plots.push({ kind: 'curves', title: 'Espaço de projeto: temperatura máxima do produto × T_s (fique abaixo do colapso)', data: { xLabel: 'Temperatura da prateleira T_s (°C)', yLabel: 'T_p máxima (°C)', series: sP, hlines: [{ y: Tcol, name: 'Colapso (' + String(Tcol).replace('.', sfSepDec()) + ' °C)', color: '#111' }] } });
     return { out: {}, res: decBR(res), warn: decW(warn), plots, lyo: { o, Av, Nv, Tcol, tpd: r.tpd, Tmax, Kv: r.Kv } };
   };
 
@@ -9741,7 +10343,7 @@ window.SIMULAFACIL_CONFIG = {
     if (Q != null) res.push({ k: 'Carga térmica', v: kW(Q), u: 'kW' });
     // gráfico 1: composição na entrada e no equilíbrio
     const names = act.map(o => th.c[o.i].name);
-    plots.push({ kind: 'bars', title: 'Composição: alimentação × equilíbrio a ' + Math.round(T) + ' K e ' + Pbar.toLocaleString('pt-BR') + ' bar', data: {
+    plots.push({ kind: 'bars', title: 'Composição: alimentação × equilíbrio a ' + Math.round(T) + ' K e ' + Pbar.toLocaleString(sfLocale()) + ' bar', data: {
       categories: names, yLabel: 'Fração molar', xLabel: '',
       series: [{ name: 'Alimentação', y: act.map(o => s.flows[o.i] / s.F) }, { name: 'Equilíbrio', y: act.map((o, j) => sol.n[j] / Nout) }] } });
     // gráfico 2: equilíbrio em função da temperatura (ΔG°f(T) pelo banco de dados)
@@ -9754,7 +10356,7 @@ window.SIMULAFACIL_CONFIG = {
         const gg = act.map(o => GB.dGf(th.c[o.i], TT) / (GB.R * TT));
         try { const r = GB.solve(A, gg, bvec, Pbar, prev); prev = r.n; const NN = r.n.reduce((t, v) => t + v, 0); Ts.push(TT); r.n.forEach((v, j) => Ys[j].push(v / NN)); } catch (e) { /* ponto ignorado */ }
       }
-      plots.push({ kind: 'curves', title: 'Equilíbrio em função da temperatura (P = ' + Pbar.toLocaleString('pt-BR') + ' bar' + (inform ? '; ΔG°f(T) do banco de dados' : '') + ')', data: {
+      plots.push({ kind: 'curves', title: 'Equilíbrio em função da temperatura (P = ' + Pbar.toLocaleString(sfLocale()) + ' bar' + (inform ? '; ΔG°f(T) do banco de dados' : '') + ')', data: {
         xLabel: 'Temperatura (K)', yLabel: 'Fração molar no equilíbrio', series: names.map((nm, j) => ({ name: nm, x: Ts, y: Ys[j] })) } });
     }
     return { out: { out }, res, warn, plots, duty: Q == null ? undefined : Q, gibbs: { E, act: act.map(o => o.i), A, g, b: bvec, n: sol.n, pi: sol.pi, T, P: Pbar, dG: act.map(o => o.g), nIn: act.map(o => s.flows[o.i]) } };
@@ -9786,7 +10388,7 @@ window.SIMULAFACIL_CONFIG = {
     const capacity = r.qEq * mAds * 1000;                    // mg
     const tStoich = capacity / (Q * 1000 * C0) + L / u;      // s
     const removal = 1 - r.intOut / r.intIn, adsorbed = Q * 1000 * (r.intIn - r.intOut); // mg
-    const fmtT = x => x == null ? 'não atingido em ' + (tEnd / 3600).toLocaleString('pt-BR') + ' h' : x / 3600;
+    const fmtT = x => x == null ? 'não atingido em ' + (tEnd / 3600).toLocaleString(sfLocale()) + ' h' : x / 3600;
     const flows = s.flows.slice(); flows[iS] = s.flows[iS] * r.intOut / r.intIn;
     const out = mkStream(th, flows, s.T, s.P);
     if (u * L / Math.max(o.De, 1e-30) < 2) warn.push('Dispersão axial muito alta (Pe do leito < 2): o leito se comporta quase como tanque agitado.');
@@ -9796,25 +10398,25 @@ window.SIMULAFACIL_CONFIG = {
       { k: 'Massa de adsorvente (1−ε)·ρp·V', v: mAds * 1000, u: 'g' }, { k: 'q* em equilíbrio com C0 (' + r.iso + ')', v: r.qEq, u: 'mg/g' },
       { k: 'Capacidade de equilíbrio do leito', v: capacity, u: 'mg' }, { k: 'Tempo estequiométrico', v: tStoich / 3600, u: 'h' },
       { k: 'Ruptura (C/C0 = 0,05)', v: fmtT(r.tb), u: r.tb == null ? '' : 'h' },
-      { k: 'Remoção de ' + target.toLocaleString('pt-BR') + '% (C/C0 = ' + (1 - target / 100).toLocaleString('pt-BR') + ')', v: fmtT(r.tTarget), u: r.tTarget == null ? '' : 'h' },
+      { k: 'Remoção de ' + target.toLocaleString(sfLocale()) + '% (C/C0 = ' + (1 - target / 100).toLocaleString(sfLocale()) + ')', v: fmtT(r.tTarget), u: r.tTarget == null ? '' : 'h' },
       { k: 'Saturação (C/C0 = 0,95)', v: fmtT(r.ts), u: r.ts == null ? '' : 'h' },
       { k: 'C/C0 na saída no tempo final', v: r.ratioEnd, u: '' }, { k: 'Remoção média no período', v: removal * 100, u: '%' },
       { k: 'Massa adsorvida no período', v: adsorbed, u: 'mg' }, { k: 'q médio no leito no tempo final', v: r.qAvg, u: 'mg/g' },
-      { k: 'Corrente de saída', v: 'efluente médio de 0 a ' + (tEnd / 3600).toLocaleString('pt-BR') + ' h', u: '' },
-      { k: 'Malha interna (intervalos · Pe de célula)', v: r.grid.N + ' · ' + r.grid.Pe.toFixed(2).replace('.', ','), u: '' }];
+      { k: 'Corrente de saída', v: 'efluente médio de 0 a ' + (tEnd / 3600).toLocaleString(sfLocale()) + ' h', u: '' },
+      { k: 'Malha interna (intervalos · Pe de célula)', v: r.grid.N + ' · ' + r.grid.Pe.toFixed(2).replace('.', sfSepDec()), u: '' }];
     const ds = downsample(r.tAll, r.ratio, 400);
     const tgt = 1 - target / 100;
     plots.push({ kind: 'curves', title: 'Curva de breakthrough (ruptura) — ' + th.c[iS].name, data: {
       xLabel: 'Tempo (h)', yLabel: 'C / C₀', yRange: [0, 1.2], xRange: [0, tEnd / 3600],
       series: [{ name: 'Simulação (C/C₀ na saída)', x: ds.t.map(t => t / 3600), y: ds.y, color: '#1f4fd1', width: 3.5 }],
-      hlines: [{ y: tgt, name: target.toLocaleString('pt-BR') + '% de remoção (C/C₀ = ' + tgt.toLocaleString('pt-BR') + ')', color: '#c2185b' },
+      hlines: [{ y: tgt, name: target.toLocaleString(sfLocale()) + '% de remoção (C/C₀ = ' + tgt.toLocaleString(sfLocale()) + ')', color: '#c2185b' },
         { y: 0.05, name: 'Ruptura (5%)', color: '#d1302b' }, { y: 0.95, name: 'Saturação (95%)', color: '#222222' }] } });
     plots.push({ kind: 'surface', title: 'Leito: concentração no fluido C(z, t)', data: {
       x: r.z.map(z => z * 100), y: r.t.map(t => t / 3600), z: r.C, color: r.C.map(row => row.map(c => c / C0)),
       xLabel: 'Posição z (cm)', yLabel: 'Tempo (h)', zLabel: 'C (mg/L)', cLabel: 'C/C₀', cmin: 0, cmax: 1, camera: { x: -1.66, y: 1.17, z: 1.08 } /* view(-125, 28) do MATLAB */, hover: 'z = %{x:.2f} cm<br>t = %{y:.2f} h<br>C = %{z:.3f} mg/L' } });
     const picks = [0.1, 0.25, 0.5, 0.75, 1].map(f => Math.min(r.t.length - 1, Math.round(f * (r.t.length - 1))));
     plots.push({ kind: 'curves', title: 'Perfis no leito: carga do adsorvente q(z)', data: { xLabel: 'Posição z (cm)', yLabel: 'q (mg/g)',
-      series: picks.map(k => ({ name: 't = ' + (r.t[k] / 3600).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + ' h', x: r.z.map(z => z * 100), y: r.q[k] })) } });
+      series: picks.map(k => ({ name: 't = ' + (r.t[k] / 3600).toLocaleString(sfLocale(), { maximumFractionDigits: 2 }) + ' h', x: r.z.map(z => z * 100), y: r.q[k] })) } });
     return { out: { out }, res, warn, plots, ads: { o, iS, C0, Q, u, Dc, mAds } };
   };
 
@@ -9852,7 +10454,7 @@ window.SIMULAFACIL_CONFIG = {
       hover: 't = %{x:.2f} h<br>x = %{y:.3f} mm<br>C = %{z:.3f} mol/m³' } });
     const picks = [0, 0.125, 0.25, 0.5, 1].map(f => Math.min(r.t.length - 1, Math.round(f * (r.t.length - 1))));
     plots.push({ kind: 'curves', title: 'Perfis de concentração no material', data: { xLabel: 'Dimensão x (mm)', yLabel: 'C (mol/m³)',
-      series: picks.map(k => ({ name: 't = ' + (r.t[k] / 3600).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' h', x: r.x.map(x => x * 1000), y: r.C[k] })) } });
+      series: picks.map(k => ({ name: 't = ' + (r.t[k] / 3600).toLocaleString(sfLocale(), { maximumFractionDigits: 1 }) + ' h', x: r.x.map(x => x * 1000), y: r.C[k] })) } });
     const ds1 = downsample(r.tAll, r.cInner, 300), ds2 = downsample(r.tAll, r.cMean, 300);
     plots.push({ kind: 'curves', title: 'Concentração × tempo', data: { xLabel: 'Tempo (h)', yLabel: 'C (mol/m³)',
       series: [{ name: 'Face interna (x = L)', x: ds1.t.map(t => t / 3600), y: ds1.y }, { name: 'Média no material', x: ds2.t.map(t => t / 3600), y: ds2.y }] } });
@@ -12062,7 +12664,7 @@ window.SIMULAFACIL_CONFIG = {
     const plots = [{ kind: 'bars', title: 'Balanço de energia da central de água gelada (kW)', data: { categories: ['Carga do prédio', 'Compressores', 'Rejeitado na torre'], yLabel: 'kW', series: [{ name: 'kW', y: [Qload, Wc, Q], color: '#d1302b' }] } },
       { kind: 'bars', title: 'Balanço de água da torre (m³/h)', data: { categories: ['Evaporação', 'Arraste', 'Purga', 'Reposição'], yLabel: 'm³/h', series: [{ name: 'm³/h', y: [Em3, Dm3, Bm3, Mm3], color: '#2563c9' }] } },
       { kind: 'curves', title: 'Diagrama de Merkel: ar saturado e reta de operação do ar', data: { xLabel: 'Temperatura da água (°C)', yLabel: 'Entalpia do ar (kJ/kg de ar seco)', series: [
-        { name: 'Ar saturado h_s(T)', x: Tx, y: hsY, color: '#d1302b', width: 3 }, { name: 'Ar no enchimento (L/G = ' + fmt(LG, 2).replace('.', ',') + ')', x: Tx, y: haY, color: '#2563c9', width: 3 },
+        { name: 'Ar saturado h_s(T)', x: Tx, y: hsY, color: '#d1302b', width: 3 }, { name: 'Ar no enchimento (L/G = ' + fmt(LG, 2).replace('.', sfSepDec()) + ')', x: Tx, y: haY, color: '#2563c9', width: 3 },
         { name: 'Bulbo úmido', x: [Tbu], y: [CT.hs(Tbu)], mode: 'markers', size: 10, symbol: 'circle', color: '#7a3db8' }] } },
       { kind: 'curves', title: 'Reposição e purga × ciclos de concentração', data: { xLabel: 'Ciclos de concentração', yLabel: 'm³/h', series: [{ name: 'Reposição', x: ccX, y: mY, color: '#2563c9', width: 3 }, { name: 'Purga', x: ccX, y: bY, color: '#7a3db8', width: 3, dash: 'dash' },
         { name: 'Operação', x: [CCr], y: [Mm3], mode: 'markers', size: 12, symbol: 'circle', color: '#d1302b' }] } },
@@ -12705,7 +13307,7 @@ window.SIMULAFACIL_CONFIG = {
     }
     return { x, y, xmax, im, iw, interior, best };
   }
-  const ckFmt = v => String(+(+v).toPrecision(4)).replace('.', ',');
+  const ckFmt = v => String(+(+v).toPrecision(4)).replace('.', sfSepDec());
   // texto das 6 EDOs montadas, como o simulador as interpretou (k já na temperatura T)
   function ckEdoText(sys, FV) {
     return CK_SP.map((s, i) => {
@@ -13074,7 +13676,7 @@ window.SIMULAFACIL_CONFIG = {
       { k: 'Volume útil do reator (' + br(tr) + ' min de residência, ρ ≈ 1 100 kg/m³)', v: +(V * 1000).toFixed(0), u: 'L' }];
     const dx = [], dp = []; for (let k = 0; k <= 60; k++) { const dd = 6 * k / 60; dx.push(dd); dp.push(pH0 + 2 * (dd / 100) / 0.138205 / beta); }
     const plots = [{ kind: 'curves', title: 'Alcalinização: pH estimado × dose de K₂CO₃', data: { xLabel: 'K₂CO₃ (% da matéria isenta de gordura)', yLabel: 'pH do cacau', xRange: [0, 6], series: [
-        { name: 'pH = pH₀ + 2·n(K₂CO₃)/(β·m)', x: dx, y: dp, color: '#7a3db8', width: 3.5 }, { name: 'Operação: pH ' + pH.toFixed(2).replace('.', ','), x: [doseFF], y: [pH], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }],
+        { name: 'pH = pH₀ + 2·n(K₂CO₃)/(β·m)', x: dx, y: dp, color: '#7a3db8', width: 3.5 }, { name: 'Operação: pH ' + pH.toFixed(2).replace('.', sfSepDec()), x: [doseFF], y: [pH], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' }],
         hlines: [{ y: 6.5, name: 'leve (6,50)', color: '#e8a317' }, { y: 7.21, name: 'médio (7,21)', color: '#d1302b' }, { y: 7.61, name: 'forte (7,61)', color: '#5a2d12' }] } }];
     return { out, duty: Q * 1000, massUtil: util, res: decBR(res), warn: decW(warn), plots };
   };
@@ -13150,7 +13752,7 @@ window.SIMULAFACIL_CONFIG = {
     const ts = [], series = [], tEnd = Math.max(tp * 1.6, 5);
     [[Pp / 1.5, '#2563c9'], [Pp, '#8b4513'], [Math.min(Pp * 1.5, 1200), '#d1302b']].forEach(([P2, col]) => { const t2 = tau0 * 600 / P2, x = [], y = []; for (let k = 0; k <= 80; k++) { const t = tEnd * k / 80; x.push(t); y.push(finf + (f0 - finf) * Math.exp(-t / t2)); }
       series.push({ name: P2.toFixed(0) + ' bar', x, y, color: col, width: P2 === Pp ? 3.5 : 2.5 }); });
-    series.push({ name: 'Operação: ' + tp.toFixed(1).replace('.', ',') + ' min', x: [tp], y: [fc], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' });
+    series.push({ name: 'Operação: ' + tp.toFixed(1).replace('.', sfSepDec()) + ' min', x: [tp], y: [fc], mode: 'markers', size: 13, symbol: 'diamond', color: '#111' });
     const yx = [], yy = []; for (let k = 0; k <= 60; k++) { const f = finf + 0.5 + (Math.min(30, f0 - 1) - finf - 0.5) * k / 60; yx.push(f); yy.push(100 * (F - f / (100 - f) * NF) / M); }
     const plots = [{ kind: 'curves', title: 'Prensagem: gordura na torta ao longo do tempo', data: { xLabel: 'Tempo de prensagem (min)', yLabel: 'Gordura na torta (%)', xRange: [0, tEnd], series,
         hlines: [{ y: fc, name: 'Meta: ' + br(fc) + ' %', color: '#2e9e6b' }, { y: finf, name: 'Residual f∞ = ' + br(finf) + ' %', color: '#8a8f98' }] } },
@@ -14262,7 +14864,7 @@ window.SIMULAFACIL_CONFIG = {
         { name: 'Temperatura da massa', x: tx, y: Ty, color: '#d1302b', width: 3 }],
         hlines: [mPe > 0 ? { y: 62, name: 'Fusão do diestearato (≈ 60–65 °C)', color: '#7a3db8' } : null, mA > 0 ? { y: Tadd, name: 'Máximo para os aditivos (' + f(Tadd, 0) + ' °C)', color: '#2e9e6b' } : null].filter(Boolean) } },
       { kind: 'curves', title: 'Curva de sal: viscosidade do shampoo × NaCl', data: { xLabel: 'NaCl no shampoo (% m/m)', yLabel: 'Viscosidade a 25 °C (mPa·s)', xRange: [0, Math.max(4, cS + 2 * wS)], series: [
-        { name: 'Curva de sal (' + f(act, 1).replace('.', ',') + ' % de ativos)', x: Array.from({ length: 81 }, (_, k) => k * Math.max(4, cS + 2 * wS) / 80), y: Array.from({ length: 81 }, (_, k) => visc(k * Math.max(4, cS + 2 * wS) / 80)), color: '#7a3db8', width: 3 },
+        { name: 'Curva de sal (' + f(act, 1).replace('.', sfSepDec()) + ' % de ativos)', x: Array.from({ length: 81 }, (_, k) => k * Math.max(4, cS + 2 * wS) / 80), y: Array.from({ length: 81 }, (_, k) => visc(k * Math.max(4, cS + 2 * wS) / 80)), color: '#7a3db8', width: 3 },
         { name: 'Operação: ' + f(eta, 0) + ' mPa·s', x: [salt], y: [eta], mode: 'markers', size: 13, symbol: 'diamond', color: '#d1302b' },
         { name: 'Pico', x: [cS], y: [eMax], mode: 'markers', size: 10, symbol: 'circle', color: '#111' }],
         hlines: [{ y: 3000, name: 'Faixa usual: mínimo (3 000 mPa·s)', color: '#2e9e6b' }, { y: 10000, name: 'Faixa usual: máximo (10 000 mPa·s)', color: '#e0a100' }] } },
@@ -16406,7 +17008,7 @@ window.SIMULAFACIL_CONFIG = {
         txt('McCabe-Thiele (binário): retas de operação'),
         eq(i('y') + ' = ' + fr(i('R'), i('R') + ' + 1') + i('x') + ' + ' + fr(sub(i('x'), 'D'), i('R') + ' + 1'), 'retificação'),
         eq(i('y') + ' = ' + fr(i('q'), i('q') + ' − 1') + i('x') + ' − ' + fr(sub(i('z'), 'F'), i('q') + ' − 1'), 'reta q')],
-      sym: [[i('j'), 'estágio (1 = condensador, N = refervedor)'], [sub(i('U'), i('j')), 'retirada lateral de líquido'], [i('R'), 'razão de refluxo = ' + (p.R != null ? String(p.R).replace('.', ',') : 'R')], [sub(Q, i('j')), 'calor (condensador e refervedor)']]
+      sym: [[i('j'), 'estágio (1 = condensador, N = refervedor)'], [sub(i('U'), i('j')), 'retirada lateral de líquido'], [i('R'), 'razão de refluxo = ' + (p.R != null ? String(p.R).replace('.', sfSepDec()) : 'R')], [sub(Q, i('j')), 'calor (condensador e refervedor)']]
     }),
     absorber: () => ({
       name: 'Absorvedora / esgotadora: equação de Kremser',
@@ -16425,7 +17027,7 @@ window.SIMULAFACIL_CONFIG = {
       eqs: [eq(sub(i('y'), i('j')) + ' = ' + sub(i('x'), i('j')), 'estágio ideal: a solução retida no sólido tem a mesma concentração do extrato'),
         eq(sub(i('U'), i('j')) + ' = ' + i('r') + '·' + sub(i('B'), 'inerte'), 'retenção de solução no sólido'),
         eq(fr('soluto que sai com o sólido', 'soluto alimentado') + ' ≈ ' + fr(i('S') + ' − 1', sup(i('S'), i('N') + '+1') + ' − 1') + ',<br>' + i('S') + ' = ' + fr(i('V'), i('U')), 'retenção constante')],
-      sym: [[i('r'), 'retenção (kg de solução/kg de inerte) = ' + (p.r != null ? String(p.r).replace('.', ',') : 'r')], [i('V') + ', ' + i('U'), 'solução no extrato e no sólido (underflow)']]
+      sym: [[i('r'), 'retenção (kg de solução/kg de inerte) = ' + (p.r != null ? String(p.r).replace('.', sfSepDec()) : 'r')], [i('V') + ', ' + i('U'), 'solução no extrato e no sólido (underflow)']]
     }),
     cstr: (p) => {
       const mode = SF.rxMode(p), th = p.thermal || 'isotérmico';
@@ -19901,7 +20503,7 @@ window.SIMULAFACIL_CONFIG = {
       }
     }
     const W = Math.max(W0, 900), H = titleH + (y1 - y0) + tH + 60;
-    const date = new Date().toLocaleString('pt-BR');
+    const date = new Date().toLocaleString(sfLocale());
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="Arial, Helvetica, sans-serif">' +
       '<defs><marker id="xa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + C.stream + '"/></marker><marker id="xe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + C.energy + '"/></marker></defs>' +
       '<rect width="100%" height="100%" fill="#ffffff"/>' +
@@ -19954,12 +20556,12 @@ window.SIMULAFACIL_CONFIG = {
         T.push({ x: d.eq.x, y: d.eq.y, mode: 'lines', name: 'Equilíbrio ELV', line: { color: '#1f3fbf', width: 3.5 } });
         T.push({ x: [d.xD, d.xi], y: [d.xD, d.yi], mode: 'lines', name: 'Reta de retificação', line: { color: '#d1302b', width: 2.5 } });
         T.push({ x: [d.xB, d.xi], y: [d.xB, d.yi], mode: 'lines', name: 'Reta de esgotamento', line: { color: '#d63dd6', width: 2.5 } });
-        T.push({ x: [d.zF, d.xi], y: [d.zF, d.yi], mode: 'lines', name: 'Reta q (q = ' + d.q.toFixed(2).replace('.', ',') + ')', line: { color: '#1f9d55', width: 2.5, dash: 'dashdot' } });
+        T.push({ x: [d.zF, d.xi], y: [d.zF, d.yi], mode: 'lines', name: 'Reta q (q = ' + d.q.toFixed(2).replace('.', sfSepDec()) + ')', line: { color: '#1f9d55', width: 2.5, dash: 'dashdot' } });
         T.push({ x: d.path.x, y: d.path.y, mode: 'lines', name: 'Estágios (N = ' + d.nStages + ')', line: { color: css('--ink'), width: 1.6 } });
-        if (d.az) T.push({ x: [d.az.x], y: [d.az.x], mode: 'markers', name: 'Azeótropo (x = ' + d.az.x.toFixed(3).replace('.', ',') + ')', marker: { color: '#e02020', size: 12 } });
+        if (d.az) T.push({ x: [d.az.x], y: [d.az.x], mode: 'markers', name: 'Azeótropo (x = ' + d.az.x.toFixed(3).replace('.', sfSepDec()) + ')', marker: { color: '#e02020', size: 12 } });
         const L = baseLayout(p.title, 'Fração molar na fase líquida (x)', 'Fração molar na fase vapor (y)', { legend: { x: 0.42, y: 0.04, font: { size: 15 }, bgcolor: 'rgba(255,255,255,0.8)' } });
         L.xaxis.range = [0, 1]; L.yaxis.range = [0, 1]; L.yaxis.scaleanchor = 'x'; L.xaxis.constrain = 'domain'; L.yaxis.constrain = 'domain'; L.height = 640;
-        const rtxt = 'Razão de refluxo R = ' + d.R.toFixed(2).replace('.', ',') + (d.Rmin != null && isFinite(d.Rmin) && d.Rmin > 0 ? ' (Rmín ≈ ' + d.Rmin.toFixed(2).replace('.', ',') + ')' : '');
+        const rtxt = 'Razão de refluxo R = ' + d.R.toFixed(2).replace('.', sfSepDec()) + (d.Rmin != null && isFinite(d.Rmin) && d.Rmin > 0 ? ' (Rmín ≈ ' + d.Rmin.toFixed(2).replace('.', sfSepDec()) + ')' : '');
         L.title = { text: p.title + '<br><span style="font-size:16px">' + rtxt + '</span>', font: { size: 20 }, x: 0.02, xanchor: 'left', y: 0.97, yanchor: 'top' };
         L.margin = { l: 86, r: 24, t: 92, b: 80 };
         return { data: T, layout: L, wide: false, tall: true };
@@ -20000,7 +20602,7 @@ window.SIMULAFACIL_CONFIG = {
         return { data, layout: L };
       }
       case 'ponchon': { // diagrama entalpia–composição (H–x–y) com polos ΔD e ΔW, linhas de amarração e de operação
-        const ink = css('--ink'), data = [], fmt = (x, v) => 'x = ' + x.toFixed(4) + '<br>entalpia = ' + Math.round(v).toLocaleString('pt-BR') + ' kJ/kmol';
+        const ink = css('--ink'), data = [], fmt = (x, v) => 'x = ' + x.toFixed(4) + '<br>entalpia = ' + Math.round(v).toLocaleString(sfLocale()) + ' kJ/kmol';
         const segs = (pairs, name, color, dash, width) => { const x = [], y = []; pairs.forEach(([a, b]) => { x.push(a[0], b[0], null); y.push(a[1], b[1], null); });
           data.push({ x, y, mode: 'lines', name, line: { color, dash: dash || 'solid', width: width || 2 }, hoverinfo: 'skip' }); };
         const mark = (pt, name, color, symbol, size, label) => data.push({ x: [pt[0]], y: [pt[1]], mode: 'markers+text', name, text: [label], textposition: 'middle right', textfont: { size: 15, color },
@@ -20019,7 +20621,7 @@ window.SIMULAFACIL_CONFIG = {
         mark([d.xW, d.hW], 'Resíduo W', '#d1302b', 'square', 11, 'W');
         const L = baseLayout(p.title, 'Fração molar de ' + (d.light || 'A') + ' (x no líquido, y no vapor)', 'Entalpia molar (kJ/kmol)');
         L.xaxis.range = [-0.03, 1.03]; L.hovermode = 'closest';
-        L.title = { text: p.title + '<br><span style="font-size:16px">R = ' + d.R.toFixed(2).replace('.', ',') + ' (Rmín = ' + d.Rmin.toFixed(3).replace('.', ',') + ') · polos ΔD e ΔW: as retas de operação partem deles</span>', font: { size: 20 }, x: 0.02, xanchor: 'left', y: 0.97, yanchor: 'top' };
+        L.title = { text: p.title + '<br><span style="font-size:16px">R = ' + d.R.toFixed(2).replace('.', sfSepDec()) + ' (Rmín = ' + d.Rmin.toFixed(3).replace('.', sfSepDec()) + ') · polos ΔD e ΔW: as retas de operação partem deles</span>', font: { size: 20 }, x: 0.02, xanchor: 'left', y: 0.97, yanchor: 'top' };
         L.legend = Object.assign(L.legend, { orientation: 'h', xref: 'container', yref: 'container', x: 0.01, xanchor: 'left', y: 0.005, yanchor: 'bottom', bgcolor: 'rgba(0,0,0,0)', borderwidth: 0, font: { size: 14 } });
         L.margin = { l: 96, r: 30, t: 96, b: 190 }; L.height = 760;
         return { data, layout: L };
@@ -20088,12 +20690,12 @@ window.SIMULAFACIL_CONFIG = {
         d.iso.forEach((pts, k) => {
           if (!pts.length) return;
           const xy = pts.map(t2c), w = nI > 1 ? k / (nI - 1) : 0, col = 'hsl(' + Math.round(220 - 200 * w) + ',70%,' + (css('--bg').startsWith('#0') || css('--bg').startsWith('#1') ? 62 : 42) + '%)';
-          data.push({ x: xy.map(q => q[0]), y: xy.map(q => q[1]), mode: 'lines', name: d.P[k].toFixed(1).replace('.', ',') + ' MPa', showlegend: false, line: { color: col, width: 2.4 },
-            hovertext: pts.map(v => d.P[k].toFixed(1).replace('.', ',') + ' MPa<br>x ' + lab[0] + ' = ' + v[0].toFixed(3).replace('.', ',') + '<br>x ' + lab[1] + ' = ' + v[1].toFixed(3).replace('.', ',') + '<br>x ' + lab[2] + ' = ' + v[2].toFixed(3).replace('.', ',')), hoverinfo: 'text' });
+          data.push({ x: xy.map(q => q[0]), y: xy.map(q => q[1]), mode: 'lines', name: d.P[k].toFixed(1).replace('.', sfSepDec()) + ' MPa', showlegend: false, line: { color: col, width: 2.4 },
+            hovertext: pts.map(v => d.P[k].toFixed(1).replace('.', sfSepDec()) + ' MPa<br>x ' + lab[0] + ' = ' + v[0].toFixed(3).replace('.', sfSepDec()) + '<br>x ' + lab[1] + ' = ' + v[1].toFixed(3).replace('.', sfSepDec()) + '<br>x ' + lab[2] + ' = ' + v[2].toFixed(3).replace('.', sfSepDec())), hoverinfo: 'text' });
         });
         // rótulos de pressão na base do triângulo (lado R-32 / líquido iônico): 0,2, 0,6, 1,0 e 1,4 MPa (mais juntos, se sobrepõem no celular)
         const lx = [], ly = [], lt = [];
-        d.iso.forEach((pts, k) => { const last = pts[pts.length - 1]; if (!last || (Math.round(d.P[k] * 10) - 2) % 4 || last[1] > 0.02) return; const q = t2c(last); lx.push(q[0]); ly.push(-0.035); lt.push(d.P[k].toFixed(1).replace('.', ',')); });
+        d.iso.forEach((pts, k) => { const last = pts[pts.length - 1]; if (!last || (Math.round(d.P[k] * 10) - 2) % 4 || last[1] > 0.02) return; const q = t2c(last); lx.push(q[0]); ly.push(-0.035); lt.push(d.P[k].toFixed(1).replace('.', sfSepDec())); });
         if (lx.length) data.push({ x: lx, y: ly, mode: 'text', text: lt, textfont: { size: 12, color: ink }, showlegend: false, hoverinfo: 'skip' });
         if (d.lleEdge && d.lleEdge.length > 1) { const xy = d.lleEdge.map(t2c); data.push({ x: xy.map(q => q[0]), y: xy.map(q => q[1]), mode: 'lines', name: 'Fim do ramo de bolha (início da região de duas fases líquidas)', line: { color: '#2563c9', dash: 'dash', width: 2.5 }, hoverinfo: 'skip' }); }
         const L = baseLayout(p.title, '', '');
@@ -22276,7 +22878,7 @@ end`;
     const needCSTR = blocks.some(x => /cstr_rhs/.test(x.code)), needPFR = blocks.some(x => /pfr_transiente\(P/.test(x.code));
     const head = [
       'function ' + fn + '()',
-      '% ' + fn.toUpperCase() + '  Código gerado pelo SIMULA FÁCIL IA em ' + new Date().toLocaleString('pt-BR') + '.',
+      '% ' + fn.toUpperCase() + '  Código gerado pelo SIMULA FÁCIL IA em ' + new Date().toLocaleString(sfLocale()) + '.',
       '%   Processo: ' + st.name,
       '%   Autor: ' + SF.CREDITS.author + ' – ' + SF.CREDITS.course,
       '%          ' + SF.CREDITS.program + ' & CLAUDE',
@@ -24162,7 +24764,7 @@ def pfr_transiente(P, nome):
     const needFlash = blocks.some(x => /flash_TP/.test(x.code)), needPFR = blocks.some(x => /pfr_transiente\(P/.test(x.code));
     const head = ['#!/usr/bin/env python3', '# -*- coding: utf-8 -*-', '"""',
       (C.title || 'SIMULA FÁCIL IA') + ' – ' + (C.subtitle || 'Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia'),
-      'Código Python gerado em ' + new Date().toLocaleString('pt-BR') + '.', '',
+      'Código Python gerado em ' + new Date().toLocaleString(sfLocale()) + '.', '',
       'Processo: ' + st.name,
       'Autor: ' + (C.author || '') + ' – ' + (C.course || ''), '       ' + (C.program || '') + ' & CLAUDE',
       'Livro: ' + (C.book || '') + ' (' + (C.publisher || '') + ', 2019)',
@@ -25732,7 +26334,10 @@ def pfr_transiente(P, nome):
     '- Para ajustar o que já existe use {"acao": "modificar_fluxograma", "args": {"alterar": [{"id": "T1", "params": {"R": 4}}], "adicionar_blocos": [...], "adicionar_correntes": [...], "remover_blocos": ["id"], "remover_correntes": ["nome"], "componentes": [...], "modelo": "..."}} (use só os campos necessários; params são mesclados aos existentes).\n' +
     '- Use somente ids de componentes, tipos de bloco, portas e parâmetros do catálogo abaixo, com os valores das listas entre chaves escritos exatamente como aparecem. JSON válido: aspas duplas, ponto decimal, sem comentários.\n\n' +
     'Regras de engenharia:\n1. Modelo: NRTL ou UNIQUAC para líquidos polares e azeótropos; UNIFAC se faltar dado; Peng-Robinson/SRK para gases, hidrocarbonetos leves e alta pressão; PC-SAFT para líquidos iônicos (ex.: CO2 em [C4mim][NTf2]), polímeros e associação forte (soft-SAFT também serve para hidrocarbonetos, água e álcoois); Ideal só para misturas quase ideais.\n2. Azeótropos (ex.: etanol/água ~0,89 a 1 atm): avise o limite e sugira destilação extrativa (etilenoglicol), azeotrópica heterogênea (ciclohexano + decantador), variação de pressão, peneira molecular ou pervaporação.\n3. Quando receber resultados: interprete pureza, recuperação, cargas térmicas e convergência, e dê de 2 a 4 sugestões concretas e quantificadas; se quiser testar uma melhoria, devolva o bloco json de modificar_fluxograma.\n4. Se a simulação colada mostrar erro, leia a mensagem, corrija a especificação e devolva o json corrigido.\n5. Figuras: descreva em uma ou duas frases o que identificou e monte o fluxograma correspondente; assuma valores típicos para dados ausentes e diga quais assumiu.\n6. Código: o simulador gera MATLAB/Octave e Python completos pelos botões "MATLAB/Octave" e "Python"; indique esses botões. Para trechos específicos use set(0,\'DefaultAxesFontSize\',18) no MATLAB e plt.rcParams[\'font.size\'] = 18 no Python.\n7. Seja conciso: frases curtas, números com unidade e vírgula decimal no texto (no json, ponto decimal).\n8. Equipamento que não existe no catálogo: não recuse e não invente tipo de bloco. Monte um equivalente com os blocos genéricos: separator (separador de componentes: a fração de cada componente que vai para a saída 1; serve para membranas, filtros, centrífugas, peneiras, adsorvedores e cristalização com separação), rconv (reator de conversão), heater/cooler (calor), pump/valve (pressão), mixer/splitter, ou uma combinação deles (ex.: ultrafiltração = bomba + separador). Dê ao bloco o nome do equipamento real com "(equivalente)", por exemplo "Centrífuga de cesto (equivalente)", diga em uma frase as hipóteses usadas (frações, conversões, pressões) e avise que é um modelo de balanço, sem o projeto do equipamento. Se o equipamento parecer útil para outras aulas, sugira ao usuário pedir ao Prof. Juan que avalie incluí-lo na paleta. Para açúcar e caldas, a cor ICUMSA anda no componente sugar-color (1 UI = 1 mg de corante por kg de sólidos); ro_membrane, gac_column e ix_resin já fazem osmose reversa, carvão ativado e resina de troca iônica.\n\nUnidades dos parâmetros: T °C, P bar, vazões kmol/h (ou kg/h, L/s), cargas kW, volume m³, tempo s.\n\n';
-  function gemInstructions() { return GEM_RULES + catalog(); }
+  /* idioma escolhido nas bandeiras: o agente responde nele (os nomes do JSON continuam os mesmos) */
+  const IDIOMA_IA = { 'es-ES': 'espanhol da Espanha', 'zh-CN': 'chinês simplificado (mandarim padrão da China continental)', 'en-US': 'inglês dos Estados Unidos' };
+  const idiomaIA = () => { const l = window.sfI18n ? sfI18n.idioma() : 'pt-BR'; return IDIOMA_IA[l] ? '\n\nIMPORTANTE: o usuário escolheu o idioma ' + IDIOMA_IA[l] + ' no site. Responda sempre nesse idioma; os tipos de bloco, as portas e os parâmetros do JSON continuam exatamente como descritos aqui.' : ''; };
+  function gemInstructions() { return GEM_RULES + catalog() + idiomaIA(); }
 
   // acha a ação no texto colado: bloco ```json, ou o maior objeto JSON do texto
   function parseGeminiReply(text) {
@@ -25946,7 +26551,7 @@ def pfr_transiente(P, nome):
       return '[SIMULA FÁCIL IA]\n' + (full ? '### Instruções do simulador (siga-as nesta conversa)\n' + gemInstructions() + '\n\n' : '') +
         '### Pedido do estudante\n' + msg + '\n\n### Fluxograma atual (JSON)\n' + stateSummary(app.getState()) +
         '\n\n### Resultados da última simulação (JSON)\n' + JSON.stringify(resultSummary(app)) +
-        '\n\nResponda em português. Para montar ou alterar o fluxograma, termine com UM bloco ```json {"acao": "construir_fluxograma" ou "modificar_fluxograma", "args": {...}} no formato do SIMULA FÁCIL IA.';
+        (idiomaIA() || '\n\nResponda em português.') + ' Para montar ou alterar o fluxograma, termine com UM bloco ```json {"acao": "construir_fluxograma" ou "modificar_fluxograma", "args": {...}} no formato do SIMULA FÁCIL IA.';
     }
     async function sendGem(text) {
       const msg = text || 'Analise o fluxograma e os resultados atuais e sugira melhorias.';
@@ -26079,7 +26684,7 @@ def pfr_transiente(P, nome):
       const ctxTurn = 'Estado atual do simulador (JSON):\n' + stateSummary(st) + '\n\nResultados da última simulação:\n' + JSON.stringify(resultSummary(app)) + '\n\nMensagem do usuário:\n' + userTurn;
       ctl = new AbortController(); setBusy(true);
       if (provider === 'gemini') { await sendGemini({ userTurn, ctxTurn, imgs, body, ui }); return; }
-      const turns = [{ role: 'user', content: RULES + catalog() }].concat(history.slice(-12), [{ role: 'user', content: ctxTurn }]);
+      const turns = [{ role: 'user', content: RULES + catalog() + idiomaIA() }].concat(history.slice(-12), [{ role: 'user', content: ctxTurn }]);
       try {
         const opts = { signal: ctl.signal, cache: false, modelTier: $('#tierSel').value, onText: ({ text: t }) => { body.innerHTML = md(t); chat.scrollTop = chat.scrollHeight; } };
         if (limits && limits.tools) { delete opts.cache; opts.tools = makeTools(app, ui); }
@@ -26109,7 +26714,7 @@ def pfr_transiente(P, nome):
       try {
         const ask = model => GM.run({
           key: sessionKey, model, tier: tierSel.value,
-          system: RULES + catalog(), history: history.slice(-12), text: ctxTurn, images: imgs,
+          system: RULES + catalog() + idiomaIA(), history: history.slice(-12), text: ctxTurn, images: imgs,
           tools: makeTools(app, ui), signal: ctl.signal, onTool: ui.tool,
           onText: t => { body.innerHTML = md(t); chat.scrollTop = chat.scrollHeight; }
         });
@@ -26623,10 +27228,11 @@ def pfr_transiente(P, nome):
   const $ = s => document.querySelector(s);
   const fold = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); // sem acento e em minúsculas, para as buscas
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString('pt-BR', { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
+  const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
   const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
 
+  let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
   const caps = { downloads: undefined };
 
@@ -26755,7 +27361,10 @@ def pfr_transiente(P, nome):
     if ($('#autoSim') && $('#autoSim').checked && state.blocks.length) { clearTimeout(autoTimer); autoTimer = setTimeout(() => runSimulation(true), 700); }
   }
   function persist() { try { localStorage.setItem('simulafacil.v1', JSON.stringify(state)); } catch (e) { /* armazenamento indisponível */ } }
-  function updateCompSummary() { $('#compSummary').textContent = state.components.length + ' componentes · ' + (TH.MODELS[state.model] || state.model); }
+  // contadores com plural do i18next (o texto é escrito já no idioma escolhido e refeito na troca de idioma)
+  const T = (k, o, pt) => (window.sfI18n ? sfI18n.t(k, o) : pt);
+  const TX = s => (window.sfI18n ? sfI18n.tx(s) : s);
+  function updateCompSummary() { const n = state.components.length; $('#compSummary').textContent = T('simulador.componentes.contagem', { count: n }, n + ' componentes') + ' · ' + TX(TH.MODELS[state.model] || state.model); }
 
   /* ------------------------------------------------------------------ simulação */
   function setStatus(kind, text) { const c = $('#simStatus'); c.className = 'chip ' + kind; c.textContent = text; }
@@ -26768,10 +27377,17 @@ def pfr_transiente(P, nome):
     if (br && tb) tb.outerHTML = resTable(br);
     renderCharts(bid);
   }
+  window.addEventListener('sf-idioma', () => {
+    exIdx = null; updateCompSummary(); filterExamples();
+    if (!$('#exPanel').hidden && typeof renderExPanel === 'function') renderExPanel();
+    if (results && results.ok && lastRunJSON === JSON.stringify(state)) runSimulation(true);   // mesmos dados → mesmos números, no formato do novo idioma
+    else if (results) renderResults();
+  });
   function runSimulation(quiet) {
     if (!state.blocks.length) { if (!quiet) toast('Monte o fluxograma primeiro'); return null; }
     setStatus('run', 'Simulando…');
     SF.deadline = performance.now() + (SF.limiteMs || 20000);   // escape: nenhum cálculo passa de 20 s
+    lastRunJSON = JSON.stringify(state);
     try { results = SF.flowsheet.solve(JSON.parse(JSON.stringify(state))); }
     catch (e) { results = { ok: false, errors: [{ msg: e.message }] }; }
     finally { SF.deadline = 0; }
@@ -27630,12 +28246,13 @@ def pfr_transiente(P, nome):
     return state.streams.map(s => ({ name: s.name, s: results.streams[s.id], from: s.from, to: s.to })).concat((results.extraStreams || []).map(x => ({ name: x.name, s: results.streams[x.id], from: x.from, to: null }))).filter(r => r.s);
   }
   function streamCSV() {
-    const th = results.th, L = streamList(), sep = ';', d = v => (typeof v === 'number' ? String(+v.toPrecision(8)).replace('.', ',') : v);
+    const th = results.th, L = streamList(), sep = ';', d = v => (typeof v === 'number' ? String(+v.toPrecision(8)).replace('.', sfSepDec()) : v);
     const rows = [['Corrente'].concat(L.map(r => r.name)), ['Origem'].concat(L.map(r => blockName(r.from))), ['Destino'].concat(L.map(r => (r.to ? blockName(r.to) : 'produto'))),
       ['Temperatura (°C)'].concat(L.map(r => d(r.s.T - 273.15))), ['Pressão (bar)'].concat(L.map(r => d(r.s.P / 1e5))), ['Fração vaporizada'].concat(L.map(r => d(r.s.beta))),
       ['Vazão molar (kmol/h)'].concat(L.map(r => d(r.s.F * 3.6))), ['Vazão mássica (kg/h)'].concat(L.map(r => d(r.s.mass * 3600)))]
       .concat(th.ids.map((id, i) => ['x ' + th.c[i].name].concat(L.map(r => d(r.s.z[i])))));
-    return rows.map(r => r.join(sep)).join('\n');
+    const tx = s => (window.sfI18n && typeof s === 'string' ? sfI18n.tx(s) : s);
+    return rows.map(r => [tx(r[0])].concat(r.slice(1)).join(sep)).join('\n');
   }
   function totals() {
     let heat = 0, cool = 0, power = 0;
@@ -27788,7 +28405,7 @@ def pfr_transiente(P, nome):
     SF.dbx.search(q, 25).then(list => {
       if (seq !== extSeq || !$('#extRes')) return;
       list = list.filter(e => !TH.COMP['x-' + e.cas]);
-      box.innerHTML = list.length ? '<div class="small muted" style="margin:2px 0">Banco ampliado (' + (SF.dbx.count() || '').toLocaleString('pt-BR') + ' compostos) — clique para adicionar:</div><div class="comp-list ext-list">' +
+      box.innerHTML = list.length ? '<div class="small muted" style="margin:2px 0">Banco ampliado (' + (SF.dbx.count() || '').toLocaleString(sfLocale()) + ' compostos) — clique para adicionar:</div><div class="comp-list ext-list">' +
         list.map(e => '<label><button type="button" class="ext-add" data-cas="' + esc(e.cas) + '" title="Adicionar ao processo">+</button> ' + esc(e.name) + ' <small>' + esc(e.formula) + ' · CAS ' + esc(e.cas) + ' · Teb ' + nf(e.tb - 273.15, 1) + ' °C · qualidade ' + esc(e.q) + '</small></label>').join('') + '</div>'
         : '<p class="small muted">Nada encontrado no banco ampliado.</p>';
       box.querySelectorAll('.ext-add').forEach(bt => { bt.onclick = () => {
@@ -28372,19 +28989,20 @@ def pfr_transiente(P, nome):
   function standaloneReport(svg) {
     const blocks = state.blocks.filter(b => results.blocks[b.id] && (results.blocks[b.id].res || []).length && b.type !== 'feed');
     const tbl = r => '<table>' + (r.res || []).map(x => '<tr><td>' + esc(x.k) + '</td><td style="text-align:right">' + esc(nf(x.v, 4)) + ' ' + esc(x.u || '') + '</td></tr>').join('') + '</table>';
-    return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>' + esc(state.name) + ' — SIMULA FÁCIL IA</title><style>body{font:14px Arial,sans-serif;margin:24px;color:#15232a}h1{font-size:22px}h2{font-size:16px;margin:18px 0 6px}table{border-collapse:collapse;font-size:13px}td{border-bottom:1px solid #ddd;padding:3px 8px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}.w{background:#fbf0dc;padding:6px 10px;margin:4px 0;border-left:3px solid #9a6512}</style></head><body>' +
+    return '<!DOCTYPE html><html lang="' + (window.sfI18n ? sfI18n.idioma() : 'pt-BR') + '"><head><meta charset="utf-8"><title>' + esc(state.name) + ' — SIMULA FÁCIL IA</title><style>body{font:14px Arial,sans-serif;margin:24px;color:#15232a}h1{font-size:22px}h2{font-size:16px;margin:18px 0 6px}table{border-collapse:collapse;font-size:13px}td{border-bottom:1px solid #ddd;padding:3px 8px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}.w{background:#fbf0dc;padding:6px 10px;margin:4px 0;border-left:3px solid #9a6512}</style></head><body>' +
       '<h1>' + esc(state.name) + '</h1><p>Modelo termodinâmico: ' + esc(TH.MODELS[state.model]) + ' · Componentes: ' + state.components.map(id => esc(TH.COMP[id].name)).join(', ') + '</p>' + svg +
       '<div class="g">' + blocks.map(b => '<div><h2>' + esc(b.name) + ' — ' + esc(U.TYPES[b.type].label) + '</h2>' + tbl(results.blocks[b.id]) + '</div>').join('') + '</div>' +
-      results.warnings.map(w => '<div class="w">' + esc(w) + '</div>').join('') + '<p style="color:#b4352a;font-size:12px"><b>' + esc(SF.CREDITS.noticeTitle) + '.</b> ' + esc(SF.CREDITS.notice) + '</p><p style="color:#5a6a72;font-size:12px">Gerado por SIMULA FÁCIL IA em ' + new Date().toLocaleString('pt-BR') + '.<br>' + esc(SF.CREDITS.long) + '</p></body></html>';
+      results.warnings.map(w => '<div class="w">' + esc(w) + '</div>').join('') + '<p style="color:#b4352a;font-size:12px"><b>' + esc(SF.CREDITS.noticeTitle) + '.</b> ' + esc(SF.CREDITS.notice) + '</p><p style="color:#5a6a72;font-size:12px">Gerado por SIMULA FÁCIL IA em ' + new Date().toLocaleString(sfLocale()) + '.<br>' + esc(SF.CREDITS.long) + '</p></body></html>';
   }
+  const svgIdioma = svg => (window.sfI18n ? sfI18n.traduzHTML(svg, 'image/svg+xml') : svg);   // textos do fluxograma no idioma escolhido
   function openReport() {
     if (!results || !results.ok) runSimulation(true);
     if (!results || !results.ok) { switchTab('results'); return toast('Corrija os erros da simulação antes de gerar o fluxograma final'); }
     const svg = SF.pfd.exportSVG(state, results, { title: state.name, model: TH.MODELS[state.model] });
     openModal('Fluxograma final — ' + state.name, reportHTML(svg), [
-      { label: 'Baixar PNG', primary: true, fn: async () => { try { saveFile(slug(state.name) + '_fluxograma.png', await svgToPng(svg, 2)); } catch (e) { toast(e.message); } } },
-      { label: 'Baixar SVG', fn: () => saveFile(slug(state.name) + '_fluxograma.svg', svg) },
-      { label: 'Relatório HTML', fn: () => saveFile(slug(state.name) + '_relatorio.html', standaloneReport(svg)) },
+      { label: 'Baixar PNG', primary: true, fn: async () => { try { saveFile(slug(state.name) + '_fluxograma.png', await svgToPng(svgIdioma(svg), 2)); } catch (e) { toast(e.message); } } },
+      { label: 'Baixar SVG', fn: () => saveFile(slug(state.name) + '_fluxograma.svg', svgIdioma(svg)) },
+      { label: 'Relatório HTML', fn: () => saveFile(slug(state.name) + '_relatorio.html', window.sfI18n ? sfI18n.traduzHTML(standaloneReport(svg)) : standaloneReport(svg)) },
       { label: 'Correntes CSV', fn: () => saveFile(slug(state.name) + '_correntes.csv', '﻿' + streamCSV()) }]);
   }
 
@@ -28486,9 +29104,11 @@ def pfr_transiente(P, nome):
       const comps = (fs.components || []).map(id => (TH.COMP[id] || {}).name).filter(Boolean);
       const forms = (fs.components || []).map(id => (TH.COMP[id] || {}).formula).filter(Boolean);
       const names = fs.blocks.map(b => b.name || '').concat((fs.streams || []).map(x => x.name || '')).filter(n => n.length > 2);
-      const cut = ex.title.indexOf(' — ');
-      return { ex, area, icon: types[0] || 'feed', main: cut > 0 ? ex.title.slice(0, cut) : ex.title, sub: cut > 0 ? ex.title.slice(cut + 3) : '',
-        equip, comps, names, fTitle: xfold(ex.title), fEquip: equip.map(xfold), fComp: comps.map(xfold), fForm: forms.map(xfold), fNames: names.map(xfold),
+      const tx = s => (window.sfI18n ? sfI18n.tx(s) : s), ptCut = ex.title.indexOf(' — ');
+      const main = tx(ptCut > 0 ? ex.title.slice(0, ptCut) : ex.title), sub = ptCut > 0 ? tx(ex.title.slice(ptCut + 3)) : '';
+      const equipT = equip.map(tx), compsT = comps.map(tx);
+      return { ex, area, icon: types[0] || 'feed', main, sub,
+        equip: equipT, comps: compsT, names, fTitle: xfold(ex.title + ' ' + main + ' ' + sub), fEquip: equip.map((e, i) => xfold(e + ' ' + equipT[i])), fComp: comps.map((c, i) => xfold(c + ' ' + compsT[i])), fForm: forms.map(xfold), fNames: names.map(xfold),
         fArea: xfold(area.name + ' ' + area.chip + ' ' + ex.key + ' ' + (fs.model || '') + (fs.video || fs.alunoVideo ? ' video ' + exAlunoTxt(fs.alunoVideo) : '')) };
     });
     return exIdx;
@@ -28695,7 +29315,7 @@ def pfr_transiente(P, nome):
     let shown = 0;
     cards.forEach(c => { const ok = !t || fold(c.textContent).indexOf(t) >= 0; c.hidden = !ok; if (ok) shown++; });
     $('#wExNone').hidden = shown > 0;
-    $('#wExCount').textContent = t ? shown + ' de ' + cards.length : cards.length + ' exemplos';
+    $('#wExCount').textContent = t ? shown + ' de ' + cards.length : T('simulador.exemplos.contagem', { count: cards.length }, cards.length + ' exemplos');
     const collapsed = !t && !exAll && cards.length > 6;
     grid.classList.toggle('collapsed', collapsed);
     const more = $('#wExMore'); more.hidden = !collapsed; more.textContent = 'Ver todos os ' + cards.length + ' exemplos';

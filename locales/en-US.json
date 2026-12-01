@@ -225,7 +225,8 @@
    "reatoresCineticaEControle": "Reactors, kinetics and control",
    "secadorBandejasSprayDryerLeite": "secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3",
    "secagemEEvaporacao": "Drying and evaporation",
-   "secagemEvaporacaoECristalizacao": "Drying, evaporation and crystallization"
+   "secagemEvaporacaoECristalizacao": "Drying, evaporation and crystallization",
+   "termodinamicaCiclosEProcessosCom": "Thermodynamics: cycles and processes with water"
   },
   "FIELD_HELP": {
    "aAlimentacao35000L": "",
@@ -248,6 +249,7 @@
    "acoComercialRugosidade0046": "",
    "aguaEArea": "",
    "aguaECalor": "",
+   "aguaPura": "Pure water",
    "aguaQuenteDe85Para": "",
    "aguaQuenteEGelada": "",
    "alimentacaoAguaUmSolutoSaidas": "",
@@ -327,6 +329,7 @@
    "colunaMccabeThieleComPre": "",
    "comAUmidadeFinalO": "",
    "comCorrentesValeAVazao": "",
+   "comUmaBombaEUm": "with a pump and a heater (boiler) on the flowsheet, the turbine shows the 1-2-3-4 state table, the thermal efficiency, Carnot and the T–s diagram.",
    "combustao": "",
    "combustivelECaldeira": "",
    "comoNoBiorreatorDeMonod": "",
@@ -457,6 +460,7 @@
    "entradaEtanolHidratadoSaidasEtanol": "",
    "entradaGasComSoSaida": "",
    "entradaHidratoSaidasAluminaE": "",
+   "entradaInVaporOuGas": "inlet <0>in</0> (high-pressure steam or gas); outlet <1>out</1> (low pressure); energy port <2>q_out</2> with the shaft power produced.",
    "entradaLicorRicoSaidasHidrato": "",
    "entradaLiquorDePreferenciaAlcaliniza": "",
    "entradaLodoAdensadoSaidasTorta": "",
@@ -548,6 +552,7 @@
    "granulometria": "",
    "grelha": "",
    "h1MC106": "",
+   "hHHH1": "ηₛ = (h₁ − h₂)/(h₁ − h₂ₛ): 1 is the ideal turbine; real steam turbines range from 0.75 to 0.92 (0.87 in the example).",
    "hidratadoCom93MM": "",
    "hidratoEvaporacaoECalor": "",
    "ideais": "",
@@ -640,6 +645,7 @@
    "potenciaEletricaKgDeVapor": "",
    "potenciaTempoDeOperacaoFluxo": "",
    "preAquecedorDaAlimentacao": "",
+   "pressaoDoEscape01": "exhaust pressure (0.1 bar: condenser at 45.8 °C, as in the example Rankine cycle); it must be lower than the inlet pressure.",
    "pressaoDoEscapeDaTurbina": "",
    "pressaoSobreOsNiveisDe": "",
    "pressoes": "",
@@ -647,6 +653,7 @@
    "produtoA4ERejeito": "",
    "produtoDoCoeficienteGlobalPela": "",
    "projetoDeBombeamentoComBomba": "",
+   "propriedadesPelaIapwsIf97Tabelas": "properties from IAPWS-IF97 (steam tables), up to 165 bar and 800 °C; the results show h, s and quality at the inlet, at the ideal outlet (2s) and at the actual outlet.",
    "qPreBarraDeslizante": "",
    "qPreKw": "",
    "qRKw": "",
@@ -1472,7 +1479,6 @@
    "kjMol": "{{v0}} kJ/mol",
    "kmolH": "{{v0}} kmol/h",
    "massaMolar": "Molar mass",
-   "vazaoMassica": "Mass flow rate",
    "vazaoMolar": "Molar flow rate",
    "vf": "{{v0}} (vf = {{v1}})",
    "xMolar": "mole x"
@@ -7246,6 +7252,14 @@
     }
    }
   },
+  "turbine": {
+   "nome": "Turbine",
+   "param": {
+    "P": {
+     "rotulo": "Outlet pressure (exhaust)"
+    }
+   }
+  },
   "u_auc": {
    "nome": "Reconversion of UF₆ to UO₂ powder by the AUC process (precipitation with NH₃ and CO₂ and calcination in a fluidized bed with H₂)",
    "param": {
@@ -7874,6 +7888,16 @@
    },
    "nome": "Utilities: chilled water plant of a large shopping mall"
   },
+  "calorimetro_estrangulamento": {
+   "descricao": "throttling calorimeter (20 bar, quality 0.97, expansion to 1 bar at constant enthalpy)",
+   "item": {
+    "calorimetroDeEstrangulamentoVaporUmi": "Throttling calorimeter (wet steam)",
+    "valvulaDeEstrangulamentoVlv101": "Throttling valve VLV-101",
+    "vaporA1BarTermometro": "Steam at 1 bar (calorimeter thermometer)",
+    "vaporUmidoDaLinha20": "Wet steam from the line (20 bar, quality 0.97)"
+   },
+   "nome": "Thermodynamics: throttling valve with wet steam"
+  },
   "centrifuga_leite": {
    "item": {
     "centrifugaDesnatadeiraCf201": "Skimming centrifuge CF-201",
@@ -7945,6 +7969,21 @@
     "yc01PrecipitacaoDoDua": "YC-01 ADU precipitation and calcination"
    },
    "nome": "Nuclear fuel cycle: from Caetité uraninite to UO₂ pellets for Angra 2"
+  },
+  "ciclo_rankine_simples": {
+   "descricao": "turbine, condenser, pump and boiler (80 bar, 550 °C, 0.1 bar), with the state table, thermal efficiency and T–s diagram",
+   "item": {
+    "bombaB101": "Pump B-101",
+    "caldeiraE102": "Boiler E-102",
+    "calorRejeitadoNoCondensador": "Heat rejected in the condenser",
+    "cicloDeRankineSimplesAgua": "Simple Rankine cycle (water)",
+    "condensadorE101": "Condenser E-101",
+    "potenciaDaTurbina": "Turbine power",
+    "turbinaTb101": "Turbine TB-101",
+    "vaporDeVoltaATurbina": "Steam back to the turbine (state 3)",
+    "vaporVivoDaCaldeiraEstado": "Live steam from the boiler (state 3)"
+   },
+   "nome": "Thermodynamics: simple Rankine cycle with water"
   },
   "cimento_fabrica_completa": {
    "descricao": "quarry, crushing, raw mill, cyclone tower with precalciner, kiln, cooler and CP II-E cement mill with slag",
@@ -9116,6 +9155,7 @@
    "potenciaTb": "LP turbine power",
    "primario": "Primary",
    "purificada": "Purified",
+   "qCondensador": "Q̇ condenser",
    "recuperada": "Recovered",
    "reextracao": "Stripping",
    "refinada": "Refined",
@@ -9134,7 +9174,14 @@
    "t05Mm": "−0.5 mm",
    "t1253Mm": "−12.5 +3 mm",
    "t125Mm": "+12.5 mm",
+   "t1LiquidoSaturado": "1 Saturated liquid",
+   "t1VaporUmido": "1 Wet steam",
+   "t2LiquidoComprimido": "2 Compressed liquid",
+   "t2VaporA1Bar": "2 Steam at 1 bar",
    "t305Mm": "−3 +0.5 mm",
+   "t3VaporDeVolta": "3 Steam back",
+   "t3VaporVivo": "3 Live steam",
+   "t4VaporUmido": "4 Wet steam",
    "t8Mm": "−8 mm",
    "tarugos": "Billets",
    "torradas": "Roasted",
@@ -9150,6 +9197,7 @@
    "vinhaca": "Vinasse",
    "vinhoA90C": "Wine at 90 °C",
    "vinhoDelevurado": "Yeast-free wine",
+   "wTurbina": "Ẇ turbine",
    "xarope": "Syrup",
    "xaropeA85C": "Syrup at 85 °C",
    "xaropeComposto": "Compound syrup",
@@ -9302,6 +9350,7 @@
    "energiaDoCondensadorAcopladoPara": "coupled condenser energy (for another unit)",
    "energiaDoMotor": "motor energy",
    "energiaUtilDoCondensador": "useful condenser energy",
+   "entradaVaporOuGasDe": "inlet (high-pressure steam or gas)",
    "enxofreFundidoOuConcentradoDe": "molten sulfur or sulfide concentrate",
    "escoriaGranuladaDeAltoForno": "granulated blast furnace slag",
    "espumaFlotado": "froth (floated)",
@@ -9390,6 +9439,7 @@
    "polpaCondicionadaLote": "conditioned slurry (batch)",
    "polpaSuspensao": "slurry (suspension)",
    "potenciaEletricaGerada": "electric power generated",
+   "potenciaProduzidaNoEixo": "shaft power produced",
    "primarioEntradaPernaQuente": "primary: inlet (hot leg)",
    "primarioSaidaParaABomba": "primary: outlet (to the primary pump)",
    "produtoCru": "raw product",
@@ -9406,6 +9456,7 @@
    "retidoNoDeck1O": "retained on deck 1 (the coarsest)",
    "retidoNoDeck2": "retained on deck 2",
    "retidoNoDeck3": "retained on deck 3",
+   "saidaBaixaPressao": "outlet (low pressure)",
    "salDeGlauberNaSo": "Glauber's salt (Na₂SO₄·10H₂O)",
    "shampooAGranel": "bulk shampoo",
    "shampooEnvasadoFrascos": "bottled shampoo (bottles)",
@@ -9571,7 +9622,6 @@
    "rnEspecificacao": "RN (specification)",
    "sSolvente": "S (solvent)",
    "tempoTS": "Time t (s)",
-   "topLeft": "top left",
    "triangulo": "Triangle",
    "vaporSaturadoHY": "Saturated vapor H(y)",
    "vaporV": "Vapor V",
@@ -9588,8 +9638,7 @@
    "middleRight": "middle right"
   },
   "marks": {
-   "markersText": "",
-   "topRight": "top right"
+   "markersText": ""
   },
   "onclick": {
    "naoFoiPossivelGerarO": "Could not generate the PNG: {{v0}}"
@@ -9921,12 +9970,13 @@
    "novoNa517Usina": "<0>🌾</0> <1>New in 5.17:</1> sugar, ethanol and energy mill, from cane to VHP sugar, anhydrous and hydrous ethanol and bagasse electricity, with seven new units <2>→</2>",
    "novoNa518Aluminio": "<0>🔩</0> <1>New in 5.18:</1> aluminum, from bauxite to alumina by the Bayer process and to metal in Hall-Héroult cells, with four new units <2>→</2>",
    "novoNa51Cinetica": "<0>✨</0> <1>New in 5.1:</1> reactor kinetics with the Parreira and Bosch Neto (2022) model, validated with the TRIGA/UFMG, and shutdown with xenon and decay heat <2>→</2>",
+   "novoNa520Turbina": "<0>♨️</0> <1>New in 5.20:</1> simple turbine in the palette and a Rankine cycle for thermodynamics students, with state table, efficiency and T–s diagram; throttling valve with wet steam <2>→</2>",
    "novoNa52A": "<0>🍫</0> <1>New in 5.2:</1> The Chocolate Factory of Dreams, with an animated opening and animated streams in the flowsheets <2>→</2>",
    "novoNa53Estacao": "<0>💧</0> <1>New in 5.3:</1> conventional water treatment plant (WTP) for 100,000 inhabitants, with an animated opening, ten new units (including sludge treatment and water recovery) and a check against Portaria 888/2021 <2>→</2>",
    "novoNa54Fabrica": "<0>🏭</0> <1>New in 5.4:</1> complete cement plant (CP II-E with blast furnace slag) and sulfuric acid plants by sulfur burning and by smelter gas, with six new units <2>→</2>",
    "novoNa592": "<0>🧪</0> <1>New in 5.9.2:</1> cooling tower and chilled water plant for a shopping mall, with automatic blowdown and metering pumps <2>→</2>",
    "pularParaOConteudo": "Skip to content",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSION 5.19.4</0><1><2>IN TESTING</2></1><3>Simulator for chemical processes, bioprocesses, food, nuclear, mining and metallurgy</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSION 5.20.0</0><1><2>IN TESTING</2></1><3>Simulator for chemical processes, bioprocesses, food, nuclear, mining and metallurgy</3>",
    "title": "For academic and teaching use · version in testing (read the notice)",
    "tutoriaisEPassoAPasso": "🎬 Tutorials and step by step",
    "versaoParaNotebookPreferencialE": "<0>💻</0> Laptop version (preferred) · <1>📱</1> and for phones",
@@ -10312,7 +10362,8 @@
   },
   "geral": {
    "qrCodeIndisponivelSemInternet": "QR code unavailable (no internet).",
-   "videoDoAluno": "student video"
+   "videoDoAluno": "student video",
+   "zh": "zh/"
   },
   "m": {
    "abr": "Apr.",
@@ -10778,7 +10829,7 @@
    "title": "Open the simulator with the example The Chocolate Factory of Dreams"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>VERSION 5.19.4</0><1>IN TESTING</1>"
+   "texto": "SIMULA FÁCIL IA <0>VERSION 5.20.0</0><1>IN TESTING</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 the story of the diagram and the original paper · Marina · 4:02",
@@ -13173,7 +13224,6 @@
    "kgSDoNecessario": "{{v0}} kg/s ({{v1}} % of what is needed)",
    "kgSTD": "{{v0}} kg/s ({{v1}} t/d)",
    "kpaMSKw": "{{v0}} kPa / {{v1}} m³/s / {{v2}} kW",
-   "kwK": "",
    "limitadoAoMaximo": "",
    "mwKjKgDeClinquer": "{{v0}} MW, {{v1}} kJ/kg of clinker ({{v2}} kcal/kg)",
    "numeroDeEstagiosTemperaturaDos": "Number of stages × exit gas temperature",
@@ -13234,7 +13284,6 @@
    "aAguaSaiCAbaixo": "the water leaves {{v0}} °C below saturation: the deaerator only removes dissolved oxygen near saturation; increase the extraction to about {{v1}} kg/s",
    "aCorrenteChegaABar": "",
    "aguaDeAlimentacaoNaSaida": "Feedwater at the outlet",
-   "barC": "{{v0}} bar / {{v1}} °C",
    "cAbaixoDaSaturacao": "({{v0}} °C below saturation)",
    "dreno1": "drain 1",
    "dreno2": "drain 2",
@@ -13875,7 +13924,9 @@
    "composicaoVazia": "Empty composition",
    "concentracaoDoSolvente": "Solvent concentration ({{v0}})",
    "concentracoesSomamMaisQue1": "The concentrations add up to more than 1 L of solute per liter",
+   "daAlimentacao": "of the feed",
    "temperaturaCalculada": "Calculated temperature",
+   "tituloDoVaporUmidoIapws": "Wet steam quality (IAPWS-IF97)",
    "vazaoMolarTotal": "Total molar flow rate"
   },
   "filling": {
@@ -14109,6 +14160,15 @@
   },
   "grvVal": {
    "oMineralUtilEscolhidoNao": ""
+  },
+  "h2oPhase": {
+   "liquidoComprimido": "compressed liquid",
+   "liquidoSaturadoX0": "saturated liquid (x = 0)",
+   "vaporSaturadoX1": "saturated vapor (x = 1)"
+  },
+  "h2oRange": {
+   "aPressaoBarEstaAbaixo": "the pressure {{v0}} ({{v1}} bar) is below the triple point of water (0.00612 bar)",
+   "aPressaoBarPassaDe": "the pressure {{v0}} ({{v1}} bar) exceeds {{v2}} bar, the limit of the water equations used (IAPWS-IF97, regions 1 and 2)"
   },
   "hall_heroult": {
    "aluminio": "ALUMINUM",
@@ -14712,6 +14772,9 @@
   },
   "newtonColumn": {
    "newtonSimultaneoNaphtaliSandholm": "Simultaneous Newton (Naphtali–Sandholm)"
+  },
+  "nm": {
+   "corrente": "— stream {{v0}}"
   },
   "nuclear_reactor": {
    "aAguaFerveriaNoNucleo": "",
@@ -15586,7 +15649,6 @@
   "refrigerator": {
    "aCorrenteNaoEstaSendo": "",
    "aTemperaturaDeEvaporacaoNao": "",
-   "calorRejeitadoNoCondensador": "Heat rejected in the condenser",
    "cargaDeRefrigeracao": "Refrigeration load",
    "ciclo1234": "Cycle 1-2-3-4",
    "condensacaoPertoDaTemperaturaCritica": "",
@@ -15724,6 +15786,10 @@
    "velocidadeDeSaidaDaCadeira": "Stand exit speed",
    "velocidadeDoMaterialAoLongo": "Material speed along the stands",
    "velocidadeMS": "Speed (m/s)"
+  },
+  "row": {
+   "estado": "State {{v0}}: {{v1}}",
+   "pBarTCH": "P = {{v0}} bar · T = {{v1}} °C · h = {{v2}} kJ/kg · s = {{v3}} kJ/(kg·K) · {{v4}}"
   },
   "run": {
    "aIntegracaoNaoConvergiuReduza": "the integration did not converge: reduce the final time or check Λ"
@@ -16541,6 +16607,66 @@
    "xc": "",
    "xcXFinal": ""
   },
+  "turbine": {
+   "aPressaoDeSaidaBar": "the outlet pressure ({{v0}} bar) must be lower than the inlet pressure ({{v1}} bar): the turbine expands the fluid",
+   "aTemperaturaDeEntradaPassa": "the inlet temperature exceeds 800 °C, the limit of the steam equations used",
+   "aTurbinaEstaRecebendoAgua": "the turbine is receiving liquid water ({{v0}} °C at {{v1}} bar): it needs steam. Heat the stream more in the boiler",
+   "aTurbinaRecebeVaporUmido": "the turbine receives wet steam (quality {{v0}}): the droplets wear the blades. Superheat the steam first",
+   "balancoDeEnergiaDoCiclo": "Cycle energy balance (kW)",
+   "barC": "{{v0}} bar / {{v1}} °C",
+   "bottomLeft": "bottom left",
+   "bottomRight": "bottom right",
+   "calorFornecidoNaCaldeiraQ": "Heat supplied in the boiler Q̇_in (heaters)",
+   "calorNaCaldeira": "Heat in the boiler",
+   "calorNoCondensador": "Heat in the condenser",
+   "calorRejeitadoNoCondensadorQ": "Heat rejected in the condenser Q̇_out (coolers)",
+   "cicloDeRankineBombaCaldeira": "RANKINE CYCLE (pump, boiler, turbine and condenser on the flowsheet)",
+   "cicloReal123": "Actual cycle 1-2-3-4",
+   "consumoEspecificoDeVaporKg": "Specific steam consumption (kg of steam per net kWh)",
+   "diagramaTSDaExpansao": "T–s diagram of the turbine expansion (water, IAPWS-IF97)",
+   "diagramaTSDoCiclo": "T–s diagram of the Rankine cycle (η = {{v0}} %)",
+   "eficienciaDeCarnotEntreC": "Carnot efficiency between {{v0}} °C and {{v1}} °C: 1 − T_L/T_H",
+   "eficienciaDoCicloIdealBomba": "Ideal cycle efficiency (isentropic pump and turbine, same pressures)",
+   "eficienciaTermicaWLiqQ": "Thermal efficiency η = Ẇ_net / Q̇_in",
+   "entrada1EntalpiaHEntropia": "Inlet (1): enthalpy h₁ / entropy s₁",
+   "entrada1PressaoTemperatura": "Inlet (1): pressure / temperature",
+   "entrada1TituloOuFase": "Inlet (1): quality or phase",
+   "entradaDaBomba": "pump inlet{{v0}}",
+   "entradaDaTurbina": "turbine inlet{{v0}}",
+   "entropiaGeradaMSS": "Entropy generated ṁ(s₂ − s₁)",
+   "expansaoIsentropica12s": "Isentropic expansion 1 → 2s",
+   "expansaoIsentropica34s": "Isentropic expansion 3 → 4s",
+   "expansaoReal12": "Actual expansion 1 → 2",
+   "fechamentoDoBalancoDeEnergia": "Energy balance closure (Q̇_in − Q̇_out − Ẇ_net) / Q̇_in",
+   "informeAPressaoDeSaida": "enter the turbine outlet pressure",
+   "isobaricaDaSaidaBar": "Outlet isobar ({{v0}} bar)",
+   "kgKwh": "kg/kWh",
+   "kjKgKjKgK": "{{v0}} kJ/kg / {{v1}} kJ/(kg·K)",
+   "oBalancoDeEnergiaDo": "the cycle energy balance does not close (difference of {{v0}} %): check that the flowsheet has a single cycle and that all heat exchanges go through heaters and coolers",
+   "parteDoFluidoCondensaNa": "Part of the fluid condenses at the outlet (vapor fraction {{v0}}): the ideal-gas expansion no longer holds; with pure water the calculation uses the steam tables.",
+   "potenciaDaBombaWB": "Pump power Ẇ_p",
+   "potenciaDaTurbinaW": "Turbine power Ẇₜ",
+   "potenciaLiquida": "Net power",
+   "potenciaLiquidaWLiqW": "Net power Ẇ_net = Ẇₜ − Ẇ_p",
+   "potenciaProduzidaNoEixo": "Shaft power produced",
+   "razaoDeExpansaoPP": "Expansion ratio P₁/P₂",
+   "razaoDeTrabalhoReversoW": "Back work ratio Ẇ_p / Ẇₜ",
+   "saidaDaBombaEntradaDa": "pump outlet, boiler inlet{{v0}}",
+   "saidaDaTurbinaEntradaDo": "turbine outlet, condenser inlet{{v0}}",
+   "saidaIsentropica2sTemperaturaEntalpi": "Isentropic outlet (2s): temperature / enthalpy h₂ₛ",
+   "saidaIsentropica2sTituloOu": "Isentropic outlet (2s): quality or phase",
+   "saidaIsentropicaDaTurbinaIdeal": "isentropic turbine outlet (ideal)",
+   "saidaReal2EntropiaS": "Actual outlet (2): entropy s₂",
+   "saidaReal2TemperaturaEntalpia": "Actual outlet (2): temperature / enthalpy h₂",
+   "saidaReal2TituloOu": "Actual outlet (2): quality or phase",
+   "tituloDeNaSaidaAbaixo": "quality of {{v0}} % at the outlet: below about 88 % the droplets erode the blades. Superheat the steam more, reheat between two stages or raise the outlet pressure",
+   "topLeft": "top left",
+   "topRight": "top right",
+   "trabalhoEspecificoIsentropicoWH": "Isentropic specific work wₛ = h₁ − h₂ₛ",
+   "trabalhoEspecificoRealWH": "Actual specific work w = h₁ − h₂",
+   "turbinaRecebendoLiquidoFracaoVaporiz": "Turbine receiving liquid (vapor fraction {{v0}}): use steam or gas at the inlet.",
+   "vazaoMassica": "Mass flow rate"
+  },
   "u_auc": {
    "amoniaEGasCarbonicoDo": "Ammonia and carbon dioxide of the AUC process (t per year)",
    "aucNhUoCo": "AUC (NH₄)₄UO₂(CO₃)₃",
@@ -16845,6 +16971,24 @@
    "uranioPerdidoNoFiltrado": "Uranium lost in the filtrate",
    "yellowcakeUO": "Yellowcake (U₃O₈)",
    "yellowcakeUO2": "YELLOWCAKE (U₃O₈)"
+  },
+  "valveH2O": {
+   "aPressaoDeSaidaBar": "the outlet pressure ({{v0}} bar) is higher than the inlet pressure ({{v1}} bar): the valve only reduces the pressure",
+   "aValvulaNaoReduzA": "the valve does not reduce the pressure: the outlet equals the inlet",
+   "calorimetroDeEstrangulamentoTituloDa": "Throttling calorimeter: inlet quality x₁ = (h₂ − h_L) / (h_V − h_L) at {{v0}} bar, with h₂ read from the outlet T and P",
+   "deEntrada": "at the inlet",
+   "deSaida": "at the outlet",
+   "diagramaTSDoEstrangulamento": "T–s diagram of the throttling (constant h, water IAPWS-IF97)",
+   "entalpiaConstanteNoEstrangulamento": "Enthalpy (constant in the throttling)",
+   "entropiaGeradaMSS": "Entropy generated ṁ(s₂ − s₁) (throttling is irreversible)",
+   "entropiaNaEntradaSaida": "Entropy at the inlet / outlet",
+   "entropiaSKjKgK": "Entropy s (kJ/kg·K)",
+   "estados": "States",
+   "iapwsIf97TabelasDeVapor": "IAPWS-IF97 (steam tables)",
+   "kwK": "kW/K",
+   "linhaDeHConstante1": "Constant-h line 1 → 2",
+   "tituloOuFaseNaEntrada": "Quality or phase at the inlet",
+   "tituloOuFaseNaSaida": "Quality or phase at the outlet"
   },
   "vib_screen": {
    "aAlimentacaoTemBlocosMuito": "the feed has blocks much larger than the top screen cloth (98 % passing at {{v0}}): it wears out quickly",

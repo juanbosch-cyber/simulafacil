@@ -24,6 +24,7 @@
    "oProjetoVeioComErro": "The project came with an error: {{v0}}. Copy this message and paste it into Gemini, asking it to fix the json.",
    "projetoDoFluxogramaRecebido": "(flowsheet project received)",
    "projetoDoGeminiAplicadoEquipamentos": "Gemini project applied: {{v0}} units · {{v1}}",
+   "prontoOFluxogramaFoiMontado": "Done: the flowsheet was built and simulated. For Gemini to interpret the numbers, click <0>Copy results</0> and paste into the Gemini conversation.",
    "respostaDoGeminiTrazidaPara": "Gemini's answer brought into the chat. It has no flowsheet to build; if you like, ask Gemini: “build the flowsheet in SIMULA FÁCIL IA”.",
    "smallMuted": ""
   },
@@ -36,6 +37,7 @@
    "entra": "",
    "entradasSaidas": "",
    "idDeComponente": "",
+   "idFracao": "{id: fraction}",
    "naoVolatil": "",
    "params": "",
    "porExemploX10476": "",
@@ -118,6 +120,7 @@
    "consultandoOsModelosDisponiveisPara": "Checking the models available for this key…",
    "instrucoesDoGemCopiadasNo": "Gem instructions copied. In Gemini: Gems → New Gem → paste them into the instructions.",
    "naoConseguiAbrirOPainel": "I couldn't open the panel. Use the artifact's permissions menu at the top of the Claude page, or reload the page.",
+   "prontoOClaudeFoiLiberado": "Done: Claude is now enabled. Send your question again.",
    "resultadosCopiadosColeNoGemini": "Results copied. Paste them into Gemini (Ctrl+V)."
   },
   "renderAttach": {
@@ -591,6 +594,7 @@
    "mistoColetorCamaraComCobertura": "",
    "moduloI": "",
    "moinhoDeCru": "",
+   "moinhoNibsDe3000": "",
    "nDeEstagiosEEstagio": "",
    "nH0CristalAnidro": "",
    "nivelDaDescargaZD": "",
@@ -819,6 +823,7 @@
    "usadosSoNoModoParede": "",
    "usinaDeAcucarEtanolE": "",
    "usinaNuclearPwrCompletaTipo": "",
+   "utilidadesCentralDeAguaGelada": "",
    "vaporA67BarE": "",
    "vaporDiretoCondensadorAcopladoSaida": "",
    "vaporDoRefervedor70Energia": "",
@@ -862,7 +867,11 @@
    "videosDosAlunos": "🎓 Student videos{{v0}}"
   },
   "applyBebida": {
+   "deSolidosSoluveisKgL": "{{v0}}: {{v1}}{{v2}} % soluble solids, ρ = {{v3}} kg/L, {{v4}} kcal/100 mL",
    "vVDeAlcool": "{{v0}} % v/v alcohol,"
+  },
+  "applyMaterial": {
+   "deAguaEDeMateria": "{{v0}}: {{v1}} % water and {{v2}} % dry matter (mass fractions)"
   },
   "applyView": {
    "versaoCompletaParaNotebook": "💻 Full laptop version"
@@ -925,6 +934,7 @@
    "ajustar": "Fit",
    "ajustarKAosDados": "📈 Fit k to the data",
    "aplicarOsValoresAjustados": "Apply the fitted values",
+   "arrheniusLnK1000T": "Arrhenius: ln k × 1000/T",
    "barrasDeslizantesDeKTempo": "k sliders <0>(real time, at the reference T; the example's correct value in <1>red</1>)</0>",
    "bateladaFV0": "Batch (F/V = 0)",
    "c0InicialDoCompostoMol": "Initial C0 of compound {{v0}} (mol/L)",
@@ -1003,6 +1013,9 @@
    "regimeContinuoCstrVF": "continuous mode (CSTR), τ = V/F = {{v0}} min",
    "semResfriamentoAdiabaticoABatelada": "Without cooling (adiabatic), the batch would heat up by {{v0}} K.",
    "sistemaValidoReacaoOesAtiva": "✔ Valid system: {{v0}} active reaction(s) · {{v1}}{{v2}}"
+  },
+  "ckSetReg": {
+   "bateladaC0RecebeuAComposicao": "Batch: C0 was set to the feed composition (tab 2). Change it if you like."
   },
   "copyText": {
    "copiadoParaAAreaDe": "Copied to the clipboard",
@@ -1111,6 +1124,7 @@
    "calculandoAsCurvasPX": "Calculating the P–x curves (soft-SAFT)…",
    "calculandoAsIsobarasDoTernario": "Calculating the ternary isobars (a few seconds)…",
    "comparacao": "Comparison{{v0}}{{v1}}",
+   "componentesNaListaSelecioneUma": "{{v0}}: components in the list. Select a feed stream and click “use” to fill in the composition.",
    "compostoNaoEncontrado": "compound not found",
    "constanteDeHenryEmLn": "Henry's constant in {{v0}}: ln k_H = A/T + B",
    "constantesDeHenryFig6": "Henry's constants (fig. 6): 298.15 K; [C6mim][Tf2N] at 303.15 K",
@@ -1174,6 +1188,7 @@
    "softSaftNrtl": "(soft-SAFT × NRTL)",
    "tBolhaC": "Bubble T {{v0}} (°C)",
    "tExpC": "Exp. T (°C)",
+   "tTemperaturaDeBolhaDo": "T: bubble temperature of the liquid with fraction x; y: fraction of {{v0}} in the equilibrium vapor.",
    "txyABar": "Txy {{v0}}/{{v1}} at {{v2}} bar ({{v3}}{{v4}})",
    "valoresAjustadosAplicadosAoModelo": "Fitted values applied to the model (k{{v0}})",
    "variaveisReduzidasTTE": "Reduced variables T* = T/ε and ρ* = ρ·m·σ³",
@@ -1318,6 +1333,7 @@
    "bancoAmpliadoCasQualidade": "· extended database · CAS {{v0}} · quality {{v1}}",
    "bancoAmpliadoComCercaDe": "Extended database with about 40,000 compounds (English names), loaded from the internet when you search with 3 or more letters. Quality A: experimental critical properties and vapor pressure; B: partly experimental; C: estimated (Joback, Wilson-Jasperson, Lee-Kesler). Data: chemicals library (C. Bell, MIT) and sources cited in the manual.",
    "bancoChemsepV83Com": "ChemSep v8.3 database with {{v0}} more compounds (English names): type at least 2 letters, the formula or the CAS number to find them. © Kooijman and Taylor, Artistic License 2.0.",
+   "bebidasCervejaRefrigerantesEnergetic": "Beverages: beer, soft drinks, energy drink, cachaça and wine",
    "buscarComponente": "Search component",
    "buscarComponenteNomeFormulaOu": "Search component (name, formula or CAS)…",
    "cadaBebidaEUmaMistura": "Each beverage is a mixture of database components: water, ethanol, sucrose, dry extract (malt sugars, dextrins, proteins and minerals), CO₂, caffeine, phosphoric acid, citric acid and taurine. With alcohol, the NRTL model gives the vapor-liquid equilibrium of water and ethanol (cachaça distillation, beer dealcoholization).",
@@ -1570,8 +1586,14 @@
   "al_ads": {
    "nome": "Exchangeable aluminum in the clay (as Al₂O₃)"
   },
+  "albite": {
+   "nome": "Albite: sodium feldspar (gangue of the Caetité albitites and lithium pegmatites)"
+  },
   "aloh3": {
    "nome": "Aluminum hydroxide (gelatinous precipitate)"
+  },
+  "alumina": {
+   "nome": "Alumina: aluminum oxide"
   },
   "aluminium": {
    "nome": "Aluminum metal"
@@ -1599,6 +1621,9 @@
   },
   "benzene": {
    "nome": "Benzene"
+  },
+  "biomass": {
+   "nome": "Biomass: cells (CH1.8O0.5N0.2)"
   },
   "bl_organics": {
    "nome": "Black liquor organic solids (dissolved lignin and carbohydrates)"
@@ -1720,6 +1745,12 @@
   "ethylene_glycol": {
    "nome": "Ethylene glycol"
   },
+  "feo": {
+   "nome": "Wüstite: iron(II) oxide (steelmaking slag)"
+  },
+  "floc_al": {
+   "nome": "Flocs: agglomerated aluminum hydroxide"
+  },
   "fluorite": {
    "nome": "Fluorite (CaF2)"
   },
@@ -1735,6 +1766,9 @@
   "galena": {
    "nome": "Galena (lead ore)"
   },
+  "gibbsite": {
+   "nome": "Gibbsite: aluminum hydroxide (bauxite mineral and Bayer process hydrate)"
+  },
   "glauber": {
    "nome": "Glauber's salt: sodium sulfate decahydrate (Na₂SO₄·10H₂O)"
   },
@@ -1744,11 +1778,17 @@
   "graphite": {
    "nome": "Graphite (graphitic carbon ore)"
   },
+  "gypsum": {
+   "nome": "Gypsum: calcium sulfate dihydrate (cement gypsum)"
+  },
   "h_spodumene": {
    "nome": "Lithium leach residue (HAlSi₂O₆, hydrogen aluminosilicate)"
   },
   "halite": {
    "nome": "Halite (sodium chloride, NaCl)"
+  },
+  "hematite": {
+   "nome": "Hematite: iron oxide (ore)"
   },
   "hemicellulose": {
    "nome": "Hemicellulose (xylan)"
@@ -1876,6 +1916,9 @@
   "oxygen": {
    "nome": "Oxygen"
   },
+  "phenoxyethanol": {
+   "nome": "Phenoxyethanol: preservative (up to 1 % in cosmetics)"
+  },
   "phosphoric_acid": {
    "nome": "Phosphoric acid (non-volatile solute)"
   },
@@ -1893,6 +1936,9 @@
   },
   "pyrite": {
    "nome": "Pyrite (sulfide gangue)"
+  },
+  "pyrolusite": {
+   "nome": "Pyrolusite: manganese dioxide (oxidant for uranium leaching)"
   },
   "r1234yf": {
    "nome": "R-1234yf (2,3,3,3-tetrafluoropropene)"
@@ -2050,6 +2096,9 @@
   "uo2_238": {
    "nome": "Uranium dioxide with U-238 (²³⁸UO₂, powder and pellets)"
   },
+  "uraninite": {
+   "nome": "Uraninite: natural uranium dioxide (uranium ore, pitchblende)"
+  },
   "uranyl_sulfate": {
    "nome": "Dissolved uranyl sulfate (complex [UO₂(SO₄)₃]⁴⁻ counted as UO₂SO₄)"
   },
@@ -2174,6 +2223,9 @@
      "rotulo": "Aeration efficiency (O₂ transferred per energy)",
      "unidade": "kg O₂/kWh"
     },
+    "fdec": {
+     "rotulo": "SBR: fraction of volume exchanged per cycle"
+    },
     "wS": {
      "rotulo": "Solids in the waste sludge"
     }
@@ -2210,6 +2262,7 @@
      "rotulo": "Spatial grid points"
     },
     "qm": {
+     "rotulo": "Langmuir: maximum capacity qm",
      "unidade": "mg/g"
     },
     "ramp": {
@@ -3053,6 +3106,18 @@
     },
     "wO2a": {
      "rotulo": "Mass fraction of O₂ in the air{{v0}}"
+    },
+    "xAl2O3": {
+     "rotulo": "Raw meal: mass fraction of Al₂O₃{{v0}}"
+    },
+    "xCaCO3": {
+     "rotulo": "Raw meal: mass fraction of CaCO₃{{v0}}"
+    },
+    "xFe2O3": {
+     "rotulo": "Raw meal: mass fraction of Fe₂O₃{{v0}}"
+    },
+    "xSiO2": {
+     "rotulo": "Raw meal: mass fraction of SiO₂{{v0}}"
     }
    }
   },
@@ -3696,6 +3761,9 @@
     "bio": {
      "rotulo": "Biocide dosed into the basin"
     },
+    "cCor": {
+     "rotulo": "Corrosion inhibitor: zinc phosphonate (product concentration in the system)"
+    },
     "cPol": {
      "rotulo": "Antiscalant polymer and anionic dispersant (product in the system)"
     },
@@ -3742,6 +3810,9 @@
     "rhoBio": {
      "rotulo": "Biocide: product density (hypochlorite 1.20; chlorite 1.22; quaternary 0.98)"
     },
+    "rhoCor": {
+     "rotulo": "Corrosion inhibitor: product density"
+    },
     "rhoPol": {
      "rotulo": "Polymer: product density"
     },
@@ -3756,6 +3827,9 @@
   "crusher": {
    "nome": "Crusher (jaw, gyratory or cone): energy by Bond's law, reduction ratio and product size distribution",
    "param": {
+    "F80": {
+     "rotulo": "F80: size passing 80 % of the feed{{v0}}"
+    },
     "TF": {
      "rotulo": "Ore temperature{{v0}}"
     },
@@ -3803,6 +3877,9 @@
     "T1": {
      "rotulo": "Crystallizer operating temperature"
     },
+    "Vc": {
+     "rotulo": "MSMPR: crystallizer working volume V"
+    },
     "cp": {
      "rotulo": "Specific heat of the solution (approx.)"
     },
@@ -3828,6 +3905,9 @@
     },
     "sol": {
      "rotulo": "Solubility curve: T (°C) and kg of anhydrous solute per 100 kg of water, one point per line"
+    },
+    "tau": {
+     "rotulo": "MSMPR: residence time τ"
     },
     "wF": {
      "rotulo": "Anhydrous solute in the feed{{v0}}",
@@ -4643,6 +4723,7 @@
    }
   },
   "freeze_dryer": {
+   "nome": "Freeze dryer: continuous belt tunnel or batch in vials (sublimation front)",
    "param": {
     "A1": {
      "rotulo": "R_p — A1 (l in cm)",
@@ -5761,11 +5842,20 @@
   "pump_system": {
    "nome": "Pumping system: piping (steel or PVC), valves, pump curves and NPSH",
    "param": {
+    "Dd": {
+     "rotulo": "Discharge: inner diameter"
+    },
     "Ds": {
      "rotulo": "Suction: inner diameter"
     },
+    "Ld": {
+     "rotulo": "Discharge: straight pipe length"
+    },
     "Ls": {
      "rotulo": "Suction: straight pipe length"
+    },
+    "Pd": {
+     "rotulo": "Discharge: pressure in the discharge tank"
     },
     "Ps": {
      "rotulo": "Suction: pressure at the tank surface",
@@ -5773,6 +5863,27 @@
     },
     "curve": {
      "rotulo": "Pump curve (manufacturer's catalog): Q (m³/h) H (m) η (%) NPSHr (m) — one line per point"
+    },
+    "d_amp": {
+     "rotulo": "Discharge: expansion at the pump outlet (K = 0.3)"
+    },
+    "d_bor": {
+     "rotulo": "Discharge: open butterfly valve (K = 0.3)"
+    },
+    "d_gav": {
+     "rotulo": "Discharge: open gate valve (K = 0.2)"
+    },
+    "d_glo": {
+     "rotulo": "Discharge: open globe valve (K = 10)"
+    },
+    "d_ret": {
+     "rotulo": "Discharge: check valve (K = 2.5)"
+    },
+    "d_sai": {
+     "rotulo": "Discharge: pipe exit into the tank (K = 1.0)"
+    },
+    "d_te": {
+     "rotulo": "Discharge: run-through tee (K = 0.6)"
     },
     "mat": {
      "rotulo": "Pipe material"
@@ -5796,6 +5907,9 @@
     "s_red": {
      "rotulo": "Suction: eccentric reducer at the pump inlet (K = 0.15)"
     },
+    "zd": {
+     "rotulo": "Discharge: discharge level above the pump shaft"
+    },
     "zs": {
      "rotulo": "Suction: liquid level relative to the pump shaft (+ above = flooded pump; − below = suction lift)"
     }
@@ -5813,7 +5927,14 @@
     "Qp": {
      "rotulo": "System design flow rate (booster pump)"
     },
+    "Vr": {
+     "rotulo": "Softener: cation resin volume (Na⁺ form)"
+    },
+    "bvR": {
+     "rotulo": "Softener: regeneration water (brine and rinses)"
+    },
     "capR": {
+     "rotulo": "Softener: usable resin capacity",
      "unidade": "g CaCO₃/L"
     },
     "cfuC": {
@@ -5845,6 +5966,7 @@
      "rotulo": "Sand filter: suspended solids retention (turbidity)"
     },
     "salt": {
+     "rotulo": "Softener: salt per regeneration",
      "unidade": "g NaCl/L of resin"
     },
     "tBW": {
@@ -6739,6 +6861,9 @@
     "Hin": {
      "rotulo": "Absolute humidity of the ambient air"
     },
+    "Mlot": {
+     "rotulo": "Batch: feed mass in the batch (tank)"
+    },
     "P": {
      "rotulo": "Pressure"
     },
@@ -6757,12 +6882,18 @@
     "cps": {
      "rotulo": "Specific heat of the solids"
     },
+    "d0": {
+     "rotulo": "Droplet: initial diameter (atomizer)"
+    },
     "kA": {
      "rotulo": "Thermal conductivity of the air around the droplet"
     },
     "loss": {
      "rotulo": "Chamber heat losses",
      "unidade": "% of the heater heat"
+    },
+    "rhoF": {
+     "rotulo": "Droplet: feed density"
     },
     "rhoP": {
      "rotulo": "Dry particle: apparent density"
@@ -6971,6 +7102,9 @@
   "thickener": {
    "nome": "Continuous settler (thickener): area by the Talmadge and Fitch method, underflow and overflow, energy balance",
    "param": {
+    "C0": {
+     "rotulo": "Test: initial concentration C₀ (blank = that of the feed)"
+    },
     "CU": {
      "rotulo": "Desired underflow concentration C_U"
     },
@@ -6995,6 +7129,9 @@
     "eta": {
      "rotulo": "Solids recovery in the underflow"
     },
+    "kc": {
+     "rotulo": "Test: bed compression constant k"
+    },
     "rhof": {
      "rotulo": "Liquid density"
     },
@@ -7005,6 +7142,7 @@
      "rotulo": "Tangent at the compression point"
     },
     "v0": {
+     "rotulo": "Test: free settling velocity v₀ (straight section)",
      "unidade": "mm/s"
     },
     "wF": {
@@ -7099,6 +7237,9 @@
     },
     "nf": {
      "rotulo": "Falling-rate exponent n (1 = straight line to X*)"
+    },
+    "tare": {
+     "rotulo": "Tare: empty tray mass (0 if the mass is already just the wet solid)"
     },
     "v": {
      "rotulo": "Air velocity over the tray (to calculate the rate by convection)"
@@ -7439,6 +7580,9 @@
     "df": {
      "rotulo": "Final wire diameter"
     },
+    "e0": {
+     "rotulo": "Work hardening: initial strain ε₀ (sets the yield strength of the wire rod)"
+    },
     "etaM": {
      "rotulo": "Mechanical and electrical efficiency of the machine"
     },
@@ -7567,6 +7711,7 @@
    "nome": "Fixed-bed adsorption of Mn²⁺"
   },
   "alto_forno": {
+   "descricao": "ore + coke + limestone + hot blast → hot metal, slag and top gas",
    "item": {
     "altoFornoSiderurgico": "Steelworks blast furnace",
     "arQuenteA1150C": "Hot blast at 1150 °C",
@@ -7575,7 +7720,8 @@
     "gasDeTopoBfg": "Top gas (BFG)",
     "gusaLiquido": "Liquid hot metal",
     "minerioDeFerro657": "Iron ore (65.7 % Fe)"
-   }
+   },
+   "nome": "Iron and steel: continuous blast furnace"
   },
   "aluminio_bauxita": {
    "descricao": "soda digestion, red mud, hydrate precipitation, calcination and electrolysis with carbon anodes",
@@ -7597,15 +7743,18 @@
    "nome": "Aluminum: from bauxite to alumina (Bayer process) and to metal (Hall-Héroult cells)"
   },
   "biodiesel_transesterificacao": {
+   "descricao": "soybean oil + methanol → biodiesel + glycerol",
    "item": {
     "biodieselGlicerina": "Biodiesel + glycerol",
     "cstrDeBiodiesel": "Biodiesel CSTR",
     "metanol61": "Methanol (6:1)",
     "oleoDeSoja": "Soybean oil",
     "producaoContinuaDeBiodiesel": "Continuous biodiesel production"
-   }
+   },
+   "nome": "Bioprocess: continuous biodiesel reactor (CSTR)"
   },
   "biodigestor_granja_suinos": {
+   "descricao": "biogas for electricity",
    "item": {
     "aguaDeLavagem10T": "Wash water (10 t/day)",
     "aquecimentoCaldeiraABiogas": "Heating (biogas boiler)",
@@ -7613,9 +7762,11 @@
     "biodigestorAquecidoDeGranjaDe": "Heated biodigester on a pig farm",
     "biogasParaOGerador": "Biogas for the generator",
     "dejetosDeSuinos10T": "Pig manure (10 t/day)"
-   }
+   },
+   "nome": "Bioprocess: heated biodigester on a pig farm (35 °C, Chen and Hashimoto kinetics)"
   },
   "biodigestor_rural": {
+   "descricao": "cattle, pig, horse and poultry manure and plant residues → biogas + biofertilizer (Christiano Guirlanda's original spreadsheet)",
    "item": {
     "aguaDeDiluicao300Kg": "Dilution water (300 kg/day)",
     "biodigestorIndianoBd101": "Indian biodigester BD-101",
@@ -7623,7 +7774,8 @@
     "biofertilizante": "Biofertilizer",
     "biogas": "Biogas",
     "dejetosDoDia200Kg": "Day's manure (200 kg)"
-   }
+   },
+   "nome": "Bioprocess: rural biodigester (Indian model)"
   },
   "biorreator_monod": {
    "item": {
@@ -7631,26 +7783,30 @@
     "meioEsterilGlicose": "Sterile medium (glucose)",
     "meioFermentado": "Fermented medium",
     "quimiostatoComCineticaDeMonod": "Chemostat with Monod kinetics"
-   }
+   },
+   "titulo": "Bioprocess: continuous bioreactor (chemostat) with the Monod equation, S. cerevisiae (microorganism database)"
   },
   "biorreator_tosetto_um": {
    "item": {
     "biorreatorR1": "Bioreactor R1",
     "fermentacaoAlcoolicaContinuaEmUm": "Continuous alcoholic fermentation in one bioreactor"
-   }
+   },
+   "titulo": "Bioprocess: one continuous bioreactor (chemostat) with the Tosetto equation"
   },
   "biorreator_verhulst": {
    "item": {
     "biorreatorVerhulst": "Bioreactor (Verhulst)",
     "quimiostatoComCrescimentoLogistico": "Chemostat with logistic growth"
-   }
+   },
+   "titulo": "Bioprocess: continuous bioreactor (chemostat) with the Verhulst (logistic) equation"
   },
   "biorreatores_dois_serie": {
    "item": {
     "biorreatoresR1R2": "Bioreactors R1–R2",
     "fermentacaoAlcoolicaDoisReatoresEm": "Alcoholic fermentation: two reactors in series",
     "mostoExtraR2": "Extra wort (R2)"
-   }
+   },
+   "titulo": "Bioprocess: two continuous bioreactors in series with the Tosetto equation (extra wort in the 2nd)"
   },
   "biorreatores_tosetto": {
    "item": {
@@ -7659,7 +7815,8 @@
     "mostoComCelulas": "Wort with cells",
     "mostoExtraR2ER3": "Extra wort (R2 and R3)",
     "vinho": "Wine"
-   }
+   },
+   "titulo": "Bioprocess: 3 continuous bioreactors in series with the Tosetto equation (wort + extra wort → wine and CO₂)"
   },
   "bomba_afogada": {
    "item": {
@@ -7670,6 +7827,7 @@
    "titulo": "Pumping design: flooded-suction pump, valves (check, gate), steel × PVC, H–Q curves and NPSH"
   },
   "cachaca_processo": {
+   "descricao": "cane milling, continuous fermentation (Tosetto), column distillation and standardization to 40 % v/v",
    "item": {
     "aguaDePadronizacao": "Standardization water",
     "alambiqueIndustrialDaCanaA": "Industrial still: from cane to cachaça",
@@ -7686,9 +7844,11 @@
     "preparoDoMosto": "Wort preparation",
     "resfriadorDoDestilado": "Distillate cooler",
     "tanqueDePadronizacao40V": "Standardization tank (40 % v/v)"
-   }
+   },
+   "nome": "Beverages: cachaça production"
   },
   "cafe_soluvel": {
+   "descricao": "extraction in percolators at 150 °C, concentration in a triple-effect evaporator and spray drying",
    "item": {
     "aguaDeExtracao150C": "Extraction water (150 °C, 10 bar)",
     "bateriaDe6Percoladores": "Battery of 6 percolators",
@@ -7699,9 +7859,11 @@
     "fabricaDeCafeSoluvelSpray": "Instant coffee plant (spray dried)",
     "resfriadorDoExtrato30C": "Extract cooler (30 °C)",
     "sprayDryerDoCafe": "Coffee spray dryer"
-   }
+   },
+   "nome": "Beverages: instant coffee"
   },
   "cag_shopping_torre": {
+   "descricao": "1,500 TR water-cooled chillers and cooling tower (34 → 25 °C), automatic blowdown and metering pumps in the basin",
    "item": {
     "arUmidoEvaporacaoArraste": "Humid air (evaporation + drift)",
     "cargaDoShoppingCompressores": "Mall load + compressors",
@@ -7709,7 +7871,8 @@
     "condensadoresDosChillers": "Chiller condensers",
     "purgaAutomaticaEsgoto": "Automatic blowdown (sewer)",
     "torreTrf013Celulas": "Tower TRF-01 (3 cells)"
-   }
+   },
+   "nome": "Utilities: chilled water plant of a large shopping mall"
   },
   "centrifuga_leite": {
    "item": {
@@ -7724,6 +7887,7 @@
    "titulo": "Skimming centrifuge: whole milk → cream + skim milk (modules from the original Flash program by Gustavo Brito and Juan Bosch)"
   },
   "cerveja_processo": {
+   "descricao": "mashing, wort filtration, boiling, cooling, fermentation, maturation, filtration, carbonation and flash pasteurization",
    "item": {
     "aguaCervejeiraDaMostura72": "Mash brewing water (72 °C)",
     "aguaDeLavagemDoBagaco": "Sparge water (78 °C)",
@@ -7733,6 +7897,7 @@
     "bombaDeReforco15Bar": "Booster pump (15 bar)",
     "carbonatador3Bar": "Carbonator (3 bar)",
     "cervejaParaOEnvase": "Beer for packaging",
+    "cervejariaDoMalteACerveja": "Brewery: from malt to pasteurized beer",
     "coDaFermentacao": "Fermentation CO₂",
     "coParaACarbonatacao": "CO₂ for carbonation",
     "fermentacaoLevedura10C": "Fermentation (yeast, 10 °C)",
@@ -7747,7 +7912,8 @@
     "tinaDeFiltracaoLauter": "Lauter tun",
     "tinaDeMostura": "Mash tun",
     "vaporDaFervura": "Boil vapor"
-   }
+   },
+   "nome": "Beverages: beer brewing"
   },
   "ciclo_combustivel_nuclear": {
    "descricao": "heap leaching, solvent extraction, yellowcake, conversion to UF₆, ultracentrifuge enrichment, AUC reconversion, pellets and the PWR reactor (one refueling per year)",
@@ -7781,6 +7947,7 @@
    "nome": "Nuclear fuel cycle: from Caetité uraninite to UO₂ pellets for Angra 2"
   },
   "cimento_fabrica_completa": {
+   "descricao": "quarry, crushing, raw mill, cyclone tower with precalciner, kiln, cooler and CP II-E cement mill with slag",
    "item": {
     "arDeExaustaoDoResfriador": "Cooler exhaust air",
     "arDeResfriamentoVentiladores": "Cooling air (fans)",
@@ -7808,7 +7975,8 @@
     "torreDeCiclonesTc1": "Cyclone tower TC-1 with precalciner",
     "vaporDoMoinhoDeCimento": "Cement mill vapor",
     "vaporDoMoinhoDeCru": "Raw mill vapor"
-   }
+   },
+   "nome": "Cement: complete plant"
   },
   "cinetica_paralela_seletividade": {
    "descricao": "selectivity and temperature (Arrhenius)",
@@ -8162,6 +8330,7 @@
    "titulo": "Industrial flotation column: 150 t/h of itabirite (48 % Fe) at 35 % solids, reverse flotation; compare with the copper column"
   },
   "forno_cimento": {
+   "descricao": "raw meal + petroleum coke + air → clinker and gases (calcination and clinkering)",
    "item": {
     "arSecundarioETerciario800": "Secondary and tertiary air (800 °C)",
     "coqueDePetroleo": "Petroleum coke",
@@ -8169,7 +8338,8 @@
     "fornoDeClinquer": "Clinker kiln",
     "fornoRotativoFc1": "Rotary kiln FC-1",
     "gasesDeExaustao": "Exhaust gases"
-   }
+   },
+   "nome": "Cement: continuous rotary kiln"
   },
   "fug": {
    "item": {
@@ -8288,6 +8458,7 @@
     "pn01PeneiraVibratoriaDe": "PN-01 3-deck vibrating screen",
     "rejeitosPilhaASeco": "Tailings (dry stack)",
     "residuoAluminossilicatoEGesso": "Residue (aluminosilicate and gypsum)",
+    "romPegmatitoComEspodumenio1": "ROM: spodumene pegmatite (1.4 % Li₂O)",
     "salDeGlauber": "Glauber's salt",
     "ua01UstulacaoAcida250": "UA-01 Acid roasting (250 °C)",
     "vaporCondensado": "Steam (condensate)"
@@ -8353,7 +8524,8 @@
     "gasNitroso": "Nitrous gas",
     "noONForaVer": "NO + O₂ (N₂ excluded: see theory)",
     "oxidacaoDoNoEEquilibrio": ""
-   }
+   },
+   "titulo": "NOx: oxidation 2 NO + O₂ → 2 NO₂ and dimerization 2 NO₂ ⇌ N₂O₄ (Gibbs reactor, nitric acid plant)"
   },
   "papel_celulose_fabrica_integrada": {
    "descricao": "wood yard, kraft digester, washing, bleaching, paper machine, evaporation, recovery boiler and causticizing",
@@ -8508,6 +8680,7 @@
    "titulo": "Chiller with R-134a (refrigerator: vapor compression cycle and P–h diagram)"
   },
   "refrigerante_processo": {
+   "descricao": "simple syrup, pasteurization, compound syrup, proportioning, cooling, carbonation and an open sample in the glass (Henry's law)",
    "item": {
     "acucarCristal": "Crystal sugar",
     "aguaTratadaEDesaerada": "Treated and deaerated water",
@@ -8527,7 +8700,8 @@
     "resfriadorDaBebidaR134a": "Beverage chiller (R-134a)",
     "resfriamentoDoXarope20C": "Syrup cooling (20 °C)",
     "tanqueDeXaropeComposto": "Finished syrup tank"
-   }
+   },
+   "nome": "Beverages: cola soft drink production"
   },
   "secador_bandejas": {
    "item": {
@@ -8602,6 +8776,7 @@
    "nome": "Cosmetics: pearlescent shampoo plant"
   },
   "siderurgia_usina_integrada": {
+   "descricao": "coal and ore → coke plant, sintering, blast furnace, BOF steelmaking, continuous casting, rolling and wire drawing",
    "item": {
     "aciariaLdBof": "LD steel shop (BOF)",
     "alcatraoESubprodutos": "Tar and by-products",
@@ -8628,7 +8803,8 @@
     "sucataDeRetorno": "Return scrap",
     "trefilacaoTr1": "Wire drawing TR-1",
     "usinaSiderurgicaIntegradaDasMaterias": ""
-   }
+   },
+   "nome": "Iron and steel: complete integrated mill"
   },
   "silo_tremonha": {
    "descricao": "Beverloo flow rate and the effect of the hopper angle",
@@ -9273,6 +9449,7 @@
    "calculadoPeloEquipamento": "calculated by the equipment",
    "correnteDeEnergiaSemLigacao": "unconnected energy stream",
    "correnteLigaUmaPortaDe": "Stream {{v0}}: connects an energy port to a material port",
+   "entradaNaoConectada": "{{v0}}: inlet \"{{v1}}\" not connected",
    "forneceEnergiaPara": "Supplies energy to",
    "informadoPeloUsuario": "entered by the user",
    "oValorInformadoNaCorrente": "the value entered in energy stream {{v0}} is not used: the duty is calculated by the equipment",
@@ -9348,6 +9525,7 @@
    "estagiosLinhasDeOperacaoPelo": "Stages: operating lines (through the pole)",
    "estagiosN": "Stages (N = {{v0}})",
    "experimental": "Experimental",
+   "experimentalLiquido": "Experimental: liquid",
    "extratosE": "Extracts Eᵢ",
    "fAlimentacao": "F (feed)",
    "fimDoRamoDeBolha": "End of the bubble branch (start of the two-liquid-phase region)",
@@ -9359,7 +9537,6 @@
    "grade": "Grid",
    "hY0fKjKmol": "h = %{y:.0f} kJ/kmol",
    "hY0fKjKmol2": "H = %{y:.0f} kJ/kmol",
-   "hsl70": "hsl({{v0}},70%,{{v1}}%)",
    "jet": "Jet",
    "ladoFrio": "Cold side",
    "ladoQuente": "Hot side",
@@ -9749,7 +9926,7 @@
    "novoNa54Fabrica": "<0>🏭</0> <1>New in 5.4:</1> complete cement plant (CP II-E with blast furnace slag) and sulfuric acid plants by sulfur burning and by smelter gas, with six new units <2>→</2>",
    "novoNa592": "<0>🧪</0> <1>New in 5.9.2:</1> cooling tower and chilled water plant for a shopping mall, with automatic blowdown and metering pumps <2>→</2>",
    "pularParaOConteudo": "Skip to content",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSION 5.19.1</0><1><2>IN TESTING</2></1><3>Simulator for chemical processes, bioprocesses, food, nuclear, mining and metallurgy</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSION 5.19.2</0><1><2>IN TESTING</2></1><3>Simulator for chemical processes, bioprocesses, food, nuclear, mining and metallurgy</3>",
    "title": "For academic and teaching use · version in testing (read the notice)",
    "tutoriaisEPassoAPasso": "🎬 Tutorials and step by step",
    "versaoParaNotebookPreferencialE": "<0>💻</0> Laptop version (preferred) · <1>📱</1> and for phones",
@@ -9974,7 +10151,7 @@
    "assistirComNarracao": "🔊 Watch with narration",
    "bombaPreAquecedorColunaDe": "pump, preheater, distillation column and cooler in series · Lucas · 1:17",
    "buscarComponentesEntre40Mil": "search components among 40,000 and choose between Ideal, NRTL, Wilson, UNIQUAC, UNIFAC, Peng-Robinson, SRK, PC-SAFT and soft-SAFT · Marina · 2:45",
-   "cincoVideosCurtosEObjetivos": "",
+   "cincoVideosCurtosEObjetivos": "Five short, to-the-point videos, with subtitles in the chosen language. In “Watch with narration”, your browser's voice reads the script along with the video, in your language: a male voice with Lucas and a female voice with Marina. In “🧭 Step by step”, an image with red arrows shows where to click, in the right order (in Portuguese for now): good for printing or keeping open next to the simulator.",
    "comoDigitarFracoesMolaresTemperatura": "how to enter mole fractions, temperature, pressure and flow rate; mixer with two methanol, ethanol and water streams at different temperatures · Lucas · 3:07",
    "novoTutoriaisEmVideoE": "New · video tutorials and step by step",
    "oPaiDaEngenhariaQuimica": "the father of chemical engineering, who McCabe and Thiele were, the original paper with the alcohol–water example and the azeotrope, and today's diagram in the simulator · Marina · 4:02",
@@ -9994,6 +10171,10 @@
   }
  },
  "numerico": {
+  "brent": {
+   "brentFuncaoNaoFinitaNo": "Brent: function not finite in the interval",
+   "brentRaizNaoIsoladaNo": "Brent: root not bracketed in the interval"
+  },
   "solveLinear": {
    "matrizSingular": "Singular matrix"
   }
@@ -10008,6 +10189,7 @@
   "automaticoPelasLigacoesDoFluxograma": "Automatic (from the flowsheet connections)",
   "bagacoDeCana": "Sugarcane bagasse",
   "baixaPressao10BarSaturado": "Low pressure (10 bar, saturated)",
+  "bateladaCargaUnicaRetidaPelo": "batch: single load held for the HRT",
   "bennetEThomson1989Como": "Bennet and Thomson (1989), as in the Parreira and Bosch Neto program (βi from the Appendices; β = 0.007)",
   "bennetEThomson1989Tabela": "Bennet and Thomson (1989), Table 8 of Parreira and Bosch Neto (sum 0.007)",
   "brixDoConcentrado": "°Brix of the concentrate",
@@ -10596,7 +10778,7 @@
    "title": "Open the simulator with the example The Chocolate Factory of Dreams"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>VERSION 5.19.1</0><1>IN TESTING</1>"
+   "texto": "SIMULA FÁCIL IA <0>VERSION 5.19.2</0><1>IN TESTING</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 the story of the diagram and the original paper · Marina · 4:02",
@@ -10672,6 +10854,9 @@
   },
   "XE": {
    "asensioDelgadoEOutros2020": "Asensio-Delgado et al. (2020): ξ = 0.955 fitted to the VLE at 303.15 K (Higashi, 1997)"
+  },
+  "geral": {
+   "softSaftCarregueOModulo": "soft-SAFT: load the PC-SAFT module first"
   }
  },
  "termo": {
@@ -10774,6 +10959,9 @@
    "pontoDeOrvalhoIndefinidoComponente": "Dew point undefined (non-volatile component)",
    "pontoDeOrvalhoNaoEncontrado": "Dew point not found"
   },
+  "fitSaft": {
+   "estimadoAjustadoAPressaoDe": "Estimated: fitted to the database vapor pressure and density"
+  },
   "flashPH": {
    "flashPhSemSolucao": "PH flash has no solution"
   },
@@ -10829,6 +11017,7 @@
    "mEKTroquePara": "(m, σ and ε/k); switch to PC-SAFT, which estimates the parameters from the database vapor pressure and density",
    "moduloNaoCarregado": "Module {{v0}} not loaded",
    "pcSaftSemParametrosPublicados": "PC-SAFT: {{v0}} has no published parameters; m, σ and ε estimated from the database vapor pressure and density.",
+   "semParametrosTratadoComoSoluto": "{{v0}}: {{v1}} without parameters{{v2}} — treated as an inert solute.",
    "softSaftAMisturaJunta": "soft-SAFT: the mixture combines components with original soft-SAFT parameters ({{v0}}) and components with parameters fitted to the simulator's simplified version. The mixture is calculated with the original formulation, without the association of the others; the results are approximate."
   }
  },
@@ -10855,85 +11044,87 @@
  },
  "tutoriais": {
   "LIST": {
-   "aCorrenteDoisEMais": "",
-   "aEsquerdaAFiguraSeis": "",
-   "aIdeiaEGenialDe": "",
-   "aMesmaIdeiaDeEstagios": "",
-   "aTemperaturaDeSaidaQuarenta": "",
-   "aTemperaturaDefineOEstado": "",
-   "abaTermodinamicaComoEscolherO": "",
-   "agoraAColunaDeDestilacao": "",
-   "agoraArrasteAColunaDe": "",
-   "agoraArrasteASegundaCorrente": "",
-   "agoraEComVoceMude": "",
-   "agoraMonteOSeuProprio": "",
-   "arrasteOsEquipamentosDaPaleta": "",
-   "arrasteTambemDoisProdutosO": "",
-   "arrasteTambemUmProdutoQue": "",
-   "arrasteUmMisturadorEleAceita": "",
-   "arrasteUmaCorrenteDeAlimentacao": "",
-   "arrasteUmaCorrenteDeAlimentacao2": "",
-   "ateEntaoProjetarUmaColuna": "",
-   "cliqueEmCadaEquipamentoE": "",
-   "cliqueEmNovoParaComecar": "",
-   "cliqueEmSimularAMistura": "",
-   "cliqueEmSimularODestilado": "",
-   "cliqueEmSimularOPrograma": "",
-   "cliqueEmSimularOsResultados": "",
-   "cliqueNaAbaTermodinamicaEla": "",
-   "cliqueNaAlimentacaoEmPropriedades": "",
-   "cliqueNoEquipamentoEDigite": "",
-   "comNRTL": "",
-   "comecePelaAlimentacaoOVinho": "",
-   "depoisEscolhaOModeloSao": "",
-   "descaAteAComposicaoE": "",
-   "eGratisERodaNo": "",
-   "eOPeCeSafti": "",
-   "emJunhoDeMilNovecentos": "",
-   "emPropriedadesDigiteATemperatura": "",
-   "emSeguidaUmAquecedorO": "",
-   "ernestTiliNasceuEmMil": "",
-   "facilNeAgoraMudeO": "",
-   "ligueAsCorrentesCadaAlimentacao": "",
-   "ligueAsCorrentesCliqueNa": "",
-   "ligueAsCorrentesDaAlimentacao": "",
-   "logoAbaixoEscolhaAUnidade": "",
-   "lucas": "",
-   "marina": "Seawater",
-   "modeloBemEscolhidoSimulacaoConfiavel": "",
-   "naAbaTermodinamicaEscolhaOs": "",
-   "naAbaTermodinamicaMarqueEtanol": "",
-   "naColunaUseVintePratos": "",
-   "naComposicaoDigiteAFracao": "",
-   "naDuvidaLeiaASugestao": "",
-   "naoAchouDigiteEmIngles": "",
-   "noFimAbraOFluxograma": "",
-   "noFluxogramaFinalAparecemAs": "",
-   "noGraficoDeMacCabi": "",
-   "nosEstadosUnidosUorrenLuis": "",
-   "oArtigoMostrouTambemOs": "",
-   "oExemploDoArtigoE": "",
-   "oQueMacCabiE": "",
-   "oiEuSouAMarina": "",
-   "oiEuSouAMarina2": "",
-   "oiEuSouAMarina3": "",
-   "olaAgoraVoceVaiAprender": "",
-   "olaDeNovoAgoraVamos": "",
-   "olaEuSouOLucas": "",
-   "operacoesEmSequenciaBombaPre": "",
-   "paraAdicionarUmComponenteDigite": "",
-   "paraGasesLevesEPressoes": "",
-   "paraHidrocarbonetosParecidosComoBenz": "",
-   "pertoDoTopoACurva": "",
-   "porFimCliqueEmGerar": "",
-   "porFimUmResfriadorNo": "",
-   "prefereConversarPecaAoAgente": "",
-   "primeiroNaAbaTermodinamicaMarque": "",
-   "prontoAgoraEComVoce": "",
-   "prontoAgoraUseEssaMistura": "",
-   "quemEOPaiDa": "",
-   "uorrenLiMacCabiNasceu": "",
-   "wilsonParaPolaresQueSe": ""
+   "aCorrenteDoisEMais": "Stream two is hotter and rich in water: 40 kilomoles per hour, at 70 degrees, with methanol 0.05, ethanol 0.15 and water 0.8.",
+   "aEsquerdaAFiguraSeis": "On the left, Figure 6 of the 1925 paper. On the right, the diagram Simula Fácil draws now, with the NRTL model.",
+   "aIdeiaEGenialDe": "The idea is brilliant in its simplicity: with constant molar flows, the operating lines become straight lines on the y versus x diagram. Each theoretical plate is a step between the equilibrium curve and the line. Just count the steps.",
+   "aMesmaIdeiaDeEstagios": "The same idea of stages applies to absorption, extraction and leaching. That is why, for a hundred years, the diagram has been taught in every chemical engineering program in the world.",
+   "aTemperaturaDeSaidaQuarenta": "The outlet temperature, 41 degrees, comes from the energy balance: it lies between 25 and 70, closer to the larger stream.",
+   "aTemperaturaDefineOEstado": "The temperature defines the state of the stream. If it is vapor, or partly vapor, enter the vapor fraction instead of the temperature.",
+   "abaTermodinamicaComoEscolherO": "Thermodynamics tab: how to choose the model (NRTL, UNIQUAC, PC-SAFT…)",
+   "agoraAColunaDeDestilacao": "Now, the Distillation column. The bottoms, the vinasse, leave as a product.",
+   "agoraArrasteAColunaDe": "Now drag the Distillation column onto the flowsheet.",
+   "agoraArrasteASegundaCorrente": "Now drag the second feed stream.",
+   "agoraEComVoceMude": "Now it's your turn: change the reflux ratio and watch the steps change. Happy simulating!",
+   "agoraMonteOSeuProprio": "Now build your own process. Happy simulating!",
+   "arrasteOsEquipamentosDaPaleta": "Drag the units from the palette, on the left, onto the flowsheet. Start with the feed stream.",
+   "arrasteTambemDoisProdutosO": "Also drag two Products: the distillate, which leaves at the top, and the bottoms.",
+   "arrasteTambemUmProdutoQue": "Also drag a Product, which receives the mixture.",
+   "arrasteUmMisturadorEleAceita": "Drag a Mixer. It accepts up to four inlet streams.",
+   "arrasteUmaCorrenteDeAlimentacao": "Drag a Feed stream onto the flowsheet. It already has a composition line for each selected component.",
+   "arrasteUmaCorrenteDeAlimentacao2": "Drag a Feed stream. It is the process inlet: the wine, with ethanol and water.",
+   "ateEntaoProjetarUmaColuna": "Until then, designing a distillation column was a huge job: the methods of Sorel and Lewis calculated plate by plate, with pages of mass and energy balances.",
+   "cliqueEmCadaEquipamentoE": "Click each unit and check the data: the pump pressure and the outlet temperatures.",
+   "cliqueEmNovoParaComecar": "Click New to start an empty flowsheet.",
+   "cliqueEmSimularAMistura": "Click Simulate. The mixture leaves at 100 kilomoles per hour with the new composition: 0.32 methanol, 0.24 ethanol and 0.44 water.",
+   "cliqueEmSimularODestilado": "Click Simulate. The distillate leaves with 82 % ethanol, by moles, and the bottoms carry practically only water.",
+   "cliqueEmSimularOPrograma": "Click Simulate: the program solves the units in flow order and shows all the streams.",
+   "cliqueEmSimularOsResultados": "Click Simulate. The results, tables and charts appear right away.",
+   "cliqueNaAbaTermodinamicaEla": "Click the Thermodynamics tab. It defines who is in the process, the components, and how they behave: the thermodynamic model.",
+   "cliqueNaAlimentacaoEmPropriedades": "Click the feed. In Properties, type the temperature, 25 degrees, the pressure, 1 atmosphere, and the total flow: 100 kilomoles per hour.",
+   "cliqueNoEquipamentoEDigite": "Click the unit and type the input data in the Properties tab: plates, reflux, flows and temperatures.",
+   "comNRTL": "With NRTL, Wilson or UNIQUAC, check the binary parameters and the data source. You can edit them with values from the literature.",
+   "comecePelaAlimentacaoOVinho": "Start with the feed, the wine. Then drag a Pump: it raises the pressure to 2 bar.",
+   "depoisEscolhaOModeloSao": "Then choose the model. There are eight options: Ideal, NRTL, Wilson, UNIQUAC, UNIFAC, Peng-Robinson, SRK and PC-SAFT.",
+   "descaAteAComposicaoE": "Scroll down to Composition and type the mole fraction of each component: ethanol 0.1 and water 0.9. The sum must be 1.",
+   "dicaSeASomaNao": "Tip: if the sum is not 1, the program normalizes it for you. You can even type percentages: 50, 30 and 20.",
+   "eGratisERodaNo": "It's free and runs in the browser. On the home screen, choose: chat with the AI agent, open a ready-made example, or build from scratch.",
+   "eOPeCeSafti": "And PC-SAFT, a molecular model, for associating water and alcohols, polymers and ionic liquids, as in CO₂ capture.",
+   "emJunhoDeMilNovecentos": "In June 1925, the two published the paper \"Graphical Design of Fractionating Columns\", only seven pages long, and changed distillation.",
+   "emPropriedadesDigiteATemperatura": "In Properties, type the temperature, 25 degrees, the pressure, 1 atmosphere, which is 1.013 bar, and the total flow: 60 kilomoles per hour.",
+   "emSeguidaUmAquecedorO": "Next, a Heater: the preheater brings the wine to 70 degrees.",
+   "ernestTiliNasceuEmMil": "Ernest Thiele was born in 1895 and lived almost 98 years. He worked 35 years at Standard Oil and created the Thiele modulus, a foundation of chemical reaction engineering.",
+   "facilNeAgoraMudeO": "Easy, right? Now change the reflux and see what happens. See you next time!",
+   "ligueAsCorrentesCadaAlimentacao": "Connect the streams: each feed to one mixer inlet, and the mixer outlet to the product.",
+   "ligueAsCorrentesCliqueNa": "Connect the streams: click the unit's outlet, the filled dot, and then the next unit's inlet, the hollow dot.",
+   "ligueAsCorrentesDaAlimentacao": "Connect the streams: from the feed to the column, and from the column to each product.",
+   "logoAbaixoEscolhaAUnidade": "Just below, choose the flow unit and the composition basis: molar or mass.",
+   "lucas": "Lucas",
+   "marina": "Marina",
+   "modeloBemEscolhidoSimulacaoConfiavel": "A well-chosen model means a reliable simulation. See you next time!",
+   "naAbaTermodinamicaEscolhaOs": "In the Thermodynamics tab, choose the components, from more than 40,000 compounds, and the model, such as NRTL.",
+   "naAbaTermodinamicaMarqueEtanol": "In the Thermodynamics tab, select Ethanol and Water, and choose the NRTL model, suited to mixtures with water.",
+   "naColunaUseVintePratos": "In the column, use 20 plates, feed at plate 10, reflux ratio 3, and a distillate of 12 kilomoles per hour.",
+   "naComposicaoDigiteAFracao": "In Composition, type the mole fraction of each component: methanol 0.5, ethanol 0.3 and water 0.2. The sum must be 1.",
+   "naDuvidaLeiaASugestao": "If in doubt, read the suggestion just below. For ethanol and water, a polar mixture, the program suggests NRTL or UNIQUAC.",
+   "naoAchouDigiteEmIngles": "Can't find it? Type in English, with three letters or more: the extended database has about 40,000 compounds. Click the plus to add it.",
+   "noFimAbraOFluxograma": "At the end, open the final flowsheet and generate the MATLAB and Python code for your report.",
+   "noFluxogramaFinalAparecemAs": "The final flowsheet shows the heat duties and the pump power. Ready for the report!",
+   "noGraficoDeMacCabi": "In the McCabe-Thiele chart, you see the column plates, step by step.",
+   "nosEstadosUnidosUorrenLuis": "In the United States, Warren Lewis, of MIT, is called the father of modern chemical engineering. And McCabe and Thiele were graduate students at MIT, in Lewis's group.",
+   "oArtigoMostrouTambemOs": "The paper also showed the two limits of every column: minimum reflux, with infinite plates, and total reflux, with the minimum number of plates.",
+   "oExemploDoArtigoE": "The paper's example is exactly yours: alcohol and water. The feed had 10 % alcohol by mass, and the product 94.5 %, with a reflux of 5.",
+   "oQueMacCabiE": "What do McCabe and Thiele mean for chemical engineering? They replaced pages of calculations with a drawing that shows what happens inside the column.",
+   "oiEuSouAMarina": "Hi! I'm Marina. Now let's understand the Thermodynamics tab: how to choose the components and the right model.",
+   "oiEuSouAMarina2": "Hi! I'm Marina. Before the example, let's learn the history of the McCabe and Thiele diagram, from 1925.",
+   "oiEuSouAMarina3": "Hi! I'm Marina. Let's simulate together, step by step, an ethanol and water distillation.",
+   "olaAgoraVoceVaiAprender": "Hello! Now you'll learn to set up a feed with several components: mole fractions, temperature and stream mixing.",
+   "olaDeNovoAgoraVamos": "Hello again! Now let's build a process with several operations in sequence.",
+   "olaEuSouOLucas": "Hello! I'm Lucas. In a few minutes, you'll get to know Simula Fácil IA, the chemical process and bioprocess simulator from UFSJ.",
+   "operacoesEmSequenciaBombaPre": "Operations in sequence: pump, preheater, column and cooler",
+   "paraAdicionarUmComponenteDigite": "To add a component, type the name, the formula or the CAS number in the search box and tick the box.",
+   "paraGasesLevesEPressoes": "For light gases and high pressures, such as methane, ethane and propane, use an equation of state: Peng-Robinson or SRK.",
+   "paraHidrocarbonetosParecidosComoBenz": "For similar hydrocarbons, such as benzene and toluene, at low pressure, the Ideal model, Raoult's law, already works well.",
+   "pertoDoTopoACurva": "Near the top, the curve almost touches the diagonal: it's the azeotrope, near 89 mol %. The steps become tiny, and they enlarged the diagram to count 34 theoretical plates.",
+   "porFimCliqueEmGerar": "Finally, click Generate T-x-y. See the ethanol–water azeotrope, near 90 mol %: ordinary distillation cannot go past this point.",
+   "porFimUmResfriadorNo": "Finally, a Cooler on the distillate cools the ethanol to 30 degrees.",
+   "prefereConversarPecaAoAgente": "Prefer to chat? Ask the AI agent: it builds the process, simulates it and explains the results.",
+   "primeiroNaAbaTermodinamicaMarque": "First, in the Thermodynamics tab, select the components of the mixture: methanol, ethanol and water. For alcohols with water, the program suggests NRTL.",
+   "prontoAgoraEComVoce": "Done! Now it's your turn. Happy simulating!",
+   "prontoAgoraUseEssaMistura": "Done! Now use this mixture to feed any unit. See you in the next video!",
+   "quemEOPaiDa": "Who is the father of chemical engineering? The title usually goes to the Englishman George E. Davis, who in 1887 gave, in Manchester, the lectures that became the field's first handbook.",
+   "resumindoNRTL": "In short: NRTL and UNIQUAC for polar liquids, water, alcohols and azeotropes. They also predict two liquid phases, as in a decanter.",
+   "uorrenLiMacCabiNasceu": "Warren Lee McCabe was born in 1899, in Michigan, and died in 1982. He was a professor and wrote, with Julian Smith, the book \"Unit Operations of Chemical Engineering\", which trained generations of engineers.",
+   "wilsonParaPolaresQueSe": "Wilson, for polar liquids that mix well. UNIFAC, when parameters are missing. Peng-Robinson and SRK, for gases. Ideal, only for very similar mixtures."
   },
   "listAlunos": {
    "escolhaUmDosVideosDos": "🎓 Choose one of the {{v0}} student videos below: it plays here.",
@@ -10966,6 +11157,7 @@
   },
   "voiceInfo": {
    "semVozEmPortuguesNeste": "No Portuguese voice in this browser: the subtitles appear in the video.",
+   "semVozNesteIdiomaNo": "This browser has no voice in this language: the video continues with translated subtitles. To hear the narration, install the language's voice in your system.",
    "seuNavegadorNaoTemLeitura": "Your browser has no text-to-speech; the subtitles appear in the video."
   }
  },
@@ -10996,6 +11188,9 @@
    "gasolina": "Gasoline",
    "lenha": "Firewood",
    "querosene": "Kerosene"
+  },
+  "BD_BAT": {
+   "batelada3EtapasReversiveisNoureddini": "batch: 3 reversible steps (Noureddini & Zhu)"
   },
   "BD_CH": {
    "cineticaDeChenEHashimoto": "Chen and Hashimoto kinetics (volatile solids, HRT and temperature)"
@@ -11087,7 +11282,9 @@
    "eterAminaCationico": "Ether amine (cationic)",
    "hidroxamato": "Hydroxamate",
    "oleoDieselEmulsaoHidrocarbonica": "Diesel oil / hydrocarbon emulsion",
+   "paxAmilXantatoDePotassio": "PAX: potassium amyl xanthate",
    "queroseneComEspumanteMibc": "Kerosene with MIBC frother",
+   "sipxIsopropilXantatoDeSodio": "SIPX: sodium isopropyl xanthate",
    "sulfossuccinamatoAcidoFosfonico": "Sulfosuccinamate / phosphonic acid",
    "tionocarbamato": "Thionocarbamate"
   },
@@ -11138,6 +11335,15 @@
    "sio": "SiO₂",
    "sn": "Sn",
    "sulfetoDeCobrePiritaPorfiro": "Copper sulfide + pyrite (porphyry): direct flotation"
+  },
+  "FL_DIR": {
+   "diretaOMineralUtilFlota": "direct: the valuable mineral floats (sulfides with xanthate, phosphate with fatty acid)"
+  },
+  "FL_REV": {
+   "reversaAGangaFlotaE": "reverse: the gangue floats and the valuable mineral sinks (iron ore, with amine and starch)"
+  },
+  "LY_BAT": {
+   "bateladaFrascosEmPrateleirasFrente": "batch: vials on shelves (sublimation front)"
   },
   "LY_CONT": {
    "continuoTunelComEsteiraTransportador": "continuous: tunnel with conveyor belt (feed → product)"
@@ -11202,6 +11408,9 @@
   "SB_S": {
    "fornoDeEnxofreSO": "sulfur burner: S + O₂ → SO₂ (adiabatic flame)"
   },
+  "SD_BAT": {
+   "bateladaUmLoteDeAlimentacao": "batch: one feed batch dried at once"
+  },
   "SD_CONT": {
    "continuoAlimentacaoPo": "continuous (feed → powder)"
   },
@@ -11214,8 +11423,20 @@
   "SO_CONT": {
    "continuoTunelSolarComBandejas": "continuous: solar tunnel with trays (feed → dried product)"
   },
+  "SO_IND": {
+   "indiretoColetorSolarCamaraOpaca": "indirect: solar collector + opaque chamber"
+  },
+  "SO_MIX": {
+   "mistoColetorSolarCamaraCom": "mixed: solar collector + chamber with transparent cover"
+  },
   "TD_CONT": {
    "continuoTunelDeBandejasAlimentacao": "continuous: tray tunnel (feed → product)"
+  },
+  "TD_LAB": {
+   "bateladaDadosDeLaboratorioTempo": "batch: laboratory data (time × tray mass)"
+  },
+  "TD_MOD": {
+   "bateladaModeloTaxaConstanteConveccao": "batch: model, constant rate (air convection) + falling rate"
   },
   "absorber": {
    "cargaTermicaIsotermica": "Heat duty (isothermal)",
@@ -11258,6 +11479,7 @@
    "balancoImpossivelFaltaAguaNa": "",
    "bateladaSbrComCiclosDia": "batch: SBR with {{v0}} cycles/day (fill, aerated reaction, settling and decanting); the flows are cycle averages",
    "coProduzidoBalancoDeCarbono": "CO₂ produced (carbon balance)",
+   "confiraRemocaoEntre0E": "check: removal between 0 and 1, Y between 0 and 0.8, and positive load, MLSS, OTE (0 to 1), aeration efficiency and sludge % solids",
    "continuoTanqueAeradoEDecantador": "continuous: aeration tank and secondary clarifier",
    "convertidaEmLodo": "Converted to sludge",
    "demandaDeOxigenioDqoRemovida": "Oxygen demand (COD removed − biomass COD)",
@@ -11302,6 +11524,7 @@
    "deRemocaoCC": "{{v0}}% removal (C/C₀ = {{v1}})",
    "dispersaoAxialMuitoAltaPe": "",
    "efluenteMedioDe0A": "average effluent from 0 to {{v0}} h",
+   "leitoConcentracaoNoFluidoC": "Bed: concentration in the fluid C(z, t)",
    "malhaInternaIntervalosPeDe": "Internal mesh (intervals · cell Pe)",
    "massaAdsorvidaNoPeriodo": "Mass adsorbed over the period",
    "massaDeAdsorvente1P": "Adsorbent mass (1−ε)·ρp·V",
@@ -11373,6 +11596,7 @@
    "descargaDoMoinho2": "Mill discharge",
    "diametroEComprimentoInternosDe": "Inside diameter and length of each mill",
    "f80DaAlimentacaoP80Do": "Feed F80 / circuit P80 / discharge d80",
+   "granulometriaAlimentacaoNovaEDescarg": "Size distribution: new feed and mill discharge",
    "leiDeBond": "Bond's law",
    "mMKwCada": "{{v0}} m × {{v1}} m ({{v2}} kW each)",
    "maiorBolaDeReposicaoBond": "Largest makeup ball (Bond)",
@@ -11395,6 +11619,7 @@
    "aCorrenteNaoTrazHidrato": "",
    "acimaDe1100C": "",
    "calcinacaoDoHidrato": "",
+   "calorNecessarioComARecuperacao": "Heat: required / with recovery / from the fuel",
    "conecteOHidrato": "",
    "hidratoCalcinado": "Calcined hydrate",
    "mwGjPorTDe": "{{v0}} / {{v1}} / {{v2}} MW ({{v3}} GJ per t of alumina)",
@@ -11524,6 +11749,7 @@
    "maxYXSVolume": "",
    "meioNaSaidaCoE": "Medium at the outlet / CO₂ and others (by difference)",
    "microrganismoEFonteDasConstantes": "Microorganism and source of the constants",
+   "monodMaxSKsS": "Monod: μ = μmax·S/(Ks + S)",
    "naBateladaACorrenteDe": "",
    "noFimTHCelulas": "At the end (t = {{v0}} h): cells X / substrate S / product P",
    "oSubstratoDoEstadoEstacionario": "",
@@ -11535,6 +11761,7 @@
    "produtividadeDXGL": "Productivity D·X (g/(L·h))",
    "produtividadeEmCelulasAteEsse": "",
    "produtoP": "Product P",
+   "quimiostatoEstadoEstacionarioVazaoDe": "Chemostat: steady state × dilution rate D",
    "rendimentoObservadoYXS": "",
    "sKsMax2": "",
    "semCelulasIniciaisNemNa": "",
@@ -11544,6 +11771,8 @@
    "tempoPara95DoCrescimento": "",
    "vazaoDeDiluicaoCriticaLavagem": "Critical dilution rate (washout) D_crit",
    "verhulstLogistica": "",
+   "verhulstRXMaxX": "Verhulst: r_X = μmax·X·(1 − X/Xmax)",
+   "verhulstVelocidadeDeCrescimentoDx": "Verhulst: growth rate dX/dt × time (maximum at X = Xmax/2)",
    "xmaxDeveSerMaiorQue": ""
   },
   "bioOut": {
@@ -11556,6 +11785,7 @@
   "biodiesel_reactor": {
    "concentracaoMolL": "Concentration (mol/L)",
    "concentracoesIniciaisTriglicerideoMe": "",
+   "constantes3LinhasCom2": "constants: 3 lines with 2 numbers (forward and reverse)",
    "constantesNaTemperaturaDaReacao": "",
    "diglicerideoDg": "",
    "doMaximo": "",
@@ -11599,7 +11829,10 @@
    "b0vegetal": "",
    "balancoDeMassaEntraSai": "Mass balance: in / out (biogas + vapor + biofertilizer)",
    "bateladaAProducaoSegueUma": "",
+   "bateladaBiogasAcumuladoEProducao": "Batch: cumulative biogas and daily production × cycle time",
+   "bateladaBiogasPorCicloPico": "Batch: biogas per cycle / production peak at the start",
    "bateladaCargaUnicaDeKg": "batch: single load of {{v0}} kg (daily load × HRT), held for {{v1}} days; the streams are cycle averages",
+   "bateladaGasometroParaOPico": "Batch: gas holder for the peak of one day",
    "biofertilizanteEfluente": "Biofertilizer (effluent)",
    "biogas": "biogas",
    "biogasDeCadaSubstratoM": "Biogas from each substrate (m³/day)",
@@ -11611,10 +11844,12 @@
    "cargaMuitoDiluidaDeSolidos": "",
    "cargaOrganicaDeKgSv": "organic load of {{v0}} kg VS/(m³·day): above ~4 there is a risk of acidification; increase the HRT",
    "cargaOrganicaVolumetrica": "Volumetric organic load",
+   "cargaSolidosTotaisSolidosVolateis": "{{v0}}: load / total solids / volatile solids",
    "chenEHashimoto": "Chen and Hashimoto",
    "chenEHashimotoAC": "Chen and Hashimoto at {{v0}} °C",
    "chenEHashimotoMK": "Chen and Hashimoto: μ_m / K / CH₄ relative to B₀",
    "comTrhDeDiasA": "",
+   "consumoLDeBiogasPor": "Consumption: {{v0}} ({{v1}} L of biogas per {{v2}})",
    "corrente": "(stream)",
    "diaEPessoa": "",
    "diasPara1Pessoa": "days for 1 person",
@@ -11668,6 +11903,7 @@
    "producaoDeBiogas": "",
    "producaoDeBiogasTempoDe": "Biogas production × hydraulic retention time",
    "producaoDiariaMDia": "",
+   "rendimentoBiogasEMetanoPor": "Yield: biogas and methane per kg of VS",
    "semDadosDeBiodigestaoUsei": "{{v0}}: no biodigestion data; I used B₀ = 0.30 m³ CH₄/kg VS",
    "semRendimentoNaPlanilhaPara": "no yield in the sheet for {{v0}}: I used the Chen and Hashimoto kinetics",
    "solidosTotaisNaCargaSolidos": "Total solids in the load / volatile solids (S₀)",
@@ -11748,6 +11984,7 @@
    "entalpiaDasEntradasHE": "Enthalpy of the inputs H_e",
    "entalpiaDasSaidasHS": "Enthalpy of the outputs H_s",
    "entradas": "Inputs",
+   "entradasMinerioCoqueFundenteAr": "Inputs: ore / coke / flux / blast air",
    "escoria": "slag",
    "escoriaProduzida": "Slag produced",
    "excessoDeArTodoO": "",
@@ -11884,7 +12121,9 @@
    "kgDeManteigaPor100": "",
    "kgKg": "{{v0}} % / {{v1}} kg/kg",
    "leitelhoDeGordura": "Buttermilk ({{v0}} % fat)",
+   "leitelhoSolidosNaoGordurososAgua": "Buttermilk: non-fat solids / water",
    "manteigaDeGorduraDeUmidade": "Butter ({{v0}} % fat, {{v1}} % moisture)",
+   "manteigaSolidosNaoGordurososProteina": "Butter: non-fat solids (protein, lactose, minerals)",
    "oCremeChegaAC": "the cream arrives at {{v0}} °C: it must be cooled and ripened (a few hours at 8–12 °C) for the fat to crystallize before churning; the heat appears at the energy port",
    "outrosComponentesNoCremeKg": "",
    "potenciaDoBatedorKwhT": "Churn power ({{v0}} kWh/t of cream)",
@@ -11994,6 +12233,7 @@
    "alcaliEfetivoProduzido": "Effective alkali produced",
    "alcaliEfetivoProduzidoEficienciaDe": "Effective alkali produced × causticizing efficiency",
    "asFracoesDeNaS": "",
+   "calCaoQueReageCal": "Lime: CaO reacting / reburned lime in circulation",
    "calorLiberadoNoApagadorDe": "Heat released in the slaker",
    "coDaCalcinacaoDaLama": "CO₂ from lime mud calcination",
    "confiraAConcentracaoAMassa": "",
@@ -12043,6 +12283,7 @@
    "efeitoDaVazaoDeCombustivel": "Effect of the fuel flow (fixed air)",
    "entalpiaDeEntradaHE": "Inlet enthalpy H_e",
    "entalpiaDeSaidaHS": "Outlet enthalpy H_s",
+   "entradasFarinhaCombustivelAr": "Inputs: meal / fuel / air",
    "excessoDeAr": "Excess air (%)",
    "excessoDeArDeCombustao": "Excess combustion air",
    "farinha": "Raw meal",
@@ -12264,6 +12505,7 @@
    "t45AjustePerfeito": "45° (perfect fit)"
   },
   "ckPlots": {
+   "arrheniusLnK1000T": "Arrhenius: ln k × 1000/T ({{v0}} to {{v1}} °C)",
    "bateladaFV0": "",
    "cEstacionario": "Steady-state C{{v0}}",
    "cMedido": "Measured C{{v0}}",
@@ -12299,6 +12541,7 @@
    "aguaDeDiluicaoAdicionada": "Dilution water added",
    "aguaQueAcompanhaOsGrossos": "Water following the coarse R_f",
    "curvaDeParticao": "Partition curve",
+   "granulometriaAlimentacaoOverflowEUnd": "Size distribution: feed, overflow and underflow",
    "overflowFinos": "Overflow (fines)",
    "passanteEm10MLamas": "Passing 10 µm (slimes): feed / overflow / underflow",
    "relacaoUnderflowOverflowCargaCircula": "Underflow/overflow ratio (circulating load, if the coarse return to the mill)",
@@ -12389,6 +12632,7 @@
    "conecteACorrenteDeNibs": "connect the cocoa nibs stream",
    "energiaEspecificaRittingerCR": "Specific energy (Rittinger, C_R = {{v0}} kWh·µm/t)",
    "energiaEspecificaTamanhoDoProduto": "Specific energy × product size (Rittinger)",
+   "granulometriaDaAlimentacaoEDo": "{{v0}}: feed and product size distribution (Rosin–Rammler)",
    "kgHACCom": "{{v0}} kg/h at {{v1}} °C, with {{v2}} % fat",
    "kgHPorRefinadora": "kg/h per refiner",
    "kwKgHDeAgua": "{{v0}} kW ({{v1}} kg/h of water with a 10 °C rise)",
@@ -12406,6 +12650,7 @@
    "potenciaDeMoagemDoMotor": "Grinding / motor power (efficiency {{v0}})",
    "produtoXM": "Product (x₉₀ = {{v0}} µm)",
    "qVLRpm": "Q = ρ·v·L·δ ({{v0}} rpm)",
+   "refinadoraCapacidadeTamanhoDasPartic": "Refiner: capacity × particle size",
    "refinadorasEmParalelo": "Refiners in parallel",
    "refino": "Refining",
    "t90Passante": "90 % passing",
@@ -12477,6 +12722,8 @@
    "saidaC": "Outlet: {{v0}} °C",
    "semOAcidoAceticoNa": "without acetic acid in the list: the roaster calculates drying only (add “Acetic acid” to track the volatile acidity)",
    "tempoCoeficienteDeConveccaoDiametro": "time, convection coefficient, diameter and density must be positive",
+   "torraTemperaturaDaAmendoaAo": "Roasting: bean temperature over time",
+   "torraUmidadeEAcidoAcetico": "Roasting: bean moisture and acetic acid",
    "umidade": "Moisture (%)",
    "umidadeDeEquilibrio": "Equilibrium moisture ({{v0}} %)"
   },
@@ -12512,7 +12759,8 @@
    "rendimentoEmCoqueBaseSeca": "Coke yield: dry basis / wet basis",
    "rendimentoEmCoqueDoCarvao": "Coke yield (% of dry coal)",
    "rendimentoEmCoqueMateriaVolatil": "Coke yield × coal volatile matter",
-   "semGasProprio": ""
+   "semGasProprio": "",
+   "subprodutosAlcatraoBenzolEAgua": "By-products: tar, benzol and ammonia liquor / coal moisture"
   },
   "column": {
    "colunaNaoConvergiuTotalmenteEm": "Column did not fully converge in {{v0}} iterations — check the specifications.",
@@ -12554,6 +12802,7 @@
    "asFracoesDevemObedecer0": "",
    "atingeXbNoEstagio": "reaches xB at stage {{v0}}{{v1}}",
    "azeotropoYX": "",
+   "cargasPreAquecedorRefervedorCondensa": "Duties: preheater / reboiler / condenser",
    "colunaBinariaAAlimentacaoTem": "binary column: the feed has {{v0}}",
    "colunaComEstagiosEAlimentacao": "Column with {{v0}} stages and feed at {{v1}}",
    "colunaExistenteEstagiosAlimentacaoNo": "Existing column ({{v0}} stages, feed at {{v1}}): smallest R that reaches xB and Q_r at that R",
@@ -12667,6 +12916,7 @@
    "chocolateComDeGorduraPara": "chocolate with {{v0}} % fat: for molding bars use 30 to 34 %",
    "chocolateNaSaida": "Chocolate at the outlet",
    "conchadeirasDeTHDe": "{{v0}} t conches ({{v1}} h of conching + {{v2}} h of loading and unloading)",
+   "conchagemAcidoAceticoQueFica": "Conching: acetic acid left in the chocolate",
    "conecteACorrenteDeMassa": "connect the refined mass stream",
    "constantesACKW": "Constants at {{v0}} °C: k_w / k_a",
    "doAcidoAceticoInicial": "% of the initial acetic acid",
@@ -12684,7 +12934,8 @@
    "tempoConstantesECapacidadeDevem": "time, constants and capacity must be positive",
    "tempoDeConchagemH": "Conching time (h)",
    "tipoDeChocolateEComposicao": "Chocolate type and dry-basis composition (Codex)",
-   "umidadeC": "Moisture ({{v0}} °C)"
+   "umidadeC": "Moisture ({{v0}} °C)",
+   "umidadeEntradaSaida": "Moisture: inlet → outlet"
   },
   "cooling_tower": {
    "aAguaFriaCNao": "",
@@ -12701,6 +12952,7 @@
    "anticorrosivoFosfonatoDeZincoPpm": "Corrosion inhibitor (zinc phosphonate, {{v0}} ppm): pump",
    "approachAguaFriaBulboUmido": "Approach (cold water − wet bulb {{v0}} °C)",
    "approachDeCAguaFria": "approach of {{v0}} °C (cold water − wet bulb): real towers do not go below about 2.8 °C; the fill would be huge. Use a lower design wet bulb or warmer cold water",
+   "arEntradaSaida": "Air: inlet / outlet",
    "arNoEnchimentoLG": "Air in the fill (L/G = {{v0}})",
    "arSaturadoHST": "Saturated air h_s(T)",
    "arraste": "Drift",
@@ -12796,6 +13048,7 @@
    "energiaDeBondP80Do": "Bond energy × product P80",
    "energiaEspecificaDeBondW": "Bond specific energy W",
    "energiaEspecificaKwhT": "Specific energy (kWh/t)",
+   "granulometriaAlimentacaoEProdutoDo": "Size distribution: crusher feed and product",
    "maiorBlocoDaAlimentacao98": "Largest feed block (98 % passing)",
    "minerioBritado": "crushed ore",
    "oP80DoProdutoDeve": "",
@@ -12818,6 +13071,7 @@
    "bateladaSemSementeResfriarAte": "Unseeded batch: cool at most to (T_sat − ΔT_metastable)",
    "cAntesDeSemear": "{{v0}} °C before seeding",
    "calorARetirarResfriamentoCalor": "Heat to remove (cooling + heat of crystallization{{v0}})",
+   "caminhoResfriamentoECristalizacao": "Path: cooling and crystallization",
    "concentracaoDaAlimentacaoAposA": "Feed concentration (after evaporation, if any)",
    "cristaisKgH": "Crystals (kg/h)",
    "cristaisProduzidos": "Crystals produced{{v0}}",
@@ -12876,7 +13130,9 @@
    "calorTrocadoNaCamisa": "Heat exchanged in the jacket",
    "cargaTermicaParaManterT": "Heat duty to hold T",
    "conversaoDeR1": "Conversion of {{v0}} (R{{v1}}1)",
+   "cstrAproximacaoDoEstadoEstacionario": "CSTR: approach to steady state (startup with feed)",
    "cstrConcentracoesTempo": "CSTR {{v0}}: concentrations × time",
+   "cstrTemperaturaTempo": "CSTR: temperature × time",
    "estadoEstacionarioObtidoPorIntegraca": "Steady state obtained by time integration (Newton did not converge).",
    "tempoDeResidencia": "Residence time τ"
   },
@@ -12894,6 +13150,7 @@
    "combustivelDoPreCalcinadorPci": "Precalciner fuel (LHV of {{v0}} kJ/kg)",
    "combustivelQueDariaXCom": "Fuel that would give X = {{v0}} % with the balance closed",
    "composicaoMolarDosGasesDe": "Outlet gas molar composition: CO₂ / H₂O / O₂ / N₂",
+   "entradasFarinhaCruaGasesDo": "Inputs: raw meal / kiln gases / fuel / tertiary air",
    "estagio1Topo1Pre": "",
    "exaustorDaTorrePDe": "Tower fan: ΔP of {{v0}} stages / actual flow / power",
    "faltaOxigenioNoPreCalcinador": "not enough oxygen in the precalciner: the fuel needs {{v0}} kg/s of O₂, but the tertiary air and the O₂ left from the kiln only bring {{v1}} kg/s; {{v2}} % of the fuel does not burn (in practice it becomes CO and soot); increase the tertiary air",
@@ -13100,6 +13357,7 @@
    "doseDeAlSoAnidro": "Anhydrous Al₂(SO₄)₃ dose (mg/L)",
    "doseDeCoagulanteMuitoBaixa": "",
    "gNoRessalto": "G at the hydraulic jump",
+   "gargantaLaminaHVelocidadeV": "Throat: depth h₁ / velocity V₁ / Froude F₁",
    "gradienteDeMisturaDeCada": "Mixing gradient of each Parshall throat (current flow)",
    "gradienteDeMisturaDeS": "mixing gradient of {{v0}} s⁻¹, below 700 s⁻¹: the coagulant mixing is weak; choose a narrower throat",
    "gradienteDeMisturaDeS2": "mixing gradient of {{v0}} s⁻¹: far above the usual in Parshall flumes (1,000 to 2,000 s⁻¹); choose a wider throat",
@@ -13118,6 +13376,7 @@
    "ph75": "pH 7.5",
    "phDaAguaCoagulada": "pH of the coagulated water",
    "phDeCoagulacaoComSulfato": "coagulation pH {{v0}}: with aluminum sulfate, sweep coagulation works best between 6 and 7.5; correct with lime (or acid)",
+   "ressaltoLaminaConjugadaHLamina": "Jump: conjugate depth h₂ / outlet depth h₃",
    "sulfatoDeAluminioAnidroProduto": "Aluminum sulfate (anhydrous) / commercial product Al₂(SO₄)₃·14H₂O",
    "tempoDeMisturaDeS": "mixing time of {{v0}} s: the coagulant should disperse in a few seconds (up to 5 s)"
   },
@@ -13189,6 +13448,7 @@
    "fimDaCarreiraH": "End of the run ({{v0}} h)",
    "gMHCmH": "{{v0}} g/(m²·h) / {{v1}} cm/h",
    "lSMMMin": "{{v0}} L/s / {{v1}} m³ ({{v2}} m/min for {{v3}} min)",
+   "lavagemVazaoDeCadaFiltro": "Backwash: flow of each filter / volume per wash",
    "leitoLimpo": "Clean bed",
    "mDDaAguaLavagens": "{{v0}} m³/d ({{v1}} % of the water; {{v2}} washes per day)",
    "mHTurbidezUtMg": "{{v0}} m³/h; turbidity ≈ {{v1}} NTU ({{v2}} mg/L)",
@@ -13248,6 +13508,7 @@
    "diametroDoGraoDeAreia": "Sand grain diameter (mm)",
    "elevatoriaDeAguaBruta1": "Raw water pumping station ({{v0}} + 1 pumps, H = {{v1}} m, η = {{v2}})",
    "fracaoRemovida": "Fraction removed (%)",
+   "gradeVelocidadeEntreAsBarras": "Screen: velocity between the bars / effective area / total area",
    "graoDeProjetoMm": "Design grain ({{v0}} mm)",
    "kwKwPorBombaKwh": "{{v0}} kW ({{v1}} kW per pump; {{v2}} kWh/d; {{v3}} kWh/m³)",
    "mHLSA": "{{v0}} m³/h ({{v1}} L/s) at {{v2}} °C; turbidity ≈ {{v3}} NTU (TSS {{v4}} mg/L); alkalinity {{v5}} mg CaCO₃/L; pH {{v6}}",
@@ -13316,10 +13577,12 @@
    "campRecomendaFrAcimaDe": "",
    "comprimentoDeVertedoresDeColeta": "Length of collection weirs ({{v0}} L/(s·m))",
    "confiraATaxaAsVelocidades": "",
+   "decantadorTurbidezDaAguaDecantada": "Settler: settled water turbidity × surface loading",
    "doDecantador": "",
    "flocosRemovidos": "Flocs removed (%)",
    "hCmS": "{{v0}} h / {{v1}} cm/s",
    "kgDMD": "{{v0}} kg/d / {{v1}} m³/d",
+   "lodoSolidosSecosVolumeCom": "Sludge: dry solids / volume at {{v0}} % solids",
    "mHCmS": "{{v0}} m/h ({{v1}} cm/s)",
    "mHSolidosMgL": "{{v0}} m³/h; solids {{v1}} mg/L (flocs {{v2}} mg/L)",
    "mNoTotalMPor": "{{v0}} m in total ({{v1}} m per settler)",
@@ -13340,6 +13603,7 @@
   },
   "eta_thickener": {
    "aTaxaDeSolidosAdotada": "the adopted solids loading ({{v0}} kg/(m²·d)) exceeds the limiting flux of {{v1}} kg/(m²·d): the sludge blanket rises and solids escape in the supernatant; reduce the loading",
+   "adensadorCurvaDeFluxoDe": "Thickener: solids flux curve and Yoshioka tangent",
    "areaPelaTaxaDeSolidos": "Area from the solids loading ({{v0}} kg/(m²·d))",
    "concentracaoDeSolidosKgM": "Solids concentration (kg/m³)",
    "confiraATaxaDeSolidos": "",
@@ -13367,6 +13631,7 @@
    "aRecirculacaoDaAguaRecuperada": "recycling of recovered water ({{v0}} % of the WTP flow) exceeds 10 %: the return of solids and microorganisms burdens the plant; lengthen the filter runs or discard part",
    "aguaQueChegaAoTanque": "Water reaching the tank: filter backwash / thickener supernatant / centrate",
    "aguaRecuperadaQueVoltaA": "Recovered water returned to the WTP inlet",
+   "clarificadorAreaDiametroTempoDe": "Clarifier: area / diameter / detention time",
    "clarificadorDaAguaDeLavagem": "",
    "clarificadorDaAguaDeLavagem2": "Backwash water clarifier: clarified turbidity × rate",
    "confiraOVolumeDeLavagem": "",
@@ -13514,6 +13779,7 @@
    "deSolidosComDePolpa": "{{v0}} of solids with {{v1}} % {{v2}}; slurry at {{v3}} % solids{{v4}}",
    "dentroDoLimiteDeSeletividade": "within the selectivity limit (ideal {{v0}} g/t)",
    "depressor": "Depressant",
+   "diretaOProdutoEA": "direct: the product is the froth",
    "distribuicaoDoEspumaAfundado": "Distribution of {{v0}}: froth / sink",
    "doValorIdeal": "% of the ideal value",
    "dosagemDoColetor": "collector dosage",
@@ -13568,6 +13834,7 @@
    "recuperacaoNoProdutoEEficiencia": "Recovery in the product and efficiency (%)",
    "referenciaIdeal": "Ideal reference",
    "rejeitoFinal": "Final tailings",
+   "reversaOProdutoEO": "reverse: the product is the sink",
    "sB1SFora": "",
    "sB1SNa": "S_b = {{v0}} 1/s in the 70 to 110 range",
    "sBBolhas": "S_b (bubbles)",
@@ -14003,6 +14270,7 @@
    "calorDasReacoesKraftExotermicas": "Heat of the kraft reactions (exothermic) / wall losses",
    "calorRetiradoEntreOCozimento": "Heat removed between cooking and discharge (wash zone, flash tanks)",
    "calorRetiradoLavagemEFlash": "Heat removed (washing and flash)",
+   "cavacosMadeiraSecaAgua": "Chips: dry wood / water",
    "composicaoDaPolpaCeluloseHemicelulos": "Pulp composition: cellulose / hemicellulose / lignin",
    "consumo": "Consumption",
    "consumoDeVapor": "Steam consumption",
@@ -14077,6 +14345,7 @@
   "li2co3_precip": {
    "aCOLiCo": "at {{v0}} °C Li₂CO₃ is more soluble: the yield drops; precipitation works at 85 to 95 °C",
    "aEvaporacaoPassaDaSolubilidade": "the evaporation exceeds the Li₂SO₄ solubility ({{v0}} g per 100 g of water at {{v1}} °C): the salt crystallizes in the evaporator; ask for fewer g/L",
+   "calorEvaporacaoVaporAquecerA": "Heat: evaporation (steam) / heating to {{v0}} °C / drying",
    "carbonatoDeLitioSeco": "LITHIUM CARBONATE (dry)",
    "carbonatoDeSodioAcimaDo": "",
    "conecteASolucaoDeCarbonato": "",
@@ -14145,6 +14414,7 @@
    "aquecerOsSolidos": "Heat the solids",
    "balancoDeEnergiaDoForno": "Kiln energy balance (kW)",
    "calcinacaoDoEspodumenio": "",
+   "calorAquecerOsSolidosUmidade": "Heat: heating the solids / moisture / transformation / recovered in the cooler",
    "calorUtilDoCombustivelRendimento": "Useful heat / fuel heat ({{v0}} % efficiency)",
    "concentradoSecoTeor": "Concentrate (dry) / grade",
    "conecteOConcentradoDeEspodumenio": "",
@@ -14349,6 +14619,7 @@
    "eletricidadeConsumidaDosMagnetrons": "",
    "espessuraDaCamadaProfundidadeDe": "",
    "espessuraDaCamadaProfundidadeDe2": "Layer thickness / penetration depth D_p ({{v0}}, ε′ = {{v1}}, ε″ = {{v2}})",
+   "esteiraAreaComprimentoUtilLargura": "Belt: area / effective length (width {{v0}} m) / speed",
    "kg": "",
    "kg2": "",
    "kgKgEmBaseUmida": "{{v0}} / {{v1}} kg/kg ({{v2}} % / {{v3}} % wet basis)",
@@ -14373,6 +14644,7 @@
    "potenciaEspecificaEmitidaPorMassa": "Specific power (emitted per mass of wet product on the belt)",
    "potenciaInformada": "",
    "produtoSeco": "Dried product",
+   "produtoUmidoSolidoSecoAgua": "Product: wet / dry solid / water to remove",
    "saidaXF": "Outlet (X_f)",
    "tDoProduto": "",
    "taxaDeSecagem": "Drying rate",
@@ -14414,6 +14686,7 @@
   "msr": {
    "aPerdaDeCargaE": "",
    "aTemperaturaDeReaquecimentoC": "",
+   "drenosAguaSeparadaCondensadoDo": "Drains: separated water / reheater condensate",
    "kgSABarE": "{{v0}} kg/s at {{v1}} bar and {{v2}} °C ({{v3}} °C superheat)",
    "kgSABarE2": "{{v0}} kg/s at {{v1}} bar and {{v2}} °C (quality {{v3}}, {{v4}} % moisture)",
    "kgSACKg": "{{v0}} kg/s at {{v1}} °C / {{v2}} kg/s at {{v3}} °C",
@@ -14423,6 +14696,7 @@
    "oVaporDeAquecimentoChega": "",
    "oVaporDeAquecimentoDeve": "",
    "oVaporDeEntradaJa": "",
+   "separadorAguaRetiradaEficienciaDe": "Separator: water removed ({{v0}} % efficiency)",
    "vaporDeAquecimento": "heating steam",
    "vaporDeAquecimentoEmExcesso": "excess heating steam: the reheated steam would approach the heating steam temperature ({{v0}} °C); part of it leaves without condensing. Reduce the live steam fraction sent to the reheater to about {{v1}} kg/s",
    "vaporDeAquecimentoParaReaquecer": "Heating steam to reheat to {{v0}} °C",
@@ -14455,6 +14729,7 @@
    "calorAoCondensador": "Heat to the condenser",
    "calorDeDecaimentoDepoisDo": "Decay heat after shutdown (Way–Wigner)",
    "calorDeDecaimentoDepoisDo2": "Decay heat after shutdown: 1 s / 1 min / 1 h / 1 day / 1 week",
+   "cicloQueimaPorCicloDias": "Cycle: burnup per cycle / full-power days / duration",
    "circuitoPrimarioVazaoPressao": "Primary circuit: flow / pressure",
    "combustivelComSoDeU": "",
    "combustivelDaFabricaCorrenteDe": "FUEL FROM THE FACTORY (inlet stream)",
@@ -14688,6 +14963,7 @@
    "kgHLHC": "{{v0}} kg/h ({{v1}} L/h) / {{v2}} °C / {{v3}} kJ/(kg·K)",
    "kwKgHDeAgua": "{{v0}} kW ({{v1}} kg/h of chilled water)",
    "kwKgHDeAgua2": "{{v0}} kW ({{v1}} kg/h of hot water)",
+   "letalidadeReducoesDecimaisDeC": "Lethality: decimal reductions of C. burnetii × temperature ({{v0}} s holding)",
    "mTotalM": "{{v0}} / {{v1}} / {{v2}} m² (total {{v3}} m²)",
    "mediaMassicaAguaEtanolE": "",
    "minimoExigidoLog": "Minimum required ({{v0}} log)",
@@ -14695,6 +14971,7 @@
    "parteDoProdutoVaporizaA": "",
    "perfilDeTemperaturaDoProduto": "Product temperature profile in the pasteurizer",
    "produto": "Product",
+   "produtoVazaoTemperaturaDeEntrada": "Product: flow / inlet temperature / average c_p{{v0}}",
    "puNaParticulaMaisRapida": "{{v0}} PU ({{v1}} for the fastest particle)",
    "reducoesDecimais": "Decimal reductions",
    "reducoesDecimaisLog": "Decimal reductions (log)",
@@ -14706,6 +14983,7 @@
    "secoesRegeneracaoFrioAquecimentoRete": "Sections: regeneration (cold) → heating → holding → regeneration (hot) → cooling",
    "semResfriamento": "— (no cooling)",
    "temperaturaDePasteurizacaoC": "Pasteurization temperature (°C)",
+   "temperaturasAposARegeneracaoFrio": "Temperatures: after regeneration (cold) / pasteurization / after regeneration (hot) / outlet",
    "tempoEquivalenteA72C": "Equivalent time at 72 °C (F₇₂, z = {{v0}} °C)",
    "tuboDeRetencaoVolumeComprimento": "Holding tube: volume / length (D = {{v0}} m) / mean velocity",
    "unidadesDePasteurizacaoCervejaE": "Pasteurization units (beer and juices: PU = t·1.393^(T − 60), t in min)"
@@ -14738,6 +15016,7 @@
    "iaeEDtIseE": "IAE = ∫|e|dt / ISE = ∫e²dt",
    "lMinMolL": "{{v0}} L/min / {{v1}} / {{v2}} mol/L",
    "lMinMolL2": "{{v0}} L/min / {{v1}} mol/L",
+   "minimoMaximoFinal": "{{v0}}: minimum / maximum / final",
    "naoAcomodou": "",
    "naoLinear": "nonlinear",
    "oControladorMudaADe": "the controller changes the feed {{v0}}: the inlet stream gives the base value, and the outlet stream shows the state at the end of the simulation",
@@ -15175,6 +15454,7 @@
    "mwEficienciaDeSobreO": "{{v0}} MW ({{v1}} % efficiency on the HHV)",
    "oCarbonoDosOrganicosNao": "",
    "oLicorNegroNaoTem": "",
+   "perdasEvaporacaoDaAguaReducao": "Losses: water evaporation / sulfur reduction / smelt / gases / radiation",
    "radiacao": "Radiation",
    "reducaoDoEnxofre": "Sulfur reduction",
    "solidosSecosNoLicorQueimado": "Dry solids in the liquor burned (%)",
@@ -15194,6 +15474,7 @@
    "impurezasDoLicorRetidoQue": "",
    "kgHComDeTreo": "{{v0}} kg/h with {{v1}} % TREO = {{v2}} thousand t per year",
    "kwNmH": "{{v0}} / {{v1}} kW / {{v2}} Nm³/h",
+   "massaCarbonatoQueEntraE": "Mass: carbonate in and oxide out (kg/h)",
    "oxido": "Oxide",
    "oxidosMistosDeTrReo": "MIXED RE OXIDES (REO)"
   },
@@ -15604,6 +15885,7 @@
    "semianguloAPartirDaVertical": "Half-angle θ from the vertical (°)",
    "tempoDeResidenciaMedioM": "Mean residence time τ = M/F",
    "tempoS": "Time (s)",
+   "tremonhaSemianguloDaVerticalAltura": "Hopper: half-angle θ (from the vertical) / cone height",
    "utilizacaoDaCapacidadeDeDescarga": "Use of the discharge capacity",
    "vazaoDeBeverlooFundoPlano": "Beverloo flow, flat bottom W₀",
    "vazaoDeDescargaQT": "Discharge flow Q(t)",
@@ -15631,6 +15913,7 @@
    "composicaoDoSinterFeO": "Sinter composition: Fe₂O₃ / SiO₂ / CaO",
    "consumoDeKgDeCarbono": "",
    "consumoDeMoinhaDeCoque": "Coke breeze consumption",
+   "entradasMinerioFundenteMoinhaDe": "Inputs: ore / flux / coke breeze / air",
    "faltaCalorAQueimaDa": "",
    "ferroNoSinter": "Iron in the sinter",
    "finosDeMinerio": "ore fines",
@@ -15682,6 +15965,8 @@
    "temperaturaDoGasC": "Gas temperature (°C)"
   },
   "soFoodRows": {
+   "cPUmidoEntradaProduto": "c_p: wet (inlet) / dried product (X_f)",
+   "kUmidoSeco": "k: wet / dry",
    "kgM": "",
    "kjKgK": "",
    "propriedadesPorChoiEOkos": "properties from Choi and Okos at {{v0}} °C",
@@ -15732,11 +16017,13 @@
    "areaDeBandejasCargaDe": "Tray area (load of {{v0}} kg of dry solid/m²)",
    "areaDeBandejasComprimentoDo": "Tray area / tunnel length (width {{v0}} m)",
    "asHorasDeOperacaoDevem": "",
+   "bateladaSecadorSolarCargaAs": "batch: solar dryer {{v0}}, loaded at {{v1}} h",
    "cKgKg": "{{v0}} °C / {{v1}} % / {{v2}} kg/kg",
    "cKgKg2": "{{v0}} °C / {{v1}} kg/kg / {{v2}} %",
    "cKgKgC": "{{v0}} °C / {{v1}} % / {{v2}} kg/kg / {{v3}} °C",
    "calorDaEvaporacaoEficienciaTermica": "Heat of evaporation / dryer thermal efficiency",
    "calorUtilDoColetorRadiacao": "Useful collector heat / radiation absorbed by the product (φ = 0.5 of it evaporates water; the rest heats the air)",
+   "cargaProdutoUmidoSolidoSeco": "Load: wet product / dry solid / water to remove",
    "comparacaoSecagemAoSolAberto": "Comparison: open sun drying (wind of {{v0}} m/s)",
    "continuaTunelSolar": "continuous: solar tunnel {{v0}}{{v1}}",
    "curvaDeSecagemAoLongo": "Drying curve over the days: solar dryer × open sun (at night drying stops)",
@@ -15779,6 +16066,8 @@
    "secadorSolar": "Solar dryer",
    "secadorSolar2": "Solar dryer ({{v0}})",
    "solAberto": "Open sun",
+   "solIrradiacaoDiariaIMax": "Sun: daily irradiation / I_max at noon",
+   "solIrradiacaoDiariaIMax2": "Sun: daily irradiation / I_max at noon / average during operating hours",
    "tMaximaDoProduto": "Maximum product T",
    "taxaDeSecagemConstanteAo": "Constant drying rate at noon: convection / radiation",
    "taxaDeSecagemUmidadeAo": "Drying rate × moisture at noon (no air limit): dryer × open sun",
@@ -15838,6 +16127,7 @@
    "encolhimentoDaGotaNoPeriodo": "Droplet shrinkage in the constant-rate period (d² law)",
    "energiaDoAquecedorDeAr": "",
    "formacaoDaCrostaDC": "Crust formation (d_c = {{v0}} µm)",
+   "gotaD0DiametroAoFormar": "Droplet: d0 / diameter at crust formation / constant-rate time",
    "kgHC": "",
    "kgHMHNa": "{{v0}} kg/h ({{v1}} m³/h at the inlet, {{v2}} m³/h at the outlet)",
    "kgKgKg": "",
@@ -15910,12 +16200,14 @@
    "daEnergia": "",
    "desacopladoSeLigadoASaida": "uncoupled; if connected, the output would be {{v0}} MW (condensate at {{v1}} °C)",
    "destinoDoCalorDoCombustivel": "Where the fuel heat goes (MW)",
+   "economizadorAquecimentoDaAguaCalor": "Economizer: water heating / heat recovered",
    "eficiencia": "Efficiency (%)",
    "eficienciaPci": "Efficiency (LHV)",
    "eficienciaTermicaExcessoDeAr": "Thermal efficiency × excess air",
    "eficienciaTermicaPciSemRecuperacao": "Thermal efficiency (LHV) without recovery / final",
    "emVolumeOSeco": "{{v0}} % by volume; dry O₂ {{v1}} %",
    "emissaoDeCo": "CO₂ emission",
+   "gasesCoHOO": "Gases: CO₂ / H₂O / O₂ / N₂ (wet basis)",
    "gasesDeCombustaoVazaoTemperatura": "Flue gases: flow / stack temperature (they leave the boiler at {{v0}} °C)",
    "gasesNaChamine": "Stack gases",
    "informeAProducaoDeVapor": "",
@@ -15931,6 +16223,7 @@
    "oExcessoDeArDeve": "",
    "oVaporECondensadoA": "The steam is condensed at boiler pressure: use it when the consumer only needs the heat (exchanger, heating) and when the condensate returns to the deaerator.",
    "osGasesSaemDaCaldeira": "the gases leave the boiler at {{v0}} °C, below the minimum stack temperature ({{v1}} °C): no heat recovery",
+   "perdasGasesNaChamineRadiacao": "Losses: stack gases / radiation / unburned fuel / ash / blowdown",
    "personalizadaBar": "",
    "poderCalorificoInferiorPci": "Lower heating value (LHV)",
    "potenciaTermicaDoCombustivel": "Fuel thermal power",
@@ -15956,6 +16249,7 @@
    "calorDoEscape": "Exhaust heat",
    "comVaporVivoSaturadoEleve": "",
    "consumoEspecificoDeVaporVivo": "Specific live steam consumption",
+   "entalpiaEntradaAposIsentropicaAo": "Enthalpy: inlet / after isentropic expansion to exhaust",
    "escapeBar": "Exhaust ({{v0}} bar)",
    "extracaoBar": "Extraction ({{v0}} bar)",
    "fracaoDoVaporRetiradaNa": "Fraction of steam taken at the extraction (%)",
@@ -16046,7 +16340,8 @@
    "relacaoOSoNoGas": "O₂/SO₂ ratio in the gas{{v0}}",
    "so": "SO₂",
    "soNoGasMolar": "SO₂ in the gas (mol %)",
-   "temperaturaDosGasesC": "Gas temperature (°C)"
+   "temperaturaDosGasesC": "Gas temperature (°C)",
+   "ustuladorCalorRetiradoDoLeito": "Roaster: heat removed from the bed × bed temperature"
   },
   "temperer": {
    "asBarrasDevemSairEntre": "the bars must leave between the tunnel air temperature and that of zone 3",
@@ -16193,6 +16488,7 @@
    "aUmidadeFinalDeveSer": "",
    "aguaEvaporadaNoPeriodoConstante": "",
    "aguaRemovidaDaBandeja": "",
+   "arTBulboSecoT": "Air: dry-bulb T / wet-bulb T T_w / relative humidity",
    "areaMassaDeSolidoSeco": "",
    "asUmidadesX0XcE": "",
    "cargaDeSolidoSecoPor": "",
@@ -16214,6 +16510,7 @@
    "kgMKgHM": "",
    "massaMenorQueADo": "",
    "modeloAjustadoRcXcX": "",
+   "modeloRcConstanteEQueda": "Model: constant Rc and linear drop to X*",
    "naBateladaACorrenteDe": "",
    "naoFoiPossivelEstimarX": "",
    "rKgDeAguaH": "",
@@ -16523,6 +16820,7 @@
    "calcinacaoACAcimaDe": "",
    "calcinacaoDoDuaMassaDo": "ADU calcination: solid mass on heating (illustrative thermogravimetric curve)",
    "calorDaSecagemEDa": "Drying and calcination heat (kW)",
+   "calorSecagemCalcinacaoEstimativa": "Heat: drying / calcination (estimate)",
    "conecteOLicorDeReextracao": "",
    "destinoDoUranioDoLicor": "Liquor uranium destination (kg U/h)",
    "duaUoUO": "ADU → UO₃ → U₃O₈",
@@ -16559,6 +16857,7 @@
    "deck1Mm": "Deck {{v0}}1 ({{v1}} mm)",
    "distribuicaoDosSolidosTH": "Solids distribution (t/h)",
    "ficaRetidoNoDeck": "Retained on the deck (%)",
+   "granulometriaAlimentacaoEProdutosDa": "Size distribution: screen feed and products",
    "mTDeAguaNos": "",
    "passanteDoDeckMm": "Deck {{v0}} undersize (−{{v1}} mm)",
    "peneiraEscolhidaPeloDeckDe": "Screen chosen by the deck with the largest area (L/W = {{v0}})",

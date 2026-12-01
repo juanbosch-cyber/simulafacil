@@ -54,9 +54,10 @@ function pareceCodigo(s) {
   const t = s.trim();
   if (/^[a-z_$][\w$-]*$/.test(t)) return true;                        // identificador ou id
   if (/^[#.][\w-]/.test(t) || /^\[[\w-]+/.test(t)) return true;          // seletor CSS
+  if (/^(?:repeating-)?(?:linear|radial|conic)-gradient\(|^(?:rgba?|hsla?)\(/i.test(t)) return true;   // valor de cor CSS
   if (/^(https?:|mailto:|data:|\.\/|\/)/.test(t) || /\.(html|js|json|png|jpg|svg|mp4|pdf|zip|m|py|csv|txt)$/i.test(t)) return true;
   // CSS: só declarações "propriedade: valor" (propriedade sem espaço) separadas por ";" — descrições com ":" e ";" são texto
-  if (/[:;{}]/.test(t) && t.replace(/[{}]/g, ';').split(';').map(x => x.trim()).filter(Boolean).every(x => /^-?[a-z][\w-]*\s*:\s*\S/i.test(x) && !/^[^:]*\s[^:]*:/.test(x))) return true;
+  if (/[:;{}]/.test(t) && !/[À-ÿ]|\.\s/.test(t) && t.replace(/[{}]/g, ';').split(';').map(x => x.trim()).filter(Boolean).every(x => /^-?[a-z][\w-]*\s*:\s*\S/i.test(x) && !/^[^:]*\s[^:]*:/.test(x))) return true;
   if (/^[\w-]+(\s+[\w-]+)*$/.test(t) && /[-_]/.test(t) && !/\s/.test(t)) return true;
   return false;
 }

@@ -299,6 +299,15 @@ function aninha(plano) {
   return o;
 }
 function achata(o, pre, out) { out = out || {}; for (const k of Object.keys(o)) { const c = pre ? pre + '.' + k : k; if (o[k] && typeof o[k] === 'object') achata(o[k], c, out); else out[c] = o[k]; } return out; }
+// --conferir: só compara o código com o catálogo pt-BR (usado por auditar.js), sem gravar nada
+if (process.argv.includes('--conferir')) {
+  const atual = fs.existsSync(path.join(LOC, 'pt-BR.json')) ? achata(JSON.parse(fs.readFileSync(path.join(LOC, 'pt-BR.json'), 'utf8'))) : {};
+  const noCat = new Set(Object.values(atual)), noCod = new Set(Object.values(final));
+  const novos = Object.keys(final).filter(k => !noCat.has(final[k])).map(k => ({ chave: k, texto: final[k], origem: (inventario[k] || {}).origem }));
+  const semUso = Object.keys(atual).filter(k => !noCod.has(atual[k]));
+  console.log(JSON.stringify({ textosNoCodigo: Object.keys(final).length, foraDoCatalogo: novos, chavesSemUso: semUso }));
+  process.exit(0);
+}
 if (!fs.existsSync(LOC)) fs.mkdirSync(LOC);
 // as traduções antigas seguem o texto em português (se a chave mudou de nome, a tradução vem junto)
 const ptAntigo = fs.existsSync(path.join(LOC, 'pt-BR.json')) ? achata(JSON.parse(fs.readFileSync(path.join(LOC, 'pt-BR.json'), 'utf8'))) : {};

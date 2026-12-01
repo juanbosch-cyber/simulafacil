@@ -75,6 +75,11 @@ async function cenario(browser, lg, proximo) {
   passo('bandeira ativa com aria-pressed', est.pressionados.length === 1 && est.pressionados[0] === lg, est.pressionados.join(','));
   passo('preferência salva (localStorage sf-idioma)', est.salvo === lg, est.salvo);
   r.titulo = est.titulo; r.boasVindas = est.wTitle; r.nomesDosBotoes = est.nomes;
+  // nome acessível calculado pelo navegador (o código curto visível tem aria-hidden e fica de fora)
+  const NOMES = { 'pt-BR': 'Brasil — Português (Brasil)', 'es-ES': 'España — Español', 'zh-CN': '中国 — 简体中文', 'en-US': 'United States — English (US)' };
+  const achados = []; for (const l of IDIOMAS) achados.push((await p.locator('#idiomas').getByRole('button', { name: NOMES[l], exact: true }).count()) === 1 ? NOMES[l] : '(faltou) ' + NOMES[l]);
+  r.nomesAcessiveis = achados;
+  passo('nome acessível de cada bandeira', achados.every(x => !x.startsWith('(faltou)')), achados.join(' | '));
   if (CAPT) await p.screenshot({ path: path.join(CAPT, lg + '-1440-boas-vindas.png') });
 
   // 3. exemplo pelo painel de exemplos, e simulação
@@ -125,6 +130,25 @@ async function cenario(browser, lg, proximo) {
   const campo = await p.evaluate(() => (document.getElementById('f_D') || {}).value);
   passo('troca de idioma preserva o campo digitado (D = 12.4)', campo === '12.4', campo);
   r.relatorioSimulador = await p.evaluate(() => sfI18n.relatorio());
+  // gráficos (Plotly) depois da troca: títulos, eixos, legendas e dicas no novo idioma; separador decimal do idioma
+  await p.click('#tabbtn-results'); await espera(300);
+  const gr = await p.evaluate(() => {
+    const textos = [], seps = [];
+    const pega = (v) => { if (typeof v === 'string' && /[A-Za-zÀ-ÿ\u4e00-\u9fff]/.test(v)) textos.push(v); else if (v && typeof v === 'object' && typeof v.text === 'string') pega(v.text); };
+    document.querySelectorAll('.js-plotly-plot').forEach(gd => {
+      if (!gd.layout) return; seps.push(gd.layout.separators || '(padrão)');
+      pega(gd.layout.title); Object.keys(gd.layout).filter(k => /^[xy]axis/.test(k)).forEach(k => pega(gd.layout[k].title));
+      (gd.data || []).forEach(t => { pega(t.name); pega(t.hovertemplate); });
+    });
+    return { graficos: document.querySelectorAll('.js-plotly-plot').length, textos: textos.slice(0, 60), seps: [...new Set(seps)] };
+  });
+  // marcas do português; Temperatura e Destilado também são espanhol, então só contam em zh-CN e en-US
+  const PT = proximo === 'es-ES' ? /[ãõç]|ção\b|ções\b|\b(?:Fundo|Pratos?|Estágios?)\b/ : /[ãõç]|ção\b|ções\b|\b(?:Temperatura|Destilado|Fundo|Pratos?|Estágios?)\b/;
+  const emPt = proximo === 'pt-BR' ? [] : gr.textos.filter(t => PT.test(t.replace(/<[^>]+>|%\{[^}]*\}/g, ' ')));
+  r.graficos = { quantidade: gr.graficos, separadores: gr.seps, textos: gr.textos.slice(0, 12), emPortugues: emPt };
+  passo('gráficos no novo idioma (títulos, eixos, legendas, dicas)', gr.graficos > 0 && emPt.length === 0, gr.graficos + ' gráficos' + (emPt.length ? '; em português: ' + emPt.slice(0, 3).join(' | ') : ''));
+  const sepEsperado = proximo === 'pt-BR' || proximo === 'es-ES' ? ',.' : '.,';
+  passo('separador decimal dos gráficos (' + sepEsperado + ')', gr.seps.length > 0 && gr.seps.every(x => x === sepEsperado || x === '(padrão)' && sepEsperado === '.,'), gr.seps.join(' '));
 
   // 7. exportação: relatório HTML no idioma escolhido
   await p.click('#btnReport'); await espera(800);
@@ -153,7 +177,8 @@ async function cenario(browser, lg, proximo) {
 }
 
 async function celular(browser, lg, largura) {
-  const ctx = await browser.newContext({ viewport: { width: largura, height: 800 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+  // 390 px no tema claro e 320 px no escuro (o site segue prefers-color-scheme)
+  const ctx = await browser.newContext({ viewport: { width: largura, height: 800 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1, colorScheme: largura === 320 ? 'dark' : 'light' });
   const p = await ctx.newPage(); const erros = [];
   p.on('pageerror', e => erros.push(e.message));
   await p.route(/^https?:\/\/(?!localhost)/, rt => rt.abort());
@@ -179,8 +204,29 @@ async function celular(browser, lg, largura) {
   if (CAPT) await p.screenshot({ path: path.join(CAPT, lg + '-' + largura + '-inicio.png') });
   await ctx.close();
   const tap = arr => arr.every(b => b.h >= 44 && b.dentro !== false && b.visivel !== false);
-  return { idioma: lg, largura, lang: m.lang, boasVindas: m.botoes, app: top.botoes, inicio: ini.botoes,
+  return { idioma: lg, largura, tema: largura === 320 ? 'escuro' : 'claro', lang: m.lang, boasVindas: m.botoes, app: top.botoes, inicio: ini.botoes,
     toque44: tap(m.botoes) && tap(top.botoes) && tap(ini.botoes), semRolagemHorizontal: !m.rolagemHorizontal && !top.rolagem && !ini.rolagem, erros };
+}
+
+async function teclado(browser) {
+  // só teclado: Tab até a bandeira do chinês na página inicial, Enter troca o idioma; o foco fica visível
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } }); const p = await ctx.newPage(); const erros = [];
+  p.on('pageerror', e => erros.push(e.message));
+  await p.route(/^https?:\/\/(?!localhost)/, rt => rt.abort());
+  await p.goto(BASE + 'index.html');
+  await p.waitForFunction(() => window.sfI18n && document.querySelector('.sf-id') && !document.documentElement.classList.contains('i18n-carregando'));
+  let tabs = 0, alvo = null;
+  for (; tabs < 40; tabs++) { await p.keyboard.press('Tab'); alvo = await p.evaluate(() => document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.idioma || null : null); if (alvo === 'zh-CN') break; }
+  const foco = await p.evaluate(() => { const c = getComputedStyle(document.activeElement); return { outline: c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0, sombra: c.boxShadow !== 'none' }; });
+  await p.keyboard.press('Enter');
+  await p.waitForFunction(() => document.documentElement.lang === 'zh-CN', null, { timeout: 8000 }).catch(() => {});
+  const r = await p.evaluate(() => ({ lang: document.documentElement.lang, pressionado: (document.querySelector('.sf-id[aria-pressed="true"]') || {}).dataset?.idioma, focoContinua: document.activeElement && document.activeElement.dataset && document.activeElement.dataset.idioma }));
+  await p.keyboard.press('Shift+Tab'); await p.keyboard.press('Space');
+  await p.waitForFunction(() => document.documentElement.lang === 'es-ES', null, { timeout: 8000 }).catch(() => {});
+  const r2 = await p.evaluate(() => document.documentElement.lang);
+  await ctx.close();
+  return { cenario: 'Tab até a bandeira 中国, Enter; Shift+Tab até España, Espaço', tabs: tabs + 1, focoVisivel: foco.outline || foco.sombra, ...r, depoisDoEspaco: r2, erros,
+    ok: alvo === 'zh-CN' && (foco.outline || foco.sombra) && r.lang === 'zh-CN' && r.pressionado === 'zh-CN' && r.focoContinua === 'zh-CN' && r2 === 'es-ES' && !erros.length };
 }
 
 async function fallback(browser) {
@@ -209,6 +255,7 @@ async function fallback(browser) {
     catch (e) { saida.cenarios.push({ idioma: lg, ok: false, excecao: e.message }); console.log('EXCEÇÃO ' + e.message.split('\n').slice(0, 4).join(' / ')); }
   }
   for (const lg of IDIOMAS) for (const w of [390, 320]) { try { const c = await celular(browser, lg, w); saida.celular.push(c); console.log('· celular', lg, w, c.toque44 && c.semRolagemHorizontal ? 'ok' : 'FALHOU', c.erros.length ? c.erros[0] : ''); } catch (e) { console.log('· celular', lg, w, 'EXCEÇÃO', e.message.split('\n')[0]); } }
+  saida.teclado = await teclado(browser); console.log('· teclado:', saida.teclado.ok ? 'ok' : 'FALHOU', JSON.stringify(saida.teclado));
   saida.fallback = await fallback(browser); console.log('· fallback com catálogo ausente:', saida.fallback.ok ? 'ok' : 'FALHOU', JSON.stringify(saida.fallback));
   // números iguais nos quatro idiomas (mesma simulação, mesmos dados)
   const base = (saida.cenarios[0] || {}).numeros || [];
@@ -216,7 +263,7 @@ async function fallback(browser) {
   console.log('· mesmos números nos quatro idiomas:', saida.mesmosNumerosNosQuatroIdiomas, '(' + base.length + ' números)');
   fs.writeFileSync(path.join(__dirname, 'relatorio-testes.json'), JSON.stringify(saida, null, 1) + '\n');
   await browser.close(); servidor.close();
-  const falhas = saida.cenarios.filter(c => !c.ok).length + saida.celular.filter(c => !(c.toque44 && c.semRolagemHorizontal)).length + (saida.fallback.ok ? 0 : 1) + (saida.mesmosNumerosNosQuatroIdiomas ? 0 : 1);
+  const falhas = saida.cenarios.filter(c => !c.ok).length + saida.celular.filter(c => !(c.toque44 && c.semRolagemHorizontal)).length + (saida.fallback.ok ? 0 : 1) + (saida.teclado.ok ? 0 : 1) + (saida.mesmosNumerosNosQuatroIdiomas ? 0 : 1);
   console.log(falhas ? falhas + ' falha(s): veja tools/i18n/relatorio-testes.json' : 'Todos os cenários passaram.');
   process.exit(falhas ? 1 : 0);
 })();

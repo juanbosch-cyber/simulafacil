@@ -489,8 +489,17 @@
   }
   function trHtmlCurto(s) {           // título com <br><span>…</span>: traduz cada parte
     var t = trNorm(norm(s)); if (t != null) return t;
-    if (!/<[a-z/][^>]*>/i.test(s)) return null;
-    var mudou = false, r = s.split(/(<[^>]+>)/).map(function (p) { if (!p || p[0] === '<' || !/\S/.test(p)) return p; var q = trNorm(norm(p)); if (q == null) return p; mudou = true; return p.replace(norm(p), q); }).join('');
+    if (!/<[a-z/][^>]*>|%\{/i.test(s)) return null;
+    // partes entre tags e entre marcadores do Plotly (%{y:.4f}); a pontuação das pontas fica como está
+    var mudou = false, r = s.split(/(<[^>]+>|%\{[^}]*\})/).map(function (p) {
+      if (!p || p[0] === '<' || /^%\{/.test(p) || !/[A-Za-zÀ-ÿ]/.test(p)) return p;
+      var q = trNorm(norm(p));
+      if (q != null) { mudou = true; return p.replace(norm(p), q); }
+      var m = p.match(/^([\s:;,·=()]*)([\s\S]*?)([\s:;,·=()]*)$/);
+      if (!m || !m[2]) return p;
+      q = trNorm(norm(m[2])); if (q == null) return p;
+      mudou = true; return m[1] + q + (lng === 'zh-CN' ? m[3].replace(/^:\s*$/, '：') : m[3]);
+    }).join('');
     return mudou ? r : null;
   }
   function separadores() { return lng === 'pt-BR' || lng === 'es-ES' ? ',.' : '.,'; }
@@ -4842,6 +4851,8 @@ window.SIMULAFACIL_CONFIG = {
 
 </script>
 <script>/* js/units.js */
+/* nome do componente no idioma escolhido (títulos de gráficos montados aqui) */
+function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.tx(s) : s; }
 /* SIMULA FÁCIL IA — Operações unitárias (regime permanente e transiente)
    Cada operação recebe (th, bloco, entradas{porta: corrente}) e devolve {out:{porta: corrente}, res:[], plots:[], warn:[]}.
    Unidades internas SI (mol/s, K, Pa, W). Parâmetros do usuário em °C, bar, kmol/h, kW, m³, s. */
@@ -7799,7 +7810,7 @@ window.SIMULAFACIL_CONFIG = {
       const yp = eqY(xp); Rmin = (xD - yp) / (yp - xp);
     } catch (e) { /* sem pinch definido */ }
     let az = null; try { az = th.azeotrope(i1, i2, P); } catch (e) { /* */ }
-    return { kind: 'mccabe', title: 'McCabe-Thiele (' + th.c[i1].name + '/' + th.c[i2].name + ') | R = ' + R_.toFixed(2), data: { eq, path, xD, xB, zF, q, xi, yi, R: R_, Rmin, nStages: Ns, az, light: th.c[i1].name, heavy: th.c[i2].name } };
+    return { kind: 'mccabe', title: 'McCabe-Thiele (' + nomeIdioma(th.c[i1].name) + '/' + nomeIdioma(th.c[i2].name) + ') | R = ' + R_.toFixed(2), data: { eq, path, xD, xB, zF, q, xi, yi, R: R_, Rmin, nStages: Ns, az, light: th.c[i1].name, heavy: th.c[i2].name } };
   }
 
   /* ---------------- absorvedora / esgotadora (Kremser) */
@@ -8458,7 +8469,7 @@ window.SIMULAFACIL_CONFIG = {
     if (az) res.push({ k: 'Azeótropo (y = x)', v: +az.x.toFixed(4), u: 'fração de ' + nm1 });
     if (cNow && cOpt && Math.abs(R_ - Ropt) > 0.02) res.splice(16, 0, { k: 'Diferença de custo entre o R atual e o R ótimo do projeto', v: brl(cNow.total - cOpt.total) + ' por ano', u: '' });
     // gráficos
-    const o = fx.o, plots = [{ kind: 'mccabe', title: 'McCabe-Thiele (' + nm1 + '/' + nm2 + ') | R = ' + R_.toFixed(2) + (Qpre ? ' | Q_pré = ' + (Qpre / 1000).toFixed(0) + ' kW' : ''), data: { eq: { x: eqx, y: eqy }, path: fx.path, xD, xB, zF: xF, q: qe, xi: o.xi, yi: o.yi, R: R_, Rmin, nStages: fx.xs.length, az, light: nm1, heavy: nm2 } }];
+    const o = fx.o, plots = [{ kind: 'mccabe', title: 'McCabe-Thiele (' + nomeIdioma(nm1) + '/' + nomeIdioma(nm2) + ') | R = ' + R_.toFixed(2) + (Qpre ? ' | Q_pré = ' + (Qpre / 1000).toFixed(0) + ' kW' : ''), data: { eq: { x: eqx, y: eqy }, path: fx.path, xD, xB, zF: xF, q: qe, xi: o.xi, yi: o.yi, R: R_, Rmin, nStages: fx.xs.length, az, light: nm1, heavy: nm2 } }];
     const Rl = N.linspace(1, Rhi, 80), Lr = Rl.map(R => loads(R, qe, Qpre)), mk = (name, y, color, dash, w) => ({ name, x: Rl, y, color, dash: dash || 'solid', width: w || 2.6 });
     plots.push({ kind: 'curves', title: 'Energia × razão de refluxo (com Q_pré = ' + (Qpre / 1000).toFixed(0) + ' kW no pré-aquecedor)', data: { xLabel: 'Razão de refluxo R', yLabel: 'Carga térmica (kW)', series: [
       mk('Refervedor Q_r', Lr.map(l => l.Qr / 1000), '#d1302b'), mk('Condensador |Q_c|', Lr.map(l => -l.Qc / 1000), '#2563c9'), mk('Pré-aquecedor Q_pré', Lr.map(() => Qpre / 1000), '#e88b2e', 'dot'),

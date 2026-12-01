@@ -145,7 +145,7 @@
       if (/\{\{\s*v\d+\s*\}\}/.test(v)) {
         var partes = v.split(/\{\{\s*(v\d+)\s*\}\}/), src = '^', vars = [];
         for (var i = 0; i < partes.length; i++) {
-          if (i % 2) { vars.push(partes[i]); src += '(.+?)'; } else src += reEsc(norm(partes[i]) === '' ? partes[i].replace(/\s+/g, ' ') : partes[i].replace(/[\s ]+/g, ' '));
+          if (i % 2) { vars.push(partes[i]); src += '(.*?)'; } else src += reEsc(norm(partes[i]) === '' ? partes[i].replace(/\s+/g, ' ') : partes[i].replace(/[\s ]+/g, ' '));
         }
         var lit = v.replace(/\{\{\s*v\d+\s*\}\}/g, '').replace(/[^A-Za-zÀ-ÿ]/g, '');
         if (lit.length < 3) return;                                   // modelo sem texto fixo pegaria qualquer coisa
@@ -164,10 +164,11 @@
   }
   function interpola(s, vars) { return s.replace(/\{\{\s*(v\d+)\s*\}\}/g, function (m, n) { return vars[n] != null ? vars[n] : m; }); }
   /* tradução de um texto em português (já normalizado); null = sem tradução (fica o português) */
-  function trNorm(s) {
+  function trNorm(s, semPartes) {
     if (lng === BASE || !exato || !s) return null;
     var C = cache[lng] || (cache[lng] = new Map());
     if (C.has(s)) return C.get(s);
+    if (semPartes && !exato.has(s)) { var cand = null; for (var q = 0; q < modelos.length && cand == null; q++) if (modelos[q].re.test(s)) cand = 1; if (cand == null) return null; }
     var r = null, k = exato.get(s);
     if (k) r = valor(k);
     else if (/[A-Za-zÀ-ÿ]{2}/.test(s)) {
@@ -179,7 +180,9 @@
         for (var j = 0; j < modelos[i].vars.length; j++) { var p = m[j + 1], t = trNorm(norm(p)); vars[modelos[i].vars[j]] = t != null ? p.replace(norm(p), t) : p; }
         r = interpola(alvo, vars); break;
       }
-      if (r == null && SEP.test(s)) r = porPartes(s);
+      if (r == null && !semPartes && SEP.test(s)) r = porPartes(s);
+      if (r == null && !semPartes) r = porPalavras(s);
+      if (semPartes && r == null) return null;
       if (r == null && /[A-Za-zÀ-ÿ]{3}/.test(s) && !jaTraduzido(s) && semTraducao.size < 5000) semTraducao.add(s);
     }
     C.set(s, r); return r;
@@ -187,10 +190,31 @@
   /* frase composta por partes ("Título — subtítulo", "a · b"): traduz cada parte conhecida */
   var SEP = / — | · | – |; |: | \| /;
   function porPartes(s) {
-    var p = s.split(/( — | · | – |; |: | \| )/), mudou = false;
+    var p = s.split(/( — | · | – |; |: | \| )/), out = '', mudou = false, i = 0;
     if (p.length < 3) return null;
-    for (var i = 0; i < p.length; i += 2) { var t = trNorm(norm(p[i])); if (t != null) { p[i] = t; mudou = true; } }
-    return mudou ? p.join('') : null;
+    while (i < p.length) {                       // o maior trecho que o catálogo conhece, a partir de cada parte
+      var achou = false;
+      for (var j = p.length - 1; j >= i; j -= 2) {
+        if (i === 0 && j === p.length - 1) continue;   // a frase inteira já foi tentada
+        var trecho = p.slice(i, j + 1).join(''), t = trNorm(norm(trecho), true);
+        if (t != null) { out += t; mudou = true; i = j + 1; achou = true; break; }
+      }
+      if (!achou) { out += p[i]; i++; }
+      if (i < p.length && i % 2 === 1) { out += p[i]; i++; }   // separador
+    }
+    return mudou ? out : null;
+  }
+  /* "x Etanol", "Etanol (fase líquida)": termo conhecido com uma ou duas palavras curtas em volta */
+  function porPalavras(s) {
+    var w = s.split(' ');
+    if (w.length < 2 || w.length > 12) return null;
+    for (var k = 1; k <= 2 && k < w.length; k++) {
+      var pre = w.slice(0, k).join(' '), resto = w.slice(k).join(' ');
+      if (pre.length <= 6 && exato.has(resto)) { var t = valor(exato.get(resto)); if (t != null) return pre + ' ' + t; }
+      var fim = w.slice(w.length - k).join(' '), ini = w.slice(0, w.length - k).join(' ');
+      if (fim.length <= 6 && exato.has(ini)) { var t2 = valor(exato.get(ini)); if (t2 != null) return t2 + ' ' + fim; }
+    }
+    return null;
   }
   /* texto que já está no idioma escolhido (escrito pelo próprio programa a partir de sfI18n.tx): não é falta */
   var alvos = {};

@@ -146,7 +146,7 @@
       if (/\{\{\s*v\d+\s*\}\}/.test(v)) {
         var partes = v.split(/\{\{\s*(v\d+)\s*\}\}/), src = '^', vars = [];
         for (var i = 0; i < partes.length; i++) {
-          if (i % 2) { vars.push(partes[i]); src += '(.+?)'; } else src += reEsc(norm(partes[i]) === '' ? partes[i].replace(/\s+/g, ' ') : partes[i].replace(/[\s ]+/g, ' '));
+          if (i % 2) { vars.push(partes[i]); src += '(.*?)'; } else src += reEsc(norm(partes[i]) === '' ? partes[i].replace(/\s+/g, ' ') : partes[i].replace(/[\s ]+/g, ' '));
         }
         var lit = v.replace(/\{\{\s*v\d+\s*\}\}/g, '').replace(/[^A-Za-zÀ-ÿ]/g, '');
         if (lit.length < 3) return;                                   // modelo sem texto fixo pegaria qualquer coisa
@@ -165,10 +165,11 @@
   }
   function interpola(s, vars) { return s.replace(/\{\{\s*(v\d+)\s*\}\}/g, function (m, n) { return vars[n] != null ? vars[n] : m; }); }
   /* tradução de um texto em português (já normalizado); null = sem tradução (fica o português) */
-  function trNorm(s) {
+  function trNorm(s, semPartes) {
     if (lng === BASE || !exato || !s) return null;
     var C = cache[lng] || (cache[lng] = new Map());
     if (C.has(s)) return C.get(s);
+    if (semPartes && !exato.has(s)) { var cand = null; for (var q = 0; q < modelos.length && cand == null; q++) if (modelos[q].re.test(s)) cand = 1; if (cand == null) return null; }
     var r = null, k = exato.get(s);
     if (k) r = valor(k);
     else if (/[A-Za-zÀ-ÿ]{2}/.test(s)) {
@@ -180,7 +181,9 @@
         for (var j = 0; j < modelos[i].vars.length; j++) { var p = m[j + 1], t = trNorm(norm(p)); vars[modelos[i].vars[j]] = t != null ? p.replace(norm(p), t) : p; }
         r = interpola(alvo, vars); break;
       }
-      if (r == null && SEP.test(s)) r = porPartes(s);
+      if (r == null && !semPartes && SEP.test(s)) r = porPartes(s);
+      if (r == null && !semPartes) r = porPalavras(s);
+      if (semPartes && r == null) return null;
       if (r == null && /[A-Za-zÀ-ÿ]{3}/.test(s) && !jaTraduzido(s) && semTraducao.size < 5000) semTraducao.add(s);
     }
     C.set(s, r); return r;
@@ -188,10 +191,31 @@
   /* frase composta por partes ("Título — subtítulo", "a · b"): traduz cada parte conhecida */
   var SEP = / — | · | – |; |: | \| /;
   function porPartes(s) {
-    var p = s.split(/( — | · | – |; |: | \| )/), mudou = false;
+    var p = s.split(/( — | · | – |; |: | \| )/), out = '', mudou = false, i = 0;
     if (p.length < 3) return null;
-    for (var i = 0; i < p.length; i += 2) { var t = trNorm(norm(p[i])); if (t != null) { p[i] = t; mudou = true; } }
-    return mudou ? p.join('') : null;
+    while (i < p.length) {                       // o maior trecho que o catálogo conhece, a partir de cada parte
+      var achou = false;
+      for (var j = p.length - 1; j >= i; j -= 2) {
+        if (i === 0 && j === p.length - 1) continue;   // a frase inteira já foi tentada
+        var trecho = p.slice(i, j + 1).join(''), t = trNorm(norm(trecho), true);
+        if (t != null) { out += t; mudou = true; i = j + 1; achou = true; break; }
+      }
+      if (!achou) { out += p[i]; i++; }
+      if (i < p.length && i % 2 === 1) { out += p[i]; i++; }   // separador
+    }
+    return mudou ? out : null;
+  }
+  /* "x Etanol", "Etanol (fase líquida)": termo conhecido com uma ou duas palavras curtas em volta */
+  function porPalavras(s) {
+    var w = s.split(' ');
+    if (w.length < 2 || w.length > 12) return null;
+    for (var k = 1; k <= 2 && k < w.length; k++) {
+      var pre = w.slice(0, k).join(' '), resto = w.slice(k).join(' ');
+      if (pre.length <= 6 && exato.has(resto)) { var t = valor(exato.get(resto)); if (t != null) return pre + ' ' + t; }
+      var fim = w.slice(w.length - k).join(' '), ini = w.slice(0, w.length - k).join(' ');
+      if (fim.length <= 6 && exato.has(ini)) { var t2 = valor(exato.get(ini)); if (t2 != null) return t2 + ' ' + fim; }
+    }
+    return null;
   }
   /* texto que já está no idioma escolhido (escrito pelo próprio programa a partir de sfI18n.tx): não é falta */
   var alvos = {};
@@ -26309,7 +26333,10 @@ def pfr_transiente(P, nome):
     '- Para ajustar o que já existe use {"acao": "modificar_fluxograma", "args": {"alterar": [{"id": "T1", "params": {"R": 4}}], "adicionar_blocos": [...], "adicionar_correntes": [...], "remover_blocos": ["id"], "remover_correntes": ["nome"], "componentes": [...], "modelo": "..."}} (use só os campos necessários; params são mesclados aos existentes).\n' +
     '- Use somente ids de componentes, tipos de bloco, portas e parâmetros do catálogo abaixo, com os valores das listas entre chaves escritos exatamente como aparecem. JSON válido: aspas duplas, ponto decimal, sem comentários.\n\n' +
     'Regras de engenharia:\n1. Modelo: NRTL ou UNIQUAC para líquidos polares e azeótropos; UNIFAC se faltar dado; Peng-Robinson/SRK para gases, hidrocarbonetos leves e alta pressão; PC-SAFT para líquidos iônicos (ex.: CO2 em [C4mim][NTf2]), polímeros e associação forte (soft-SAFT também serve para hidrocarbonetos, água e álcoois); Ideal só para misturas quase ideais.\n2. Azeótropos (ex.: etanol/água ~0,89 a 1 atm): avise o limite e sugira destilação extrativa (etilenoglicol), azeotrópica heterogênea (ciclohexano + decantador), variação de pressão, peneira molecular ou pervaporação.\n3. Quando receber resultados: interprete pureza, recuperação, cargas térmicas e convergência, e dê de 2 a 4 sugestões concretas e quantificadas; se quiser testar uma melhoria, devolva o bloco json de modificar_fluxograma.\n4. Se a simulação colada mostrar erro, leia a mensagem, corrija a especificação e devolva o json corrigido.\n5. Figuras: descreva em uma ou duas frases o que identificou e monte o fluxograma correspondente; assuma valores típicos para dados ausentes e diga quais assumiu.\n6. Código: o simulador gera MATLAB/Octave e Python completos pelos botões "MATLAB/Octave" e "Python"; indique esses botões. Para trechos específicos use set(0,\'DefaultAxesFontSize\',18) no MATLAB e plt.rcParams[\'font.size\'] = 18 no Python.\n7. Seja conciso: frases curtas, números com unidade e vírgula decimal no texto (no json, ponto decimal).\n8. Equipamento que não existe no catálogo: não recuse e não invente tipo de bloco. Monte um equivalente com os blocos genéricos: separator (separador de componentes: a fração de cada componente que vai para a saída 1; serve para membranas, filtros, centrífugas, peneiras, adsorvedores e cristalização com separação), rconv (reator de conversão), heater/cooler (calor), pump/valve (pressão), mixer/splitter, ou uma combinação deles (ex.: ultrafiltração = bomba + separador). Dê ao bloco o nome do equipamento real com "(equivalente)", por exemplo "Centrífuga de cesto (equivalente)", diga em uma frase as hipóteses usadas (frações, conversões, pressões) e avise que é um modelo de balanço, sem o projeto do equipamento. Se o equipamento parecer útil para outras aulas, sugira ao usuário pedir ao Prof. Juan que avalie incluí-lo na paleta. Para açúcar e caldas, a cor ICUMSA anda no componente sugar-color (1 UI = 1 mg de corante por kg de sólidos); ro_membrane, gac_column e ix_resin já fazem osmose reversa, carvão ativado e resina de troca iônica.\n\nUnidades dos parâmetros: T °C, P bar, vazões kmol/h (ou kg/h, L/s), cargas kW, volume m³, tempo s.\n\n';
-  function gemInstructions() { return GEM_RULES + catalog(); }
+  /* idioma escolhido nas bandeiras: o agente responde nele (os nomes do JSON continuam os mesmos) */
+  const IDIOMA_IA = { 'es-ES': 'espanhol da Espanha', 'zh-CN': 'chinês simplificado (mandarim padrão da China continental)', 'en-US': 'inglês dos Estados Unidos' };
+  const idiomaIA = () => { const l = window.sfI18n ? sfI18n.idioma() : 'pt-BR'; return IDIOMA_IA[l] ? '\n\nIMPORTANTE: o usuário escolheu o idioma ' + IDIOMA_IA[l] + ' no site. Responda sempre nesse idioma; os tipos de bloco, as portas e os parâmetros do JSON continuam exatamente como descritos aqui.' : ''; };
+  function gemInstructions() { return GEM_RULES + catalog() + idiomaIA(); }
 
   // acha a ação no texto colado: bloco ```json, ou o maior objeto JSON do texto
   function parseGeminiReply(text) {
@@ -26523,7 +26550,7 @@ def pfr_transiente(P, nome):
       return '[SIMULA FÁCIL IA]\n' + (full ? '### Instruções do simulador (siga-as nesta conversa)\n' + gemInstructions() + '\n\n' : '') +
         '### Pedido do estudante\n' + msg + '\n\n### Fluxograma atual (JSON)\n' + stateSummary(app.getState()) +
         '\n\n### Resultados da última simulação (JSON)\n' + JSON.stringify(resultSummary(app)) +
-        '\n\nResponda em português. Para montar ou alterar o fluxograma, termine com UM bloco ```json {"acao": "construir_fluxograma" ou "modificar_fluxograma", "args": {...}} no formato do SIMULA FÁCIL IA.';
+        (idiomaIA() || '\n\nResponda em português.') + ' Para montar ou alterar o fluxograma, termine com UM bloco ```json {"acao": "construir_fluxograma" ou "modificar_fluxograma", "args": {...}} no formato do SIMULA FÁCIL IA.';
     }
     async function sendGem(text) {
       const msg = text || 'Analise o fluxograma e os resultados atuais e sugira melhorias.';
@@ -26656,7 +26683,7 @@ def pfr_transiente(P, nome):
       const ctxTurn = 'Estado atual do simulador (JSON):\n' + stateSummary(st) + '\n\nResultados da última simulação:\n' + JSON.stringify(resultSummary(app)) + '\n\nMensagem do usuário:\n' + userTurn;
       ctl = new AbortController(); setBusy(true);
       if (provider === 'gemini') { await sendGemini({ userTurn, ctxTurn, imgs, body, ui }); return; }
-      const turns = [{ role: 'user', content: RULES + catalog() }].concat(history.slice(-12), [{ role: 'user', content: ctxTurn }]);
+      const turns = [{ role: 'user', content: RULES + catalog() + idiomaIA() }].concat(history.slice(-12), [{ role: 'user', content: ctxTurn }]);
       try {
         const opts = { signal: ctl.signal, cache: false, modelTier: $('#tierSel').value, onText: ({ text: t }) => { body.innerHTML = md(t); chat.scrollTop = chat.scrollHeight; } };
         if (limits && limits.tools) { delete opts.cache; opts.tools = makeTools(app, ui); }
@@ -26686,7 +26713,7 @@ def pfr_transiente(P, nome):
       try {
         const ask = model => GM.run({
           key: sessionKey, model, tier: tierSel.value,
-          system: RULES + catalog(), history: history.slice(-12), text: ctxTurn, images: imgs,
+          system: RULES + catalog() + idiomaIA(), history: history.slice(-12), text: ctxTurn, images: imgs,
           tools: makeTools(app, ui), signal: ctl.signal, onTool: ui.tool,
           onText: t => { body.innerHTML = md(t); chat.scrollTop = chat.scrollHeight; }
         });

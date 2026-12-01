@@ -203,7 +203,8 @@ function extraiJS(pagina) {
       if (!temTexto) return;
       const linha = b.linha + node.loc.start.line - 1;
       const ctx = contexto(anc, modulo, b.nome);
-      if (ctx.propDireta && /^(tags|formula|id|key|theme|icon|className|color|kind|symbol|dash|fill|stroke)$/.test(ctx.propDireta)) return;   // palavras-chave de busca, fórmulas e códigos: não são exibidos como texto
+      if (ctx.propDireta && /^(tags|formula|id|key|theme|icon|className|color|kind|symbol|dash|fill|stroke|mode)$/.test(ctx.propDireta)) return;
+      if (ctx.propDireta === 'k' && node.type === 'Literal' && /^[A-Za-z][A-Za-z0-9_]*$/.test(node.value)) return;   // chave de parâmetro (Ab, ACmax); rótulos de resultado também usam k, mas com texto   // palavras-chave de busca, fórmulas e códigos: não são exibidos como texto
       // chamadas que usam a cadeia como código (seletor, evento, atributo…)
       const pai = anc[anc.length - 2];
       if (pai && pai.type === 'CallExpression' && pai.arguments[0] === node) {

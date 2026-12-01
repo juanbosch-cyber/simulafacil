@@ -62,7 +62,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.19.2';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.19.3';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1819,7 +1819,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.19.2</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.19.3</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -1975,7 +1975,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.19.2</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.19.3</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -26763,7 +26763,7 @@ def pfr_transiente(P, nome):
 <script>/* js/tutoriais.js */
 /* SIMULA FÁCIL IA — tutoriais em vídeo (1 a 2,5 minutos) com narração pela voz do próprio navegador,
    e uma imagem de passo a passo (setas vermelhas) para cada tutorial.
-   Os arquivos (tutorial-N.mp4, tutorial-N.jpg, passo-a-passo-N.jpg) ficam na mesma pasta do site; as legendas já estão no vídeo.
+   Os arquivos (tutorial-N.mp4, tutorial-N.jpg, passo-a-passo-N.jpg) ficam na mesma pasta do site (o Passo a passo traduzido, em passo-a-passo/<idioma>/); as legendas já estão no vídeo.
    Vídeos dos alunos: acrescente em js/site-config.js, em videosAlunos: [{ titulo: '...', autor: '...', url: 'https://...' }]. */
 (function (root) {
   'use strict';
@@ -26829,6 +26829,11 @@ def pfr_transiente(P, nome):
   function cfg() { return root.SIMULAFACIL_CONFIG || {}; }
   function ytId(u) { const m = String(u || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : null; }
   function src(file) { return file; }   // vídeos na mesma pasta da página (site e Claude)
+  // Passo a passo traduzido: passo-a-passo/<idioma>/passo-a-passo-N.jpg (gerado por tools/i18n/passo-a-passo/gerar.js);
+  // em português, ou num idioma sem a imagem, fica a original da raiz
+  const PAP = ['es-ES', 'zh-CN', 'en-US'];
+  function imgDe(T) { const l = lingua(); return PAP.indexOf(l) >= 0 ? ['passo-a-passo', l, T.img].join('/') : T.img; }
+  function nomeImg(T) { const l = lingua(); return PAP.indexOf(l) >= 0 ? T.img.replace(/\.jpg$/, '-' + l + '.jpg') : T.img; }
   function pickVoice(g, lg) {
     if (!synth) return null;
     lg = lg || 'pt-BR';
@@ -26882,14 +26887,19 @@ def pfr_transiente(P, nome):
     const box = ov.querySelector('.tut-imgbox'), pp = ov.querySelector('.tut-pp-btn'), dl = ov.querySelector('.tut-dl');
     box.hidden = !imgMode; video.style.display = imgMode ? 'none' : 'block'; ov.querySelector('.tut-narrw').style.display = imgMode ? 'none' : 'contents';
     pp.hidden = !T.img; pp.textContent = imgMode ? '🎬 Ver o vídeo' : '🧭 Passo a passo (imagem)';
-    dl.hidden = !imgMode || !T.img; if (T.img) { dl.href = src(T.img); dl.setAttribute('download', T.img); }
-    if (imgMode) { video.pause(); video.removeAttribute('src'); video.load(); box.querySelector('img').src = src(T.img); box.querySelector('img').alt = 'Passo a passo: ' + T.title; box.scrollTop = 0; return; }
+    dl.hidden = !imgMode || !T.img; if (T.img) { dl.href = src(imgDe(T)); dl.setAttribute('download', nomeImg(T)); }
+    if (imgMode) { video.pause(); video.removeAttribute('src'); video.load(); box.querySelector('img').src = src(imgDe(T)); box.querySelector('img').alt = 'Passo a passo: ' + T.title; box.scrollTop = 0; return; }
     video.src = src(T.file); video.poster = src(T.poster); duck(false);
     voiceInfo();
     video.play().catch(() => {});
   }
   root.addEventListener('sf-idioma', () => {   // troca de idioma com o vídeo aberto: refaz voz, legenda e aviso
     if (!ov || !video) return;
+    const Ti = LIST[cur];
+    if (imgMode && Ti && Ti.img) {   // imagem do Passo a passo aberta: troca pela do novo idioma
+      const im = ov.querySelector('.tut-imgbox img'); if (im) im.src = src(imgDe(Ti));
+      const dl = ov.querySelector('.tut-dl'); if (dl) { dl.href = src(imgDe(Ti)); dl.setAttribute('download', nomeImg(Ti)); }
+    }
     const eraEspera = waiting; stopSpeech(); waiting = false; voice = null; subTxt = null;
     const T = LIST[cur]; if (T) spoken = new Set(T.cues.map((c, i) => i).filter(i => T.cues[i].start < video.currentTime - 0.3));
     if (eraEspera) video.play().catch(() => {});

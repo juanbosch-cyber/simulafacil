@@ -225,7 +225,8 @@
    "reatoresCineticaEControle": "Reactores, cinética y control",
    "secadorBandejasSprayDryerLeite": "secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3",
    "secagemEEvaporacao": "Secado y evaporación",
-   "secagemEvaporacaoECristalizacao": "Secado, evaporación y cristalización"
+   "secagemEvaporacaoECristalizacao": "Secado, evaporación y cristalización",
+   "termodinamicaCiclosEProcessosCom": "Termodinámica: ciclos y procesos con agua"
   },
   "FIELD_HELP": {
    "aAlimentacao35000L": "",
@@ -248,6 +249,7 @@
    "acoComercialRugosidade0046": "",
    "aguaEArea": "",
    "aguaECalor": "",
+   "aguaPura": "Agua pura",
    "aguaQuenteDe85Para": "",
    "aguaQuenteEGelada": "",
    "alimentacaoAguaUmSolutoSaidas": "",
@@ -327,6 +329,7 @@
    "colunaMccabeThieleComPre": "",
    "comAUmidadeFinalO": "",
    "comCorrentesValeAVazao": "",
+   "comUmaBombaEUm": "con una bomba y un calentador (caldera) en el diagrama de flujo, la turbina muestra la tabla de estados 1-2-3-4, el rendimiento térmico, Carnot y el diagrama T–s.",
    "combustao": "",
    "combustivelECaldeira": "",
    "comoNoBiorreatorDeMonod": "",
@@ -457,6 +460,7 @@
    "entradaEtanolHidratadoSaidasEtanol": "",
    "entradaGasComSoSaida": "",
    "entradaHidratoSaidasAluminaE": "",
+   "entradaInVaporOuGas": "entrada <0>in</0> (vapor o gas a alta presión); salida <1>out</1> (baja presión); puerto de energía <2>q_out</2> con la potencia producida en el eje.",
    "entradaLicorRicoSaidasHidrato": "",
    "entradaLiquorDePreferenciaAlcaliniza": "",
    "entradaLodoAdensadoSaidasTorta": "",
@@ -548,6 +552,7 @@
    "granulometria": "",
    "grelha": "",
    "h1MC106": "",
+   "hHHH1": "ηₛ = (h₁ − h₂)/(h₁ − h₂ₛ): 1 es la turbina ideal; las turbinas de vapor reales están entre 0,75 y 0,92 (0,87 en el ejemplo).",
    "hidratadoCom93MM": "",
    "hidratoEvaporacaoECalor": "",
    "ideais": "",
@@ -640,6 +645,7 @@
    "potenciaEletricaKgDeVapor": "",
    "potenciaTempoDeOperacaoFluxo": "",
    "preAquecedorDaAlimentacao": "",
+   "pressaoDoEscape01": "presión de escape (0,1 bar: condensador a 45,8 °C, como en el ciclo de Rankine del ejemplo); debe ser menor que la de entrada.",
    "pressaoDoEscapeDaTurbina": "",
    "pressaoSobreOsNiveisDe": "",
    "pressoes": "",
@@ -647,6 +653,7 @@
    "produtoA4ERejeito": "",
    "produtoDoCoeficienteGlobalPela": "",
    "projetoDeBombeamentoComBomba": "",
+   "propriedadesPelaIapwsIf97Tabelas": "propiedades por la IAPWS-IF97 (tablas de vapor), hasta 165 bar y 800 °C; el resultado muestra h, s y el título en la entrada, en la salida ideal (2s) y en la real.",
    "qPreBarraDeslizante": "",
    "qPreKw": "",
    "qRKw": "",
@@ -1472,7 +1479,6 @@
    "kjMol": "{{v0}} kJ/mol",
    "kmolH": "{{v0}} kmol/h",
    "massaMolar": "Masa molar",
-   "vazaoMassica": "Caudal másico",
    "vazaoMolar": "Caudal molar",
    "vf": "{{v0}} (vf = {{v1}})",
    "xMolar": "x molar"
@@ -7246,6 +7252,14 @@
     }
    }
   },
+  "turbine": {
+   "nome": "Turbina",
+   "param": {
+    "P": {
+     "rotulo": "Presión de salida (escape)"
+    }
+   }
+  },
   "u_auc": {
    "nome": "Reconversión del UF₆ a polvo de UO₂ por el proceso AUC (precipitación con NH₃ y CO₂ y calcinación en lecho fluidizado con H₂)",
    "param": {
@@ -7874,6 +7888,16 @@
    },
    "nome": "Servicios auxiliares: central de agua helada de un gran centro comercial"
   },
+  "calorimetro_estrangulamento": {
+   "descricao": "calorímetro de estrangulamiento (20 bar, título 0,97, expansión a 1 bar con entalpía constante)",
+   "item": {
+    "calorimetroDeEstrangulamentoVaporUmi": "Calorímetro de estrangulamiento (vapor húmedo)",
+    "valvulaDeEstrangulamentoVlv101": "Válvula de estrangulamiento VLV-101",
+    "vaporA1BarTermometro": "Vapor a 1 bar (termómetro del calorímetro)",
+    "vaporUmidoDaLinha20": "Vapor húmedo de la línea (20 bar, título 0,97)"
+   },
+   "nome": "Termodinámica: válvula de estrangulamiento con vapor húmedo"
+  },
   "centrifuga_leite": {
    "item": {
     "centrifugaDesnatadeiraCf201": "Centrífuga desnatadora CF-201",
@@ -7945,6 +7969,21 @@
     "yc01PrecipitacaoDoDua": "YC-01 Precipitación del DUA y calcinación"
    },
    "nome": "Ciclo del combustible nuclear: de la uraninita de Caetité a las pastillas de UO₂ para Angra 2"
+  },
+  "ciclo_rankine_simples": {
+   "descricao": "turbina, condensador, bomba y caldera (80 bar, 550 °C, 0,1 bar), con la tabla de estados, el rendimiento térmico y el diagrama T–s",
+   "item": {
+    "bombaB101": "Bomba B-101",
+    "caldeiraE102": "Caldera E-102",
+    "calorRejeitadoNoCondensador": "Calor rechazado en el condensador",
+    "cicloDeRankineSimplesAgua": "Ciclo de Rankine simple (agua)",
+    "condensadorE101": "Condensador E-101",
+    "potenciaDaTurbina": "Potencia de la turbina",
+    "turbinaTb101": "Turbina TB-101",
+    "vaporDeVoltaATurbina": "Vapor de vuelta a la turbina (estado 3)",
+    "vaporVivoDaCaldeiraEstado": "Vapor vivo de la caldera (estado 3)"
+   },
+   "nome": "Termodinámica: ciclo de Rankine simple con agua"
   },
   "cimento_fabrica_completa": {
    "descricao": "cantera, trituración, molino de crudo, torre de ciclones con precalcinador, horno, enfriador y molino de cemento CP II-E con escoria",
@@ -9116,6 +9155,7 @@
    "potenciaTb": "Potencia TB",
    "primario": "Primario",
    "purificada": "Purificada",
+   "qCondensador": "Q̇ condensador",
    "recuperada": "Recuperada",
    "reextracao": "Reextracción",
    "refinada": "Refinada",
@@ -9134,7 +9174,14 @@
    "t05Mm": "−0,5 mm",
    "t1253Mm": "−12,5 +3 mm",
    "t125Mm": "+12,5 mm",
+   "t1LiquidoSaturado": "1 Líquido saturado",
+   "t1VaporUmido": "1 Vapor húmedo",
+   "t2LiquidoComprimido": "2 Líquido comprimido",
+   "t2VaporA1Bar": "2 Vapor a 1 bar",
    "t305Mm": "−3 +0,5 mm",
+   "t3VaporDeVolta": "3 Vapor de vuelta",
+   "t3VaporVivo": "3 Vapor vivo",
+   "t4VaporUmido": "4 Vapor húmedo",
    "t8Mm": "−8 mm",
    "tarugos": "Palanquillas",
    "torradas": "Tostadas",
@@ -9150,6 +9197,7 @@
    "vinhaca": "Vinaza",
    "vinhoA90C": "Vino a 90 °C",
    "vinhoDelevurado": "Vino sin levadura",
+   "wTurbina": "Ẇ turbina",
    "xarope": "Jarabe",
    "xaropeA85C": "Jarabe a 85 °C",
    "xaropeComposto": "Jarabe compuesto",
@@ -9302,6 +9350,7 @@
    "energiaDoCondensadorAcopladoPara": "energía del condensador acoplado (para otro equipo)",
    "energiaDoMotor": "energía del motor",
    "energiaUtilDoCondensador": "energía útil del condensador",
+   "entradaVaporOuGasDe": "entrada (vapor o gas a alta presión)",
    "enxofreFundidoOuConcentradoDe": "azufre fundido o concentrado de sulfuros",
    "escoriaGranuladaDeAltoForno": "escoria granulada de alto horno",
    "espumaFlotado": "espuma (flotado)",
@@ -9390,6 +9439,7 @@
    "polpaCondicionadaLote": "pulpa acondicionada (lote)",
    "polpaSuspensao": "pulpa (suspensión)",
    "potenciaEletricaGerada": "potencia eléctrica generada",
+   "potenciaProduzidaNoEixo": "potencia producida en el eje",
    "primarioEntradaPernaQuente": "primario: entrada (rama caliente)",
    "primarioSaidaParaABomba": "primario: salida (hacia la bomba del primario)",
    "produtoCru": "producto crudo",
@@ -9406,6 +9456,7 @@
    "retidoNoDeck1O": "retenido en el piso 1 (el más grueso)",
    "retidoNoDeck2": "retenido en el piso 2",
    "retidoNoDeck3": "retenido en el piso 3",
+   "saidaBaixaPressao": "salida (baja presión)",
    "salDeGlauberNaSo": "sal de Glauber (Na₂SO₄·10H₂O)",
    "shampooAGranel": "champú a granel",
    "shampooEnvasadoFrascos": "champú envasado (frascos)",
@@ -9571,7 +9622,6 @@
    "rnEspecificacao": "RN (especificación)",
    "sSolvente": "S (disolvente)",
    "tempoTS": "Tiempo t (s)",
-   "topLeft": "top left",
    "triangulo": "Triángulo",
    "vaporSaturadoHY": "Vapor saturado H(y)",
    "vaporV": "Vapor V",
@@ -9588,8 +9638,7 @@
    "middleRight": "middle right"
   },
   "marks": {
-   "markersText": "",
-   "topRight": "top right"
+   "markersText": ""
   },
   "onclick": {
    "naoFoiPossivelGerarO": "No se pudo generar el PNG: {{v0}}"
@@ -9921,12 +9970,13 @@
    "novoNa517Usina": "<0>🌾</0> <1>Novedad en la 5.17:</1> ingenio de azúcar, etanol y energía, de la caña al azúcar VHP, al etanol anhidro e hidratado y a la electricidad del bagazo, con siete equipos nuevos <2>→</2>",
    "novoNa518Aluminio": "<0>🔩</0> <1>Novedad en la 5.18:</1> aluminio, de la bauxita a la alúmina por el proceso Bayer y al metal en las cubas Hall-Héroult, con cuatro equipos nuevos <2>→</2>",
    "novoNa51Cinetica": "<0>✨</0> <1>Novedad en la 5.1:</1> cinética del reactor con el modelo de Parreira y Bosch Neto (2022), validado con el TRIGA/UFMG, y parada con xenón y calor residual <2>→</2>",
+   "novoNa520Turbina": "<0>♨️</0> <1>Novedad en la 5.20:</1> turbina sencilla en la paleta y ciclo de Rankine para estudiantes de termodinámica, con tabla de estados, rendimiento y diagrama T–s; válvula de estrangulamiento con vapor húmedo <2>→</2>",
    "novoNa52A": "<0>🍫</0> <1>Novedad en la 5.2:</1> La Fábrica de Chocolate de los Sueños, con apertura animada y corrientes animadas en los diagramas de flujo <2>→</2>",
    "novoNa53Estacao": "<0>💧</0> <1>Novedad en la 5.3:</1> estación de tratamiento de agua potable (ETAP) convencional para 100 mil habitantes, con apertura animada, diez equipos nuevos (con el tratamiento del fango y la recuperación de agua) y la verificación de la Portaria 888/2021 <2>→</2>",
    "novoNa54Fabrica": "<0>🏭</0> <1>Novedad en la 5.4:</1> fábrica de cemento completa (CP II-E con escoria de alto horno) y plantas de ácido sulfúrico por combustión de azufre y por gas metalúrgico, con seis equipos nuevos <2>→</2>",
    "novoNa592": "<0>🧪</0> <1>Novedad en la 5.9.2:</1> torre de refrigeración y central de agua helada de un centro comercial, con purga automática y bombas dosificadoras <2>→</2>",
    "pularParaOConteudo": "Saltar al contenido",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSIÓN 5.19.4</0><1><2>EN PRUEBAS</2></1><3>Simulador de procesos químicos, bioprocesos, alimentos, nuclear, minería y metalurgia</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSIÓN 5.20.0</0><1><2>EN PRUEBAS</2></1><3>Simulador de procesos químicos, bioprocesos, alimentos, nuclear, minería y metalurgia</3>",
    "title": "Uso académico y docente · versión en fase de pruebas (leer el aviso)",
    "tutoriaisEPassoAPasso": "🎬 Tutoriales y paso a paso",
    "versaoParaNotebookPreferencialE": "<0>💻</0> Versión para portátil (preferente) · <1>📱</1> y para móvil",
@@ -10312,7 +10362,8 @@
   },
   "geral": {
    "qrCodeIndisponivelSemInternet": "Código QR no disponible (sin internet).",
-   "videoDoAluno": "vídeo del alumno"
+   "videoDoAluno": "vídeo del alumno",
+   "zh": "zh/"
   },
   "m": {
    "abr": "abr.",
@@ -10778,7 +10829,7 @@
    "title": "Abrir el simulador con el ejemplo La Fábrica de Chocolate de los Sueños"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>VERSIÓN 5.19.4</0><1>EN PRUEBAS</1>"
+   "texto": "SIMULA FÁCIL IA <0>VERSIÓN 5.20.0</0><1>EN PRUEBAS</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 la historia del diagrama y el artículo original · Marina · 4:02",
@@ -13173,7 +13224,6 @@
    "kgSDoNecessario": "{{v0}} kg/s ({{v1}} % de lo necesario)",
    "kgSTD": "{{v0}} kg/s ({{v1}} t/d)",
    "kpaMSKw": "{{v0}} kPa / {{v1}} m³/s / {{v2}} kW",
-   "kwK": "",
    "limitadoAoMaximo": "",
    "mwKjKgDeClinquer": "{{v0}} MW, {{v1}} kJ/kg de clínker ({{v2}} kcal/kg)",
    "numeroDeEstagiosTemperaturaDos": "Número de etapas × temperatura de los gases de salida",
@@ -13234,7 +13284,6 @@
    "aAguaSaiCAbaixo": "el agua sale {{v0}} °C por debajo de la saturación: el desgasificador solo elimina el oxígeno disuelto cerca de la saturación; aumenta la extracción a unos {{v1}} kg/s",
    "aCorrenteChegaABar": "",
    "aguaDeAlimentacaoNaSaida": "Agua de alimentación a la salida",
-   "barC": "{{v0}} bar / {{v1}} °C",
    "cAbaixoDaSaturacao": "({{v0}} °C por debajo de la saturación)",
    "dreno1": "drenaje 1",
    "dreno2": "drenaje 2",
@@ -13875,7 +13924,9 @@
    "composicaoVazia": "Composición vacía",
    "concentracaoDoSolvente": "Concentración del disolvente ({{v0}})",
    "concentracoesSomamMaisQue1": "Las concentraciones suman más de 1 L de soluto por litro",
+   "daAlimentacao": "de la alimentación",
    "temperaturaCalculada": "Temperatura calculada",
+   "tituloDoVaporUmidoIapws": "Título del vapor húmedo (IAPWS-IF97)",
    "vazaoMolarTotal": "Caudal molar total"
   },
   "filling": {
@@ -14109,6 +14160,15 @@
   },
   "grvVal": {
    "oMineralUtilEscolhidoNao": ""
+  },
+  "h2oPhase": {
+   "liquidoComprimido": "líquido comprimido",
+   "liquidoSaturadoX0": "líquido saturado (x = 0)",
+   "vaporSaturadoX1": "vapor saturado (x = 1)"
+  },
+  "h2oRange": {
+   "aPressaoBarEstaAbaixo": "la presión {{v0}} ({{v1}} bar) está por debajo del punto triple del agua (0,00612 bar)",
+   "aPressaoBarPassaDe": "la presión {{v0}} ({{v1}} bar) supera {{v2}} bar, el límite de las ecuaciones del agua usadas (IAPWS-IF97, regiones 1 y 2)"
   },
   "hall_heroult": {
    "aluminio": "ALUMINIO",
@@ -14712,6 +14772,9 @@
   },
   "newtonColumn": {
    "newtonSimultaneoNaphtaliSandholm": "Newton simultáneo (Naphtali–Sandholm)"
+  },
+  "nm": {
+   "corrente": "— corriente {{v0}}"
   },
   "nuclear_reactor": {
    "aAguaFerveriaNoNucleo": "",
@@ -15586,7 +15649,6 @@
   "refrigerator": {
    "aCorrenteNaoEstaSendo": "",
    "aTemperaturaDeEvaporacaoNao": "",
-   "calorRejeitadoNoCondensador": "Calor rechazado en el condensador",
    "cargaDeRefrigeracao": "Carga de refrigeración",
    "ciclo1234": "Ciclo 1-2-3-4",
    "condensacaoPertoDaTemperaturaCritica": "",
@@ -15724,6 +15786,10 @@
    "velocidadeDeSaidaDaCadeira": "Velocidad de salida de la caja",
    "velocidadeDoMaterialAoLongo": "Velocidad del material a lo largo de las cajas",
    "velocidadeMS": "Velocidad (m/s)"
+  },
+  "row": {
+   "estado": "Estado {{v0}}: {{v1}}",
+   "pBarTCH": "P = {{v0}} bar · T = {{v1}} °C · h = {{v2}} kJ/kg · s = {{v3}} kJ/(kg·K) · {{v4}}"
   },
   "run": {
    "aIntegracaoNaoConvergiuReduza": "la integración no convergió: reduce el tiempo final o revisa Λ"
@@ -16541,6 +16607,66 @@
    "xc": "",
    "xcXFinal": ""
   },
+  "turbine": {
+   "aPressaoDeSaidaBar": "la presión de salida ({{v0}} bar) debe ser menor que la de entrada ({{v1}} bar): la turbina expande el fluido",
+   "aTemperaturaDeEntradaPassa": "la temperatura de entrada supera 800 °C, el límite de las ecuaciones de vapor usadas",
+   "aTurbinaEstaRecebendoAgua": "la turbina está recibiendo agua líquida ({{v0}} °C a {{v1}} bar): necesita vapor. Caliente más la corriente en la caldera",
+   "aTurbinaRecebeVaporUmido": "la turbina recibe vapor húmedo (título {{v0}}): las gotas desgastan los álabes. Sobrecaliente el vapor antes",
+   "balancoDeEnergiaDoCiclo": "Balance de energía del ciclo (kW)",
+   "barC": "{{v0}} bar / {{v1}} °C",
+   "bottomLeft": "bottom left",
+   "bottomRight": "bottom right",
+   "calorFornecidoNaCaldeiraQ": "Calor suministrado en la caldera Q̇_ent (calentadores)",
+   "calorNaCaldeira": "Calor en la caldera",
+   "calorNoCondensador": "Calor en el condensador",
+   "calorRejeitadoNoCondensadorQ": "Calor rechazado en el condensador Q̇_sal (enfriadores)",
+   "cicloDeRankineBombaCaldeira": "CICLO DE RANKINE (bomba, caldera, turbina y condensador del diagrama de flujo)",
+   "cicloReal123": "Ciclo real 1-2-3-4",
+   "consumoEspecificoDeVaporKg": "Consumo específico de vapor (kg de vapor por kWh neto)",
+   "diagramaTSDaExpansao": "Diagrama T–s de la expansión en la turbina (agua, IAPWS-IF97)",
+   "diagramaTSDoCiclo": "Diagrama T–s del ciclo de Rankine (η = {{v0}} %)",
+   "eficienciaDeCarnotEntreC": "Rendimiento de Carnot entre {{v0}} °C y {{v1}} °C: 1 − T_L/T_H",
+   "eficienciaDoCicloIdealBomba": "Rendimiento del ciclo ideal (bomba y turbina isentrópicas, mismas presiones)",
+   "eficienciaTermicaWLiqQ": "Rendimiento térmico η = Ẇ_neto / Q̇_ent",
+   "entrada1EntalpiaHEntropia": "Entrada (1): entalpía h₁ / entropía s₁",
+   "entrada1PressaoTemperatura": "Entrada (1): presión / temperatura",
+   "entrada1TituloOuFase": "Entrada (1): título o fase",
+   "entradaDaBomba": "entrada de la bomba{{v0}}",
+   "entradaDaTurbina": "entrada de la turbina{{v0}}",
+   "entropiaGeradaMSS": "Entropía generada ṁ(s₂ − s₁)",
+   "expansaoIsentropica12s": "Expansión isentrópica 1 → 2s",
+   "expansaoIsentropica34s": "Expansión isentrópica 3 → 4s",
+   "expansaoReal12": "Expansión real 1 → 2",
+   "fechamentoDoBalancoDeEnergia": "Cierre del balance de energía (Q̇_ent − Q̇_sal − Ẇ_neto) / Q̇_ent",
+   "informeAPressaoDeSaida": "indique la presión de salida de la turbina",
+   "isobaricaDaSaidaBar": "Isobara de la salida ({{v0}} bar)",
+   "kgKwh": "kg/kWh",
+   "kjKgKjKgK": "{{v0}} kJ/kg / {{v1}} kJ/(kg·K)",
+   "oBalancoDeEnergiaDo": "el balance de energía del ciclo no cierra (diferencia de {{v0}} %): compruebe que el diagrama de flujo tenga un solo ciclo y que todos los intercambios de calor pasen por calentadores y enfriadores",
+   "parteDoFluidoCondensaNa": "Parte del fluido condensa en la salida (fracción vaporizada {{v0}}): la expansión de gas ideal deja de ser válida; con agua pura el cálculo usa las tablas de vapor.",
+   "potenciaDaBombaWB": "Potencia de la bomba Ẇ_b",
+   "potenciaDaTurbinaW": "Potencia de la turbina Ẇₜ",
+   "potenciaLiquida": "Potencia neta",
+   "potenciaLiquidaWLiqW": "Potencia neta Ẇ_neto = Ẇₜ − Ẇ_b",
+   "potenciaProduzidaNoEixo": "Potencia producida en el eje",
+   "razaoDeExpansaoPP": "Relación de expansión P₁/P₂",
+   "razaoDeTrabalhoReversoW": "Relación de trabajo de retroceso Ẇ_b / Ẇₜ",
+   "saidaDaBombaEntradaDa": "salida de la bomba, entrada de la caldera{{v0}}",
+   "saidaDaTurbinaEntradaDo": "salida de la turbina, entrada del condensador{{v0}}",
+   "saidaIsentropica2sTemperaturaEntalpi": "Salida isentrópica (2s): temperatura / entalpía h₂ₛ",
+   "saidaIsentropica2sTituloOu": "Salida isentrópica (2s): título o fase",
+   "saidaIsentropicaDaTurbinaIdeal": "salida isentrópica de la turbina (ideal)",
+   "saidaReal2EntropiaS": "Salida real (2): entropía s₂",
+   "saidaReal2TemperaturaEntalpia": "Salida real (2): temperatura / entalpía h₂",
+   "saidaReal2TituloOu": "Salida real (2): título o fase",
+   "tituloDeNaSaidaAbaixo": "título de {{v0}} % en la salida: por debajo de alrededor del 88 % las gotas causan erosión de los álabes. Sobrecaliente más el vapor, recaliéntelo entre dos etapas o suba la presión de salida",
+   "topLeft": "top left",
+   "topRight": "top right",
+   "trabalhoEspecificoIsentropicoWH": "Trabajo específico isentrópico wₛ = h₁ − h₂ₛ",
+   "trabalhoEspecificoRealWH": "Trabajo específico real w = h₁ − h₂",
+   "turbinaRecebendoLiquidoFracaoVaporiz": "Turbina recibiendo líquido (fracción vaporizada {{v0}}): use vapor o gas en la entrada.",
+   "vazaoMassica": "Caudal másico"
+  },
   "u_auc": {
    "amoniaEGasCarbonicoDo": "Amoníaco y gas carbónico del proceso AUC (t al año)",
    "aucNhUoCo": "AUC (NH₄)₄UO₂(CO₃)₃",
@@ -16845,6 +16971,24 @@
    "uranioPerdidoNoFiltrado": "Uranio perdido en el filtrado",
    "yellowcakeUO": "Yellowcake (U₃O₈)",
    "yellowcakeUO2": "YELLOWCAKE (U₃O₈)"
+  },
+  "valveH2O": {
+   "aPressaoDeSaidaBar": "la presión de salida ({{v0}} bar) es mayor que la de entrada ({{v1}} bar): la válvula solo reduce la presión",
+   "aValvulaNaoReduzA": "la válvula no reduce la presión: la salida es igual a la entrada",
+   "calorimetroDeEstrangulamentoTituloDa": "Calorímetro de estrangulamiento: título de la entrada x₁ = (h₂ − h_L) / (h_V − h_L) a {{v0}} bar, con h₂ leído por la T y la P de la salida",
+   "deEntrada": "de entrada",
+   "deSaida": "de salida",
+   "diagramaTSDoEstrangulamento": "Diagrama T–s del estrangulamiento (h constante, agua IAPWS-IF97)",
+   "entalpiaConstanteNoEstrangulamento": "Entalpía (constante en el estrangulamiento)",
+   "entropiaGeradaMSS": "Entropía generada ṁ(s₂ − s₁) (el estrangulamiento es irreversible)",
+   "entropiaNaEntradaSaida": "Entropía en la entrada / salida",
+   "entropiaSKjKgK": "Entropía s (kJ/kg·K)",
+   "estados": "Estados",
+   "iapwsIf97TabelasDeVapor": "IAPWS-IF97 (tablas de vapor)",
+   "kwK": "kW/K",
+   "linhaDeHConstante1": "Línea de h constante 1 → 2",
+   "tituloOuFaseNaEntrada": "Título o fase en la entrada",
+   "tituloOuFaseNaSaida": "Título o fase en la salida"
   },
   "vib_screen": {
    "aAlimentacaoTemBlocosMuito": "la alimentación tiene bloques mucho mayores que la tela de arriba (98 % pasante en {{v0}}): se desgasta deprisa",

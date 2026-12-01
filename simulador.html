@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.19.5';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.20.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1867,7 +1867,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.19.5</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.20.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2023,7 +2023,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.19.5</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.20.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -5193,6 +5193,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     pump: { label: 'Bomba', cat: 'Alteradores de pressão', ins: ['in'], outs: ['out'], eins: ['q_in'], params: [{ k: 'P', label: 'Pressão de descarga', u: 'bar', def: 5 }, { k: 'eff', label: 'Eficiência', u: '0–1', def: 0.75 }] },
     compressor: { label: 'Compressor', cat: 'Alteradores de pressão', ins: ['in'], outs: ['out'], eins: ['q_in'], params: [{ k: 'P', label: 'Pressão de descarga', u: 'bar', def: 5 }, { k: 'eff', label: 'Eficiência isentrópica', u: '0–1', def: 0.75 }] },
     valve: { label: 'Válvula', cat: 'Alteradores de pressão', ins: ['in'], outs: ['out'], params: [{ k: 'P', label: 'Pressão de saída', u: 'bar', def: 1.01325 }] },
+    turbine: { label: 'Turbina', cat: 'Alteradores de pressão', ins: ['in'], outs: ['out'], eouts: ['q_out'], params: [{ k: 'P', label: 'Pressão de saída (escape)', u: 'bar', def: 0.1 }, { k: 'eff', label: 'Eficiência isentrópica', u: '0–1', def: 0.85 }] },
     pump_system: { label: 'Sistema de bombeamento: tubulação (aço ou PVC), válvulas, curvas da bomba e NPSH', cat: 'Bombeamento', ins: ['in'], outs: ['out'], eins: ['q_in'], params: [
       { k: 'mat', label: 'Material da tubulação', type: 'select', options: ['aço comercial (ε = 0,046 mm)', 'PVC (ε = 0,0015 mm)'], def: 'aço comercial (ε = 0,046 mm)' },
       { k: 'Ps', label: 'Sucção: pressão na superfície do reservatório', u: 'bar abs', def: 1.01325 },
@@ -7242,6 +7243,12 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     if (kgh != null) F = kgh / 3600 / (mw / 1000); else if (p.flowUnit === 'mol/s') F = flow; else F = flow * KMOLH;
     const P = num(p.P, 1.01325) * BAR, flows = z.map(v => v * F);
     if (p.vf !== '' && p.vf !== null && p.vf !== undefined && !isNaN(+p.vf)) {
+      const vf = +p.vf, iw = th.ids.indexOf('water');
+      if (vf > 0 && vf < 1 && iw >= 0 && z.every((v, i) => i === iw || !(v > 1e-12))) {   // vapor úmido de água pura: título pela IAPWS-IF97
+        const Pb = P / BAR; h2oRange(Pb, 'da alimentação');
+        const q = H2O.sat(Pb), st = H2O.fromPH(Pb, q.hL + vf * (q.hV - q.hL));
+        return { out: { out: h2oStream(th, F * mw / 1000, Pb, st) }, res: [{ k: 'Temperatura calculada', v: K2C(st.T), u: '°C' }, { k: 'Título do vapor úmido (IAPWS-IF97)', v: vf, u: '' }] };
+      }
       const fl = th.flashPVF(z, P, clamp(+p.vf, 0, 1)); return { out: { out: mkStream(th, flows, fl.T, P, fl) }, res: [{ k: 'Temperatura calculada', v: K2C(fl.T), u: '°C' }] };
     }
     return { out: { out: mkStream(th, flows, C2K(num(p.T, 25)), P) }, res: [] };
@@ -7370,6 +7377,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     return { out: { out }, res: [{ k: 'Potência', v: kW(W), u: 'kW' }, { k: 'T isentrópica', v: K2C(T2s), u: '°C' }, { k: 'Temperatura de saída', v: K2C(out.T), u: '°C' }, { k: 'Razão de compressão', v: P2 / s.P, u: '' }], warn, duty: W, power: true };
   };
   IMPL.valve = function (th, b, ins) {
+    if (ins.in && isPureH2O(th, ins.in)) return valveH2O(th, b, ins.in);   // água pura: estrangulamento pela IAPWS-IF97 (título exato)
     const s = ins.in, P2 = num(b.params.P, 1.01325) * BAR, out = streamPH(th, s.flows, P2, s.H, s.T);
     return { out: { out }, res: [{ k: 'Temperatura de saída', v: K2C(out.T), u: '°C' }, { k: 'Fração vaporizada', v: out.beta, u: '' }, { k: 'Δ pressão', v: (s.P - P2) / BAR, u: 'bar' }] };
   };
@@ -12754,7 +12762,12 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       if (s.T < TsK - 0.2) return liq(Pbar, s.T);
       if (s.T > TsK + 0.2) return vap(Pbar, s.T);
       const q = sat(Pbar), x = Math.max(0, Math.min(1, s.beta || 0)); return fromPH(Pbar, q.hL + x * (q.hV - q.hL)); };
-    return { hL1, sL1, sat, T1, fromPH, liq, vap, ofStream };
+    // estado a partir de (P, s): usado na expansão isentrópica da turbina (líquido, mistura ou vapor superaquecido)
+    const fromPS = (Pbar, s) => { const q = sat(Pbar);
+      if (s < q.sL) { const T = invT2(t => sL1(Pbar, t), s, 273.16, q.TK); return { T, h: hL1(Pbar, T), x: 0, s }; }
+      if (s <= q.sV) { const x = (s - q.sL) / (q.sV - q.sL); return { T: q.TK, h: q.hL + x * (q.hV - q.hL), x, s }; }
+      const T = invT2(t => IF97.s(Pbar / 10, t), s, q.TK, 1073.15); return { T, h: IF97.h(Pbar / 10, T), x: 1, s }; };
+    return { hL1, sL1, sat, T1, fromPH, fromPS, liq, vap, ofStream };
   })();
   // marca uma corrente de água com o estado exato e ajusta a fase mostrada (líquido, mistura com o título ou vapor)
   function tagH2O(th, s, Pbar, st) {
@@ -12797,6 +12810,121 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'Temperatura de entrada / saída', v: (K2C(st.T)).toFixed(2) + ' / ' + K2C(o.T).toFixed(2) + ' °C', u: '' }, { k: 'Massa específica da água na entrada (IAPWS-IF97)', v: 1 / v, u: 'kg/m³' }].map(x => (typeof x.v === 'string' ? Object.assign(x, { v: x.v.replace(/(\d)\.(\d)/g, '$1,$2') }) : x)),
       warn: decW(warn), duty: W, power: true };
   }
+
+  /* ================================================================== versão 5.20: turbina simples e válvula com água (ciclo de Rankine)
+     Água pura usa a IAPWS-IF97 (regiões 1 e 2, até 165 bar): estados com h, s e título, como nas tabelas de vapor dos livros. */
+  // a corrente tem só Água?
+  function isPureH2O(th, s) {
+    const iw = th.ids.indexOf('water');
+    return iw >= 0 && s && s.F > 0 && s.flows.every((f, k) => k === iw || !(f > 1e-12 * s.F));
+  }
+  // estado da água de uma corrente: o estado exato (stm) quando existe; senão a fração vaporizada da corrente decide a fase
+  // (uma alimentação com fração vaporizada 0,97 é vapor úmido mesmo que o modelo termodinâmico dê outra temperatura de saturação)
+  function h2oState(s) {
+    if (s.stm) return H2O.ofStream(s);
+    const Pb = s.P / 1e5, TsK = STEAM.Tsat(s.P), bt = s.beta || 0;
+    if (bt > 1e-9 && bt < 1 - 1e-9) { const q = H2O.sat(Pb); return H2O.fromPH(Pb, q.hL + bt * (q.hV - q.hL)); }
+    return bt >= 1 - 1e-9 ? H2O.vap(Pb, Math.max(s.T, TsK)) : H2O.liq(Pb, Math.min(s.T, TsK));
+  }
+  const H2O_PMAX = 165;   // bar: acima disso a saturação passa de 350 °C, fora das regiões 1 e 2 da IAPWS-IF97
+  function h2oRange(Pb, what) {
+    if (!(Pb > 0.00612)) throw new Error('a pressão ' + what + ' (' + Pb.toPrecision(3) + ' bar) está abaixo do ponto triplo da água (0,00612 bar)');
+    if (Pb > H2O_PMAX) throw new Error('a pressão ' + what + ' (' + Pb.toFixed(1) + ' bar) passa de ' + H2O_PMAX + ' bar, o limite das equações de água usadas (IAPWS-IF97, regiões 1 e 2)');
+  }
+  // fase da água em palavras, ou o título (0 < x < 1)
+  function h2oPhase(Pb, st) {
+    const TsK = STEAM.Tsat(Pb * 1e5);
+    if (st.x > 1e-6 && st.x < 1 - 1e-6) return st.x;
+    if (st.x <= 1e-6) return st.T < TsK - 0.05 ? 'líquido comprimido' : 'líquido saturado (x = 0)';
+    return st.T > TsK + 0.05 ? 'vapor superaquecido' : 'vapor saturado (x = 1)';
+  }
+  // domo de saturação da água no diagrama T–s (0,01 a 350 °C)
+  function h2oDome() {
+    const sl = [], sv = [], tt = [];
+    for (let k = 0; k <= 60; k++) { const TK = 273.16 + (623.15 - 273.16) * k / 60, Pb = STEAM.psat(TK) / 1e5; tt.push(TK - 273.15); sl.push(IF97.s1(Pb / 10, TK)); sv.push(IF97.s(Pb / 10, TK)); }
+    return [{ name: 'Líquido saturado', x: sl, y: tt, color: '#2563c9', width: 2 }, { name: 'Vapor saturado', x: sv, y: tt, color: '#d1302b', width: 2 }];
+  }
+  // pontos de um processo a pressão constante, de hA até hB (cruza o domo na horizontal, como nos livros)
+  function h2oIsobar(Pb, hA, hB, n) {
+    const xs = [], ys = []; n = n || 48;
+    for (let k = 0; k <= n; k++) { const q = H2O.fromPH(Pb, hA + (hB - hA) * k / n); xs.push(q.s); ys.push(K2C(q.T)); }
+    return { xs, ys };
+  }
+  // válvula com água: estrangulamento isentálpico (h₂ = h₁); o título da saída sai das tabelas de vapor
+  function valveH2O(th, b, s) {
+    const P1 = s.P / 1e5, P2 = num(b.params.P, 1.01325), warn = [];
+    h2oRange(P1, 'de entrada'); h2oRange(P2, 'de saída');
+    if (P2 > P1) throw new Error('a pressão de saída (' + P2.toFixed(3) + ' bar) é maior que a de entrada (' + P1.toFixed(3) + ' bar): a válvula só reduz a pressão');
+    const st1 = h2oState(s), st2 = H2O.fromPH(P2, st1.h), out = h2oStream(th, s.mass, P2, st2);
+    const x1 = h2oPhase(P1, st1), x2 = h2oPhase(P2, st2);
+    if (P1 - P2 < 1e-9) warn.push('a válvula não reduz a pressão: a saída é igual à entrada');
+    const res = [{ k: 'Temperatura de entrada / saída', v: K2C(st1.T).toFixed(2) + ' / ' + K2C(st2.T).toFixed(2) + ' °C', u: '' },
+      { k: 'Δ pressão', v: P1 - P2, u: 'bar' },
+      { k: 'Entalpia (constante no estrangulamento)', v: st1.h, u: 'kJ/kg' },
+      { k: 'Título ou fase na entrada', v: x1, u: '' }, { k: 'Título ou fase na saída', v: x2, u: '' },
+      { k: 'Fração vaporizada', v: Math.max(0, Math.min(1, st2.x)), u: '' },
+      { k: 'Entropia na entrada / saída', v: st1.s.toFixed(4) + ' / ' + st2.s.toFixed(4) + ' kJ/(kg·K)', u: '' },
+      { k: 'Entropia gerada ṁ(s₂ − s₁) (o estrangulamento é irreversível)', v: s.mass * (st2.s - st1.s), u: 'kW/K' },
+      { k: 'Propriedades da água', v: 'IAPWS-IF97 (tabelas de vapor)', u: '' }];
+    // calorímetro de estrangulamento: vapor úmido que sai superaquecido; T e P da saída dão h₂ = h₁ e, daí, o título da entrada
+    if (typeof x1 === 'number' && st2.x >= 1 && st2.T > STEAM.Tsat(P2 * 1e5) + 0.05) { const q = H2O.sat(P1);
+      res.push({ k: 'Calorímetro de estrangulamento: título da entrada x₁ = (h₂ − h_L) / (h_V − h_L) a ' + br(P1.toFixed(2)) + ' bar, com h₂ lido pela T e P da saída', v: (st2.h - q.hL) / (q.hV - q.hL), u: '' }); }
+    // caminho isentálpico no T–s: estados com h constante entre P₁ e P₂ (escala logarítmica de pressão)
+    const px = [], py = []; for (let k = 0; k <= 40; k++) { const Pk = P1 * Math.pow(P2 / P1, k / 40), q = H2O.fromPH(Pk, st1.h); px.push(q.s); py.push(K2C(q.T)); }
+    const plots = [{ kind: 'curves', title: 'Diagrama T–s do estrangulamento (h constante, água IAPWS-IF97)', data: { xLabel: 'Entropia s (kJ/kg·K)', yLabel: 'Temperatura (°C)',
+      series: h2oDome().concat([{ name: 'Linha de h constante 1 → 2', x: px, y: py, color: '#111', width: 3, dash: 'dash' },
+        { name: 'Estados', x: [st1.s, st2.s], y: [K2C(st1.T), K2C(st2.T)], mode: 'markers+text', text: ['1', '2'], size: 11, symbol: 'circle', color: '#111' }]) } }];
+    return { out: { out }, res: decBR(decK(res)), warn: decW(warn), plots };
+  }
+
+  /* turbina simples: expansão adiabática com eficiência isentrópica, o inverso do compressor.
+     Água pura: s₂ₛ = s₁ e h₂ = h₁ − ηₛ(h₁ − h₂ₛ) pela IAPWS-IF97 (título e T–s). Outros fluidos: gás ideal com c_p médio,
+     T₂ₛ = T₁(P₂/P₁)^(R/c_p), e a saída pela entalpia do modelo termodinâmico. A potência no eixo sai pela porta de energia q_out. */
+  IMPL.turbine = function (th, b, ins) {
+    const s = ins.in, P2 = num(b.params.P, 0.1), eff = clamp(num(b.params.eff, 0.85), 0.05, 1), P1 = s.P / BAR, warn = [];
+    if (!(P2 > 0)) throw new Error('informe a pressão de saída da turbina');
+    if (!(P2 < P1)) throw new Error('a pressão de saída (' + P2.toFixed(3) + ' bar) deve ser menor que a de entrada (' + P1.toFixed(3) + ' bar): a turbina expande o fluido');
+    if (isPureH2O(th, s)) {
+      h2oRange(P1, 'de entrada'); h2oRange(P2, 'de saída');
+      if (s.T > 1073.15) throw new Error('a temperatura de entrada passa de 800 °C, o limite das equações de vapor usadas');
+      const m = s.mass, st1 = h2oState(s);
+      if (st1.x <= 1e-6) throw new Error('a turbina está recebendo água líquida (' + K2C(st1.T).toFixed(1) + ' °C a ' + P1.toFixed(2) + ' bar): ela precisa de vapor. Aqueça mais a corrente na caldeira');
+      const iso = H2O.fromPS(P2, st1.s), h2 = st1.h - eff * (st1.h - iso.h), st2 = H2O.fromPH(P2, h2), W = m * (st1.h - h2) * 1000;   // W
+      if (st1.x < 1 - 1e-6) warn.push('a turbina recebe vapor úmido (título ' + st1.x.toFixed(3) + '): as gotas desgastam as pás. Superaqueça o vapor antes');
+      if (st2.x < 0.88) warn.push('título de ' + (100 * st2.x).toFixed(1) + ' % na saída: abaixo de cerca de 88 % as gotas causam erosão das pás. Superaqueça mais o vapor, reaqueça entre dois estágios ou suba a pressão de saída');
+      const out = h2oStream(th, m, P2, st2);
+      const res = [{ k: 'Potência produzida no eixo', v: W / 1000, u: 'kW' },
+        { k: 'Trabalho específico real w = h₁ − h₂', v: st1.h - h2, u: 'kJ/kg' },
+        { k: 'Trabalho específico isentrópico wₛ = h₁ − h₂ₛ', v: st1.h - iso.h, u: 'kJ/kg' },
+        { k: 'Vazão mássica', v: m, u: 'kg/s' }, { k: 'Razão de expansão P₁/P₂', v: P1 / P2, u: '' },
+        { k: 'Entrada (1): pressão / temperatura', v: P1.toFixed(3) + ' bar / ' + K2C(st1.T).toFixed(2) + ' °C', u: '' },
+        { k: 'Entrada (1): entalpia h₁ / entropia s₁', v: st1.h.toFixed(2) + ' kJ/kg / ' + st1.s.toFixed(4) + ' kJ/(kg·K)', u: '' },
+        { k: 'Entrada (1): título ou fase', v: h2oPhase(P1, st1), u: '' },
+        { k: 'Saída isentrópica (2s): temperatura / entalpia h₂ₛ', v: K2C(iso.T).toFixed(2) + ' °C / ' + iso.h.toFixed(2) + ' kJ/kg', u: '' },
+        { k: 'Saída isentrópica (2s): título ou fase', v: h2oPhase(P2, iso), u: '' },
+        { k: 'Saída real (2): temperatura / entalpia h₂', v: K2C(st2.T).toFixed(2) + ' °C / ' + h2.toFixed(2) + ' kJ/kg', u: '' },
+        { k: 'Saída real (2): entropia s₂', v: st2.s, u: 'kJ/(kg·K)' },
+        { k: 'Saída real (2): título ou fase', v: h2oPhase(P2, st2), u: '' },
+        { k: 'Entropia gerada ṁ(s₂ − s₁)', v: m * (st2.s - st1.s), u: 'kW/K' },
+        { k: 'Propriedades da água', v: 'IAPWS-IF97 (tabelas de vapor)', u: '' }];
+      const ex = { name: 'Expansão real 1 → 2', x: [st1.s, st2.s], y: [K2C(st1.T), K2C(st2.T)], color: '#111', width: 3.5 },
+        exS = { name: 'Expansão isentrópica 1 → 2s', x: [st1.s, iso.s], y: [K2C(st1.T), K2C(iso.T)], color: '#7a3db8', width: 2.5, dash: 'dash' },
+        pts = { name: 'Estados', x: [st1.s, iso.s, st2.s], y: [K2C(st1.T), K2C(iso.T), K2C(st2.T)], mode: 'markers+text', text: ['1', '2s', '2'], textpos: ['top left', 'bottom left', 'top right'], size: 11, symbol: 'circle', color: '#111' };
+      const plots = [{ kind: 'curves', title: 'Diagrama T–s da expansão na turbina (água, IAPWS-IF97)', data: { xLabel: 'Entropia s (kJ/kg·K)', yLabel: 'Temperatura (°C)',
+        series: h2oDome().concat([h2oIsobar(P2, Math.min(H2O.sat(P2).hL, h2), Math.max(H2O.sat(P2).hV, h2))].map(q => ({ name: 'Isobárica da saída (' + br(P2.toFixed(2)) + ' bar)', x: q.xs, y: q.ys, color: '#9aa3ad', width: 1.5, dash: 'dot' })), [ex, exS, pts]) } }];
+      return { out: { out }, res: decBR(decK(res)), warn: decW(warn), plots, duty: -W, power: true, eports: { q_out: W },
+        h2o: { m, st1, iso, st2, P1, P2, eff } };
+    }
+    // outros fluidos (gás): gás ideal com c_p médio, como no compressor
+    let T2s = s.T;
+    for (let it = 0; it < 8; it++) { const cp = th.cpIG(s.z, 0.5 * (s.T + T2s)), k = cp / (cp - R); T2s = s.T * Math.pow(P2 / P1, (k - 1) / k); }
+    const cp = th.cpIG(s.z, 0.5 * (s.T + T2s)), W = eff * s.F * cp * (s.T - T2s);
+    const out = streamPH(th, s.flows, P2 * BAR, s.H - W, s.T - eff * (s.T - T2s));
+    if (s.beta < 0.999) warn.push('Turbina recebendo líquido (fração vaporizada ' + s.beta.toFixed(3) + '): use vapor ou gás na entrada.');
+    if (out.beta < 0.999) warn.push('Parte do fluido condensa na saída (fração vaporizada ' + out.beta.toFixed(3) + '): a expansão de gás ideal deixa de valer; com água pura o cálculo usa as tabelas de vapor.');
+    return { out: { out }, res: [{ k: 'Potência produzida no eixo', v: kW(W), u: 'kW' }, { k: 'T isentrópica', v: K2C(T2s), u: '°C' }, { k: 'Temperatura de saída', v: K2C(out.T), u: '°C' },
+      { k: 'Razão de expansão P₁/P₂', v: P1 / P2, u: '' }, { k: 'Fração vaporizada de saída', v: out.beta, u: '' }], warn, duty: -W, power: true, eports: { q_out: W } };
+  };
 
   /* reator nuclear PWR: a fissão aquece a água do circuito primário, que continua líquida pela pressão do pressurizador.
      h_saída = h_entrada + Q/ṁ (região 1); sem corrente na perna fria, a vazão sai das temperaturas de projeto.
@@ -13064,6 +13192,55 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     if (px.length) r.plots.push({ kind: 'curves', title: 'Diagrama T–s do ciclo (correntes de água do fluxograma)', data: { xLabel: 'Entropia (kJ/kg·K)', yLabel: 'Temperatura (°C)', series: [
       { name: 'Líquido saturado', x: sl, y: tt, color: '#2563c9', width: 2 }, { name: 'Vapor saturado', x: sv, y: tt, color: '#d1302b', width: 2 },
       { name: 'Correntes (número)', x: px, y: py, mode: 'markers+text', text: pt, size: 10, symbol: 'circle', color: '#7a3db8' }] } });
+  };
+
+  /* ciclo de Rankine (5.20): com uma turbina simples de água, uma bomba e um aquecedor (caldeira) no fluxograma, a turbina mostra
+     a tabela de estados 1–2–3–4 dos livros, o balanço do ciclo, a eficiência térmica, a razão de trabalho reverso, Carnot e o T–s */
+  POST.turbine = function (b, r, blocks, R, S, conns) {
+    if (!r.h2o) return;
+    const ids = Object.keys(blocks), of = t => ids.filter(id => blocks[id].type === t && R[id] && !R[id].error);
+    const turbs = of('turbine').filter(id => R[id].h2o), pumps = of('pump');
+    if (turbs[0] !== b.id || !pumps.length) return;   // um só resumo por fluxograma, na primeira turbina
+    let Wt = 0, Wp = 0, Qin = 0, Qout = 0;
+    turbs.forEach(id => { Wt += R[id].eports.q_out; });
+    pumps.forEach(id => { Wp += R[id].duty || 0; });
+    ids.forEach(id => { const t = blocks[id].type, x = R[id]; if ((t === 'heater' || t === 'cooler') && x && x.duty != null) { if (x.duty > 0) Qin += x.duty; else Qout -= x.duty; } });
+    if (!(Qin > 0)) return;
+    const pick = (id, port, into) => { const c = (conns || []).find(x => (into ? x.to === id && x.toPort === port : x.from === id && x.fromPort === port)); return c && S[c.id] && S[c.id].stm ? c : null; };
+    const p0 = pumps[0], cs = [pick(p0, 'in', true), pick(p0, 'out', false), pick(b.id, 'in', true), pick(b.id, 'out', false)];
+    const t = r.h2o, sts = [cs[0] && H2O.ofStream(S[cs[0].id]), cs[1] && H2O.ofStream(S[cs[1].id]), t.st1, t.st2];
+    if (!sts[0] || !sts[1]) return;
+    const Pb = [S[cs[0].id].P / 1e5, S[cs[1].id].P / 1e5, t.P1, t.P2], fmt = (v, d) => (+v).toFixed(d);
+    const Wnet = Wt - Wp, eta = Wnet / Qin, bwr = Wp / Wt, TH = Math.max(t.st1.T, ...ids.map(id => (R[id] && R[id].out && R[id].out.out && R[id].out.out.stm ? R[id].out.out.T : 0))), TL = sts[0].T;
+    // ciclo ideal com as mesmas pressões e a mesma entrada da turbina (bomba e turbina isentrópicas)
+    const v1 = IF97.v1(Pb[0] / 10, sts[0].T), h2i = sts[0].h + v1 * (Pb[1] - Pb[0]) * 100, h3 = t.st1.h, h4i = t.iso.h, etaI = ((h3 - h4i) - (h2i - sts[0].h)) / (h3 - h2i);
+    const nm = (c, k) => (c ? ' — corrente ' + (c.name || c.id) : '') + (k ? ' (' + k + ')' : '');
+    const row = (n, lab, P, st) => ({ k: 'Estado ' + n + ': ' + lab, v: 'P = ' + fmt(P, 3) + ' bar · T = ' + fmt(K2C(st.T), 2) + ' °C · h = ' + fmt(st.h, 2) + ' kJ/kg · s = ' + fmt(st.s, 4) + ' kJ/(kg·K) · ' +
+      (typeof h2oPhase(P, st) === 'number' ? 'x = ' + fmt(st.x, 4) : h2oPhase(P, st)), u: '' });
+    const res = [{ k: 'CICLO DE RANKINE (bomba, caldeira, turbina e condensador do fluxograma)', v: '', u: '' },
+      row('1', 'entrada da bomba' + nm(cs[0]), Pb[0], sts[0]), row('2', 'saída da bomba, entrada da caldeira' + nm(cs[1]), Pb[1], sts[1]),
+      row('3', 'entrada da turbina' + nm(cs[2]), Pb[2], t.st1), row('4s', 'saída isentrópica da turbina (ideal)', Pb[3], t.iso), row('4', 'saída da turbina, entrada do condensador' + nm(cs[3]), Pb[3], t.st2),
+      { k: 'Potência da turbina Ẇₜ', v: Wt / 1000, u: 'kW' }, { k: 'Potência da bomba Ẇ_b', v: Wp / 1000, u: 'kW' },
+      { k: 'Potência líquida Ẇ_liq = Ẇₜ − Ẇ_b', v: Wnet / 1000, u: 'kW' },
+      { k: 'Calor fornecido na caldeira Q̇_ent (aquecedores)', v: Qin / 1000, u: 'kW' }, { k: 'Calor rejeitado no condensador Q̇_sai (resfriadores)', v: Qout / 1000, u: 'kW' },
+      { k: 'Eficiência térmica η = Ẇ_liq / Q̇_ent', v: 100 * eta, u: '%' },
+      { k: 'Eficiência do ciclo ideal (bomba e turbina isentrópicas, mesmas pressões)', v: 100 * etaI, u: '%' },
+      { k: 'Eficiência de Carnot entre ' + fmt(K2C(TH), 1) + ' °C e ' + fmt(K2C(TL), 1) + ' °C: 1 − T_L/T_H', v: 100 * (1 - TL / TH), u: '%' },
+      { k: 'Razão de trabalho reverso Ẇ_b / Ẇₜ', v: 100 * bwr, u: '%' },
+      { k: 'Consumo específico de vapor (kg de vapor por kWh líquido)', v: Wnet > 0 ? 3600 * t.m / (Wnet / 1000) : 0, u: 'kg/kWh' },
+      { k: 'Fechamento do balanço de energia (Q̇_ent − Q̇_sai − Ẇ_liq) / Q̇_ent', v: 100 * (Qin - Qout - Wnet) / Qin, u: '%' }];
+    r.res = r.res.concat(decBR(decK(res)));
+    if (Math.abs(Qin - Qout - Wnet) > 0.01 * Qin) r.warn = (r.warn || []).concat('o balanço de energia do ciclo não fecha (diferença de ' + br(fmt(100 * (Qin - Qout - Wnet) / Qin, 2)) + ' %): confira se o fluxograma tem só um ciclo e se todas as trocas de calor passam por aquecedores e resfriadores');
+    // diagrama T–s do ciclo: 1 → 2 (bomba), 2 → 3 (caldeira, P constante), 3 → 4 (turbina; 4s ideal tracejado), 4 → 1 (condensador, P constante)
+    const ln = (a, c) => ({ x: [a.s, c.s], y: [K2C(a.T), K2C(c.T)] }), cat = (...q) => ({ x: [].concat(...q.map(z => z.x)), y: [].concat(...q.map(z => z.y)) });
+    const iso = (P, ha, hb) => { const q = h2oIsobar(P, ha, hb, 60); return { x: q.xs, y: q.ys }; };
+    const path = cat(ln(sts[0], sts[1]), iso(Pb[1], sts[1].h, t.st1.h), ln(t.st1, t.st2), iso(Pb[3], t.st2.h, sts[0].h));
+    const plots = [{ kind: 'curves', title: 'Diagrama T–s do ciclo de Rankine (η = ' + br(fmt(100 * eta, 1)) + ' %)', data: { xLabel: 'Entropia s (kJ/kg·K)', yLabel: 'Temperatura (°C)',
+      series: h2oDome().concat([{ name: 'Ciclo real 1-2-3-4', x: path.x, y: path.y, color: '#111', width: 3.5 },
+        { name: 'Expansão isentrópica 3 → 4s', x: [t.st1.s, t.iso.s], y: [K2C(t.st1.T), K2C(t.iso.T)], color: '#7a3db8', width: 2.5, dash: 'dash' },
+        { name: 'Estados', x: [sts[0].s, sts[1].s, t.st1.s, t.iso.s, t.st2.s], y: [sts[0].T, sts[1].T, t.st1.T, t.iso.T, t.st2.T].map(K2C), mode: 'markers+text', text: ['1', '2', '3', '4s', '4'], textpos: ['bottom right', 'top left', 'top left', 'bottom left', 'top right'], size: 11, symbol: 'circle', color: '#111' }]) } },
+      { kind: 'bars', title: 'Balanço de energia do ciclo (kW)', data: { categories: ['Calor na caldeira', 'Turbina', 'Bomba', 'Potência líquida', 'Calor no condensador'], yLabel: 'kW', series: [{ name: 'kW', y: [Qin, Wt, Wp, Wnet, Qout].map(v => v / 1000), color: '#2563c9' }] } }];
+    r.plots = plots.concat(r.plots || []);
   };
 
   /* ================================================================== versão 5.1: cinética e segurança do reator
@@ -17026,8 +17203,21 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     }),
     valve: () => ({
       name: 'Válvula: expansão isentálpica (flash adiabático)',
-      eqs: [eq(sub(i('h'), 'saí') + '(' + sub(T, 'saí') + ', ' + sub(P, 'saí') + ') = ' + sub(i('h'), 'ent')), txt('Se a pressão cair abaixo do ponto de bolha, parte do líquido vaporiza (flash) e a temperatura cai.')],
-      sym: []
+      eqs: [eq(sub(i('h'), 'saí') + '(' + sub(T, 'saí') + ', ' + sub(P, 'saí') + ') = ' + sub(i('h'), 'ent')), txt('Se a pressão cair abaixo do ponto de bolha, parte do líquido vaporiza (flash) e a temperatura cai.'),
+        eq(sub(i('x'), '2') + ' = ' + fr(sub(i('h'), '1') + ' − ' + sub(i('h'), 'L')+ '(' + sub(P, '2') + ')', sub(i('h'), 'V') + '(' + sub(P, '2') + ') − ' + sub(i('h'), 'L') + '(' + sub(P, '2') + ')') + ',&nbsp; ' + sub(i('s'), '2') + ' &gt; ' + sub(i('s'), '1'), 'água pura: título da saída pelas tabelas de vapor (IAPWS-IF97)')],
+      sym: [[sub(i('h'), 'L') + ', ' + sub(i('h'), 'V'), 'entalpia do líquido e do vapor saturados na pressão da saída'], [i('x'), 'título: fração mássica de vapor']]
+    }),
+    turbine: () => ({
+      name: 'Turbina: expansão adiabática com eficiência isentrópica (o inverso do compressor)',
+      eqs: [eq(sub(i('s'), '2s') + '(' + sub(P, '2') + ', ' + sub(i('h'), '2s') + ') = ' + sub(i('s'), '1'), 'expansão ideal, reversível e adiabática'),
+        eq(sub(i('η'), 's') + ' = ' + fr(sub(i('h'), '1') + ' − ' + sub(i('h'), '2'), sub(i('h'), '1') + ' − ' + sub(i('h'), '2s')) + ',&nbsp; ' + sub(i('h'), '2') + ' = ' + sub(i('h'), '1') + ' − ' + sub(i('η'), 's') + '(' + sub(i('h'), '1') + ' − ' + sub(i('h'), '2s') + ')', 'eficiência isentrópica da turbina'),
+        eq(sub(i('Ẇ'), 't') + ' = ' + i('ṁ') + '(' + sub(i('h'), '1') + ' − ' + sub(i('h'), '2') + '),&nbsp; ' + sub(i('Ṡ'), 'ger') + ' = ' + i('ṁ') + '(' + sub(i('s'), '2') + ' − ' + sub(i('s'), '1') + ') ≥ 0', 'potência no eixo e entropia gerada'),
+        eq(sub(i('x'), '2') + ' = ' + fr(sub(i('h'), '2') + ' − ' + sub(i('h'), 'L'), sub(i('h'), 'V') + ' − ' + sub(i('h'), 'L')), 'título na saída (vapor úmido)'),
+        eq('gás: ' + sub(T, '2s') + ' = ' + sub(T, '1') + sup('(' + sub(P, '2') + '/' + sub(P, '1') + ')', i('R') + '/' + sub(i('c'), 'p')) + ',&nbsp; ' + sub(i('Ẇ'), 't') + ' = ' + sub(i('η'), 's') + F + sub(i('c'), 'p') + '(' + sub(T, '1') + ' − ' + sub(T, '2s') + ')', 'outros fluidos: gás ideal com c_p médio'),
+        eq('η = ' + fr(sub(i('Ẇ'), 't') + ' − ' + sub(i('Ẇ'), 'b'), sub(i('Q̇'), 'ent')) + ',&nbsp; ' + sub('η', 'Carnot') + ' = 1 − ' + fr(sub(T, 'L'), sub(T, 'H')), 'ciclo de Rankine: eficiência térmica e o limite de Carnot')],
+      sym: [[sub(i('η'), 's'), 'eficiência isentrópica (turbinas a vapor: 0,75 a 0,92)'], [sub(i('h'), '2s'), 'entalpia no fim da expansão isentrópica'], [i('x'), 'título (abaixo de cerca de 0,88 as gotas desgastam as pás)'],
+        [sub(i('Ẇ'), 'b') + ', ' + sub(i('Q̇'), 'ent'), 'potência da bomba e calor fornecido na caldeira'], [sub(T, 'H') + ', ' + sub(T, 'L'), 'temperaturas máxima e mínima do ciclo (K)']],
+      note: 'Com Água pura, as propriedades vêm da IAPWS-IF97 (regiões 1 e 2, até 165 bar e 800 °C), as mesmas das tabelas de vapor dos livros de termodinâmica. Com uma bomba e um aquecedor (caldeira) no fluxograma, a turbina mostra também a tabela de estados do ciclo de Rankine, as eficiências e o diagrama T–s.'
     }),
     flash: (p, m) => ({
       name: 'Vaso flash: equações MESH de um estágio de equilíbrio (' + (p.mode || 'T e P') + ')',
@@ -18452,7 +18642,12 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     valve: { ex: ex('gas', 'Compressão, refrigeração e absorção de gás (Peng-Robinson)'), p: [
       'A válvula reduz a pressão sem trocar calor nem realizar trabalho, de modo que a entalpia se conserva: é uma expansão isentálpica, ou estrangulamento. Se a corrente é líquida e a pressão cai abaixo do ponto de bolha, parte do líquido vaporiza instantaneamente (flash) e a energia para essa vaporização vem do próprio fluido, que esfria.',
       'Esse resfriamento por expansão é o efeito Joule-Thomson, base dos ciclos de refrigeração e da liquefação de gases. Para gás ideal a entalpia não depende da pressão e a temperatura não muda; o efeito aparece por causa das interações intermoleculares, por isso é bem descrito por equações de estado como a de Peng-Robinson.',
-      'No exemplo "Compressão, refrigeração e absorção de gás (Peng-Robinson)", a válvula VLV-101 expande o líquido do flash V-101 de 20 para 5 bar. Cerca de 16 % do líquido vaporiza e a temperatura cai de −10 °C para cerca de −22,5 °C, sem nenhum equipamento de refrigeração: só pela queda de pressão.'] },
+      'No exemplo "Compressão, refrigeração e absorção de gás (Peng-Robinson)", a válvula VLV-101 expande o líquido do flash V-101 de 20 para 5 bar. Cerca de 16 % do líquido vaporiza e a temperatura cai de −10 °C para cerca de −22,5 °C, sem nenhum equipamento de refrigeração: só pela queda de pressão.',
+      'Com Água pura, a válvula usa as tabelas de vapor (IAPWS-IF97). No exemplo "Termodinâmica: válvula de estrangulamento com vapor úmido", vapor a 20 bar com título 0,97 (h = 2 742 kJ/kg) é estrangulado até 1 bar e sai superaquecido a 132,5 °C, com a mesma entalpia. É o calorímetro de estrangulamento: medindo T e P na saída, acha-se h₂ = h₁ e, daí, o título da linha. A entropia sobe de 6,22 para 7,53 kJ/(kg·K): o estrangulamento é irreversível.'] },
+    turbine: { ex: ex('ciclo-rankine-simples', 'Termodinâmica: ciclo de Rankine simples com água'), p: [
+      'A turbina transforma a energia do vapor (ou de um gás) a alta pressão em trabalho de eixo. O fluido se expande e acelera nos bocais e nas palhetas fixas e empurra as palhetas móveis, presas ao eixo; quase não há troca de calor com o ambiente. O processo de referência é a expansão adiabática reversível, isto é, isentrópica (s₂ₛ = s₁). Na turbina real, o atrito e a turbulência geram entropia: a saída fica com entalpia maior que a ideal, e a eficiência isentrópica ηₛ = (h₁ − h₂)/(h₁ − h₂ₛ) mede essa perda (de 0,75 a 0,92 nas turbinas a vapor).',
+      'Com Água pura, o simulador usa a IAPWS-IF97, a mesma formulação das tabelas de vapor dos livros: acha o estado 2s com a entropia da entrada, calcula h₂ pela eficiência e dá a temperatura, a entropia e o título da saída. Abaixo de cerca de 88 % de título, as gotas desgastam as pás; por isso o vapor é superaquecido ou reaquecido entre estágios. A potência Ẇ = ṁ(h₁ − h₂) sai pela porta de energia. Se o fluxograma tiver também uma bomba e um aquecedor (a caldeira), a turbina monta o ciclo de Rankine: tabela de estados 1-2-3-4, eficiência térmica, razão de trabalho reverso, comparação com o ciclo ideal e com Carnot, e o diagrama T–s. Com outros fluidos, a expansão usa gás ideal com c_p médio, como o compressor.',
+      'No exemplo "Termodinâmica: ciclo de Rankine simples com água", 1 kg/s de vapor a 80 bar e 550 °C expande na turbina até 0,1 bar com ηₛ = 0,87: produz 1 168 kW e sai com título 0,904. O condensador leva o vapor a líquido saturado a 45,8 °C, a bomba (η = 0,85) consome só 9,5 kW para voltar a 80 bar, e a caldeira fornece 3 320 kW. A eficiência térmica é 34,9 % (40,2 % no ciclo ideal e 61,3 % no de Carnot entre as mesmas temperaturas). Com 1 kg/s, cada kW corresponde a 1 kJ/kg: os números podem ser comparados diretamente com as tabelas do livro. Experimente mudar a pressão do condensador, a temperatura da caldeira ou as eficiências e observe o título e a eficiência.'] },
     flash: { ex: ex('flash', 'Flash com reciclo (benzeno/tolueno)'), p: [
       'O vaso flash é um único estágio de equilíbrio líquido-vapor. A alimentação entra, as fases se separam e saem em equilíbrio, com yᵢ = Kᵢ·xᵢ. O cálculo combina as equações MESH: balanço de massa por componente, equilíbrio, somatórios das frações e balanço de energia. A equação de Rachford-Rice dá a fração vaporizada ψ que satisfaz os balanços.',
       'As constantes de equilíbrio dependem do modelo termodinâmico: lei de Raoult para misturas ideais, Raoult modificada com coeficientes de atividade (NRTL, UNIQUAC, UNIFAC) para líquidos não ideais, ou coeficientes de fugacidade de uma equação de estado (Peng-Robinson, SRK) em pressões elevadas. O PC-SAFT, equação de estado molecular que trata cada molécula como uma cadeia de segmentos com dispersão e ligações de hidrogênio, descreve bem água, álcoois, polímeros e líquidos iônicos, como na absorção de CO2. O soft-SAFT (Blas e Vega, 1997) é outra equação desse tipo, com a referência de Lennard-Jones (MBWR de Johnson e outros) no lugar da esfera dura do PC-SAFT; no simulador ele traz parâmetros para hidrocarbonetos, gases, benzeno, tolueno, água e álcoois. O flash pode ser especificado por T e P, ou ser adiabático, quando a temperatura resulta do balanço de energia.',
@@ -19101,6 +19296,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     out1: 'saída 1', out2: 'saída 2', out3: 'saída 3', hot_in: 'entrada quente', cold_in: 'entrada fria', ei: 'entrada de energia', eo: 'saída de energia', q_in: 'entrada de energia', q_out: 'saída de energia (calor retirado)', qc: 'calor do condensador', qr: 'calor do refervedor', q_pre: 'calor do pré-aquecedor da carga', feed: 'alimentação', feed2: 'alimentação 2', feed3: 'alimentação 3', product: 'produto', exhaust: 'ar de saída', liquor: 'água-mãe', crystals: 'cristais', condensate: 'condensado', gas: 'gás (CO₂)', oil: 'óleo', alcohol: 'metanol', solvent: 'solvente', solids: 'sólidos', gas_in: 'gás', liq_in: 'líquido', in1: 'entrada 1', in2: 'entrada 2', in3: 'entrada 3', in4: 'entrada 4' };
   // nomes de porta que mudam conforme o equipamento (a mesma porta 'overflow' é extrato na lixiviação e líquido clarificado no sedimentador)
   const TYPE_PORT_LABELS = {
+    turbine: { in: 'entrada (vapor ou gás de alta pressão)', out: 'saída (baixa pressão)', q_out: 'potência produzida no eixo' },
     cocoa_roaster: { feed: 'amêndoas de cacau', product: 'amêndoas torradas', vapor: 'exaustão (ar, vapor e ácido acético)', q_in: 'queimador' },
     cocoa_alkalizer: { feed: 'liquor de cacau', alkali: 'solução de K₂CO₃', product: 'liquor alcalinizado', vapor: 'vapor e CO₂', q_in: 'vapor de aquecimento' },
     cocoa_mill: { feed: 'nibs ou massa', product: 'liquor ou chocolate refinado', q_in: 'motor' },
@@ -19246,6 +19442,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     pump_system: { w: 170, h: 112, ports: { in: P(0, 40, 'l', 'in'), out: P(170, 32, 'r', 'out'), q_in: P(98, 112, 'd', 'ein') } },
     pump: { w: 56, h: 52, ports: { in: P(0, 30, 'l', 'in'), out: P(56, 12, 'r', 'out'), q_in: P(26, 52, 'd', 'ein') } },
     compressor: { w: 60, h: 56, ports: { in: P(0, 28, 'l', 'in'), out: P(60, 28, 'r', 'out'), q_in: P(30, 56, 'd', 'ein') } },
+    turbine: { w: 60, h: 56, ports: { in: P(0, 28, 'l', 'in'), out: P(60, 28, 'r', 'out'), q_out: P(30, 56, 'd', 'eout') } },
     valve: { w: 50, h: 34, ports: { in: P(0, 20, 'l', 'in'), out: P(50, 20, 'r', 'out') } },
     flash: { w: 54, h: 100, ports: { in: P(0, 52, 'l', 'in'), vapor: P(54, 10, 'r', 'out'), liquid: P(54, 90, 'r', 'out') } },
     decanter: { w: 110, h: 60, ports: { in: P(0, 22, 'l', 'in'), light: P(110, 16, 'r', 'out'), heavy: P(110, 54, 'r', 'out') } },
@@ -19791,6 +19988,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       Pg([[92, 28], [98, 34], [104, 28]]), Pg([[92, 40], [98, 34], [104, 40]]), L([[98, 34], [109, 34]]), L([[109, 29], [109, 39]]), T(119, 38, 'G'),
       R(134, 2, 32, 40, 3), L([[136, 12], [164, 12]], 'cold'), L([[166, 32], [170, 32]])],
     compressor: () => [Pg([[6, 8], [54, 18], [54, 38], [6, 48]]), C(30, 28, 5, 'ln')],
+    turbine: () => [Pg([[6, 18], [54, 6], [54, 50], [6, 38]]), L([[18, 17], [18, 39]], 'lnd'), L([[30, 13], [30, 43]], 'lnd'), L([[42, 10], [42, 46]], 'lnd'), L([[6, 28], [54, 28]], 'ln')],
     valve: () => [Pg([[4, 9], [25, 20], [4, 31]]), Pg([[46, 9], [25, 20], [46, 31]]), L([[25, 20], [25, 6]]), R(17, 1, 16, 5, 1)],
     flash: () => [R(6, 4, 42, 92, 21), L([[12, 18], [42, 18]], 'lnd'), L([[10, 62], [44, 62]], 'lnd')],
     decanter: () => [R(6, 6, 98, 40, 20), R(72, 44, 22, 12, 4), L([[14, 28], [96, 28]], 'lnd'), L([[60, 6], [60, 28]])],
@@ -20584,7 +20782,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       font: { size: FS, color: ink, family: 'IBM Plex Sans, Arial, sans-serif' },
       paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', separators: ',.',
       margin: { l: 86, r: 24, t: 56, b: 76 }, xaxis: ax(xt), yaxis: ax(yt),
-      legend: { font: { size: 16 }, bgcolor: 'rgba(255,255,255,0.75)', bordercolor: grid, borderwidth: 1 },
+      legend: { font: { size: 16 }, bgcolor: document.documentElement.getAttribute('data-theme') === 'dark' ? 'rgba(16,24,28,0.8)' : 'rgba(255,255,255,0.75)', bordercolor: grid, borderwidth: 1 },
       hoverlabel: { font: { size: 15 } }
     }, extra || {});
   }
@@ -20633,7 +20831,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         return { data, layout: L };
       }
       case 'curves': { // curvas genéricas com linhas horizontais de referência
-        const data = d.series.map((s, k) => ({ x: s.x, y: s.y, mode: s.mode || (s.markers ? 'lines+markers' : 'lines'), name: s.name, text: s.text, textposition: s.text ? 'top left' : undefined, textfont: s.text ? { size: 18, color: s.color || '#111' } : undefined, line: { color: s.color || PALETTE[k % 8], width: s.width || 3, dash: s.dash || 'solid' }, marker: { size: s.size || 6, symbol: s.symbol || 'circle', color: s.color || PALETTE[k % 8], line: { color: '#111', width: s.size > 9 ? 1 : 0 } } }));
+        const ink = css('--ink'), cor = c => (c === '#111' ? ink : c);   // o preto das curvas vira a cor do texto (visível no tema escuro)
+        const data = d.series.map((s, k) => ({ x: s.x, y: s.y, mode: s.mode || (s.markers ? 'lines+markers' : 'lines'), name: s.name, text: s.text, textposition: s.text ? (s.textpos || 'top left') : undefined, textfont: s.text ? { size: 18, color: cor(s.color) || ink } : undefined, line: { color: cor(s.color) || PALETTE[k % 8], width: s.width || 3, dash: s.dash || 'solid' }, marker: { size: s.size || 6, symbol: s.symbol || 'circle', color: cor(s.color) || PALETTE[k % 8], line: { color: ink, width: s.size > 9 ? 1 : 0 } } }));
         const xr = d.xRange || [Math.min.apply(null, d.series[0].x), Math.max.apply(null, d.series[0].x)];
         (d.hlines || []).forEach(h => data.push({ x: xr, y: [h.y, h.y], mode: 'lines', name: h.name, line: { color: h.color || css('--muted'), width: 2, dash: 'dash' }, hoverinfo: 'name' }));
         const L = baseLayout(p.title, d.xLabel || '', d.yLabel || '');
@@ -25997,6 +26196,26 @@ def pfr_transiente(P, nome):
         { id: 'EQ', type: 'energy', name: 'Calor retirado do ambiente refrigerado', params: { Q: '' } },
         { id: 'P', type: 'product', name: 'Vapor saturado ao compressor' }],
       streams: [S('1', 'F', 'out', 'VE', 'in', 'Líquido 17 bar'), S('2', 'VE', 'out', 'EV', 'in', 'Mistura bifásica 5 bar'), S('E1', 'EQ', 'eo', 'EV', 'q_in', 'Q'), S('3', 'EV', 'out', 'P', 'in', 'Vapor saturado')] } },
+    { key: 'ciclo-rankine-simples', title: 'Termodinâmica: ciclo de Rankine simples com água — turbina, condensador, bomba e caldeira (80 bar, 550 °C, 0,1 bar), com a tabela de estados, a eficiência térmica e o diagrama T–s', fs: {
+      name: 'Ciclo de Rankine simples (água)', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [
+        { id: 'F', x: 140, y: 53, type: 'feed', name: 'Vapor vivo da caldeira (estado 3)', params: { T: 550, P: 80, vf: '', flow: 1, flowUnit: 'kg/s', basis: 'mássica', composition: { water: 1 } } },
+        { id: 'TB', x: 330, y: 40, type: 'turbine', name: 'Turbina TB-101', params: { P: 0.1, eff: 0.87 } },
+        { id: 'CD', x: 560, y: 40, type: 'cooler', name: 'Condensador E-101', params: { mode: 'Fração vaporizada', vf: 0, T: 45, Q: 0, dP: 0 } },
+        { id: 'B', x: 330, y: 300, type: 'pump', name: 'Bomba B-101', params: { P: 80, eff: 0.85 } },
+        { id: 'CA', x: 560, y: 284, type: 'heater', name: 'Caldeira E-102', params: { mode: 'Temperatura de saída', T: 550, Q: 0, vf: 1, dP: 0 } },
+        { id: 'P', x: 760, y: 297, type: 'product', name: 'Vapor de volta à turbina (estado 3)' },
+        { id: 'EW', x: 380, y: 160, type: 'energy', name: 'Potência da turbina', params: { Q: '' } },
+        { id: 'EC', x: 610, y: 160, type: 'energy', name: 'Calor rejeitado no condensador', params: { Q: '' } }],
+      streams: [S('3', 'F', 'out', 'TB', 'in', '3 Vapor vivo'), S('4', 'TB', 'out', 'CD', 'in', '4 Vapor úmido'), S('1', 'CD', 'out', 'B', 'in', '1 Líquido saturado'),
+        S('2', 'B', 'out', 'CA', 'in', '2 Líquido comprimido'), S('3b', 'CA', 'out', 'P', 'in', '3 Vapor de volta'), S('W', 'TB', 'q_out', 'EW', 'ei', 'Ẇ turbina'), S('Q', 'CD', 'q_out', 'EC', 'ei', 'Q̇ condensador')] } },
+    { key: 'calorimetro-estrangulamento', title: 'Termodinâmica: válvula de estrangulamento com vapor úmido — calorímetro de estrangulamento (20 bar, título 0,97, expansão a 1 bar com entalpia constante)', fs: {
+      name: 'Calorímetro de estrangulamento (vapor úmido)', components: ['water'], model: 'IDEAL',
+      blocks: [
+        { id: 'F', type: 'feed', name: 'Vapor úmido da linha (20 bar, título 0,97)', params: { T: 212, P: 20, vf: 0.97, flow: 0.01, flowUnit: 'kg/s', basis: 'mássica', composition: { water: 1 } } },
+        { id: 'VL', type: 'valve', name: 'Válvula de estrangulamento VLV-101', params: { P: 1 } },
+        { id: 'P', type: 'product', name: 'Vapor a 1 bar (termômetro do calorímetro)' }],
+      streams: [S('1', 'F', 'out', 'VL', 'in', '1 Vapor úmido'), S('2', 'VL', 'out', 'P', 'in', '2 Vapor a 1 bar')] } },
     { key: 'co2-liquido-ionico', title: 'Captura de CO₂ com líquido iônico [C4mim][NTf2] — modelo PC-SAFT (absorção a 20 bar e regeneração a 1 atm)', fs: {
       name: 'Captura de CO2 com líquido iônico', components: ['co2', 'nitrogen', 'il-c4mim-ntf2'], model: 'PCSAFT',
       blocks: [
@@ -27337,7 +27556,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
+  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -28107,6 +28326,12 @@ def pfr_transiente(P, nome):
       ['Purga', 'informada em L/min (barra, padrão 5 L/min) ou pelos ciclos de concentração; a válvula automática nunca deixa passar dos ciclos máximos (padrão 10) e abre o necessário; setpoint de condutividade = condutividade da reposição × ciclos.'],
       ['Dosagem', 'anticorrosivo e polímero em ppm de produto no sistema; biocida oxidante com residual contínuo e meia-vida, e choque em ppm do ativo.'],
       ['Bombonas', 'volume da bombona (50 L) e diluição 1:N de cada produto (padrão 1:10 no fosfonato e no polímero; hipoclorito puro); o bloco dá a vazão da bomba peristáltica de baixa vazão, o produto puro e a água por bombona e a autonomia em dias.']] },
+    turbine: { ex: 'Termodinâmica: ciclo de Rankine simples com água', items: [
+      ['Correntes', 'entrada <b>in</b> (vapor ou gás de alta pressão); saída <b>out</b> (baixa pressão); porta de energia <b>q_out</b> com a potência produzida no eixo.'],
+      ['Pressão de saída', 'pressão do escape (0,1 bar: condensador a 45,8 °C, como no ciclo de Rankine do exemplo); deve ser menor que a da entrada.'],
+      ['Eficiência isentrópica', 'ηₛ = (h₁ − h₂)/(h₁ − h₂ₛ): 1 é a turbina ideal; turbinas a vapor reais ficam entre 0,75 e 0,92 (0,87 no exemplo).'],
+      ['Água pura', 'propriedades pela IAPWS-IF97 (tabelas de vapor), até 165 bar e 800 °C; o resultado mostra h, s e o título na entrada, na saída ideal (2s) e na real.'],
+      ['Ciclo de Rankine', 'com uma bomba e um aquecedor (caldeira) no fluxograma, a turbina mostra a tabela de estados 1-2-3-4, a eficiência térmica, Carnot e o diagrama T–s.']] },
     steam_turbine: { ex: 'Cogeração a biomassa: gerador de vapor de alta pressão + turbina de extração', items: [
       ['Correntes', 'entrada de <b>vapor vivo</b> (Água, como vapor superaquecido); saídas <b>extração</b> e <b>escape</b>; porta de energia <b>q_out</b> com a potência elétrica.'],
       ['Seções', 'fração extraída, pressão de extração, pressão de escape (4,5 bar contrapressão; 0,1 bar condensação) e eficiência isentrópica (barra de 80 %).'],
@@ -29191,6 +29416,7 @@ def pfr_transiente(P, nome):
     { id: 'bio', chip: 'Bioprocessos', name: 'Bioprocessos', keys: 'biorreatores-tosetto biorreator-tosetto-um biorreatores-dois-serie biorreator-monod biorreator-verhulst biodiesel-transesterificacao biodigestor-rural biodigestor-granja-suinos' },
     { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate' },
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
+    { id: 'termo', chip: 'Termodinâmica', name: 'Termodinâmica: ciclos e processos com água', keys: 'ciclo-rankine-simples calorimetro-estrangulamento' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa refrig cag-shopping-torre r407c-evaporador' },
     { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'eta-convencional ete-refrigerantes-daf-fosforo' },
     { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },

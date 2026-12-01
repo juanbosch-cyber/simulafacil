@@ -225,7 +225,8 @@
    "reatoresCineticaEControle": "反应器、动力学与控制",
    "secadorBandejasSprayDryerLeite": "secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3",
    "secagemEEvaporacao": "干燥与蒸发",
-   "secagemEvaporacaoECristalizacao": "干燥、蒸发与结晶"
+   "secagemEvaporacaoECristalizacao": "干燥、蒸发与结晶",
+   "termodinamicaCiclosEProcessosCom": "热力学：以水为工质的循环与过程"
   },
   "FIELD_HELP": {
    "aAlimentacao35000L": "",
@@ -248,6 +249,7 @@
    "acoComercialRugosidade0046": "",
    "aguaEArea": "",
    "aguaECalor": "",
+   "aguaPura": "纯水",
    "aguaQuenteDe85Para": "",
    "aguaQuenteEGelada": "",
    "alimentacaoAguaUmSolutoSaidas": "",
@@ -327,6 +329,7 @@
    "colunaMccabeThieleComPre": "",
    "comAUmidadeFinalO": "",
    "comCorrentesValeAVazao": "",
+   "comUmaBombaEUm": "流程图中有一台泵和一台加热器（锅炉）时，涡轮会显示状态表 1-2-3-4、热效率、卡诺效率和 T–s 图。",
    "combustao": "",
    "combustivelECaldeira": "",
    "comoNoBiorreatorDeMonod": "",
@@ -457,6 +460,7 @@
    "entradaEtanolHidratadoSaidasEtanol": "",
    "entradaGasComSoSaida": "",
    "entradaHidratoSaidasAluminaE": "",
+   "entradaInVaporOuGas": "入口 <0>in</0>（高压蒸汽或气体）；出口 <1>out</1>（低压）；能量端口 <2>q_out</2> 输出轴功率。",
    "entradaLicorRicoSaidasHidrato": "",
    "entradaLiquorDePreferenciaAlcaliniza": "",
    "entradaLodoAdensadoSaidasTorta": "",
@@ -548,6 +552,7 @@
    "granulometria": "",
    "grelha": "",
    "h1MC106": "",
+   "hHHH1": "ηₛ = (h₁ − h₂)/(h₁ − h₂ₛ)：1 表示理想涡轮；实际蒸汽涡轮在 0.75 到 0.92 之间（示例中为 0.87）。",
    "hidratadoCom93MM": "",
    "hidratoEvaporacaoECalor": "",
    "ideais": "",
@@ -640,6 +645,7 @@
    "potenciaEletricaKgDeVapor": "",
    "potenciaTempoDeOperacaoFluxo": "",
    "preAquecedorDaAlimentacao": "",
+   "pressaoDoEscape01": "排汽压力（0.1 bar：冷凝器 45.8 °C，与示例中的朗肯循环相同）；必须低于入口压力。",
    "pressaoDoEscapeDaTurbina": "",
    "pressaoSobreOsNiveisDe": "",
    "pressoes": "",
@@ -647,6 +653,7 @@
    "produtoA4ERejeito": "",
    "produtoDoCoeficienteGlobalPela": "",
    "projetoDeBombeamentoComBomba": "",
+   "propriedadesPelaIapwsIf97Tabelas": "物性采用 IAPWS-IF97（水蒸气表），最高 165 bar 和 800 °C；结果给出入口、理想出口 (2s) 和实际出口的 h、s 和干度。",
    "qPreBarraDeslizante": "",
    "qPreKw": "",
    "qRKw": "",
@@ -1472,7 +1479,6 @@
    "kjMol": "{{v0}} kJ/mol",
    "kmolH": "{{v0}} kmol/h",
    "massaMolar": "摩尔质量",
-   "vazaoMassica": "质量流量",
    "vazaoMolar": "摩尔流量",
    "vf": "{{v0}}（vf = {{v1}}）",
    "xMolar": "摩尔分数 x"
@@ -7246,6 +7252,14 @@
     }
    }
   },
+  "turbine": {
+   "nome": "涡轮",
+   "param": {
+    "P": {
+     "rotulo": "出口压力（排汽）"
+    }
+   }
+  },
   "u_auc": {
    "nome": "用 AUC 工艺将 UF₆ 再转化为 UO₂ 粉末（NH₃ 和 CO₂ 沉淀，H₂ 流化床煅烧）",
    "param": {
@@ -7874,6 +7888,16 @@
    },
    "nome": "公用工程：大型购物中心冷冻水站"
   },
+  "calorimetro_estrangulamento": {
+   "descricao": "节流量热计（20 bar，干度 0.97，等焓膨胀至 1 bar）",
+   "item": {
+    "calorimetroDeEstrangulamentoVaporUmi": "节流量热计（湿蒸汽）",
+    "valvulaDeEstrangulamentoVlv101": "节流阀 VLV-101",
+    "vaporA1BarTermometro": "1 bar 蒸汽（量热计温度计）",
+    "vaporUmidoDaLinha20": "管线湿蒸汽（20 bar，干度 0.97）"
+   },
+   "nome": "热力学：湿蒸汽节流阀"
+  },
   "centrifuga_leite": {
    "item": {
     "centrifugaDesnatadeiraCf201": "脱脂离心机 CF-201",
@@ -7945,6 +7969,21 @@
     "yc01PrecipitacaoDoDua": "YC-01 重铀酸铵沉淀和煅烧"
    },
    "nome": "核燃料循环：从 Caetité 的沥青铀矿到供 Angra 2 使用的 UO₂ 芯块"
+  },
+  "ciclo_rankine_simples": {
+   "descricao": "涡轮、冷凝器、泵和锅炉（80 bar、550 °C、0.1 bar），含状态表、热效率和 T–s 图",
+   "item": {
+    "bombaB101": "泵 B-101",
+    "caldeiraE102": "锅炉 E-102",
+    "calorRejeitadoNoCondensador": "冷凝器排热",
+    "cicloDeRankineSimplesAgua": "简单朗肯循环（水）",
+    "condensadorE101": "冷凝器 E-101",
+    "potenciaDaTurbina": "涡轮功率",
+    "turbinaTb101": "涡轮 TB-101",
+    "vaporDeVoltaATurbina": "返回涡轮的蒸汽（状态 3）",
+    "vaporVivoDaCaldeiraEstado": "锅炉新蒸汽（状态 3）"
+   },
+   "nome": "热力学：以水为工质的简单朗肯循环"
   },
   "cimento_fabrica_completa": {
    "descricao": "采石场、破碎、生料磨、带分解炉的旋风预热塔、回转窑、冷却机和掺矿渣的 CP II-E 水泥磨",
@@ -9116,6 +9155,7 @@
    "potenciaTb": "低压缸功率",
    "primario": "一回路",
    "purificada": "纯化水",
+   "qCondensador": "Q̇ 冷凝器",
    "recuperada": "回收水",
    "reextracao": "反萃",
    "refinada": "精制品",
@@ -9134,7 +9174,14 @@
    "t05Mm": "−0.5 mm",
    "t1253Mm": "−12.5 +3 mm",
    "t125Mm": "+12.5 mm",
+   "t1LiquidoSaturado": "1 饱和液体",
+   "t1VaporUmido": "1 湿蒸汽",
+   "t2LiquidoComprimido": "2 压缩液体",
+   "t2VaporA1Bar": "2 1 bar 蒸汽",
    "t305Mm": "−3 +0.5 mm",
+   "t3VaporDeVolta": "3 返回蒸汽",
+   "t3VaporVivo": "3 新蒸汽",
+   "t4VaporUmido": "4 湿蒸汽",
    "t8Mm": "−8 mm",
    "tarugos": "方坯",
    "torradas": "焙烤后可可豆",
@@ -9150,6 +9197,7 @@
    "vinhaca": "酒糟废液",
    "vinhoA90C": "发酵醪 90 °C",
    "vinhoDelevurado": "去酵母发酵醪",
+   "wTurbina": "Ẇ 涡轮",
    "xarope": "糖浆",
    "xaropeA85C": "糖浆 85 °C",
    "xaropeComposto": "复合糖浆",
@@ -9302,6 +9350,7 @@
    "energiaDoCondensadorAcopladoPara": "耦合冷凝器能量（供其他设备）",
    "energiaDoMotor": "电机能量",
    "energiaUtilDoCondensador": "冷凝器有效能量",
+   "entradaVaporOuGasDe": "入口（高压蒸汽或气体）",
    "enxofreFundidoOuConcentradoDe": "熔融硫或硫化物精矿",
    "escoriaGranuladaDeAltoForno": "高炉粒化矿渣",
    "espumaFlotado": "泡沫（浮选产品）",
@@ -9390,6 +9439,7 @@
    "polpaCondicionadaLote": "调浆后矿浆（批次）",
    "polpaSuspensao": "矿浆（悬浮液）",
    "potenciaEletricaGerada": "发电功率",
+   "potenciaProduzidaNoEixo": "产生的轴功率",
    "primarioEntradaPernaQuente": "一回路：进口（热段）",
    "primarioSaidaParaABomba": "一回路：出口（去主泵）",
    "produtoCru": "原料产品",
@@ -9406,6 +9456,7 @@
    "retidoNoDeck1O": "第 1 层筛上物（最粗）",
    "retidoNoDeck2": "第 2 层筛上物",
    "retidoNoDeck3": "第 3 层筛上物",
+   "saidaBaixaPressao": "出口（低压）",
    "salDeGlauberNaSo": "芒硝（Na₂SO₄·10H₂O）",
    "shampooAGranel": "散装洗发水",
    "shampooEnvasadoFrascos": "灌装洗发水（瓶装）",
@@ -9571,7 +9622,6 @@
    "rnEspecificacao": "RN（规定值）",
    "sSolvente": "S（溶剂）",
    "tempoTS": "时间 t（s）",
-   "topLeft": "top left",
    "triangulo": "三角形",
    "vaporSaturadoHY": "饱和蒸汽 H(y)",
    "vaporV": "气相 V",
@@ -9588,8 +9638,7 @@
    "middleRight": "middle right"
   },
   "marks": {
-   "markersText": "",
-   "topRight": "top right"
+   "markersText": ""
   },
   "onclick": {
    "naoFoiPossivelGerarO": "无法生成 PNG：{{v0}}"
@@ -9921,12 +9970,13 @@
    "novoNa517Usina": "<0>🌾</0> <1>5.17 版新增：</1>糖、乙醇和能源联产厂，从甘蔗到 VHP 糖、无水和含水乙醇以及蔗渣发电，新增七种设备 <2>→</2>",
    "novoNa518Aluminio": "<0>🔩</0> <1>5.18 版新增：</1>铝，从铝土矿经拜耳法制得氧化铝，再在霍尔-埃鲁电解槽中制得金属，新增四种设备 <2>→</2>",
    "novoNa51Cinetica": "<0>✨</0> <1>5.1 版新增：</1>采用 Parreira–Bosch Neto（2022）模型的反应堆动力学（经 TRIGA/UFMG 验证），以及含氙和余热的停堆 <2>→</2>",
+   "novoNa520Turbina": "<0>♨️</0> <1>5.20 版新增：</1>设备面板中的简单涡轮和面向热力学学生的朗肯循环，含状态表、效率和 T–s 图；湿蒸汽节流阀 <2>→</2>",
    "novoNa52A": "<0>🍫</0> <1>5.2 新增：</1>梦幻巧克力工厂，带开场动画，流程图中的物流可动态显示 <2>→</2>",
    "novoNa53Estacao": "<0>💧</0> <1>5.3 版新增：</1>服务 10 万人口的常规净水厂，配有开场动画、十种新设备（含污泥处理和回收水）以及 888/2021 号法规核对 <2>→</2>",
    "novoNa54Fabrica": "<0>🏭</0> <1>5.4 版新增：</1>完整的水泥厂（掺高炉矿渣的 CP II-E）以及硫磺制酸和冶炼烟气制酸厂，新增六种设备 <2>→</2>",
    "novoNa592": "<0>🧪</0> <1>5.9.2 版新增：</1>购物中心的冷却塔和冷冻水站，配有自动排污和计量泵 <2>→</2>",
    "pularParaOConteudo": "跳到正文",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>版本 5.19.4</0><1><2>测试版</2></1><3>化工、生物过程、食品、核能、采矿与冶金过程模拟器</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>版本 5.20.0</0><1><2>测试版</2></1><3>化工、生物过程、食品、核能、采矿与冶金过程模拟器</3>",
    "title": "仅供学术和教学使用 · 测试阶段版本（阅读说明）",
    "tutoriaisEPassoAPasso": "🎬 教程与分步指南",
    "versaoParaNotebookPreferencialE": "<0>💻</0> 电脑版（推荐）· <1>📱</1> 及手机版",
@@ -10312,7 +10362,8 @@
   },
   "geral": {
    "qrCodeIndisponivelSemInternet": "二维码不可用（无网络）。",
-   "videoDoAluno": "学生视频"
+   "videoDoAluno": "学生视频",
+   "zh": "zh/"
   },
   "m": {
    "abr": "4月",
@@ -10776,7 +10827,7 @@
    "title": "打开模拟器并载入示例“梦幻巧克力工厂”"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>版本 5.19.4</0><1>测试版</1>"
+   "texto": "SIMULA FÁCIL IA <0>版本 5.20.0</0><1>测试版</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 图解法的历史和原始论文 · Marina · 4:02",
@@ -13171,7 +13222,6 @@
    "kgSDoNecessario": "{{v0}} kg/s（所需量的 {{v1}} %）",
    "kgSTD": "{{v0}} kg/s（{{v1}} t/d）",
    "kpaMSKw": "{{v0}} kPa / {{v1}} m³/s / {{v2}} kW",
-   "kwK": "",
    "limitadoAoMaximo": "",
    "mwKjKgDeClinquer": "{{v0}} MW，每 kg 熟料 {{v1}} kJ（{{v2}} kcal/kg）",
    "numeroDeEstagiosTemperaturaDos": "级数 × 出口烟气温度",
@@ -13232,7 +13282,6 @@
    "aAguaSaiCAbaixo": "出水低于饱和温度 {{v0}} °C：除氧器只有接近饱和时才能除去溶解氧；请将抽汽增至约 {{v1}} kg/s",
    "aCorrenteChegaABar": "",
    "aguaDeAlimentacaoNaSaida": "出口给水",
-   "barC": "{{v0}} bar / {{v1}} °C",
    "cAbaixoDaSaturacao": "（低于饱和温度 {{v0}} °C）",
    "dreno1": "疏水 1",
    "dreno2": "疏水 2",
@@ -13873,7 +13922,9 @@
    "composicaoVazia": "组成为空",
    "concentracaoDoSolvente": "溶剂浓度（{{v0}}）",
    "concentracoesSomamMaisQue1": "浓度之和超过每升 1 L 溶质",
+   "daAlimentacao": "进料的",
    "temperaturaCalculada": "计算温度",
+   "tituloDoVaporUmidoIapws": "湿蒸汽干度（IAPWS-IF97）",
    "vazaoMolarTotal": "总摩尔流量"
   },
   "filling": {
@@ -14107,6 +14158,15 @@
   },
   "grvVal": {
    "oMineralUtilEscolhidoNao": ""
+  },
+  "h2oPhase": {
+   "liquidoComprimido": "压缩液体",
+   "liquidoSaturadoX0": "饱和液体（x = 0）",
+   "vaporSaturadoX1": "饱和蒸汽（x = 1）"
+  },
+  "h2oRange": {
+   "aPressaoBarEstaAbaixo": "{{v0}}压力（{{v1}} bar）低于水的三相点（0.00612 bar）",
+   "aPressaoBarPassaDe": "{{v0}}压力（{{v1}} bar）超过 {{v2}} bar，即所用水物性方程的上限（IAPWS-IF97 第 1 和第 2 区）"
   },
   "hall_heroult": {
    "aluminio": "铝",
@@ -14710,6 +14770,9 @@
   },
   "newtonColumn": {
    "newtonSimultaneoNaphtaliSandholm": "同时牛顿法（Naphtali–Sandholm）"
+  },
+  "nm": {
+   "corrente": "— 物流 {{v0}}"
   },
   "nuclear_reactor": {
    "aAguaFerveriaNoNucleo": "",
@@ -15584,7 +15647,6 @@
   "refrigerator": {
    "aCorrenteNaoEstaSendo": "",
    "aTemperaturaDeEvaporacaoNao": "",
-   "calorRejeitadoNoCondensador": "冷凝器排热",
    "cargaDeRefrigeracao": "制冷负荷",
    "ciclo1234": "循环 1-2-3-4",
    "condensacaoPertoDaTemperaturaCritica": "",
@@ -15722,6 +15784,10 @@
    "velocidadeDeSaidaDaCadeira": "机架出口速度",
    "velocidadeDoMaterialAoLongo": "沿机架的轧件速度",
    "velocidadeMS": "速度（m/s）"
+  },
+  "row": {
+   "estado": "状态 {{v0}}：{{v1}}",
+   "pBarTCH": "P = {{v0}} bar · T = {{v1}} °C · h = {{v2}} kJ/kg · s = {{v3}} kJ/(kg·K) · {{v4}}"
   },
   "run": {
    "aIntegracaoNaoConvergiuReduza": "积分未收敛：请缩短终止时间或检查 Λ"
@@ -16539,6 +16605,66 @@
    "xc": "",
    "xcXFinal": ""
   },
+  "turbine": {
+   "aPressaoDeSaidaBar": "出口压力（{{v0}} bar）必须低于入口压力（{{v1}} bar）：涡轮使流体膨胀",
+   "aTemperaturaDeEntradaPassa": "入口温度超过 800 °C，即所用蒸汽方程的上限",
+   "aTurbinaEstaRecebendoAgua": "涡轮进口为液态水（{{v0}} °C，{{v1}} bar）：涡轮需要蒸汽。请在锅炉中进一步加热该物流",
+   "aTurbinaRecebeVaporUmido": "涡轮进口为湿蒸汽（干度 {{v0}}）：液滴会磨损叶片。请先将蒸汽过热",
+   "balancoDeEnergiaDoCiclo": "循环能量平衡（kW）",
+   "barC": "{{v0}} bar / {{v1}} °C",
+   "bottomLeft": "bottom left",
+   "bottomRight": "bottom right",
+   "calorFornecidoNaCaldeiraQ": "锅炉供热 Q̇_ent（加热器）",
+   "calorNaCaldeira": "锅炉热量",
+   "calorNoCondensador": "冷凝器热量",
+   "calorRejeitadoNoCondensadorQ": "冷凝器排热 Q̇_sai（冷却器）",
+   "cicloDeRankineBombaCaldeira": "朗肯循环（流程图中的泵、锅炉、涡轮和冷凝器）",
+   "cicloReal123": "实际循环 1-2-3-4",
+   "consumoEspecificoDeVaporKg": "汽耗率（每 kWh 净功的蒸汽 kg）",
+   "diagramaTSDaExpansao": "涡轮膨胀的 T–s 图（水，IAPWS-IF97）",
+   "diagramaTSDoCiclo": "朗肯循环 T–s 图（η = {{v0}} %）",
+   "eficienciaDeCarnotEntreC": "{{v0}} °C 与 {{v1}} °C 之间的卡诺效率：1 − T_L/T_H",
+   "eficienciaDoCicloIdealBomba": "理想循环效率（等熵泵和等熵涡轮，压力相同）",
+   "eficienciaTermicaWLiqQ": "热效率 η = Ẇ_净 / Q̇_ent",
+   "entrada1EntalpiaHEntropia": "入口 (1)：焓 h₁ / 熵 s₁",
+   "entrada1PressaoTemperatura": "入口 (1)：压力 / 温度",
+   "entrada1TituloOuFase": "入口 (1)：干度或相态",
+   "entradaDaBomba": "泵入口{{v0}}",
+   "entradaDaTurbina": "涡轮入口{{v0}}",
+   "entropiaGeradaMSS": "熵产 ṁ(s₂ − s₁)",
+   "expansaoIsentropica12s": "等熵膨胀 1 → 2s",
+   "expansaoIsentropica34s": "等熵膨胀 3 → 4s",
+   "expansaoReal12": "实际膨胀 1 → 2",
+   "fechamentoDoBalancoDeEnergia": "能量平衡闭合度 (Q̇_ent − Q̇_sai − Ẇ_净) / Q̇_ent",
+   "informeAPressaoDeSaida": "请输入涡轮出口压力",
+   "isobaricaDaSaidaBar": "出口等压线（{{v0}} bar）",
+   "kgKwh": "kg/kWh",
+   "kjKgKjKgK": "{{v0}} kJ/kg / {{v1}} kJ/(kg·K)",
+   "oBalancoDeEnergiaDo": "循环能量平衡不闭合（差值 {{v0}} %）：请检查流程图中是否只有一个循环，以及所有换热是否都经过加热器和冷却器",
+   "parteDoFluidoCondensaNa": "部分流体在出口冷凝（汽化分率 {{v0}}）：理想气体膨胀不再适用；纯水时计算采用水蒸气表。",
+   "potenciaDaBombaWB": "泵功率 Ẇ_b",
+   "potenciaDaTurbinaW": "涡轮功率 Ẇₜ",
+   "potenciaLiquida": "净功率",
+   "potenciaLiquidaWLiqW": "净功率 Ẇ_净 = Ẇₜ − Ẇ_b",
+   "potenciaProduzidaNoEixo": "产生的轴功率",
+   "razaoDeExpansaoPP": "膨胀比 P₁/P₂",
+   "razaoDeTrabalhoReversoW": "反功比 Ẇ_b / Ẇₜ",
+   "saidaDaBombaEntradaDa": "泵出口、锅炉入口{{v0}}",
+   "saidaDaTurbinaEntradaDo": "涡轮出口、冷凝器入口{{v0}}",
+   "saidaIsentropica2sTemperaturaEntalpi": "等熵出口 (2s)：温度 / 焓 h₂ₛ",
+   "saidaIsentropica2sTituloOu": "等熵出口 (2s)：干度或相态",
+   "saidaIsentropicaDaTurbinaIdeal": "涡轮等熵出口（理想）",
+   "saidaReal2EntropiaS": "实际出口 (2)：熵 s₂",
+   "saidaReal2TemperaturaEntalpia": "实际出口 (2)：温度 / 焓 h₂",
+   "saidaReal2TituloOu": "实际出口 (2)：干度或相态",
+   "tituloDeNaSaidaAbaixo": "出口干度 {{v0}} %：低于约 88 % 时液滴会侵蚀叶片。请提高蒸汽过热度、在两级之间再热或提高出口压力",
+   "topLeft": "top left",
+   "topRight": "top right",
+   "trabalhoEspecificoIsentropicoWH": "等熵比功 wₛ = h₁ − h₂ₛ",
+   "trabalhoEspecificoRealWH": "实际比功 w = h₁ − h₂",
+   "turbinaRecebendoLiquidoFracaoVaporiz": "涡轮进口含液体（汽化分率 {{v0}}）：入口请使用蒸汽或气体。",
+   "vazaoMassica": "质量流量"
+  },
   "u_auc": {
    "amoniaEGasCarbonicoDo": "AUC 工艺的氨和二氧化碳（每年 t）",
    "aucNhUoCo": "AUC (NH₄)₄UO₂(CO₃)₃",
@@ -16843,6 +16969,24 @@
    "uranioPerdidoNoFiltrado": "滤液中损失的铀",
    "yellowcakeUO": "黄饼（U₃O₈）",
    "yellowcakeUO2": "黄饼（U₃O₈）"
+  },
+  "valveH2O": {
+   "aPressaoDeSaidaBar": "出口压力（{{v0}} bar）高于入口压力（{{v1}} bar）：阀门只能降低压力",
+   "aValvulaNaoReduzA": "阀门没有降低压力：出口与入口相同",
+   "calorimetroDeEstrangulamentoTituloDa": "节流量热计：{{v0}} bar 下的入口干度 x₁ = (h₂ − h_L) / (h_V − h_L)，h₂ 由出口的 T 和 P 读出",
+   "deEntrada": "入口",
+   "deSaida": "出口",
+   "diagramaTSDoEstrangulamento": "节流过程 T–s 图（等焓，水 IAPWS-IF97）",
+   "entalpiaConstanteNoEstrangulamento": "焓（节流过程中不变）",
+   "entropiaGeradaMSS": "熵产 ṁ(s₂ − s₁)（节流是不可逆过程）",
+   "entropiaNaEntradaSaida": "入口 / 出口熵",
+   "entropiaSKjKgK": "熵 s（kJ/kg·K）",
+   "estados": "状态",
+   "iapwsIf97TabelasDeVapor": "IAPWS-IF97（水蒸气表）",
+   "kwK": "kW/K",
+   "linhaDeHConstante1": "等焓线 1 → 2",
+   "tituloOuFaseNaEntrada": "入口干度或相态",
+   "tituloOuFaseNaSaida": "出口干度或相态"
   },
   "vib_screen": {
    "aAlimentacaoTemBlocosMuito": "给料块度远大于上层筛网（98 % 通过 {{v0}}）：筛网磨损快",

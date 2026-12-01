@@ -137,7 +137,8 @@ function blocos(pagina) {
 const IGNORA_CHAMADAS = /^(querySelector|querySelectorAll|getElementById|getElementsByClassName|addEventListener|removeEventListener|setAttribute|getAttribute|hasAttribute|removeAttribute|toggleAttribute|closest|matches|createElement|createElementNS|getPropertyValue|setProperty|add|remove|toggle|contains|log|warn|error|debug|info|getItem|setItem|removeItem|dispatchEvent|postMessage|fetch|require|indexOf|startsWith|endsWith|split|includes|test|exec|replace|match|use|toImage|downloadImage|setTimeout|open|has|get|set|delete|attr|lastIndexOf|search|scrollIntoView|focus)$/;
 function contexto(anc, modulo, bloco) {
   // procura, de dentro para fora: tipo de equipamento (TYPES/IMPL), parâmetro (objeto com k:), função nomeada
-  let tipo = null, param = null, func = null, decl = null, prop = null, compId = null, exKey = null;
+  let tipo = null, param = null, func = null, decl = null, prop = null, compId = null, exKey = null, propDireta = null;
+  { const p = anc[anc.length - 2]; if (p && p.type === 'Property' && !p.computed && p.value === anc[anc.length - 1]) propDireta = p.key.name || p.key.value; }
   for (let i = anc.length - 1; i >= 0; i--) {
     const n = anc[i], pai = anc[i - 1];
     if (!prop && n.type === 'Property' && !n.computed) prop = n.key.name || n.key.value;
@@ -160,7 +161,7 @@ function contexto(anc, modulo, bloco) {
     }
     if (!decl && n.type === 'VariableDeclarator' && n.id && n.id.name) decl = n.id.name;
   }
-  return { tipo, param, func, decl, prop, compId, exKey };
+  return { tipo, param, func, decl, prop, compId, exKey, propDireta };
 }
 function chaveJS(ctx, modulo, texto) {
   const r = resumo(texto);
@@ -202,6 +203,7 @@ function extraiJS(pagina) {
       if (!temTexto) return;
       const linha = b.linha + node.loc.start.line - 1;
       const ctx = contexto(anc, modulo, b.nome);
+      if (ctx.propDireta && /^(tags|formula|id|key|theme|icon|className|color|kind|symbol|dash|fill|stroke)$/.test(ctx.propDireta)) return;   // palavras-chave de busca, fórmulas e códigos: não são exibidos como texto
       // chamadas que usam a cadeia como código (seletor, evento, atributo…)
       const pai = anc[anc.length - 2];
       if (pai && pai.type === 'CallExpression' && pai.arguments[0] === node) {
@@ -214,8 +216,17 @@ function extraiJS(pagina) {
       const origem = pagina + '.html:' + linha + ' (' + b.nome + ')';
       const add = (t, tipo, el, atr) => {
         if (soMarcadores(t)) return;
+        // trecho de atributo solto ('aria-label="…"'): o texto é o valor; outros atributos são código
+        const at = /^\s*([\w-]+)="([^"]*)"\s*$/.exec(t);
+        if (at) { if (/^(aria-label|title|placeholder|alt)$/.test(at[1])) t = at[2]; else return; }
+        if (/^\s*([\w-]+="[^"]*"\s*)+$/.test(t)) return;
         const tt = renumera(t);
-        if (!/\{\{v\d+\}\}/.test(tt) && pareceCodigo(tt)) return;
+        const semVar = tt.replace(/\{\{v\d+\}\}/g, 'x').trim();
+        if (pareceCodigo(semVar) || pareceCodigo(tt)) return;
+        if (/^[A-Z0-9]{1,5}$/.test(semVar) || /^[A-Z][a-z]+[A-Z]\w*$/.test(semVar) || /^[a-z][\w-]*(\.[\w-]+)+$/.test(semVar)) return;
+        if (/^[#.\[]/.test(semVar) || /\.(png|svg|json|zip|txt|py|m|csv|html|jpg|mp4|pdf)$/i.test(semVar) || /^(class|data-|aria-|style|min|max|id)=/.test(semVar)) return;
+        if (/^(translate|rotate|scale|rgba?|url|var|calc)\(/.test(semVar) || /^[\w-]+\/[\w.+-]+$/.test(semVar) && !/\s/.test(semVar) && /^(application|image|text|video|audio)\//.test(semVar)) return;
+        if (/^[a-z]+(-[a-z]+)*( [a-z]+(-[a-z]+)*)*$/.test(semVar) && /-/.test(semVar) && !/[à-ÿ]/.test(semVar)) return;   // listas de chaves ("cstr pfr pid-cstr …") e classes CSS
         const k = chaveJS(ctx, modulo, tt);
         // título de exemplo "Nome — descrição": a lista mostra as duas partes separadas; o título inteiro é traduzido por partes
         if (k.partes && tt.indexOf(' — ') > 0) {

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-only (ver LICENSE e README.md na raiz do repositório)
 # Converte o banco ChemSep (Artistic License 2.0, via DWSIM) para js/chemsep.js no formato do SIMULA FÁCIL IA
 import xml.etree.ElementTree as ET, json, math, re, sys
 import numpy as np

@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.20.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.21.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1867,7 +1867,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.20.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.21.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2023,7 +2023,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.20.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.21.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -5479,6 +5479,31 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'rec1', label: 'Módulo I: recuperação atual do componente mais leve', u: '%', def: 50 },
       { k: 'rec2', label: 'Módulo I: recuperação desejada', u: '%', def: 90 },
       { k: 'Qm1', label: 'Módulo I: vazão volumétrica (vazio = a da alimentação)', u: 'L/min', def: 60 }] },
+    retort: { label: 'Autoclave para alimentos (esterilização de conservas): aquecimento do ponto frio da lata, valor F₀ e letalidade de C. botulinum', cat: 'Trocadores de calor', ins: ['feed'], outs: ['out'], eins: ['q_in'], eouts: ['q_out'], params: [
+      { k: 'mF', label: 'Vazão de produto (só sem corrente na entrada)', u: 'kg/h', def: 1000 },
+      { k: 'T0', label: 'Temperatura inicial do produto na lata (só sem corrente na entrada)', u: '°C', def: 40 },
+      { k: 'lata', label: 'Embalagem (lata cilíndrica: designação americana, diâmetro × altura)', type: 'select', options: ['211 × 400 (68 × 102 mm)', '300 × 407 (76 × 113 mm)', '307 × 409 (87 × 116 mm)', '401 × 411 (103 × 119 mm)', '603 × 700 (157 × 178 mm)', 'Personalizada (diâmetro e altura dos campos)'], def: '300 × 407 (76 × 113 mm)' },
+      { k: 'Dl', label: 'Diâmetro da lata (só Personalizada)', u: 'mm', def: 76 },
+      { k: 'Hl', label: 'Altura da lata (só Personalizada)', u: 'mm', def: 113 },
+      { k: 'fill', label: 'Fração do volume da lata ocupada pelo produto', u: '0–1', def: 0.92 },
+      { k: 'mec', label: 'Mecanismo de aquecimento do produto', type: 'select', options: ['Condução (produto sólido ou pastoso: patê, milho cremoso, carne, abóbora)', 'Convecção (líquido: caldo, sopa rala, suco, vegetais em salmoura)'], def: 'Condução (produto sólido ou pastoso: patê, milho cremoso, carne, abóbora)' },
+      { k: 'Uconv', label: 'Convecção: coeficiente global U entre o vapor e o produto', u: 'W/(m²·K)', def: 250 },
+      { k: 'Tr', label: 'Temperatura da autoclave (vapor saturado)', u: '°C', type: 'range', min: 110, max: 135, step: 0.5, def: 121 },
+      { k: 'tcu', label: 'Tempo de subida (come-up) até a temperatura da autoclave', u: 'min', def: 10 },
+      { k: 'tp', label: 'Tempo de processo (patamar na temperatura da autoclave)', u: 'min', type: 'range', min: 0, max: 240, step: 1, def: 75 },
+      { k: 'tc', label: 'Tempo de resfriamento com água', u: 'min', def: 25 },
+      { k: 'Tw', label: 'Água de resfriamento: temperatura de entrada', u: '°C', def: 25 },
+      { k: 'dTw', label: 'Água de resfriamento: aumento de temperatura', u: '°C', def: 10 },
+      { k: 'micro', label: 'Microrganismo de referência', type: 'select', options: ['Clostridium botulinum (D₁₂₁ = 0,21 min, z = 10 °C): segurança, 12 reduções', 'Clostridium sporogenes PA 3679 (D₁₂₁ = 1,0 min, z = 10 °C): deterioração, 5 reduções', 'Geobacillus stearothermophilus (D₁₂₁ = 4,0 min, z = 10 °C): termófilo, 5 reduções', 'Personalizado (D₁₂₁, z e reduções dos campos)'], def: 'Clostridium botulinum (D₁₂₁ = 0,21 min, z = 10 °C): segurança, 12 reduções' },
+      { k: 'D121', label: 'D a 121,1 °C (só Personalizado)', u: 'min', def: 0.21 },
+      { k: 'z', label: 'Valor z (só Personalizado)', u: '°C', def: 10 },
+      { k: 'nlog', label: 'Reduções decimais exigidas (só Personalizado)', u: 'log', def: 12 },
+      { k: 'cp', label: 'c_p do produto (se a corrente não for um alimento do banco)', u: 'kJ/(kg·K)', def: 3.6 },
+      { k: 'kp', label: 'Condutividade térmica do produto (idem)', u: 'W/(m·K)', def: 0.5 },
+      { k: 'rho', label: 'Massa específica do produto (idem)', u: 'kg/m³', def: 1050 },
+      { k: 'Ncar', label: 'Latas por carga da autoclave', u: '', def: 1500 },
+      { k: 'tcd', label: 'Carga, descarga e fechamento da autoclave', u: 'min', def: 15 },
+      { k: 'perdas', label: 'Perdas de vapor (purga do ar, aquecimento do vaso e radiação)', u: '%', def: 15 }] },
     pasteurizer: { label: 'Pasteurizador contínuo HTST de placas: regeneração, aquecimento, tubo de retenção e resfriamento', cat: 'Trocadores de calor', ins: ['feed'], outs: ['out'], eins: ['q_in'], eouts: ['q_out'], params: [
       { k: 'Tp', label: 'Temperatura de pasteurização', u: '°C', type: 'range', min: 60, max: 95, step: 0.5, def: 75 },
       { k: 'th', label: 'Tempo de retenção', u: 's', def: 15 },
@@ -9650,6 +9675,124 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     plots.push({ kind: 'bars', title: 'Calor por seção do pasteurizador', data: { categories: ['Regeneração', 'Aquecimento', 'Resfriamento'], yLabel: 'kW', series: [{ name: 'Calor (kW)', y: [Qreg / 1000, Qh / 1000, Qc / 1000], color: col.T }] } });
     return { out, duty: Qh, duties: { Qr: Qh, Qc: -Qc }, eports: { q_in: Qh, q_out: Qc }, res: decBR(res), warn: decW(warn), plots,
       pas: { M, Tin, Tp, th: th_, eps, eps0, Tout, T1, T2, cool, cp, Qreg, Qh, Qc, Thw, dThw, Tcw, dTcw, Ureg, Uh, Uc, Areg, Ah, Ac, rho, Dh, muH, Lh, Vh, vel, Re, tmin, D72, z, nmin, DT, nlog, nfast, F72 } };
+  };
+
+  /* ------------------------------------------------------------------ autoclave para alimentos (versão 5.21): esterilização de conservas em lata, em batelada,
+     com a vazão de produto convertida em latas por hora e cargas da autoclave. Ponto frio da lata (centro geométrico):
+     condução: cilindro finito com a superfície na temperatura da autoclave, θ = Σ aₙe^(−λₙ²αt/R²) · Σ bₘe^(−βₘ²αt/(H/2)²) (J₀(λₙ) = 0, βₘ = (2m + 1)π/2);
+     convecção: produto agitado, θ = e^(−t/τ), τ = m·c_p/(U·A). A temperatura da autoclave varia (subida, patamar, resfriamento) e entra pelo
+     princípio de Duhamel: T(t) = T₀ + Σ ΔT_aut,k·[1 − θ(t − t_k)]. Letalidade pelo método geral (Bigelow): F = ∫10^((T − 121,1)/z) dt;
+     reduções decimais n = F/D₁₂₁. Energia: produto e lata do início ao fim do patamar, mais as perdas; vapor pelo calor latente à temperatura da autoclave. */
+  const RETORT_LATAS = { '211 × 400 (68 × 102 mm)': [68.3, 101.6], '300 × 407 (76 × 113 mm)': [76.2, 112.7], '307 × 409 (87 × 116 mm)': [87.3, 115.9],
+    '401 × 411 (103 × 119 mm)': [103.2, 119.1], '603 × 700 (157 × 178 mm)': [157.2, 177.8] };
+  const RETORT_MICRO = [[/botulinum/, 0.21, 10, 12, 'C. botulinum'], [/sporogenes/, 1.0, 10, 5, 'C. sporogenes PA 3679'], [/stearothermophilus/, 4.0, 10, 5, 'G. stearothermophilus']];
+  // raízes de J₀ (λₙ) e J₁(λₙ); acima da 8ª, a aproximação assintótica de McMahon
+  const BESSEL0 = (function () {
+    const lam = [2.404826, 5.520078, 8.653728, 11.791534, 14.930918, 18.071064, 21.211637, 24.352472], j1 = [0.519147, -0.340265, 0.271452, -0.232461, 0.206547, -0.187729, 0.173266, -0.161702];
+    for (let n = 9; n <= 40; n++) { const b = Math.PI * (n - 0.25), l = b + 1 / (8 * b); lam.push(l); j1.push((n % 2 ? 1 : -1) * Math.sqrt(2 / (Math.PI * l))); }
+    return { lam, j1 };
+  })();
+  // resposta a um degrau unitário da temperatura da superfície (θ = 1 no início, 0 no fim): no centro e na média da lata
+  function retortStep(cond, R, Hh, alpha, tau) {
+    if (!cond) return { c: t => Math.exp(-t / tau), m: t => Math.exp(-t / tau) };
+    const B = BESSEL0, cyl = (t, avg) => { let s = 0; for (let n = 0; n < B.lam.length; n++) { const l = B.lam[n], e = Math.exp(-l * l * alpha * t / (R * R)); if (e < 1e-14 && t > 0) break; s += (avg ? 4 / (l * l) : 2 / (l * B.j1[n])) * e; } return s; };
+    const slab = (t, avg) => { let s = 0; for (let m = 0; m < 60; m++) { const b = (2 * m + 1) * Math.PI / 2, e = Math.exp(-b * b * alpha * t / (Hh * Hh)); if (e < 1e-14 && t > 0) break; s += (avg ? 2 / (b * b) : 2 * (m % 2 ? -1 : 1) / b) * e; } return s; };
+    const lim = v => Math.max(0, Math.min(1, v));
+    return { c: t => (t <= 0 ? 1 : lim(cyl(t, false) * slab(t, false))), m: t => (t <= 0 ? 1 : lim(cyl(t, true) * slab(t, true))) };
+  }
+  IMPL.retort = function (th, b, ins) {
+    const p = b.params, warn = [], s = ins && ins.feed, conn = connected(s);
+    const T0 = conn ? K2C(s.T) : num(p.T0, 40), M = conn ? s.mass * 3600 : num(p.mF, 1000);   // kg/h
+    const Tr = num(p.Tr, 121), tcu = Math.max(0, num(p.tcu, 10)), tp = num(p.tp, 75), tc = Math.max(1, num(p.tc, 25)), Tw = num(p.Tw, 25), dTw = Math.max(0.5, num(p.dTw, 10));
+    if (!(M > 0)) throw new Error('informe a vazão de produto (ou ligue a corrente de produto na entrada)');
+    if (!(Tr > 100 && Tr <= 150)) throw new Error('a temperatura da autoclave deve ficar entre 100 e 150 °C (vapor saturado sob pressão)');
+    if (!(T0 < Tr)) throw new Error('o produto (' + T0.toFixed(1) + ' °C) precisa entrar mais frio que a autoclave (' + br(Tr) + ' °C)');
+    if (!(tp >= 0)) throw new Error('o tempo de processo não pode ser negativo');
+    if (!(Tw < T0 + 60 && Tw < Tr)) throw new Error('a água de resfriamento (' + br(Tw) + ' °C) precisa estar bem abaixo da temperatura da autoclave');
+    // embalagem
+    const lata = RETORT_LATAS[p.lata] ? p.lata : (/Personalizada/.test(p.lata || '') ? null : '300 × 407 (76 × 113 mm)'), dim = lata ? RETORT_LATAS[lata] : [num(p.Dl, 76), num(p.Hl, 113)];
+    if (!(dim[0] >= 20 && dim[0] <= 400 && dim[1] >= 20 && dim[1] <= 400)) throw new Error('as medidas da lata devem ficar entre 20 e 400 mm');
+    const R = dim[0] / 2000, Hc = dim[1] / 1000, fill = clamp(num(p.fill, 0.92), 0.3, 1), Vl = Math.PI * R * R * Hc, Alata = 2 * Math.PI * R * R + 2 * Math.PI * R * Hc;
+    // propriedades: alimento do banco (Choi e Okos) na temperatura média do processo; senão, os campos
+    const Tm = (T0 + Tr) / 2, fp = conn && TH.foodMix ? TH.foodMix(th.ids, kgOf(th, s), Tm) : null;
+    const cp = fp ? fp.cp : num(p.cp, 3.6), kp = fp ? fp.k : num(p.kp, 0.5), rho = fp ? fp.rho : num(p.rho, 1050), alpha = kp / (rho * cp * 1000);
+    if (!(cp > 0.5 && kp > 0.01 && rho > 200)) throw new Error('confira c_p, condutividade e massa específica do produto');
+    const mL = rho * Vl * fill, mMet = Alata * 0.22e-3 * 7850, cMet = 0.46;   // kg de produto e de folha de flandres (0,22 mm) por lata; aço 0,46 kJ/(kg·K)
+    const cond = !/Convec/.test(p.mec || ''), U = Math.max(5, num(p.Uconv, 250)), tau = mL * cp * 1000 / (U * Alata);   // s
+    const Hh = Hc * fill / 2;   // meia altura do produto (o espaço livre no topo quase não troca calor)
+    // microrganismo
+    const mi = RETORT_MICRO.find(m => m[0].test(p.micro || '')) || (/Personalizado/.test(p.micro || '') ? null : RETORT_MICRO[0]);
+    const D121 = mi ? mi[1] : Math.max(1e-4, num(p.D121, 0.21)), zm = mi ? mi[2] : Math.max(1, num(p.z, 10)), nlog = mi ? mi[3] : Math.max(0.1, num(p.nlog, 12)), mName = mi ? mi[4] : 'microrganismo personalizado';
+    // simulação: passo de 0,25 min; a resposta ao degrau é tabelada uma vez (centro e média)
+    const dt = 0.25, st = retortStep(cond, R, Hh, alpha, tau), NMAX = Math.ceil((tcu + 600 + tc) / dt) + 2, thC = [], thM = [];
+    for (let k = 0; k <= NMAX; k++) { thC.push(st.c(k * dt * 60)); thM.push(st.m(k * dt * 60)); }
+    const run = (tpx, keep) => {
+      const n = Math.ceil((tcu + tpx + tc) / dt), tEnd = tcu + tpx, Tret = [], Tc = [], Tav = [], tt = [], Fz = [], F0 = [];
+      for (let i = 0; i <= n; i++) { const t = i * dt; tt.push(t); Tret.push(t < tEnd ? (tcu > 0 ? Math.min(Tr, T0 + (Tr - T0) * t / tcu) : Tr) : Tw); }
+      const dB = Tret.map((v, i) => v - (i ? Tret[i - 1] : T0)), nz = dB.map((v, i) => (v ? i : -1)).filter(i => i >= 0);   // só os degraus da subida e do resfriamento
+      let fz = 0, f0 = 0, Tmax = T0, iEnd = Math.round(tEnd / dt), TavEnd = T0;
+      for (let i = 0; i <= n; i++) {
+        let c = T0, m = T0; for (let q = 0; q < nz.length && nz[q] <= i; q++) { const k = nz[q]; c += dB[k] * (1 - thC[i - k]); m += dB[k] * (1 - thM[i - k]); }
+        Tc.push(c); Tav.push(m); Tmax = Math.max(Tmax, c); if (i === iEnd) TavEnd = m;
+        if (i) { const a = Tc[i - 1]; fz += dt * (Math.pow(10, (a - 121.1) / zm) + Math.pow(10, (c - 121.1) / zm)) / 2; f0 += dt * (Math.pow(10, (a - 121.1) / 10) + Math.pow(10, (c - 121.1) / 10)) / 2; }
+        if (keep) { Fz.push(fz); F0.push(f0); }
+      }
+      return { n: fz / D121, Fz: fz, F0: f0, Tmax, TavEnd, Tfin: Tav[n], tEnd, keep: keep ? { tt, Tret, Tc, Tav, Fz, F0, iEnd } : null };
+    };
+    const r = run(tp, true);
+    // menor patamar que dá as reduções exigidas (bisseção); o tempo de subida e o resfriamento entram na letalidade
+    let tMin = null;
+    if (run(0).n >= nlog) tMin = 0;
+    else if (run(600).n >= nlog) { let lo = 0, hi = 600; for (let k = 0; k < 30; k++) { const m = 0.5 * (lo + hi); if (run(m).n >= nlog) hi = m; else lo = m; } tMin = hi; }
+    const ok = r.n >= nlog, kk = r.keep;
+    // fₕ e j da lata (primeiro termo, condução) ou τ (convecção), em minutos
+    const fh = cond ? 2.303 / (alpha * (BESSEL0.lam[0] ** 2 / (R * R) + (Math.PI / 2) ** 2 / (Hh * Hh))) / 60 : 2.303 * tau / 60, jh = cond ? (2 / (BESSEL0.lam[0] * BESSEL0.j1[0])) * (4 / Math.PI) : 1;
+    let tReach = null; for (let i = 0; i < kk.Tc.length && i <= kk.iEnd; i++) if (kk.Tc[i] >= Tr - 1) { tReach = kk.tt[i]; break; }
+    // energia e utilidades (por lata e por hora)
+    const latasH = M / mL, ciclo = tcu + tp + tc + Math.max(0, num(p.tcd, 15)), Ncar = Math.max(1, num(p.Ncar, 1500)), cargasH = latasH / Ncar, nAut = Math.max(1, Math.ceil(cargasH * ciclo / 60 - 1e-9));
+    const perdas = Math.max(0, num(p.perdas, 15)) / 100, TK = C2K(Tr), lat = STEAM.hV(TK) - STEAM.hL(TK);   // kJ/kg
+    const qProd = mL * cp * (r.TavEnd - T0), qMet = mMet * cMet * (Tr - T0), qVap = (qProd + qMet) * (1 + perdas), mVap = qVap / lat;   // kJ e kg por lata
+    const qRes = mL * cp * (r.TavEnd - r.Tfin) + mMet * cMet * (Tr - Math.max(Tw, r.Tfin)), Qv = qVap * latasH / 3600, Qc = Math.max(0, qRes) * latasH / 3600;   // kW
+    const mAgua = Qc / (4.18 * dTw) * 3.6;   // m³/h
+    if (!ok) { warn.push('PROCESSO INSUFICIENTE: o ponto frio recebe ' + r.n.toFixed(1) + ' reduções decimais de ' + mName + ', menos que as ' + br(nlog) + ' exigidas');
+      warn.push(tMin != null ? 'aumente o patamar para pelo menos ' + Math.ceil(tMin) + ' min ou a temperatura da autoclave' : 'nem 600 min de patamar bastam: aumente a temperatura da autoclave ou use uma lata menor'); }
+    if (r.F0 < 3 && mi === RETORT_MICRO[0]) warn.push('F₀ = ' + r.F0.toFixed(2) + ' min, abaixo de 3 min, o mínimo usual para alimentos de baixa acidez (pH > 4,6)');
+    if (cond && dim[0] > 120) warn.push('lata grande com produto que aquece por condução: o centro demora muito e a camada junto à parede cozinha demais; prefira latas menores ou autoclave rotativa');
+    const f1 = v => (+v).toFixed(1), f2 = v => (+v).toFixed(2);
+    const res = [{ k: 'Resultado da esterilização (' + mName + ')', v: (ok ? 'APROVADO: ' : 'INSUFICIENTE: ') + f1(r.n) + ' reduções decimais no ponto frio (exigidas: ' + br(nlog) + ')', u: '' },
+      { k: 'F₀ no ponto frio (z = 10 °C, referência 121,1 °C)', v: +r.F0.toFixed(2), u: 'min' },
+      { k: 'F do microrganismo (z = ' + br(zm) + ' °C) / D₁₂₁', v: f2(r.Fz) + ' min / ' + br(D121) + ' min', u: '' },
+      { k: 'Menor tempo de patamar para as ' + br(nlog) + ' reduções (método geral)', v: tMin == null ? 'não alcança em 600 min' : Math.ceil(tMin) + ' min (usado: ' + br(tp) + ' min)', u: '' },
+      { k: 'Lata: diâmetro × altura / volume / produto por lata', v: f1(dim[0]) + ' × ' + f1(dim[1]) + ' mm / ' + (Vl * 1e6).toFixed(0) + ' mL / ' + (mL * 1000).toFixed(0) + ' g', u: '' },
+      { k: 'Propriedades do produto: c_p / k / ρ / difusividade α' + (fp ? ' (Choi e Okos, pela composição)' : ' (campos)'), v: f2(cp) + ' kJ/(kg·K) / ' + kp.toFixed(3) + ' W/(m·K) / ' + rho.toFixed(0) + ' kg/m³ / ' + (alpha * 1e7).toFixed(3) + '×10⁻⁷ m²/s', u: '' },
+      { k: 'Aquecimento do ponto frio: ' + (cond ? 'condução (centro geométrico)' : 'convecção (U = ' + br(U) + ' W/(m²·K))'), v: 'fₕ = ' + f1(fh) + ' min; j = ' + f2(jh), u: '' },
+      { k: 'Ciclo: subida / patamar a ' + br(Tr) + ' °C / resfriamento com água a ' + br(Tw) + ' °C', v: br(tcu) + ' / ' + br(tp) + ' / ' + br(tc) + ' min', u: '' },
+      { k: 'Ponto frio: temperatura máxima', v: +r.Tmax.toFixed(1), u: '°C' },
+      { k: 'Ponto frio: tempo para chegar a ' + br(Tr - 1) + ' °C', v: tReach == null ? 'não chega' : +tReach.toFixed(1), u: tReach == null ? '' : 'min' },
+      { k: 'Temperatura média do produto: fim do patamar / saída', v: f1(r.TavEnd) + ' / ' + f1(r.Tfin) + ' °C', u: '' },
+      { k: 'Produção: produto / latas por hora', v: M.toFixed(0) + ' kg/h / ' + latasH.toFixed(0) + ' latas/h', u: '' },
+      { k: 'Autoclaves: ciclo total / cargas por hora / autoclaves necessárias (' + Ncar.toFixed(0) + ' latas por carga)', v: ciclo.toFixed(0) + ' min / ' + f2(cargasH) + ' / ' + nAut, u: '' },
+      { k: 'Vapor saturado a ' + br(Tr) + ' °C (' + br((STEAM.psat(TK) / 1e5).toFixed(2)) + ' bar abs; calor latente ' + lat.toFixed(0) + ' kJ/kg)', v: (mVap * 1000).toFixed(0) + ' g por lata; ' + (mVap * latasH).toFixed(0) + ' kg/h (' + f1(Qv) + ' kW, com ' + (100 * perdas).toFixed(0) + ' % de perdas)', u: '' },
+      { k: 'Água de resfriamento (' + br(Tw) + ' → ' + br(Tw + dTw) + ' °C)', v: f2(mAgua) + ' m³/h (' + f1(Qc) + ' kW)', u: '' }];
+    const ip = kk.iEnd, sub = (a, k) => a.filter((_, i) => i % 2 === 0 || i === k);
+    const plots = [{ kind: 'curves', title: 'Temperaturas na autoclave: vapor, ponto frio e média da lata', data: { xLabel: 'Tempo (min)', yLabel: 'Temperatura (°C)', series: [
+      { name: 'Autoclave (vapor e depois água)', x: sub(kk.tt, ip), y: sub(kk.Tret, ip), color: '#d1302b', width: 2.5, dash: 'dash' },
+      { name: 'Ponto frio (centro da lata)', x: sub(kk.tt, ip), y: sub(kk.Tc, ip), color: '#111', width: 3.5 },
+      { name: 'Média do produto', x: sub(kk.tt, ip), y: sub(kk.Tav, ip), color: '#2563c9', width: 3 }] } },
+      { kind: 'curves', title: 'Letalidade acumulada no ponto frio: F₀ = ' + br(r.F0.toFixed(2)) + ' min', data: { xLabel: 'Tempo (min)', yLabel: 'F acumulado (min)', series: [
+        { name: 'F₀ (z = 10 °C)', x: sub(kk.tt, ip), y: sub(kk.F0, ip), color: '#7a3db8', width: 3.5 },
+        { name: 'F exigido para ' + mName + ' (' + br(nlog) + ' × D₁₂₁ = ' + br((nlog * D121).toFixed(2)) + ' min)', x: [0, kk.tt[kk.tt.length - 1]], y: [nlog * D121, nlog * D121], color: '#2e9e6b', width: 2, dash: 'dash' },
+        { name: 'F do microrganismo (z = ' + br(zm) + ' °C)', x: sub(kk.tt, ip), y: sub(kk.Fz, ip), color: '#e0a100', width: 2.5, dash: 'dot' }] } }];
+    const tx = [], ny = [], top = Math.max(2 * tp, (tMin || 0) * 1.6, 30); for (let k = 0; k <= 40; k++) { const t = top * k / 40; tx.push(t); ny.push(run(t).n); }
+    plots.push({ kind: 'curves', title: 'Reduções decimais de ' + mName + ' × tempo de patamar', data: { xLabel: 'Tempo de patamar a ' + br(Tr) + ' °C (min)', yLabel: 'Reduções decimais no ponto frio (log)', series: [
+      { name: 'Reduções decimais', x: tx, y: ny, color: '#d1302b', width: 3.5 }, { name: 'Exigido (' + br(nlog) + ' log)', x: [0, top], y: [nlog, nlog], color: '#111', width: 1.6, dash: 'dash' },
+      { name: 'Condição atual', x: [tp], y: [r.n], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' }] } });
+    // saída: produto esterilizado na temperatura média final
+    let out, util = 0;
+    if (conn) out = { out: mkStream(th, s.flows, C2K(r.Tfin), s.P) };
+    else { const o = procOut(th, [{ port: 'out', kg: { water: M / 3600 }, T: C2K(r.Tfin), what: 'produto (sem corrente na entrada, sai como Água)' }], warn, false); out = o.out; util = o.ok ? M / 3600 : 0; }
+    return { out, massUtil: util, duty: Qv * 1000, duties: { Qr: Qv * 1000, Qc: -Qc * 1000 }, eports: { q_in: Qv * 1000, q_out: Qc * 1000 }, eT: { q_out: Tw + dTw },
+      res: decBR(res), warn: decW(warn), plots };
   };
 
   /* ------------------------------------------------------------------ batedeira contínua de manteiga: o creme maturado é batido, a emulsão se inverte e a gordura
@@ -16984,6 +17127,22 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         sym: [[sub(f, 'L') + ', ' + sub(f, 'C') + ', ' + sub(f, 'D'), 'gordura no leite, no creme e no desnatado (%)'], [N + ', ' + r1 + ', ' + r2 + ', ' + th, 'número de discos, raios e semiângulo do cone'], [w + ', ' + mu + ', ' + dr, 'velocidade angular, viscosidade da fase contínua e diferença de massa específica']],
         note: 'Os cálculos do módulo I e o balanço com eficiência vêm do programa “Centrífuga” em Flash MX de Gustavo Brito e Juan Bosch; a opção “balanço de gordura” fecha a massa de gordura. A teoria Σ mostra o menor glóbulo (ou partícula de gomas) separado por completo.' };
     },
+    retort: () => {
+      const th = i('θ'), Tr = sub(T, 'aut'), Fo = sub(i('F'), '0');
+      return {
+        name: 'Autoclave para alimentos: penetração de calor no ponto frio da lata e letalidade pelo método geral',
+        eqs: [eq(th + ' = ' + fr(Tr + ' − ' + T, Tr + ' − ' + sub(T, '0')) + ' = ' + sum(i('n')) + ' ' + fr('2', sub(i('λ'), i('n')) + sub(i('J'), '1') + '(' + sub(i('λ'), i('n')) + ')') + sup(i('e'), '−' + sup(sub(i('λ'), i('n')), '2') + i('αt') + '/' + sup(i('R'), '2')) + ' · ' + sum(i('m')) + ' ' + fr('2(−1)' + sup('', i('m')), sub(i('β'), i('m'))) + sup(i('e'), '−' + sup(sub(i('β'), i('m')), '2') + i('αt') + '/' + sup(i('L'), '2')), 'condução: centro de um cilindro finito (raio R, meia altura L), superfície na temperatura da autoclave'),
+          eq(th + ' = ' + sup(i('e'), '−' + i('t') + '/τ') + ',&nbsp; τ = ' + fr(i('m') + sub(i('c'), 'p'), i('UA')), 'convecção: produto líquido bem misturado'),
+          eq(T + '(' + i('t') + ') = ' + sub(T, '0') + ' + ' + sum(i('k')) + ' Δ' + sub(T, 'aut,' + i('k')) + '[1 − ' + th + '(' + i('t') + ' − ' + sub(i('t'), i('k')) + ')]', 'princípio de Duhamel: subida, patamar e resfriamento'),
+          eq(sub(i('f'), 'h') + ' = ' + fr('2,303', i('α') + '(' + fr(sup(sub(i('λ'), '1'), '2'), sup(i('R'), '2')) + ' + ' + fr(sup('π', '2'), '4' + sup(i('L'), '2')) + ')') + ',&nbsp; ' + i('j') + ' = 1,602 × 1,273 = 2,04', 'parâmetros de Ball (primeiro termo, centro da lata)'),
+          eq(sub(i('F'), i('z')) + ' = ' + '∫ ' + sup('10', '(' + T + ' − 121,1)/' + i('z')) + ' d' + i('t') + ',&nbsp; ' + Fo + ' = ' + sub(i('F'), '10'), 'método geral de Bigelow; F₀ com z = 10 °C'),
+          eq(i('n') + ' = ' + fr(sub(i('F'), i('z')), sub(i('D'), '121')) + ' ≥ ' + sub(i('n'), 'exigido') + ',&nbsp; ' + sub(i('D'), i('T')) + ' = ' + sub(i('D'), '121') + '·' + sup('10', '(121,1 − ' + T + ')/' + i('z')), 'reduções decimais (C. botulinum: 12D, F₀ ≥ 2,5 a 3 min)'),
+          eq(sub(i('m'), 'vapor') + ' = ' + fr('(1 + perdas)[' + sub(i('m'), 'p') + sub(i('c'), 'p') + '(' + sub(T, 'méd') + ' − ' + sub(T, '0') + ') + ' + sub(i('m'), 'lata') + sub(i('c'), 'aço') + '(' + Tr + ' − ' + sub(T, '0') + ')]', sub(i('λ'), 'vapor')), 'vapor por lata')],
+        sym: [[th, 'temperatura adimensional do ponto frio'], [i('α') + ' = ' + i('k') + '/(' + i('ρ') + sub(i('c'), 'p') + ')', 'difusividade térmica do produto (Choi e Okos, se a corrente for um alimento do banco)'],
+          [sub(i('λ'), i('n')), 'raízes de J₀ (2,4048; 5,5201; 8,6537…)'], [sub(i('D'), '121') + ', ' + i('z'), 'tempo de redução decimal a 121,1 °C e aumento de temperatura que divide D por 10'], [sub(i('f'), 'h') + ', ' + i('j'), 'inclinação e atraso da curva de aquecimento (Ball)']],
+        note: 'O ponto frio é o centro geométrico da lata (condução) ou fica perto do fundo (convecção); o modelo usa o centro. A superfície da lata acompanha a temperatura da autoclave (vapor condensando) e, no resfriamento, a da água. A letalidade continua no início do resfriamento, porque o centro ainda está quente: por isso o método geral integra o ciclo inteiro.'
+      };
+    },
     pasteurizer: () => {
       const T = i('T'), Tp = sub(T, 'p'), Te = sub(T, 'e'), e = i('ε'), Q = i('Q'), D = i('D'), z = i('z'), t = i('t');
       return { name: 'Pasteurizador contínuo HTST: regeneração, aquecimento, retenção e resfriamento', eqs: [
@@ -18508,6 +18667,10 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'A teoria Σ (Ambler) diz quanto a máquina separa: Σ = 2πNω²(r₂³ − r₁³)/(3g·tan θ) é a área de um decantador por gravidade equivalente, e o glóbulo crítico, separado por completo, é d_c = √(18μQ/(Δρ·g·Σ)). Os glóbulos de gordura do leite têm de 1 a 10 µm; desnatadeiras deixam passar os menores que cerca de 1 µm, o que dá de 0,03 a 0,06 % de gordura no desnatado.',
       'Na degomagem do óleo de soja, o óleo bruto (com 1,5 a 3 % de fosfolipídios) recebe de 0,75 a 1 kg de água por kg de fosfolipídio a 60–80 °C; os fosfolipídios se hidratam, ficam insolúveis no óleo e a centrífuga os separa como gomas úmidas, que levam junto um pouco de óleo. Secas a vácuo, as gomas viram a lecitina de soja (pelo menos 60 % de insolúveis em acetona).',
       'O exemplo separa 1 000 kg/h de leite integral com 3,5 % de gordura a 50 °C em creme com 37 % de gordura e desnatado com 0,03 %. O exemplo da soja degoma 10 000 kg/h de óleo bruto com 2,5 % de fosfolipídios e dá 9 648 kg/h de óleo degomado (67 ppm de fósforo) e 349 kg/h de lecitina. O laticínio completo usa a centrífuga com 10 000 kg/h de leite.'] },
+    retort: { p: [
+      'A autoclave esteriliza alimentos já fechados em latas, vidros ou embalagens flexíveis com vapor saturado sob pressão (121 °C a cerca de 2 bar absolutos). Nos alimentos de baixa acidez (pH acima de 4,6: carnes, milho, ervilha, palmito, pescado), o alvo é o Clostridium botulinum, cujos esporos resistem ao cozimento e, dentro da lata sem ar, produzem a toxina botulínica. O processo deve garantir 12 reduções decimais dos esporos (conceito 12D): de cada 10¹² esporos, sobra em média um.',
+      'O calor entra pela parede e chega por último ao ponto frio. Em produtos pastosos ou sólidos (condução), o centro demora: numa lata 300 × 407, fₕ ≈ 60 min, e o centro ainda está longe da temperatura da autoclave quando o vapor é cortado. Em líquidos (convecção), o produto se mistura e aquece em poucos minutos. O simulador calcula a temperatura do ponto frio durante a subida, o patamar e o resfriamento (solução exata do cilindro finito ou modelo concentrado, com o princípio de Duhamel) e integra a letalidade pelo método geral: F = ∫10^((T − 121,1)/z) dt. Com z = 10 °C, esse valor é o F₀, e as reduções decimais são F/D₁₂₁.',
+      'Para testar, arraste a Autoclave da paleta (Trocadores de calor) e simule com os valores pré-setados: patê em lata 300 × 407 entrando a 40 °C, 10 min de subida e 75 min a 121 °C. O ponto frio chega a cerca de 115 °C, F₀ ≈ 4,8 min e 23 reduções decimais de C. botulinum: aprovado. Mude o patamar para 20 min, a lata para 603 × 700 ou o mecanismo para convecção e veja o F₀, o tempo mínimo de patamar e o vapor mudarem. Ligue uma corrente com um alimento do banco para usar as propriedades de Choi e Okos.'] },
     pasteurizer: { ex: ex('laticinio-completo', 'Laticínio completo'), p: [
       'O pasteurizador HTST (alta temperatura, tempo curto) aquece o leite a 72–75 °C, mantém essa temperatura por 15 a 20 s num tubo de retenção e o resfria. É um trocador de placas com três seções: na regeneração, o leite frio que entra é aquecido pelo leite já pasteurizado, que sai resfriado (o mesmo calor é usado duas vezes); na seção de aquecimento, água quente leva o leite à temperatura de pasteurização; na de resfriamento, água gelada o leva a 4 °C. Uma válvula de desvio devolve o leite ao tanque se a temperatura cair abaixo do mínimo.',
       'Com vazões iguais, o leite frio sai da regeneração a T₁ = T_e + ε(T_p − T_e) e o pasteurizado a T₂ = T_p − ε(T_p − T_e). Com ε = 0,9, só 10 % do calor vem da água quente. A letalidade usa a Coxiella burnetii, o patógeno mais resistente ao calor do leite: D₇₂ = 1,88 s e z = 4,34 °C (Cerf e Condron, 2006); 72 °C por 15 s dão cerca de 8 reduções decimais, acima das 5 do Codex. O tubo de retenção é dimensionado pela partícula mais rápida: no escoamento turbulento ela anda cerca de 1,22 vez a velocidade média.',
@@ -19138,7 +19301,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   const SF = root.SF = root.SF || {};
   const U = SF.units, N = SF.num;
   // entradas opcionais: sem corrente conectada, esses equipamentos usam os campos (vazão, composição) e ainda geram as correntes de saída
-  const OPTIONAL_IN = { mixer: ['in2', 'in3', 'in4'], column: ['feed2', 'feed3'], crystallizer: ['feed'], tray_dryer: ['feed'], spray_dryer: ['feed'], freeze_dryer: ['feed'], microwave_dryer: ['feed'], solar_dryer: ['feed'], centrifuge: ['feed'], biodigester: ['feed', 'water'],
+  const OPTIONAL_IN = { mixer: ['in2', 'in3', 'in4'], retort: ['feed'], column: ['feed2', 'feed3'], crystallizer: ['feed'], tray_dryer: ['feed'], spray_dryer: ['feed'], freeze_dryer: ['feed'], microwave_dryer: ['feed'], solar_dryer: ['feed'], centrifuge: ['feed'], biodigester: ['feed', 'water'],
     bioreactor_tosetto: ['feed', 'side'], bioreactor_1: ['feed'], bioreactor_2: ['feed', 'side'], bioreactor_monod: ['feed'], bioreactor_verhulst: ['feed'],
     biodiesel_reactor: ['oil', 'alcohol'], pid_cstr: ['feed'],
     blast_furnace: ['ore', 'coke', 'flux', 'blast'], cement_kiln: ['meal', 'fuel', 'air'], cyclone_preheater: ['meal', 'kiln_gas', 'fuel', 'ter_air'], clinker_cooler: ['air'], cement_mill: ['gypsum', 'slag', 'filler'], acid_tower: ['liq_in'], silo: ['feed'], thickener: ['feed'], kraft_digester: ['chips', 'white_liquor'],
@@ -19396,6 +19559,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     deaerator: { steam: 'vapor de extração', condensate: 'condensado', drain1: 'dreno 1', drain2: 'dreno 2', out: 'água de alimentação' },
     biodigester: { feed: 'dejetos (carga diária)', water: 'água de diluição', biogas: 'biogás', digestate: 'biofertilizante (efluente)', q_in: 'aquecimento' },
     centrifuge: { feed: 'alimentação', light: 'fase leve (creme ou óleo degomado)', heavy: 'fase pesada (leite desnatado ou gomas)', sludge: 'lodo', q_in: 'motor' },
+    retort: { feed: 'produto envasado (opcional)', out: 'produto esterilizado (resfriado)', q_in: 'vapor de aquecimento', q_out: 'água de resfriamento' },
     pasteurizer: { feed: 'produto cru', out: 'produto pasteurizado', q_in: 'água quente (aquecimento)', q_out: 'água gelada (resfriamento)' },
     butter_churn: { feed: 'creme de leite', butter: 'manteiga', buttermilk: 'leitelho', q_out: 'resfriamento do creme' },
     evap_cond2: { feed: 'alimentação (solução diluída)', product: 'concentrado', condensate: 'condensado (vapor de todos os efeitos)', q_in: 'energia de aquecimento (vapor ou outro equipamento)', q_out: 'energia do condensador acoplado (para outro equipamento)' },
@@ -19461,6 +19625,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     microwave_dryer: { w: 140, h: 96, ports: { feed: P(0, 54, 'l', 'in'), q_in: P(70, 0, 'u', 'ein'), vapor: P(140, 28, 'r', 'out'), product: P(140, 54, 'r', 'out') } },
     biodigester: { w: 160, h: 124, ports: { feed: P(0, 28, 'l', 'in'), water: P(0, 42, 'l', 'in'), biogas: P(80, 0, 'u', 'out'), digestate: P(160, 40, 'r', 'out'), q_in: P(80, 124, 'd', 'ein') } },
     centrifuge: { w: 110, h: 132, ports: { feed: P(55, 0, 'u', 'in'), light: P(0, 34, 'l', 'out'), heavy: P(110, 34, 'r', 'out'), sludge: P(110, 84, 'r', 'out'), q_in: P(55, 132, 'd', 'ein') } },
+    retort: { w: 110, h: 110, ports: { feed: P(0, 52, 'l', 'in'), out: P(110, 78, 'r', 'out'), q_in: P(34, 110, 'd', 'ein'), q_out: P(78, 110, 'd', 'eout') } },
     pasteurizer: { w: 170, h: 104, ports: { feed: P(0, 74, 'l', 'in'), out: P(170, 74, 'r', 'out'), q_in: P(80, 104, 'd', 'ein'), q_out: P(130, 104, 'd', 'eout') } },
     butter_churn: { w: 130, h: 96, ports: { feed: P(0, 30, 'l', 'in'), butter: P(130, 50, 'r', 'out'), buttermilk: P(65, 96, 'd', 'out'), q_out: P(110, 0, 'u', 'eout') } },
     solar_dryer: { w: 150, h: 112, ports: { feed: P(0, 44, 'l', 'in'), q_in: P(20, 0, 'u', 'ein'), exhaust: P(150, 14, 'r', 'out'), product: P(150, 84, 'r', 'out') } },
@@ -20060,6 +20225,15 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         R(26, 88, 58, 8, 2), L([[55, 96], [55, 106]]), R(40, 106, 30, 20, 3), L([[55, 126], [55, 132]]), T(80, 120, 'ω'));
       return o;
     },
+    retort: () => [ // autoclave vertical: vaso com tampa abaulada e grampos, manômetro, termômetro, cesto com latas, vapor e água
+      R(20, 22, 70, 78, 8), Pg([[20, 26], [30, 14], [80, 14], [90, 26]]), R(16, 22, 78, 6, 2, 'bodyw'),
+      L([[24, 22], [24, 18]]), L([[86, 22], [86, 18]]), L([[55, 14], [55, 6]]), C(55, 5, 4, 'bodyw'), L([[55, 5], [57, 3]]),
+      L([[74, 16], [74, 6]], 'hot'), R(72, 2, 4, 5, 1, 'bodyw'),
+      R(28, 36, 54, 56, 2, 'bodyw'),
+      R(32, 40, 12, 14, 2, 'bodyb'), R(49, 40, 12, 14, 2, 'bodyb'), R(66, 40, 12, 14, 2, 'bodyb'),
+      R(32, 57, 12, 14, 2, 'bodyb'), R(49, 57, 12, 14, 2, 'bodyb'), R(66, 57, 12, 14, 2, 'bodyb'),
+      R(32, 74, 12, 14, 2, 'bodyb'), R(49, 74, 12, 14, 2, 'bodyb'), R(66, 74, 12, 14, 2, 'bodyb'),
+      L([[34, 100], [34, 110]], 'hot'), L([[78, 100], [78, 110]], 'cold'), L([[0, 52], [20, 52]]), L([[90, 78], [110, 78]]), T(55, 33, 'F₀', 'lblb')],
     pasteurizer: () => { // trocador de placas com três seções (regeneração, aquecimento, resfriamento) e tubo de retenção em serpentina
       const o = [R(20, 40, 130, 50, 3)];
       for (let x = 26; x <= 144; x += 6) if (x !== 62 && x !== 110) o.push(L([[x, 44], [x, 86]], 'lnd'));
@@ -27556,7 +27730,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
+  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -28097,6 +28271,13 @@ def pfr_transiente(P, nome):
       ['Máquina', '6 000 rpm, 40 discos de 0,03 a 0,1 m com semiângulo de 50°; gordura a 905 kg/m³, plasma a 1 025 kg/m³ e viscosidade de 0,9 mPa·s a 50 °C.'],
       ['Módulo I', 'do programa original: com 50 % de recuperação a 60 L/min, a vazão e a rotação que dão 90 %.'],
       ['Óleo de soja', 'fosfolipídios residuais no óleo degomado (0,2 %), umidade dele (0,3 %) e óleo arrastado nas gomas (0,5 kg/kg de fosfolipídio).']] },
+    retort: { items: [
+      ['Correntes', 'entrada <b>feed</b> opcional (produto envasado; sem ela, vale a vazão e a temperatura dos campos e o produto sai como Água); saída <b>out</b> com o produto esterilizado e resfriado; portas de energia <b>q_in</b> (vapor) e <b>q_out</b> (água de resfriamento).'],
+      ['Lata', 'designação americana (300 × 407 = 3 0/16 × 4 7/16 polegadas, 76 × 113 mm) ou diâmetro e altura em mm; 92 % do volume com produto.'],
+      ['Mecanismo', 'condução para produtos pastosos ou sólidos (ponto frio no centro, fₕ grande); convecção para líquidos, com o coeficiente U (250 W/(m²·K)).'],
+      ['Ciclo', 'subida de 10 min, patamar de 75 min a 121 °C (barra deslizante), resfriamento de 25 min com água a 25 °C.'],
+      ['Microrganismo', 'C. botulinum (D₁₂₁ = 0,21 min, z = 10 °C, 12 reduções) para segurança; C. sporogenes PA 3679 e G. stearothermophilus para deterioração; ou D, z e reduções dos campos.'],
+      ['Resultados', 'F₀ e reduções decimais no ponto frio, menor tempo de patamar que atende ao exigido, fₕ e j, latas por hora, autoclaves necessárias, vapor e água de resfriamento.']] },
     pasteurizer: { ex: 'Laticínio completo', items: [
       ['Temperatura e tempo', '75 °C (barra deslizante) por 15 s no tubo de retenção; a legislação pede de 72 a 75 °C por 15 a 20 s.'],
       ['Regeneração', 'eficiência de 0,9 (barra deslizante): a fração do calor que o produto pasteurizado devolve ao produto frio.'],
@@ -28429,7 +28610,7 @@ def pfr_transiente(P, nome):
   };
   function fieldHelpHTML(type) {
     const H = FIELD_HELP[type]; let open = true; try { open = localStorage.getItem('simulafacil.fieldHelpOpen') !== '0'; } catch (e) { /* */ }
-    return '<details class="rx-help field-help"' + (open ? ' open' : '') + '><summary><span aria-hidden="true">💡</span> <b>O que significa cada campo</b> <span class="muted small">(valores do exemplo "' + esc(H.ex) + '")</span></summary><div class="rx-help-body"><ul>' +
+    return '<details class="rx-help field-help"' + (open ? ' open' : '') + '><summary><span aria-hidden="true">💡</span> <b>O que significa cada campo</b> <span class="muted small">' + (H.ex ? '(valores do exemplo "' + esc(H.ex) + '")' : '(valores pré-setados do equipamento)') + '</span></summary><div class="rx-help-body"><ul>' +
       H.items.map(it => '<li><b>' + it[0] + ':</b> ' + it[1] + '</li>').join('') + '</ul></div></details>';
   }
   // explicação da tabela de reações (texto do Prof. Juan): componente, ν, ordem e os três módulos de dados

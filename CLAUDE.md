@@ -20,6 +20,10 @@ Site estático publicado pelo GitHub Pages a partir do branch `main`
   arquivos.** Não há `.js` soltos na raiz (as cópias antigas foram removidas). `plotly-2.35.2.min.js` é a biblioteca de gráficos, hospedada no próprio site (com o CDN como reserva).
 - `site.webmanifest`, `icon-192.png`, `icon-512.png` — instalação na tela de início do celular.
 - `LEIA-ME.txt` — notas de cada versão; acrescente a nova versão no topo.
+- Idiomas (desde a 5.19.0): `locales/*.json` (pt-BR, es-ES, zh-CN, en-US) e `tools/i18n/` (veja `docs/i18n.md`).
+  O bloco `js/i18n.js` das duas páginas é gerado por `tools/i18n/embutir.js` a partir de `tools/i18n/fonte/i18n.js`:
+  edite a fonte, não o bloco. Depois de mudar textos no código, rode `node tools/i18n/extrair.js` e
+  `node tools/i18n/auditar.js`.
 
 ## Ao alterar
 

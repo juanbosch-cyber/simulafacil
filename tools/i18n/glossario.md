@@ -45,7 +45,27 @@ Valores em reais continuam em reais (R$ / BRL) em todos os idiomas.
 | aluno(s) | alumnos / estudiantes | 学生 | students | |
 | auto-simular | autosimular | 自动模拟 | auto-simulate | |
 | passo a passo | paso a paso | 分步指南 | step by step | |
+| ETA (estação de tratamento de água) | ETAP (estación de tratamiento de agua potable) | 净水厂 | WTP (water treatment plant) | Espanha usa ETAP para água potável |
+| uT (unidade de turbidez) | UNT | NTU | NTU | |
+| calha Parshall | canal Parshall | 巴歇尔槽 | Parshall flume | |
+| decantador / adensador | decantador / espesador | 沉淀池 / 浓缩池 | settler / thickener | |
+| carreira de filtração | carrera de filtración | 过滤周期 | filter run | |
+| lodo / torta | lodo / torta | 污泥 / 泥饼（滤饼） | sludge / cake | |
+| Portaria GM/MS 888/2021 | Portaria GM/MS 888/2021 (Brasil) | 巴西 GM/MS 第 888/2021 号部令 | Brazil's Ordinance GM/MS 888/2021 | norma brasileira: o nome fica em português |
+| nibs / liquor de cacau | nibs / licor de cacao | 可可碎粒 / 可可液块 | nibs / cocoa liquor | |
+| manteiga de cacau | manteca de cacao | 可可脂 | cocoa butter | |
+| conchagem / conchadeira | conchado / conchadora | 精炼 / 精炼机 | conching / conche | |
+| temperagem | templado | 调温 | tempering | |
+| refinadora de cilindros | refinadora de cilindros | 精磨机 | roll refiner | |
+| TR (terras raras), TREO | TR (tierras raras), TREO | 稀土, TREO | REE (rare earth elements), TREO | |
+| MREC (carbonato misto de TR) | MREC | 混合稀土碳酸盐 | MREC | sigla mantida |
+| rejeito | relave | 尾矿 | tailings | |
+| purga (caldeira) | purga | 排污 | blowdown | |
+| PCI | PCI | 低位热值 | LHV | |
 
 ## Dúvidas para revisão humana
 - Termos de mineração e metalurgia (jigue, mesa vibratória, espessador de pasta) e da indústria sucroalcooleira (terno de moenda, pol, mel final) foram traduzidos com a terminologia técnica corrente; um especialista de cada área deve confirmar.
 - "Pol" (açúcar): mantido como "pol" em es-ES e en-US (termo técnico usado no setor); em chinês, 旋光度糖分 (pol).
+- Chocolate (conchagem, temperagem, alcalinização) e tratamento de água (ETA/ETAP, uT/UNT, Portaria 888/2021): termos conferidos com a literatura técnica, mas pedem um engenheiro de alimentos e um sanitarista nativos de cada idioma.
+- Espanhol: o texto segue o uso da Espanha (ordenador, móvil, guardar, caudal); em vários termos a América Latina usa outra palavra (computadora, celular, salvar, gasto). No tratamento de água ficou "lodo", também usado na Espanha; no lodo ativado, "fangos activados".
+- Chinês: termos de engenharia seguem a nomenclatura usual da China continental (GB e livros de 化工原理); nomes próprios de modelos e autores ficam em letras latinas.

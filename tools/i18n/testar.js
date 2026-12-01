@@ -150,6 +150,15 @@ async function cenario(browser, lg, proximo) {
   const sepEsperado = proximo === 'pt-BR' || proximo === 'es-ES' ? ',.' : '.,';
   passo('separador decimal dos gráficos (' + sepEsperado + ')', gr.seps.length > 0 && gr.seps.every(x => x === sepEsperado || x === '(padrão)' && sepEsperado === '.,'), gr.seps.join(' '));
 
+  // 7a. exportação: tabela de correntes em CSV no idioma escolhido (números iguais aos da tela)
+  await p.click('#tabbtn-results'); await espera(200);
+  const [dlc] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#csvSave').catch(() => null)]);
+  if (dlc) {
+    const csv = fs.readFileSync(await dlc.path(), 'utf8'); r.csv = { nome: dlc.suggestedFilename(), linhas: csv.split('\n').slice(0, 4) };
+    const ROT = { 'pt-BR': /Vazão|Corrente/, 'es-ES': /Caudal|Corriente/, 'zh-CN': /流量|物流/, 'en-US': /Flow|Stream/ };
+    passo('CSV exportado no idioma', ROT[proximo].test(csv) && (proximo === 'pt-BR' || !/Vazão/.test(csv)), r.csv.linhas[0] + ' / ' + (r.csv.linhas[3] || '').slice(0, 60));
+  } else passo('CSV exportado no idioma', false, 'sem download');
+
   // 7. exportação: relatório HTML no idioma escolhido
   await p.click('#btnReport'); await espera(800);
   const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 10000 }).catch(() => null), p.click('#modalActions button:nth-child(3)').catch(() => null)]);

@@ -175,6 +175,7 @@
       for (var i = 0; i < modelos.length; i++) {
         var m = modelos[i].re.exec(s);
         if (!m) continue;
+        if (/<[a-z\/]/i.test(m.slice(1).join(''))) continue;   // variável não engole marcação HTML (títulos do Plotly com <br><span>)
         var alvo = valor(modelos[i].k); if (alvo == null) { r = null; break; }
         var vars = {};
         for (var j = 0; j < modelos[i].vars.length; j++) { var p = m[j + 1], t = trNorm(norm(p)); vars[modelos[i].vars[j]] = t != null ? p.replace(norm(p), t) : p; }

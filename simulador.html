@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.21.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.22.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1867,7 +1867,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.21.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.22.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2023,7 +2023,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.21.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.22.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -6358,6 +6358,49 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'Pex', label: 'Pressão de escape (4,5 bar: contrapressão; 0,1 bar: condensação)', u: 'bar', def: 4.5 },
       { k: 'etaT', label: 'Eficiência isentrópica das seções', u: '%', def: 80 },
       { k: 'etaG', label: 'Eficiência mecânica e do gerador elétrico', u: '%', def: 97 }] },
+    wind_turbine: { label: 'Aerogerador (turbina eólica): curva de potência, limite de Betz, vento de Weibull e energia por mês', cat: 'Energias renováveis', ins: [], outs: [], eouts: ['q_out'], params: [
+      { k: 'local', label: 'Local (médias mensais típicas, para ensino)', type: 'select', options: ['Litoral do Ceará (Fortaleza/Aquiraz)', 'Sertão de Pernambuco e Bahia (Petrolina/Juazeiro)', 'Campos das Vertentes, MG (São João del-Rei)', 'Litoral do Rio Grande do Sul (Osório)', 'Personalizado (campos)'], def: 'Litoral do Ceará (Fortaleza/Aquiraz)' },
+      { k: 'vref', label: 'Velocidade média anual do vento na altura de referência (só Personalizado)', u: 'm/s', def: 7 },
+      { k: 'href', label: 'Altura de referência da medição do vento (só Personalizado)', u: 'm', def: 100 },
+      { k: 'kw', label: 'Fator de forma de Weibull k (só Personalizado; 2 = Rayleigh)', u: '', def: 2 },
+      { k: 'alt', label: 'Altitude do local (só Personalizado)', u: 'm', def: 0 },
+      { k: 'Tamb', label: 'Temperatura média do ar (só Personalizado)', u: '°C', def: 25 },
+      { k: 'modelo', label: 'Aerogerador', type: 'select', options: ['Médio porte: 2 MW, rotor de 110 m, torre de 100 m', 'Grande porte: 4,2 MW, rotor de 150 m, torre de 120 m', 'Pequeno porte: 10 kW, rotor de 7 m, torre de 24 m', 'Personalizado (campos)'], def: 'Médio porte: 2 MW, rotor de 110 m, torre de 100 m' },
+      { k: 'Pn', label: 'Potência nominal (só Personalizado)', u: 'kW', def: 2000 },
+      { k: 'Dr', label: 'Diâmetro do rotor (só Personalizado)', u: 'm', def: 110 },
+      { k: 'Hc', label: 'Altura do cubo (só Personalizado)', u: 'm', def: 100 },
+      { k: 'N', label: 'Número de aerogeradores', u: '', def: 1 },
+      { k: 'alpha', label: 'Expoente da lei de potência do perfil de vento (0,10 mar e dunas; 0,14 campo aberto; 0,25 relevo e mata)', u: '', def: 0.14 },
+      { k: 'Cp', label: 'Coeficiente de potência máximo do rotor (Betz: 16/27 = 0,593)', u: '', type: 'range', min: 0.2, max: 0.59, step: 0.01, def: 0.45 },
+      { k: 'vci', label: 'Velocidade de partida (cut-in)', u: 'm/s', def: 3 },
+      { k: 'vco', label: 'Velocidade de corte (cut-out)', u: 'm/s', def: 25 },
+      { k: 'eta', label: 'Eficiência do trem de força (caixa, gerador e conversor)', u: '0–1', def: 0.92 },
+      { k: 'perdas', label: 'Perdas (esteira entre aerogeradores, indisponibilidade e rede interna)', u: '%', def: 10 },
+      { k: 'capex', label: 'Custo de instalação', u: 'R$/kW', def: 6500 },
+      { k: 'om', label: 'Operação e manutenção', u: 'R$/(kW·ano)', def: 150 },
+      { k: 'vida', label: 'Vida útil', u: 'anos', def: 25 },
+      { k: 'taxa', label: 'Taxa de desconto', u: '% ao ano', def: 8 },
+      { k: 'preco', label: 'Preço de venda da energia', u: 'R$/MWh', def: 200 },
+      { k: 'fe', label: 'Fator de emissão da rede (SIN 2023: cerca de 0,04 tCO₂/MWh)', u: 'tCO₂/MWh', def: 0.0385 },
+      { k: 'feg', label: 'Fator de emissão de uma térmica a gás natural (ciclo combinado)', u: 'tCO₂/MWh', def: 0.4 }] },
+    pv_plant: { label: 'Usina fotovoltaica (gerador solar): irradiação, temperatura da célula, curvas I–V e P–V e energia por mês', cat: 'Energias renováveis', ins: [], outs: [], eouts: ['q_out'], params: [
+      { k: 'local', label: 'Local (médias mensais típicas, para ensino)', type: 'select', options: ['Litoral do Ceará (Fortaleza/Aquiraz)', 'Sertão de Pernambuco e Bahia (Petrolina/Juazeiro)', 'Campos das Vertentes, MG (São João del-Rei)', 'Litoral do Rio Grande do Sul (Osório)', 'Personalizado (campos)'], def: 'Litoral do Ceará (Fortaleza/Aquiraz)' },
+      { k: 'ghi', label: 'Irradiação global horizontal média anual (só Personalizado)', u: 'kWh/(m²·dia)', def: 5.5 },
+      { k: 'Tamb', label: 'Temperatura média do ar (só Personalizado)', u: '°C', def: 25 },
+      { k: 'Pn', label: 'Potência instalada dos módulos', u: 'kWp', def: 2000 },
+      { k: 'modulo', label: 'Módulo fotovoltaico', type: 'select', options: ['Silício monocristalino PERC: 550 Wp, 21,3 %, −0,35 %/°C', 'Silício policristalino: 330 Wp, 17,0 %, −0,40 %/°C', 'Filme fino de telureto de cádmio (CdTe): 460 Wp, 18,5 %, −0,28 %/°C'], def: 'Silício monocristalino PERC: 550 Wp, 21,3 %, −0,35 %/°C' },
+      { k: 'mont', label: 'Montagem', type: 'select', options: ['Fixa, inclinada na latitude, voltada para o norte', 'Rastreador de um eixo (leste–oeste)', 'Horizontal (telhado plano)'], def: 'Fixa, inclinada na latitude, voltada para o norte' },
+      { k: 'noct', label: 'Temperatura nominal de operação da célula (NOCT)', u: '°C', def: 45 },
+      { k: 'perdas', label: 'Perdas (sujeira, sombreamento, cabos, descasamento e indisponibilidade)', u: '%', def: 10 },
+      { k: 'etaInv', label: 'Eficiência do inversor', u: '0–1', def: 0.98 },
+      { k: 'capex', label: 'Custo de instalação', u: 'R$/kWp', def: 3300 },
+      { k: 'om', label: 'Operação e manutenção', u: 'R$/(kWp·ano)', def: 60 },
+      { k: 'degr', label: 'Degradação anual dos módulos', u: '% ao ano', def: 0.5 },
+      { k: 'vida', label: 'Vida útil', u: 'anos', def: 25 },
+      { k: 'taxa', label: 'Taxa de desconto', u: '% ao ano', def: 8 },
+      { k: 'preco', label: 'Preço de venda da energia', u: 'R$/MWh', def: 200 },
+      { k: 'fe', label: 'Fator de emissão da rede (SIN 2023: cerca de 0,04 tCO₂/MWh)', u: 'tCO₂/MWh', def: 0.0385 },
+      { k: 'feg', label: 'Fator de emissão de uma térmica a gás natural (ciclo combinado)', u: 'tCO₂/MWh', def: 0.4 }] },
     cooling_tower: { label: 'Torre de resfriamento redonda de fibra (contracorrente, tiragem induzida): evaporação, purga automática, reposição e bombas dosadoras', cat: 'Utilidades (água de resfriamento)', ins: ['hot_in'], outs: ['cold_out', 'blowdown', 'vapor'], params: [
       { k: 'mode', label: 'Calor rejeitado na torre', type: 'select', options: ['pela carga dos chillers (TR e COP)', 'pela corrente de água quente ligada (vazão e temperatura)'], def: 'pela carga dos chillers (TR e COP)' },
       { k: 'TR', label: 'Carga térmica do prédio (capacidade frigorífica dos chillers)', u: 'TR', type: 'range', min: 100, max: 4000, step: 50, def: 1500 },
@@ -9793,6 +9836,169 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     else { const o = procOut(th, [{ port: 'out', kg: { water: M / 3600 }, T: C2K(r.Tfin), what: 'produto (sem corrente na entrada, sai como Água)' }], warn, false); out = o.out; util = o.ok ? M / 3600 : 0; }
     return { out, massUtil: util, duty: Qv * 1000, duties: { Qr: Qv * 1000, Qc: -Qc * 1000 }, eports: { q_in: Qv * 1000, q_out: Qc * 1000 }, eT: { q_out: Tw + dTw },
       res: decBR(res), warn: decW(warn), plots };
+  };
+
+  /* ================================================================== versão 5.22: energias renováveis — aerogerador e usina fotovoltaica
+     Locais com médias mensais típicas, aproximadas, para ensino (ordem de grandeza do Atlas Brasileiro de Energia Solar, 2017, e do Atlas do
+     Potencial Eólico Brasileiro): irradiação global horizontal (kWh/(m²·dia)), vento a 100 m (m/s), fator de forma de Weibull, temperatura (°C),
+     altitude (m), latitude (graus) e a hora em que o vento é mais forte. Para projeto, use dados medidos no local. */
+  const RENOV_SITES = {
+    'Litoral do Ceará (Fortaleza/Aquiraz)': { ghi: [5.8, 5.5, 5.0, 4.8, 5.0, 5.0, 5.4, 6.1, 6.5, 6.6, 6.5, 6.1], v: [7.5, 6.5, 5.5, 5.3, 6.3, 7.3, 8.3, 9.5, 10.0, 9.8, 9.3, 8.5], k: 3.0,
+      T: [27.5, 27.2, 26.8, 26.8, 26.6, 26.1, 25.9, 26.3, 26.8, 27.2, 27.4, 27.6], alt: 20, lat: 3.8, hpk: 15, amp: 0.15 },
+    'Sertão de Pernambuco e Bahia (Petrolina/Juazeiro)': { ghi: [6.1, 6.0, 5.8, 5.4, 5.0, 4.7, 5.0, 5.8, 6.5, 6.7, 6.7, 6.3], v: [6.8, 6.3, 6.0, 6.3, 7.0, 7.8, 8.5, 9.0, 9.2, 8.5, 7.5, 7.0], k: 2.6,
+      T: [28.0, 27.5, 27.2, 26.6, 25.6, 24.3, 23.9, 24.9, 26.9, 28.4, 28.7, 28.3], alt: 380, lat: 9.4, hpk: 1, amp: 0.18 },
+    'Campos das Vertentes, MG (São João del-Rei)': { ghi: [5.4, 5.6, 4.9, 4.6, 4.1, 3.9, 4.1, 4.9, 5.1, 5.3, 5.0, 5.1], v: [5.2, 5.0, 5.0, 5.3, 5.6, 5.9, 6.2, 6.6, 6.6, 6.0, 5.5, 5.2], k: 2.2,
+      T: [22.0, 22.3, 21.7, 20.0, 17.6, 16.0, 15.8, 17.6, 19.4, 20.6, 21.0, 21.5], alt: 900, lat: 21.1, hpk: 2, amp: 0.12 },
+    'Litoral do Rio Grande do Sul (Osório)': { ghi: [6.2, 5.6, 4.8, 3.8, 2.9, 2.4, 2.6, 3.3, 3.9, 5.0, 6.0, 6.4], v: [7.6, 7.2, 7.0, 6.8, 6.8, 7.0, 7.3, 7.8, 8.2, 8.3, 8.2, 7.9], k: 2.2,
+      T: [23.8, 23.9, 22.8, 20.2, 17.2, 14.8, 14.3, 15.2, 16.6, 18.7, 20.8, 22.7], alt: 10, lat: 29.9, hpk: 16, amp: 0.12 }
+  };
+  const MES_DIAS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31], MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  // local escolhido (ou os campos, repetidos nos 12 meses)
+  function renovSite(p, wind) {
+    const s = RENOV_SITES[p.local];
+    if (s) return Object.assign({ nome: p.local, href: 100, custom: false }, s);
+    const v = num(p.vref, 7), g = num(p.ghi, 5.5), T = num(p.Tamb, 25), r12 = x => new Array(12).fill(x);
+    if (wind && !(v > 0 && v < 30)) throw new Error('a velocidade média do vento deve ficar entre 0 e 30 m/s');
+    if (!wind && !(g > 0 && g < 10)) throw new Error('a irradiação média deve ficar entre 0 e 10 kWh/(m²·dia)');
+    return { nome: 'Personalizado', ghi: r12(g), v: r12(v), k: Math.max(1.1, num(p.kw, 2)), T: r12(T), alt: num(p.alt, 0), lat: null, hpk: 15, amp: 0.12, href: Math.max(2, num(p.href, 100)), custom: true };
+  }
+  // função gama (Lanczos), para a escala de Weibull c = v̄/Γ(1 + 1/k)
+  function gammaFn(x) {
+    const g = 7, c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+    if (x < 0.5) return Math.PI / (Math.sin(Math.PI * x) * gammaFn(1 - x));
+    x -= 1; let a = c[0]; const t = x + g + 0.5; for (let i = 1; i < 9; i++) a += c[i] / (x + i);
+    return Math.sqrt(2 * Math.PI) * Math.pow(t, x + 0.5) * Math.exp(-t) * a;
+  }
+  // economia: valor presente dos custos e da energia (com degradação), LCOE, VPL e retorno
+  function renovEcon(p, Pkw, E1, degr) {
+    const capex = num(p.capex, 5000) * Pkw, om = num(p.om, 100) * Pkw, n = Math.max(1, Math.round(num(p.vida, 25))), i = Math.max(0, num(p.taxa, 8)) / 100, preco = num(p.preco, 200);
+    let vpC = capex, vpE = 0, vpl = -capex, acc = -capex, accD = -capex, pb = null, pbD = null;
+    for (let t = 1; t <= n; t++) { const E = E1 * Math.pow(1 - degr, t - 1), f = Math.pow(1 + i, t), fl = E * preco - om;
+      vpC += om / f; vpE += E / f; vpl += fl / f; const a0 = acc; acc += fl; if (pb == null && acc >= 0) pb = t - 1 + (-a0) / fl; const d0 = accD; accD += fl / f; if (pbD == null && accD >= 0) pbD = t - 1 + (-d0) / (fl / f); }
+    return { capex, om, n, i, preco, lcoe: vpE > 0 ? vpC / vpE : Infinity, vpl, pb, pbD };
+  }
+  const renovFmt = (v, d) => (+v).toFixed(d);
+  const pbTxt = (pb, n) => (pb == null ? 'não se paga em ' + n + ' anos' : renovFmt(pb, 1) + ' anos');
+
+  /* aerogerador: potência do rotor P = ½ρAv³·C_p·η até a potência nominal (entre a partida e o corte); vento na altura do cubo pela lei de
+     potência v_h = v_ref·(h/h_ref)^α; distribuição de Weibull f(v) = (k/c)(v/c)^(k−1)·e^(−(v/c)^k) com c = v̄/Γ(1 + 1/k); energia = horas × ∫P·f dv. */
+  const WIND_MODELS = [[/^Médio porte/, 2000, 110, 100], [/^Grande porte/, 4200, 150, 120], [/^Pequeno porte/, 10, 7, 24]];
+  IMPL.wind_turbine = function (th, b) {
+    const p = b.params, warn = [], si = renovSite(p, true);
+    const md = WIND_MODELS.find(m => m[0].test(p.modelo || '')) || (/Personalizado/.test(p.modelo || '') ? null : WIND_MODELS[0]);
+    const Pn = md ? md[1] : num(p.Pn, 2000), Dr = md ? md[2] : num(p.Dr, 110), Hc = md ? md[3] : num(p.Hc, 100), N = Math.max(1, Math.round(num(p.N, 1)));
+    if (!(Pn > 0 && Dr > 0 && Hc > 0)) throw new Error('informe a potência nominal, o diâmetro do rotor e a altura do cubo');
+    if (Hc < Dr / 2 + 2) throw new Error('a altura do cubo (' + Hc + ' m) precisa ser maior que o raio do rotor (' + (Dr / 2) + ' m)');
+    const alpha = clamp(num(p.alpha, 0.14), 0, 0.5), Cp = clamp(num(p.Cp, 0.45), 0.05, 16 / 27), eta = clamp(num(p.eta, 0.92), 0.3, 1), vci = Math.max(0, num(p.vci, 3)), vco = Math.max(vci + 1, num(p.vco, 25));
+    const loss = clamp(num(p.perdas, 10), 0, 90) / 100, A = Math.PI * Dr * Dr / 4, k = si.k, G1 = gammaFn(1 + 1 / k), fH = Math.pow(Hc / si.href, alpha);
+    const Patm = 101325 * Math.pow(1 - 2.25577e-5 * si.alt, 5.25588), rhoM = si.T.map(T => Patm / (287.05 * (T + 273.15)));
+    const Pv = (v, rho) => (v < vci || v >= vco ? 0 : Math.min(Pn, 0.5 * rho * A * Cp * eta * v * v * v / 1000));   // kW por aerogerador
+    const pdf = (v, c) => (v <= 0 ? 0 : (k / c) * Math.pow(v / c, k - 1) * Math.exp(-Math.pow(v / c, k)));
+    const dv = 0.1, VMAX = 40, expP = (vm, rho) => { const c = vm / G1; let s = 0, w = 0; for (let v = dv / 2; v < VMAX; v += dv) { const f = pdf(v, c) * dv; s += Pv(v, rho) * f; w += 0.5 * rho * v * v * v * f; } return { P: s, Pw: w }; };
+    const vh = si.v.map(v => v * fH), mon = vh.map((v, m) => expP(v, rhoM[m]));
+    const Em = mon.map((q, m) => q.P * 24 * MES_DIAS[m] * N * (1 - loss) / 1000);   // MWh por mês
+    const E = Em.reduce((a, x) => a + x, 0), Pinst = Pn * N, cf = E / (Pinst * 8.76), vAno = vh.reduce((a, v, m) => a + v * MES_DIAS[m], 0) / 365;
+    const rhoAno = rhoM.reduce((a, r, m) => a + r * MES_DIAS[m], 0) / 365, Pw = mon.reduce((a, q, m) => a + q.Pw * MES_DIAS[m], 0) / 365, vr = Math.cbrt(Pn * 1000 / (0.5 * rhoAno * A * Cp * eta));
+    // dia típico (média do ano): o vento varia com a hora em torno da média, com o pico na hora típica do local
+    const day = []; for (let h = 0; h < 24; h++) { const fv = 1 + si.amp * Math.cos(2 * Math.PI * (h + 0.5 - si.hpk) / 24); day.push(expP(vAno * fv, rhoAno).P * N * (1 - loss) / 1000); }
+    const dsum = day.reduce((a, x) => a + x, 0), dayN = day.map(x => x * (E / 365) / Math.max(dsum, 1e-12));   // MW, ajustado à energia média do ano
+    const ec = renovEcon(p, Pinst, E, 0), co2 = E * num(p.fe, 0.0385), co2g = E * num(p.feg, 0.4);
+    const areaParque = N * 5 * Dr * 7 * Dr / 1e4, areaOcup = N * Math.max(0.05, 0.00025 * Pn);   // ha: espaçamento 5D × 7D; base, guindaste e acesso (≈ 0,25 ha/MW)
+    if (cf < 0.2) warn.push('fator de capacidade de ' + renovFmt(100 * cf, 1) + ' %: vento fraco para geração eólica comercial (os parques brasileiros ficam entre 35 e 55 %)');
+    if (vAno < 6 && Pn >= 1000) warn.push('vento médio de ' + renovFmt(vAno, 1) + ' m/s na altura do cubo: abaixo de cerca de 6,5 m/s, parques de grande porte raramente se pagam');
+    if (Cp > 0.5) warn.push('C_p de ' + renovFmt(Cp, 2) + ': rotores reais chegam a cerca de 0,45 a 0,50; o limite teórico de Betz é 0,593');
+    const res = [{ k: 'Local', v: si.nome + (si.custom ? '' : ' (médias típicas para ensino)'), u: '' },
+      { k: 'Vento médio anual na altura do cubo (' + Hc + ' m) / fator de forma k / densidade do ar', v: renovFmt(vAno, 2) + ' m/s / ' + renovFmt(k, 1) + ' / ' + renovFmt(rhoAno, 3) + ' kg/m³', u: '' },
+      { k: 'Aerogeradores: quantidade × potência nominal / diâmetro do rotor / área varrida', v: N + ' × ' + Pn + ' kW / ' + Dr + ' m / ' + A.toFixed(0) + ' m²', u: '' },
+      { k: 'Velocidade nominal (a potência nominal é atingida) / partida / corte', v: renovFmt(vr, 1) + ' / ' + br(vci) + ' / ' + br(vco) + ' m/s', u: '' },
+      { k: 'Energia gerada por ano', v: +E.toFixed(1), u: 'MWh/ano' },
+      { k: 'Fator de capacidade (energia ÷ potência instalada × 8 760 h)', v: +(100 * cf).toFixed(1), u: '%' },
+      { k: 'Horas equivalentes à potência nominal', v: +(cf * 8760).toFixed(0), u: 'h/ano' },
+      { k: 'Potência do vento disponível no rotor (média) / fração extraída (Betz: até 59,3 %)', v: renovFmt(Pw, 0) + ' W/m² / ' + renovFmt(100 * E * 1e6 / 8760 / (Pw * A * N * (1 - loss)), 1) + ' %', u: '' },
+      { k: 'Área do parque (espaçamento 5D × 7D) / área efetivamente ocupada (bases e acessos)', v: renovFmt(areaParque, 1) + ' / ' + renovFmt(areaOcup, 2) + ' ha', u: '' },
+      { k: 'Investimento / operação e manutenção', v: 'R$ ' + renovFmt(ec.capex / 1e6, 2) + ' milhões / R$ ' + renovFmt(ec.om / 1e3, 0) + ' mil por ano', u: '' },
+      { k: 'Custo nivelado da energia (LCOE, ' + ec.n + ' anos a ' + br(100 * ec.i) + ' % ao ano)', v: +ec.lcoe.toFixed(0), u: 'R$/MWh' },
+      { k: 'Valor presente líquido (venda a R$ ' + br(ec.preco) + '/MWh)', v: 'R$ ' + renovFmt(ec.vpl / 1e6, 2) + ' milhões', u: '' },
+      { k: 'Retorno do investimento: simples / descontado', v: pbTxt(ec.pb, ec.n) + ' / ' + pbTxt(ec.pbD, ec.n), u: '' },
+      { k: 'CO₂ evitado por ano: no lugar da rede (SIN) / no lugar de uma térmica a gás', v: renovFmt(co2, 0) + ' / ' + renovFmt(co2g, 0) + ' t', u: '' }];
+    // gráficos: curva de potência e Weibull; energia por faixa de vento; geração mensal; dia típico
+    const vx = [], py = [], fy = [], ey = [], cAno = vAno / G1; for (let v = 0; v <= 30.001; v += 0.25) { vx.push(v); py.push(Pv(v, rhoAno)); fy.push(100 * pdf(v, cAno)); ey.push(Pv(v, rhoAno) * pdf(v, cAno) * 8760 * N * (1 - loss) / 1000); }
+    const plots = [{ kind: 'curves', title: 'Curva de potência do aerogerador (' + Pn + ' kW, rotor de ' + Dr + ' m)', data: { xLabel: 'Velocidade do vento na altura do cubo (m/s)', yLabel: 'Potência elétrica (kW)', series: [
+        { name: 'Curva de potência', x: vx, y: py, color: '#2563c9', width: 3.5 },
+        { name: 'Limite de Betz (C_p = 0,593)', x: vx, y: vx.map(v => (v < vci || v >= vco ? 0 : Math.min(1.5 * Pn, 0.5 * rhoAno * A * (16 / 27) * eta * v * v * v / 1000))), color: '#9aa3ad', width: 1.8, dash: 'dash' },
+        { name: 'Velocidade nominal', x: [vr, vr], y: [0, Pn], color: '#111', width: 1.5, dash: 'dot' }] } },
+      { kind: 'curves', title: 'Distribuição de Weibull do vento (média de ' + br(renovFmt(vAno, 1)) + ' m/s, k = ' + br(renovFmt(k, 1)) + ')', data: { xLabel: 'Velocidade do vento na altura do cubo (m/s)', yLabel: 'Frequência (% do tempo por m/s)', series: [
+        { name: 'Frequência', x: vx, y: fy, color: '#2e9e6b', width: 3.5 }] } },
+      { kind: 'curves', title: 'Energia por faixa de vento: o que mais gera não é o vento mais frequente', data: { xLabel: 'Velocidade do vento na altura do cubo (m/s)', yLabel: 'Energia (MWh/ano por m/s)', series: [
+        { name: 'Energia', x: vx, y: ey, color: '#d1302b', width: 3.5 }] } },
+      { kind: 'bars', title: 'Geração eólica por mês (MWh)', data: { categories: MESES, yLabel: 'MWh', series: [{ name: 'Eólica', y: Em, color: '#2563c9' }] } },
+      { kind: 'curves', title: 'Dia típico da geração eólica (média do ano)', data: { xLabel: 'Hora do dia', yLabel: 'Potência (MW)', series: [{ name: 'Eólica', x: day.map((_, h) => h + 0.5), y: dayN, color: '#2563c9', width: 3.5 }] } }];
+    const W = E * 1e6 / 8760;   // W médios
+    return { out: {}, res: decBR(res), warn: decW(warn), plots, duty: -W, power: true, eports: { q_out: W },
+      ren: { tipo: 'Eólica', Pkw: Pinst, E, cf, Em, day: dayN, area: areaParque, areaOcup, lcoe: ec.lcoe, pb: ec.pb, n: ec.n, vpl: ec.vpl, capex: ec.capex, co2, co2g, local: si.nome } };
+  };
+
+  /* usina fotovoltaica: irradiação no plano dos módulos H_POA = ganho × H_horizontal; temperatura da célula T_c = T_a + (NOCT − 20)/800·G;
+     potência P = P_STC·(G/1000)·[1 + γ(T_c − 25)]·(1 − perdas)·η_inv, integrada hora a hora num dia típico de cada mês. Curvas I–V e P–V do
+     módulo pelo modelo explícito I = I_sc{1 − C₁[e^(V/(C₂V_oc)) − 1]}. */
+  const PV_MODS = [[/monocristalino/, { nome: 'monocristalino PERC', P: 550, eta: 0.213, g: -0.0035, a: 0.0005, bV: -0.0027, Voc: 49.6, Isc: 14.0, Vmp: 41.7, Imp: 13.19 }],
+    [/policristalino/, { nome: 'policristalino', P: 330, eta: 0.17, g: -0.004, a: 0.0006, bV: -0.0031, Voc: 46.0, Isc: 9.2, Vmp: 37.5, Imp: 8.8 }],
+    [/CdTe/, { nome: 'filme fino CdTe', P: 460, eta: 0.185, g: -0.0028, a: 0.0004, bV: -0.0028, Voc: 218, Isc: 2.62, Vmp: 181, Imp: 2.54 }]];
+  function pvIV(m, G, Tc) {   // curva I–V do módulo (modelo explícito), com irradiância G (W/m²) e temperatura da célula Tc (°C)
+    const dT = Tc - 25, fG = G / 1000, Isc = m.Isc * fG * (1 + m.a * dT), Imp = m.Imp * fG * (1 + m.a * dT);
+    const dV = m.Voc * 0.045 * Math.log(Math.max(fG, 1e-3)), Voc = (m.Voc + dV) * (1 + m.bV * dT), Vmp = (m.Vmp + dV) * (1 + m.bV * dT);
+    const C2 = (Vmp / Voc - 1) / Math.log(1 - Imp / Isc), C1 = (1 - Imp / Isc) * Math.exp(-Vmp / (C2 * Voc));
+    const V = [], I = [], P = []; for (let k = 0; k <= 80; k++) { const v = Voc * k / 80, i = Math.max(0, Isc * (1 - C1 * (Math.exp(v / (C2 * Voc)) - 1))); V.push(v); I.push(i); P.push(v * i); }
+    return { V, I, P, Voc, Isc, Pmax: Math.max(...P) };
+  }
+  IMPL.pv_plant = function (th, b) {
+    const p = b.params, warn = [], si = renovSite(p, false), Pn = num(p.Pn, 2000);
+    if (!(Pn > 0)) throw new Error('informe a potência instalada dos módulos');
+    const md = (PV_MODS.find(m => m[0].test(p.modulo || '')) || PV_MODS[0])[1], mont = p.mont || '';
+    const track = /Rastreador/.test(mont), horiz = /Horizontal/.test(mont), lat = si.lat == null ? 15 : si.lat;
+    const ganho = horiz ? 1 : (1 + 0.004 * lat) * (track ? 1.2 : 1);   // inclinação na latitude e rastreador (valores médios anuais aproximados)
+    const noct = num(p.noct, 45), loss = clamp(num(p.perdas, 10), 0, 90) / 100, etaInv = clamp(num(p.etaInv, 0.98), 0.5, 1), degr = clamp(num(p.degr, 0.5), 0, 5) / 100;
+    // dia típico de cada mês: irradiância senoidal entre 6 h e 18 h (rastreador: perfil mais largo), temperatura do ar com pico às 15 h
+    const shape = h => (h <= 6 || h >= 18 ? 0 : Math.pow(Math.sin(Math.PI * (h - 6) / 12), track ? 0.55 : 1));
+    let sh = 0; for (let h = 0; h < 24; h += 0.1) sh += shape(h + 0.05) * 0.1;
+    const dayOf = (Hpoa, Ta) => { const P = new Array(24).fill(0); let Tnoon = 0;
+      for (let h = 0; h < 24; h += 0.1) { const G = 1000 * Hpoa * shape(h + 0.05) / sh, Tair = Ta + 4 * Math.cos(2 * Math.PI * (h + 0.05 - 15) / 24), Tc = Tair + (noct - 20) / 800 * G;
+        if (Math.abs(h + 0.05 - 12) < 0.06) Tnoon = Tc; P[Math.floor(h)] += Pn * G / 1000 * (1 + md.g * (Tc - 25)) * (1 - loss) * etaInv * 0.1 / 1000; }   // MWh em cada hora
+      return { P, Tnoon }; };
+    const Hp = si.ghi.map(g => g * ganho), dias = si.ghi.map((_, m) => dayOf(Hp[m], si.T[m]));
+    const Em = dias.map((d, m) => d.P.reduce((a, x) => a + x, 0) * MES_DIAS[m]), E = Em.reduce((a, x) => a + x, 0);
+    const Href = Hp.reduce((a, h, m) => a + h * MES_DIAS[m], 0), PR = E / (Pn / 1000 * Href), cf = E / (Pn * 8.76);
+    const ghiAno = si.ghi.reduce((a, g, m) => a + g * MES_DIAS[m], 0) / 365, TnoonAno = dias.reduce((a, d, m) => a + d.Tnoon * MES_DIAS[m], 0) / 365;
+    const dayAno = new Array(24).fill(0); dias.forEach((d, m) => d.P.forEach((x, h) => { dayAno[h] += x * MES_DIAS[m] / 365; }));
+    const nMod = Math.ceil(Pn * 1000 / md.P), aMod = nMod * md.P / (md.eta * 1000), areaT = aMod / (track ? 0.33 : horiz ? 0.9 : 0.4) * 1.15 / 1e4;   // ha: fileiras (GCR) + 15 % de vias
+    const perdaT = 100 * -md.g * (TnoonAno - 25);
+    const ec = renovEcon(p, Pn, E, degr), co2 = E * num(p.fe, 0.0385), co2g = E * num(p.feg, 0.4);
+    if (PR < 0.7) warn.push('taxa de desempenho de ' + renovFmt(100 * PR, 1) + ' %: confira as perdas e a temperatura (usinas bem projetadas ficam entre 75 e 85 %)');
+    if (horiz && lat > 15) warn.push('módulos na horizontal a ' + renovFmt(lat, 0) + '° de latitude perdem energia no inverno; incline-os na latitude');
+    const res = [{ k: 'Local', v: si.nome + (si.custom ? '' : ' (médias típicas para ensino)'), u: '' },
+      { k: 'Irradiação média: horizontal / no plano dos módulos (' + (horiz ? 'horizontal' : track ? 'rastreador de um eixo' : 'fixa na latitude') + ')', v: renovFmt(ghiAno, 2) + ' / ' + renovFmt(Href / 365, 2) + ' kWh/(m²·dia)', u: '' },
+      { k: 'Módulos: quantidade × potência / tipo', v: nMod + ' × ' + md.P + ' Wp / ' + md.nome + ' (' + br(renovFmt(100 * md.eta, 1)) + ' %)', u: '' },
+      { k: 'Área de módulos / área do terreno (fileiras afastadas para não sombrear, mais vias)', v: renovFmt(aMod, 0) + ' m² / ' + renovFmt(areaT, 2) + ' ha', u: '' },
+      { k: 'Temperatura média da célula ao meio-dia / perda de potência pelo calor', v: renovFmt(TnoonAno, 1) + ' °C / ' + renovFmt(perdaT, 1) + ' %', u: '' },
+      { k: 'Energia gerada por ano (1º ano)', v: +E.toFixed(1), u: 'MWh/ano' },
+      { k: 'Fator de capacidade (energia ÷ potência instalada × 8 760 h)', v: +(100 * cf).toFixed(1), u: '%' },
+      { k: 'Produtividade (kWh por kWp por ano)', v: +(E * 1000 / Pn).toFixed(0), u: 'kWh/kWp' },
+      { k: 'Taxa de desempenho (PR = energia ÷ energia ideal na irradiação do plano)', v: +(100 * PR).toFixed(1), u: '%' },
+      { k: 'Investimento / operação e manutenção', v: 'R$ ' + renovFmt(ec.capex / 1e6, 2) + ' milhões / R$ ' + renovFmt(ec.om / 1e3, 0) + ' mil por ano', u: '' },
+      { k: 'Custo nivelado da energia (LCOE, ' + ec.n + ' anos a ' + br(100 * ec.i) + ' % ao ano, degradação de ' + br(100 * degr) + ' % ao ano)', v: +ec.lcoe.toFixed(0), u: 'R$/MWh' },
+      { k: 'Valor presente líquido (venda a R$ ' + br(ec.preco) + '/MWh)', v: 'R$ ' + renovFmt(ec.vpl / 1e6, 2) + ' milhões', u: '' },
+      { k: 'Retorno do investimento: simples / descontado', v: pbTxt(ec.pb, ec.n) + ' / ' + pbTxt(ec.pbD, ec.n), u: '' },
+      { k: 'CO₂ evitado por ano: no lugar da rede (SIN) / no lugar de uma térmica a gás', v: renovFmt(co2, 0) + ' / ' + renovFmt(co2g, 0) + ' t', u: '' }];
+    const cores = ['#d1302b', '#e0a100', '#2e9e6b', '#2563c9', '#7a3db8'];
+    const iv = [1000, 800, 600, 400, 200].map((G, j) => { const c = pvIV(md, G, 25); return { name: G + ' W/m²', x: c.V, y: c.I, color: cores[j], width: 3 }; });
+    const pt = [25, 50, 75].map((T, j) => { const c = pvIV(md, 1000, T); return { name: 'Célula a ' + T + ' °C (' + c.Pmax.toFixed(0) + ' W)', x: c.V, y: c.P, color: cores[j], width: 3 }; });
+    const plots = [{ kind: 'curves', title: 'Curvas I–V do módulo (' + md.P + ' Wp) com a irradiância (célula a 25 °C)', data: { xLabel: 'Tensão (V)', yLabel: 'Corrente (A)', series: iv } },
+      { kind: 'curves', title: 'Curvas P–V do módulo a 1 000 W/m²: o calor reduz a potência', data: { xLabel: 'Tensão (V)', yLabel: 'Potência (W)', series: pt } },
+      { kind: 'bars', title: 'Geração solar por mês (MWh)', data: { categories: MESES, yLabel: 'MWh', series: [{ name: 'Solar', y: Em, color: '#e0a100' }] } },
+      { kind: 'curves', title: 'Dia típico da geração solar (média do ano)', data: { xLabel: 'Hora do dia', yLabel: 'Potência (MW)', series: [{ name: 'Solar', x: dayAno.map((_, h) => h + 0.5), y: dayAno, color: '#e0a100', width: 3.5 }] } }];
+    const W = E * 1e6 / 8760;
+    return { out: {}, res: decBR(res), warn: decW(warn), plots, duty: -W, power: true, eports: { q_out: W },
+      ren: { tipo: 'Solar', Pkw: Pn, E, cf, Em, day: dayAno, area: areaT, areaOcup: areaT, lcoe: ec.lcoe, pb: ec.pb, n: ec.n, vpl: ec.vpl, capex: ec.capex, co2, co2g, local: si.nome } };
   };
 
   /* ------------------------------------------------------------------ batedeira contínua de manteiga: o creme maturado é batido, a emulsão se inverte e a gordura
@@ -13385,6 +13591,43 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { kind: 'bars', title: 'Balanço de energia do ciclo (kW)', data: { categories: ['Calor na caldeira', 'Turbina', 'Bomba', 'Potência líquida', 'Calor no condensador'], yLabel: 'kW', series: [{ name: 'kW', y: [Qin, Wt, Wp, Wnet, Qout].map(v => v / 1000), color: '#2563c9' }] } }];
     r.plots = plots.concat(r.plots || []);
   };
+
+  /* comparação eólica × solar (5.22): com um aerogerador e uma usina fotovoltaica no fluxograma, os dois mostram a comparação lado a lado
+     (energia, fator de capacidade, área, custo, CO₂) e a complementaridade mês a mês e hora a hora */
+  function renovCompare(b, r, blocks, R) {
+    if (!r.ren) return;
+    const ids = Object.keys(blocks), pick = t => ids.filter(id => blocks[id].type === t && R[id] && R[id].ren);
+    const w = pick('wind_turbine'), s = pick('pv_plant');
+    if (!w.length || !s.length) return;
+    const W = R[w[0]].ren, S = R[s[0]].ren, f = (v, d) => (+v).toFixed(d), nm = id => blocks[id].name || id;
+    const soma = W.Em.map((x, m) => x + S.Em[m]), cv = a => { const m = a.reduce((p, x) => p + x, 0) / a.length; return Math.sqrt(a.reduce((p, x) => p + (x - m) * (x - m), 0) / a.length) / m; };
+    const mw = W.Em.reduce((p, x) => p + x, 0) / 12, ms = S.Em.reduce((p, x) => p + x, 0) / 12;
+    let cov = 0, vw = 0, vs = 0; W.Em.forEach((x, m) => { cov += (x - mw) * (S.Em[m] - ms); vw += (x - mw) ** 2; vs += (S.Em[m] - ms) ** 2; });
+    const corr = cov / Math.sqrt(vw * vs || 1), noite = W.day.filter((_, h) => h < 6 || h >= 18).reduce((p, x) => p + x, 0) / Math.max(W.day.reduce((p, x) => p + x, 0), 1e-12);
+    const res = [{ k: 'COMPARAÇÃO EÓLICA × SOLAR (' + nm(w[0]) + ' × ' + nm(s[0]) + ')', v: '', u: '' },
+      { k: 'Potência instalada: eólica / solar', v: f(W.Pkw / 1000, 2) + ' / ' + f(S.Pkw / 1000, 2) + ' MW', u: '' },
+      { k: 'Energia por ano: eólica / solar', v: f(W.E, 0) + ' / ' + f(S.E, 0) + ' MWh (eólica = ' + f(W.E / S.E, 2) + ' × solar)', u: '' },
+      { k: 'Fator de capacidade: eólica / solar', v: f(100 * W.cf, 1) + ' / ' + f(100 * S.cf, 1) + ' %', u: '' },
+      { k: 'Energia por hectare ocupado: eólica (bases e acessos) / solar', v: f(W.E / W.areaOcup, 0) + ' / ' + f(S.E / S.area, 0) + ' MWh/(ha·ano)', u: '' },
+      { k: 'Área total: parque eólico (5D × 7D, quase toda livre para pasto ou lavoura) / usina solar', v: f(W.area, 1) + ' / ' + f(S.area, 2) + ' ha', u: '' },
+      { k: 'Investimento: eólica / solar', v: 'R$ ' + f(W.capex / 1e6, 2) + ' / ' + f(S.capex / 1e6, 2) + ' milhões', u: '' },
+      { k: 'Custo nivelado (LCOE): eólica / solar', v: f(W.lcoe, 0) + ' / ' + f(S.lcoe, 0) + ' R$/MWh (' + (W.lcoe < S.lcoe ? 'eólica' : 'solar') + ' mais barata neste local)', u: '' },
+      { k: 'Retorno simples: eólica / solar', v: pbTxt(W.pb, W.n) + ' / ' + pbTxt(S.pb, S.n), u: '' },
+      { k: 'CO₂ evitado por ano no lugar de uma térmica a gás: eólica / solar', v: f(W.co2g, 0) + ' / ' + f(S.co2g, 0) + ' t', u: '' },
+      { k: 'Complementaridade mensal: correlação entre a geração eólica e a solar (−1 = uma sobe quando a outra desce)', v: +corr.toFixed(2), u: '' },
+      { k: 'Variação mês a mês (coeficiente de variação): eólica / solar / as duas juntas', v: f(100 * cv(W.Em), 0) + ' / ' + f(100 * cv(S.Em), 0) + ' / ' + f(100 * cv(soma), 0) + ' %', u: '' },
+      { k: 'Energia eólica gerada à noite (18 h às 6 h), quando o sol não gera', v: +(100 * noite).toFixed(0), u: '%' }];
+    r.res = r.res.concat(decBR(res));
+    const hx = W.day.map((_, h) => h + 0.5);
+    const plots = [{ kind: 'bars', title: 'Geração por mês: eólica × solar (MWh)', data: { categories: MESES, yLabel: 'MWh', series: [{ name: 'Eólica', y: W.Em, color: '#2563c9' }, { name: 'Solar', y: S.Em, color: '#e0a100' }] } },
+      { kind: 'curves', title: 'Dia típico: eólica × solar (média do ano)', data: { xLabel: 'Hora do dia', yLabel: 'Potência (MW)', series: [
+        { name: 'Eólica', x: hx, y: W.day, color: '#2563c9', width: 3.5 }, { name: 'Solar', x: hx, y: S.day, color: '#e0a100', width: 3.5 }, { name: 'As duas juntas', x: hx, y: W.day.map((x, h) => x + S.day[h]), color: '#111', width: 2, dash: 'dash' }] } },
+      { kind: 'bars', title: 'Comparação: fator de capacidade (%) e custo nivelado (R$/MWh ÷ 10)', data: { categories: ['Fator de capacidade (%)', 'LCOE (R$/MWh ÷ 10)'], yLabel: '', series: [
+        { name: 'Eólica', y: [100 * W.cf, W.lcoe / 10], color: '#2563c9' }, { name: 'Solar', y: [100 * S.cf, S.lcoe / 10], color: '#e0a100' }] } }];
+    r.plots = plots.concat(r.plots || []);
+  }
+  POST.wind_turbine = renovCompare;
+  POST.pv_plant = renovCompare;
 
   /* ================================================================== versão 5.1: cinética e segurança do reator
      Cinética pontual com 6 grupos de nêutrons atrasados: modelo clássico de Duderstadt e Hamilton e o modelo com moderação de
@@ -17127,6 +17370,27 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         sym: [[sub(f, 'L') + ', ' + sub(f, 'C') + ', ' + sub(f, 'D'), 'gordura no leite, no creme e no desnatado (%)'], [N + ', ' + r1 + ', ' + r2 + ', ' + th, 'número de discos, raios e semiângulo do cone'], [w + ', ' + mu + ', ' + dr, 'velocidade angular, viscosidade da fase contínua e diferença de massa específica']],
         note: 'Os cálculos do módulo I e o balanço com eficiência vêm do programa “Centrífuga” em Flash MX de Gustavo Brito e Juan Bosch; a opção “balanço de gordura” fecha a massa de gordura. A teoria Σ mostra o menor glóbulo (ou partícula de gomas) separado por completo.' };
     },
+    wind_turbine: () => ({
+      name: 'Aerogerador: potência do vento, limite de Betz, curva de potência e distribuição de Weibull',
+      eqs: [eq(sub(i('P'), 'vento') + ' = ½' + i('ρ') + i('A') + sup(i('v'), '3') + ',&nbsp; ' + i('P') + ' = ' + sub(i('C'), 'p') + i('η') + '·' + sub(i('P'), 'vento') + ' ≤ ' + sub(i('P'), 'nom'), 'potência extraída até a nominal, entre a partida e o corte'),
+        eq(sub(i('C'), 'p,máx') + ' = ' + fr('16', '27') + ' = 0,593', 'limite de Betz: no máximo 59,3 % da energia cinética do vento'),
+        eq(sub(i('v'), 'h') + ' = ' + sub(i('v'), 'ref') + sup('(' + fr(i('h'), sub(i('h'), 'ref')) + ')', i('α')), 'perfil vertical do vento (lei de potência)'),
+        eq(i('f') + '(' + i('v') + ') = ' + fr(i('k'), i('c')) + sup('(' + fr(i('v'), i('c')) + ')', i('k') + '−1') + sup(i('e'), '−(' + i('v') + '/' + i('c') + ')' + sup('', i('k'))) + ',&nbsp; ' + i('c') + ' = ' + fr(i('v̄'), 'Γ(1 + 1/' + i('k') + ')'), 'distribuição de Weibull (k = 2: Rayleigh)'),
+        eq(i('E') + ' = ' + i('N') + '·' + sub(i('t'), 'mês') + '∫' + i('P') + '(' + i('v') + ')' + i('f') + '(' + i('v') + ') d' + i('v') + ' · (1 − perdas),&nbsp; FC = ' + fr(i('E'), sub(i('P'), 'inst') + '·8 760 h'), 'energia e fator de capacidade'),
+        eq('LCOE = ' + fr('investimento + Σ O&amp;M/(1 + ' + i('i') + ')' + sup('', i('t')), 'Σ ' + sub(i('E'), i('t')) + '/(1 + ' + i('i') + ')' + sup('', i('t'))), 'custo nivelado da energia')],
+      sym: [[i('ρ'), 'massa específica do ar (cai com a altitude e com a temperatura)'], [i('A') + ' = π' + sup(i('D'), '2') + '/4', 'área varrida pelo rotor'], [i('α'), 'expoente do perfil de vento (rugosidade do terreno)'], [i('k') + ', ' + i('c'), 'fator de forma e escala de Weibull']],
+      note: 'A potência cresce com o cubo da velocidade: 10 % a mais de vento dão cerca de 33 % a mais de potência. Por isso os aerogeradores ficam em torres altas e em locais de vento constante, e a média do vento sozinha não basta: a distribuição de Weibull diz quanto tempo o vento passa em cada velocidade.'
+    }),
+    pv_plant: () => ({
+      name: 'Usina fotovoltaica: irradiação no plano, temperatura da célula e curva I–V do módulo',
+      eqs: [eq(sub(i('H'), 'POA') + ' = ganho·' + sub(i('H'), 'hor'), 'irradiação no plano dos módulos (inclinados na latitude ou com rastreador)'),
+        eq(sub(T, 'c') + ' = ' + sub(T, 'ar') + ' + ' + fr('NOCT − 20', '800') + '·' + i('G'), 'temperatura da célula (G em W/m²)'),
+        eq(i('P') + ' = ' + sub(i('P'), 'STC') + fr(i('G'), '1 000') + '[1 + ' + i('γ') + '(' + sub(T, 'c') + ' − 25)](1 − perdas)' + sub(i('η'), 'inv'), 'potência em cada hora do dia típico'),
+        eq(i('I') + ' = ' + sub(i('I'), 'sc') + '{1 − ' + sub(i('C'), '1') + '[' + sup(i('e'), i('V') + '/(' + sub(i('C'), '2') + sub(i('V'), 'oc') + ')') + ' − 1]}', 'curva I–V (modelo explícito, a partir de I_sc, V_oc, I_mp e V_mp)'),
+        eq('PR = ' + fr(i('E'), sub(i('P'), 'STC') + '·' + sub(i('H'), 'POA')) + ',&nbsp; FC = ' + fr(i('E'), sub(i('P'), 'inst') + '·8 760 h'), 'taxa de desempenho e fator de capacidade')],
+      sym: [[i('G'), 'irradiância no plano (W/m²); STC: 1 000 W/m² e célula a 25 °C'], [i('γ'), 'coeficiente de temperatura da potência (−0,35 %/°C no silício PERC)'], ['NOCT', 'temperatura da célula a 800 W/m², ar a 20 °C e vento de 1 m/s']],
+      note: 'A corrente do módulo é proporcional à irradiância; a tensão cai com o calor. No Nordeste, as células passam de 50 °C ao meio-dia e perdem cerca de 10 % da potência. A geração só acontece de dia, com o pico perto do meio-dia.'
+    }),
     retort: () => {
       const th = i('θ'), Tr = sub(T, 'aut'), Fo = sub(i('F'), '0');
       return {
@@ -18667,6 +18931,14 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'A teoria Σ (Ambler) diz quanto a máquina separa: Σ = 2πNω²(r₂³ − r₁³)/(3g·tan θ) é a área de um decantador por gravidade equivalente, e o glóbulo crítico, separado por completo, é d_c = √(18μQ/(Δρ·g·Σ)). Os glóbulos de gordura do leite têm de 1 a 10 µm; desnatadeiras deixam passar os menores que cerca de 1 µm, o que dá de 0,03 a 0,06 % de gordura no desnatado.',
       'Na degomagem do óleo de soja, o óleo bruto (com 1,5 a 3 % de fosfolipídios) recebe de 0,75 a 1 kg de água por kg de fosfolipídio a 60–80 °C; os fosfolipídios se hidratam, ficam insolúveis no óleo e a centrífuga os separa como gomas úmidas, que levam junto um pouco de óleo. Secas a vácuo, as gomas viram a lecitina de soja (pelo menos 60 % de insolúveis em acetona).',
       'O exemplo separa 1 000 kg/h de leite integral com 3,5 % de gordura a 50 °C em creme com 37 % de gordura e desnatado com 0,03 %. O exemplo da soja degoma 10 000 kg/h de óleo bruto com 2,5 % de fosfolipídios e dá 9 648 kg/h de óleo degomado (67 ppm de fósforo) e 349 kg/h de lecitina. O laticínio completo usa a centrífuga com 10 000 kg/h de leite.'] },
+    wind_turbine: { ex: ex('eolica-x-solar', 'Energias renováveis: aerogerador × usina fotovoltaica no litoral do Ceará'), p: [
+      'O aerogerador transforma a energia cinética do vento em eletricidade. A potência do vento que atravessa o rotor é ½ρAv³: cresce com o quadrado do diâmetro e com o cubo da velocidade. Nenhum rotor extrai tudo, porque o ar precisa continuar a escoar depois das pás: o limite de Betz é 16/27, 59,3 %. Os rotores modernos chegam a cerca de 45 a 50 %, e o gerador e o conversor perdem mais alguns por cento.',
+      'O simulador leva o vento da altura de medição à altura do cubo pela lei de potência, descreve as velocidades de cada mês pela distribuição de Weibull e integra a curva de potência do aerogerador: nada abaixo da velocidade de partida, crescimento cúbico até a velocidade nominal, potência constante até o corte. Daí saem a energia de cada mês, o fator de capacidade, a área do parque (espaçamento de 5 por 7 diâmetros), o custo nivelado da energia (LCOE), o retorno do investimento e o CO₂ evitado.',
+      'No exemplo "Energias renováveis: aerogerador × usina fotovoltaica no litoral do Ceará", um aerogerador de 2 MW (rotor de 110 m, cubo a 100 m) com vento médio de 7,8 m/s gera cerca de 8 450 MWh por ano: fator de capacidade de 48 %, contra 19 % da usina solar de mesma potência no mesmo lugar. Os locais trazem médias típicas aproximadas, para ensino; para projeto, use medições do local.'] },
+    pv_plant: { ex: ex('eolica-x-solar', 'Energias renováveis: aerogerador × usina fotovoltaica no litoral do Ceará'), p: [
+      'A célula fotovoltaica é um diodo de silício (ou de outro semicondutor): cada fóton com energia suficiente libera um par elétron–lacuna, e o campo da junção p–n separa as cargas e gera corrente. A corrente é proporcional à irradiância, e a tensão do módulo cai com a temperatura. O ponto de máxima potência da curva I–V é procurado o tempo todo pelo inversor, que transforma a corrente contínua em alternada para a rede.',
+      'O simulador leva a irradiação horizontal do local ao plano dos módulos (inclinados na latitude ou num rastreador), monta o dia típico de cada mês hora a hora, calcula a temperatura da célula pelo NOCT e corrige a potência pelo coeficiente de temperatura. Mostra a energia de cada mês, a taxa de desempenho (PR), o fator de capacidade, a área do terreno, o custo nivelado (LCOE) com a degradação dos módulos e as curvas I–V e P–V do módulo.',
+      'No exemplo "Energias renováveis: aerogerador × usina fotovoltaica no litoral do Ceará", 2 MWp de módulos PERC de 550 Wp numa estrutura fixa geram cerca de 3 400 MWh por ano (fator de capacidade de 19 %, PR de 81 %), ocupando cerca de 2,7 ha. A célula chega a 53 °C ao meio-dia e perde cerca de 10 % da potência. A comparação com o aerogerador aparece nos resultados dos dois blocos.'] },
     retort: { p: [
       'A autoclave esteriliza alimentos já fechados em latas, vidros ou embalagens flexíveis com vapor saturado sob pressão (121 °C a cerca de 2 bar absolutos). Nos alimentos de baixa acidez (pH acima de 4,6: carnes, milho, ervilha, palmito, pescado), o alvo é o Clostridium botulinum, cujos esporos resistem ao cozimento e, dentro da lata sem ar, produzem a toxina botulínica. O processo deve garantir 12 reduções decimais dos esporos (conceito 12D): de cada 10¹² esporos, sobra em média um.',
       'O calor entra pela parede e chega por último ao ponto frio. Em produtos pastosos ou sólidos (condução), o centro demora: numa lata 300 × 407, fₕ ≈ 60 min, e o centro ainda está longe da temperatura da autoclave quando o vapor é cortado. Em líquidos (convecção), o produto se mistura e aquece em poucos minutos. O simulador calcula a temperatura do ponto frio durante a subida, o patamar e o resfriamento (solução exata do cilindro finito ou modelo concentrado, com o princípio de Duhamel) e integra a letalidade pelo método geral: F = ∫10^((T − 121,1)/z) dt. Com z = 10 °C, esse valor é o F₀, e as reduções decimais são F/D₁₂₁.',
@@ -19559,6 +19831,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     deaerator: { steam: 'vapor de extração', condensate: 'condensado', drain1: 'dreno 1', drain2: 'dreno 2', out: 'água de alimentação' },
     biodigester: { feed: 'dejetos (carga diária)', water: 'água de diluição', biogas: 'biogás', digestate: 'biofertilizante (efluente)', q_in: 'aquecimento' },
     centrifuge: { feed: 'alimentação', light: 'fase leve (creme ou óleo degomado)', heavy: 'fase pesada (leite desnatado ou gomas)', sludge: 'lodo', q_in: 'motor' },
+    wind_turbine: { q_out: 'energia elétrica gerada (potência média)' }, pv_plant: { q_out: 'energia elétrica gerada (potência média)' },
     retort: { feed: 'produto envasado (opcional)', out: 'produto esterilizado (resfriado)', q_in: 'vapor de aquecimento', q_out: 'água de resfriamento' },
     pasteurizer: { feed: 'produto cru', out: 'produto pasteurizado', q_in: 'água quente (aquecimento)', q_out: 'água gelada (resfriamento)' },
     butter_churn: { feed: 'creme de leite', butter: 'manteiga', buttermilk: 'leitelho', q_out: 'resfriamento do creme' },
@@ -19625,6 +19898,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     microwave_dryer: { w: 140, h: 96, ports: { feed: P(0, 54, 'l', 'in'), q_in: P(70, 0, 'u', 'ein'), vapor: P(140, 28, 'r', 'out'), product: P(140, 54, 'r', 'out') } },
     biodigester: { w: 160, h: 124, ports: { feed: P(0, 28, 'l', 'in'), water: P(0, 42, 'l', 'in'), biogas: P(80, 0, 'u', 'out'), digestate: P(160, 40, 'r', 'out'), q_in: P(80, 124, 'd', 'ein') } },
     centrifuge: { w: 110, h: 132, ports: { feed: P(55, 0, 'u', 'in'), light: P(0, 34, 'l', 'out'), heavy: P(110, 34, 'r', 'out'), sludge: P(110, 84, 'r', 'out'), q_in: P(55, 132, 'd', 'ein') } },
+    wind_turbine: { w: 80, h: 110, ports: { q_out: P(80, 74, 'r', 'eout') } },
+    pv_plant: { w: 110, h: 80, ports: { q_out: P(110, 63, 'r', 'eout') } },
     retort: { w: 110, h: 110, ports: { feed: P(0, 52, 'l', 'in'), out: P(110, 78, 'r', 'out'), q_in: P(34, 110, 'd', 'ein'), q_out: P(78, 110, 'd', 'eout') } },
     pasteurizer: { w: 170, h: 104, ports: { feed: P(0, 74, 'l', 'in'), out: P(170, 74, 'r', 'out'), q_in: P(80, 104, 'd', 'ein'), q_out: P(130, 104, 'd', 'eout') } },
     butter_churn: { w: 130, h: 96, ports: { feed: P(0, 30, 'l', 'in'), butter: P(130, 50, 'r', 'out'), buttermilk: P(65, 96, 'd', 'out'), q_out: P(110, 0, 'u', 'eout') } },
@@ -20225,6 +20500,14 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         R(26, 88, 58, 8, 2), L([[55, 96], [55, 106]]), R(40, 106, 30, 20, 3), L([[55, 126], [55, 132]]), T(80, 120, 'ω'));
       return o;
     },
+    wind_turbine: () => [ // aerogerador: torre cônica, nacele, cubo e três pás; cabo de energia
+      Pg([[36, 40], [42, 40], [46, 104], [32, 104]]), L([[18, 106], [62, 106]]), R(33, 30, 20, 9, 3), C(36, 34, 3.5, 'bodyw'),
+      Pg([[34.5, 32], [37.5, 32], [36, 2]], 'bodyb'), Pg([[34, 36], [36.5, 38], [10, 50]], 'bodyb'), Pg([[35.5, 38], [38, 36], [62, 50]], 'bodyb'),
+      L([[45, 74], [80, 74]], 'lnd')],
+    pv_plant: () => [ // usina fotovoltaica: sol, painel inclinado com as células, suportes e inversor
+      C(14, 13, 7, 'en'), L([[14, 1], [14, 3]]), L([[2, 13], [4, 13]]), L([[24, 13], [26, 13]]), L([[6, 5], [7.5, 6.5]]), L([[22, 5], [20.5, 6.5]]),
+      Pg([[18, 58], [48, 28], [98, 28], [68, 58]], 'bodyb'), L([[33, 43], [83, 43]], 'cold'), L([[35, 58], [65, 28]], 'cold'), L([[52, 58], [82, 28]], 'cold'),
+      L([[28, 58], [28, 74]]), L([[62, 58], [62, 74]]), L([[16, 74], [80, 74]]), R(84, 54, 20, 16, 2, 'bodyw'), T(94, 66, '≈', 'lblb'), L([[68, 58], [84, 62]], 'lnd')],
     retort: () => [ // autoclave vertical: vaso com tampa abaulada e grampos, manômetro, termômetro, cesto com latas, vapor e água
       R(20, 22, 70, 78, 8), Pg([[20, 26], [30, 14], [80, 14], [90, 26]]), R(16, 22, 78, 6, 2, 'bodyw'),
       L([[24, 22], [24, 18]]), L([[86, 22], [86, 18]]), L([[55, 14], [55, 6]]), C(55, 5, 4, 'bodyw'), L([[55, 5], [57, 3]]),
@@ -26383,6 +26666,14 @@ def pfr_transiente(P, nome):
         { id: 'EC', x: 610, y: 160, type: 'energy', name: 'Calor rejeitado no condensador', params: { Q: '' } }],
       streams: [S('3', 'F', 'out', 'TB', 'in', '3 Vapor vivo'), S('4', 'TB', 'out', 'CD', 'in', '4 Vapor úmido'), S('1', 'CD', 'out', 'B', 'in', '1 Líquido saturado'),
         S('2', 'B', 'out', 'CA', 'in', '2 Líquido comprimido'), S('3b', 'CA', 'out', 'P', 'in', '3 Vapor de volta'), S('W', 'TB', 'q_out', 'EW', 'ei', 'Ẇ turbina'), S('Q', 'CD', 'q_out', 'EC', 'ei', 'Q̇ condensador')] } },
+    { key: 'eolica-x-solar', title: 'Energias renováveis: aerogerador × usina fotovoltaica no litoral do Ceará — 2 MW de cada, no mesmo local: energia por mês e por hora, fator de capacidade, área, custo nivelado e CO₂ evitado', fs: {
+      name: 'Eólica × solar (2 MW cada)', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [
+        { id: 'AG', x: 120, y: 30, type: 'wind_turbine', name: 'Aerogerador AG-101 (2 MW)', params: {} },
+        { id: 'FV', x: 105, y: 220, type: 'pv_plant', name: 'Usina fotovoltaica UFV-101 (2 MWp)', params: {} },
+        { id: 'E1', x: 400, y: 89, type: 'energy', name: 'Energia eólica para a rede', params: { Q: '' } },
+        { id: 'E2', x: 400, y: 268, type: 'energy', name: 'Energia solar para a rede', params: { Q: '' } }],
+      streams: [S('E1', 'AG', 'q_out', 'E1', 'ei', 'Eólica'), S('E2', 'FV', 'q_out', 'E2', 'ei', 'Solar')] } },
     { key: 'calorimetro-estrangulamento', title: 'Termodinâmica: válvula de estrangulamento com vapor úmido — calorímetro de estrangulamento (20 bar, título 0,97, expansão a 1 bar com entalpia constante)', fs: {
       name: 'Calorímetro de estrangulamento (vapor úmido)', components: ['water'], model: 'IDEAL',
       blocks: [
@@ -27730,7 +28021,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
+  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -28271,6 +28562,17 @@ def pfr_transiente(P, nome):
       ['Máquina', '6 000 rpm, 40 discos de 0,03 a 0,1 m com semiângulo de 50°; gordura a 905 kg/m³, plasma a 1 025 kg/m³ e viscosidade de 0,9 mPa·s a 50 °C.'],
       ['Módulo I', 'do programa original: com 50 % de recuperação a 60 L/min, a vazão e a rotação que dão 90 %.'],
       ['Óleo de soja', 'fosfolipídios residuais no óleo degomado (0,2 %), umidade dele (0,3 %) e óleo arrastado nas gomas (0,5 kg/kg de fosfolipídio).']] },
+    wind_turbine: { ex: 'Energias renováveis: aerogerador × usina fotovoltaica no litoral do Ceará', items: [
+      ['Local', 'quatro locais com médias mensais típicas (vento a 100 m, fator de forma de Weibull, temperatura e altitude) ou Personalizado, com a velocidade média, a altura de referência e o k.'],
+      ['Aerogerador', 'médio porte (2 MW, rotor de 110 m, cubo a 100 m), grande porte (4,2 MW), pequeno porte (10 kW) ou Personalizado; número de aerogeradores.'],
+      ['Rotor', 'C_p máximo de 0,45 (barra deslizante; Betz: 0,593), partida a 3 m/s, corte a 25 m/s, trem de força com 92 % e 10 % de perdas.'],
+      ['Economia e CO₂', 'R$ 6 500/kW, R$ 150/(kW·ano) de O&amp;M, 25 anos a 8 % ao ano, venda a R$ 200/MWh; fator de emissão da rede de 0,0385 tCO₂/MWh e de uma térmica a gás de 0,40.'],
+      ['Comparação', 'com uma usina fotovoltaica no mesmo fluxograma, os dois blocos mostram a comparação lado a lado e a complementaridade.']] },
+    pv_plant: { ex: 'Energias renováveis: aerogerador × usina fotovoltaica no litoral do Ceará', items: [
+      ['Local', 'os mesmos quatro locais (irradiação horizontal e temperatura de cada mês) ou Personalizado, com a irradiação média e a temperatura.'],
+      ['Usina', '2 000 kWp de módulos PERC de 550 Wp (21,3 %, −0,35 %/°C), estrutura fixa inclinada na latitude, NOCT de 45 °C, 10 % de perdas e inversor com 98 %.'],
+      ['Economia e CO₂', 'R$ 3 300/kWp, R$ 60/(kWp·ano) de O&amp;M, degradação de 0,5 % ao ano, 25 anos a 8 % ao ano, venda a R$ 200/MWh.'],
+      ['Comparação', 'com um aerogerador no mesmo fluxograma, os dois blocos mostram a comparação lado a lado e a complementaridade.']] },
     retort: { items: [
       ['Correntes', 'entrada <b>feed</b> opcional (produto envasado; sem ela, vale a vazão e a temperatura dos campos e o produto sai como Água); saída <b>out</b> com o produto esterilizado e resfriado; portas de energia <b>q_in</b> (vapor) e <b>q_out</b> (água de resfriamento).'],
       ['Lata', 'designação americana (300 × 407 = 3 0/16 × 4 7/16 polegadas, 76 × 113 mm) ou diâmetro e altura em mm; 92 % do volume com produto.'],
@@ -29598,7 +29900,7 @@ def pfr_transiente(P, nome):
     { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate' },
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
     { id: 'termo', chip: 'Termodinâmica', name: 'Termodinâmica: ciclos e processos com água', keys: 'ciclo-rankine-simples calorimetro-estrangulamento' },
-    { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa refrig cag-shopping-torre r407c-evaporador' },
+    { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar refrig cag-shopping-torre r407c-evaporador' },
     { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'eta-convencional ete-refrigerantes-daf-fosforo' },
     { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
     { id: 'ind', chip: 'Indústria química', name: 'Ácidos, cimento, papel, petróleo e cosméticos', keys: 'acido-sulfurico-enxofre acido-sulfurico-gas-metalurgico acido-nitrico-diluicao cimento-fabrica-completa forno-cimento papel-celulose-fabrica-integrada digestor-kraft-eucalipto refinaria-petroleo shampoo-capilar' },

@@ -1,3 +1,27 @@
+SIMULA FÁCIL IA 5.24.0 – DATACENTER IA: datacenter de IA resfriado a água e alimentado por vento (03/12/2026)
+=============================================================================================================
+
+- Equipamento novo na paleta, na categoria "Datacenters de IA": DATACENTER IA (central de dados de inteligência
+  artificial), com o nome escrito no ícone, cinco racks de GPUs e as linhas de água fria e quente. Número de racks,
+  potência por rack (padrão: 125 kW com 72 GPUs), carga média das GPUs, fração do calor nas placas frias dos chips
+  (o resto vai para as serpentinas de porta traseira, na mesma água), bombas, no-breaks, transformadores e cabos,
+  auxiliares e ventiladores da torre. Calcula a potência de TI, a vazão e a temperatura da água (IAPWS-IF97), o PUE,
+  a energia do ano, a água da torre (WUE), a área do salão e o custo e o CO₂ da energia da rede (em US$, caso
+  americano), com gráficos de para onde vai a potência, do PUE e da temperatura de saída × carga das GPUs.
+- Com um aerogerador ou parque eólico ligado na entrada de energia, o datacenter confronta hora a hora o consumo com
+  o vento (distribuição de Weibull em cada hora de cada mês, sem baterias): energia usada direto, comprada da rede e
+  excedente vendido, custo e CO₂, e quantos aerogeradores dariam 100 % no ano.
+- Local novo nos blocos eólicos: oeste do Texas, EUA (Abilene/Sweetwater), com o vento mais forte na primavera e à noite.
+- Torre de resfriamento: modo novo "pela corrente de água quente, sem chillers (datacenter ou processo)".
+- Trocadores casco e tubo e de placas: quando uma das correntes já vem com o estado exato da água (torre, datacenter,
+  usina) e os dois lados são só água, o trocador usa a IAPWS-IF97, e o balanço fecha com a torre.
+- Exemplo novo (agora são 103), na área Energia: datacenter de IA no oeste do Texas com 80 racks (10 MW de TI,
+  5 760 GPUs), trocador de placas (CDU), torre de resfriamento sem chillers e parque eólico de 6 × 4,2 MW. PUE de 1,10;
+  o vento gera 123 % do consumo no ano, mas atende direto 67 %; a conta de energia cai de US$ 5,7 para 3,5 milhões e o
+  CO₂ de 30 mil para 10 mil toneladas por ano.
+- Textos traduzidos para espanhol, chinês e inglês.
+- Os 102 exemplos anteriores dão os mesmos resultados de antes (conferido no navegador).
+
 SIMULA FÁCIL IA 5.23.0 – Energia elétrica: parque eólico, conjunto fotovoltaico, hidrelétrica e carvão (02/12/2026)
 ==================================================================================================================
 

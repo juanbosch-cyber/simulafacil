@@ -215,7 +215,7 @@
    "etohMccabeEnergiaColunaMccabe": "etoh-mccabe energia-coluna mccabe-refluxo coluna-mccabe-preaquecida extractive fug ponchon-savarit acido-nitrico-azeotropo r410a-destilacao-extrativa-li",
    "flashExtracaoAbsorcaoEAdsorcao": "Flash, extraction, absorption and adsorption",
    "flashLleEllTernarioLeach": "flash lle ell-ternario leach gas adsorcao-mn co2-liquido-ionico metanol-agua-pcsaft metanol-agua-softsaft r410a-liquido-ionico-softsaft",
-   "hxBombaAfogadaGeradorVapor": "hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw refrig cag-shopping-torre r407c-evaporador",
+   "hxBombaAfogadaGeradorVapor": "hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica refrig cag-shopping-torre r407c-evaporador",
    "industriaQuimica": "Chemical industry",
    "mineracaoEMetalurgia": "Mining and metallurgy",
    "mineracaoMetalurgiaESolidos": "Mining, metallurgy and solids",
@@ -249,6 +249,7 @@
    "acoComercialRugosidade0046": "",
    "aguaEArea": "",
    "aguaECalor": "",
+   "aguaECusto": "Water and cost",
    "aguaPura": "Pure water",
    "aguaQuenteDe85Para": "",
    "aguaQuenteEGelada": "",
@@ -634,6 +635,7 @@
    "nH0CristalAnidro": "",
    "nivelDaDescargaZD": "",
    "nivelDaSuccaoZS": "",
+   "noBreaksDe971": "UPS at 97 %, 1.5 % losses in transformers and cables, 2 % auxiliaries and 2 % of the heat in the tower fans and condenser-water pumps.",
    "nosModelosIndianoEChines": "",
    "nucleo": "",
    "numeroDeReatoresEVolumes": "",
@@ -700,6 +702,7 @@
    "r6000KwR": "R$ 6 000/kW, R$ 140/(kW·year), 25 years at 8 % per year, sale at R$ 200/MWh; 5 % other losses.",
    "r6500KwR": "R$ 6,500/kW, R$ 150/(kW·year) of O&amp;M, 25 years at 8 % per year, sale at R$ 200/MWh; grid emission factor of 0.0385 tCO₂/MWh and 0.40 for a gas-fired plant.",
    "r7000KwR": "R$ 7 000/kW, R$ 90/(kW·year), 50 years at 8 % per year; net evaporation of 600 mm per year; lake emissions of 0.02 tCO₂e/MWh (order of magnitude).",
+   "racks": "Racks",
    "radiacaoEPerdas": "",
    "rastreadorOcupacaoDe035": "tracker: 0.35 ground coverage; fixed: tilt at the latitude (at least 10°) and shade-free spacing from 9 h to 15 h at the winter solstice; plus 15 % for roads, inverters and substation.",
    "razaoEntreOTrabalhoIdeal": "",
@@ -824,9 +827,12 @@
    "t6Ternos965De": "",
    "t70CPor8H": "",
    "t75CBarraDeslizantePor": "",
+   "t80RacksDe125Kw": "80 racks of 125 kW with 72 GPUs each (10 MW of nominal IT) and 85 % average load; the hall takes about 3 m² per rack including aisles.",
    "t82DeGorduraE16": "",
    "t82KgSDeAr": "",
    "t850C600KjKg": "",
+   "t85DoCalorPelasPlacas": "85 % of the heat through the chip cold plates and the rest through rear-door coils on the same water; water at 32 °C with a 10 °C rise (no stream connected); 2.5 bar pressure drop and 70 % pumps.",
+   "t85DoCalorSaiPor": "85 % of the heat leaves by evaporation in the tower, with 4 cycles of concentration; grid at US$ 70/MWh and 0.37 tCO₂/MWh (ERCOT), wind at US$ 30/MWh.",
    "t8VeiosBarraDeslizanteDe": "",
    "t90KgSDeAr": "",
    "t92DasUnidadesDisponiveisEm": "92 % of the units available; each month it runs the number of units that gives the most power, each between the turbine minimum flow and the rated flow.",
@@ -1590,6 +1596,7 @@
   "controle": "Control",
   "correntes": "Streams",
   "cosmeticosShampoo": "Cosmetics (shampoo)",
+  "datacentersDeIa": "AI data centers",
   "energiasRenovaveis": "Renewable energy",
   "evaporadores": "Evaporators",
   "extratores": "Extractors",
@@ -2345,6 +2352,63 @@
     },
     "uMode": {
      "rotulo": "Fluid velocity"
+    }
+   }
+  },
+  "ai_datacenter": {
+   "nome": "AI DATA CENTER (artificial intelligence data center): GPU racks, direct-to-chip liquid cooling, PUE, water and energy",
+   "param": {
+    "Tsup": {
+     "rotulo": "Water temperature arriving at the cold plates{{v0}}"
+    },
+    "cc": {
+     "rotulo": "Tower cycles of concentration (water estimate; the tower block gives the exact value)"
+    },
+    "dP": {
+     "rotulo": "Pressure drop of the rack loop (cold plates, hoses, manifolds and exchanger)"
+    },
+    "dT": {
+     "rotulo": "Water temperature rise in the racks at nominal load (sets the flow with no stream connected)"
+    },
+    "etaB": {
+     "rotulo": "Efficiency of the rack-loop pumps"
+    },
+    "etaUPS": {
+     "rotulo": "Efficiency of the UPS units feeding the racks"
+    },
+    "fLiq": {
+     "rotulo": "Heat removed by the liquid in the chip cold plates (the rest goes to the air and to the rear-door coils, on the same water)"
+    },
+    "feRede": {
+     "rotulo": "Local grid emission factor (Texas, ERCOT: about 0.37 tCO₂/MWh)"
+    },
+    "kCool": {
+     "rotulo": "Tower fans and condenser-water pumps (% of the heat rejected)"
+    },
+    "kWr": {
+     "rotulo": "Nominal power of each rack (72 GPUs with CPUs, memory and network: about 120 to 140 kW)"
+    },
+    "nG": {
+     "rotulo": "GPUs per rack"
+    },
+    "nR": {
+     "rotulo": "Number of GPU racks"
+    },
+    "pAux": {
+     "rotulo": "Lighting, offices, security and electrical-room air (% of nominal IT power)"
+    },
+    "pDist": {
+     "rotulo": "Losses in transformers and cables (% of the power passing through them)"
+    },
+    "pEol": {
+     "rotulo": "Wind energy price in the long-term contract (PPA)"
+    },
+    "pRede": {
+     "rotulo": "Price of energy bought from the grid",
+     "unidade": "US$/MWh"
+    },
+    "util": {
+     "rotulo": "Average GPU load (training: 80 to 90 %; inference: 40 to 70 %)"
     }
    }
   },
@@ -8581,6 +8645,22 @@
    },
    "titulo": "Transient jacketed CSTR (exothermic A → B)"
   },
+  "datacenter_ia_eolica": {
+   "descricao": "80 GPU racks (10 MW of IT), cold plates on the chips, plate exchanger (CDU), cooling tower without chillers and 6 wind turbines of 4.2 MW: PUE, water and how much the wind covers hour by hour",
+   "item": {
+    "aguaDaCdu32C": "Water from the CDU (32 °C)",
+    "aguaDaTorre28C": "Water from the tower (28 °C)",
+    "arUmidoEvaporacao": "Humid air (evaporation)",
+    "datacenterDeIaComResfriamento": "AI data center with water cooling and a wind farm (Texas)",
+    "datacenterIaDc10110": "AI DATA CENTER DC-101 (10 MW of IT)",
+    "parqueEolicoPe1016": "Wind farm PE-101 (6 × 4.2 MW)",
+    "purgaEsgoto": "Blowdown (sewer)",
+    "torreTrf1014Celulas": "Tower TRF-101 (4 cells)",
+    "voltaAoTrocador28C": "Back to the exchanger (28 °C)",
+    "voltaAosRacks32C": "Back to the racks (32 °C)"
+   },
+   "nome": "Water-cooled AI data center in West Texas, with a wind farm"
+  },
   "degomagem_oleo_soja": {
    "item": {
     "aguaDeHidratacao70C": "Hydration water (70 °C)",
@@ -9525,6 +9605,7 @@
    "efluenteCoagulado": "Coagulated effluent",
    "elementos": "Assemblies",
    "eluato": "Eluate",
+   "energiaEolica": "Wind energy",
    "enxofre": "Sulfur",
    "escape": "Exhaust",
    "escapeDaAlta": "HP exhaust",
@@ -9742,6 +9823,7 @@
    "aguaFiltrada": "filtered water",
    "aguaFloculada": "flocculated water",
    "aguaFriaDaBaciaAos": "cold basin water (to the condensers)",
+   "aguaFriaParaAsPlacas": "cold water for the rack cold plates",
    "aguaGelada": "chilled water",
    "aguaGeladaResfriamento": "chilled water (cooling)",
    "aguaOuAcidoDiluido": "water or dilute acid",
@@ -9751,6 +9833,7 @@
    "aguaPurificada": "purified water",
    "aguaQuenteAquecimento": "hot water (heating)",
    "aguaQuenteDosCondensadores": "hot water (from the condensers)",
+   "aguaQuenteParaOTrocador": "hot water to the exchanger (CDU)",
    "aguaRecuperadaVoltaAEta": "recovered water (back to the WTP)",
    "aguaSeparadaDreno": "separated water (drain)",
    "aguaTratada": "treated water",
@@ -9832,6 +9915,7 @@
    "energiaDoCondensadorAcopladoPara": "coupled condenser energy (for another unit)",
    "energiaDoMotor": "motor energy",
    "energiaEletricaGeradaPotenciaMedia": "electricity generated (average power)",
+   "energiaEletricaRecebidaPotenciaMedia": "electric energy received (average power)",
    "energiaUtilDoCondensador": "useful condenser energy",
    "entradaVaporOuGasDe": "inlet (high-pressure steam or gas)",
    "enxofreFundidoOuConcentradoDe": "molten sulfur or sulfide concentrate",
@@ -10135,6 +10219,9 @@
   }
  },
  "icones": {
+  "ai_datacenter": {
+   "datacenterIa": "AI DATA CENTER"
+  },
   "ball_mill": {
    "bond": "Bond"
   },
@@ -10459,12 +10546,13 @@
    "novoNa521Autoclave": "<0>🥫</0> <1>New in 5.21:</1> food retort in the palette: heating of the can cold point, F₀ value and C. botulinum sterilization (12D), with steam and cooling water <2>→</2>",
    "novoNa522Energias": "<0>🌬️</0> <1>New in 5.22:</1> renewable energy: wind turbine and photovoltaic plant in the palette, with an example that compares both at the same site (energy, capacity factor, area, cost and CO₂) <2>→</2>",
    "novoNa523Energia": "<0>⚡</0> <1>New in 5.23:</1> complete electric power: wind farm with 100 or more turbines, photovoltaic array, Itaipu-type hydroelectric and European coal plant, with two examples: Itaipu and four 1 000 MW sources compared (energy, cost, area and CO₂) <2>→</2>",
+   "novoNa524Datacenter": "<0>🖥️</0> <1>New in 5.24:</1> AI DATA CENTER in the palette: GPU racks water-cooled directly on the chip, PUE and tower water, with an example of an AI data center in West Texas connected to a plate exchanger, a cooling tower without chillers and a wind farm <2>→</2>",
    "novoNa52A": "<0>🍫</0> <1>New in 5.2:</1> The Chocolate Factory of Dreams, with an animated opening and animated streams in the flowsheets <2>→</2>",
    "novoNa53Estacao": "<0>💧</0> <1>New in 5.3:</1> conventional water treatment plant (WTP) for 100,000 inhabitants, with an animated opening, ten new units (including sludge treatment and water recovery) and a check against Portaria 888/2021 <2>→</2>",
    "novoNa54Fabrica": "<0>🏭</0> <1>New in 5.4:</1> complete cement plant (CP II-E with blast furnace slag) and sulfuric acid plants by sulfur burning and by smelter gas, with six new units <2>→</2>",
    "novoNa592": "<0>🧪</0> <1>New in 5.9.2:</1> cooling tower and chilled water plant for a shopping mall, with automatic blowdown and metering pumps <2>→</2>",
    "pularParaOConteudo": "Skip to content",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSION 5.23.0</0><1><2>IN TESTING</2></1><3>Simulator for chemical processes, bioprocesses, food, nuclear, mining and metallurgy</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSION 5.24.0</0><1><2>IN TESTING</2></1><3>Simulator for chemical processes, bioprocesses, food, nuclear, mining and metallurgy</3>",
    "title": "For academic and teaching use · version in testing (read the notice)",
    "tutoriaisEPassoAPasso": "🎬 Tutorials and step by step",
    "versaoParaNotebookPreferencialE": "<0>💻</0> Laptop version (preferred) · <1>📱</1> and for phones",
@@ -10810,6 +10898,7 @@
   "nenhumSoOCombustivelPrincipal": "None (main fuel only)",
   "noModeloFisicamenteF0": "in the model (physically: F ≥ 0 or C_A0 ≥ 0)",
   "numericaNoPontoDeMaxima": "numerical at the point of maximum curvature (as in the MATLAB code)",
+  "oesteDoTexasEuaAbilene": "West Texas, USA (Abilene/Sweetwater)",
   "oleoCombustivelBpf": "Fuel oil (BPF)",
   "oleoDiesel": "Diesel oil",
   "paraleloASuperficieH0": "parallel to the surface (h = 0.0204 G^0.8)",
@@ -10819,6 +10908,7 @@
   "pchTipicaDeMinasGerais": "Typical small hydro plant in Minas Gerais: 2 × 10 MW",
   "pelaCargaDosChillersTr": "from the chiller load (TR and COP)",
   "pelaCorrenteDeAguaQuente": "from the connected hot water stream (flow rate and temperature)",
+  "pelaCorrenteDeAguaQuente2": "by the hot-water stream, without chillers (data center or process)",
   "pelosDoisLadosEsteiraPerfurada": "from both sides (perforated belt or radiant heating): L_ef = L/2",
   "pelton": "Pelton",
   "pequenoPorte10KwRotor": "Small: 10 kW, 7 m rotor, 24 m tower",
@@ -11362,7 +11452,7 @@
    "title": "Open the simulator with the example The Chocolate Factory of Dreams"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>VERSION 5.23.0</0><1>IN TESTING</1>"
+   "texto": "SIMULA FÁCIL IA <0>VERSION 5.24.0</0><1>IN TESTING</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 the story of the diagram and the original paper · Marina · 4:02",
@@ -12156,6 +12246,85 @@
    "vazaoDeLiquidoNulaNa": "",
    "velocidadeIntersticialU": "Interstitial velocity u",
    "zX2fCmT": ""
+  },
+  "ai_datacenter": {
+   "aAguaEsquentaCNos": "the water heats up {{v0}} °C in the racks: too little flow, the chips at the end of the loop run hot (use 8 to 15 °C)",
+   "aAguaEsquentaSoC": "the water heats up only {{v0}} °C in the racks: flow too high, the pumps use more than they need",
+   "aEnergiaRecebidaCobreSo": "the energy received covers only {{v0}} % of the average consumption: the rest comes from the grid",
+   "aPotenciaDeCadaRack": "the power of each rack must be between 0 and 600 kW",
+   "aguaACFriaDemais": "water at {{v0}} °C: too cold for direct-to-chip cooling (risk of condensation in the racks); from 25 to 40 °C the tower does the job without chillers",
+   "aguaACNasPlacas": "water at {{v0}} °C at the cold plates: above ASHRAE class W45; the chips overheat and throttle",
+   "aguaDaTorreEArea": "TOWER WATER AND AREA (estimates)",
+   "aguaDeSaidaAC": "outlet water at {{v0}} °C: above the usual limit of the cold plates and hoses (about 60 to 65 °C)",
+   "aguaDosRacks": "rack water",
+   "aguaDosRacksEntradaSaida": "Rack water: inlet → outlet",
+   "aguaDosRacksVazao": "Rack water: flow",
+   "auxiliares": "Auxiliaries",
+   "bombasDoCircuitoDosRacks": "Rack-loop pumps ({{v0}} bar)",
+   "bombasDosRacks": "Rack pumps",
+   "calorParaAAguaPlacas": "Heat to the water: chip cold plates / rear-door coils / pumps",
+   "cargaMediaDasGpus": "Average GPU load (%)",
+   "cercaDeAerogeradoresIguaisHoje": "about {{v0}} identical wind turbines (now: {{v1}})",
+   "coDaEnergiaCompradaPor": "CO₂ of the energy bought per year: grid only / with the wind",
+   "compradoDaRede": "Bought from the grid",
+   "compradoDaRedeExcedenteEolico": "Bought from the grid / wind surplus sold to the grid",
+   "consumoAtendidoDiretoPelaFonte": "Consumption met directly by the source, at the hour it generates (no batteries)",
+   "consumoDeEnergiaEPue": "ENERGY CONSUMPTION AND PUE",
+   "consumoDoDatacenter": "Data center consumption",
+   "contaHoraAHoraPela": "hour-by-hour calculation with the Weibull wind distribution at each hour of each month, no batteries: in calm spells the data center buys from the grid and, in strong wind, there is surplus energy to sell",
+   "contaHoraAHoraPela2": "hour-by-hour calculation with the average of each hour in each month: cloudy days are hidden, and with real hourly data the grid covers more than shown",
+   "custoDaEnergiaPorAno": "Energy cost per year: grid only / wind (PPA) + grid",
+   "datacenterEnergiaEolica": "DATA CENTER × WIND ENERGY ({{v0}})",
+   "datacenterIaCentralDeDados": "AI DATA CENTER: artificial intelligence data center (direct-to-chip liquid cooling)",
+   "diaTipicoConsumoDoDatacenter": "Typical day: data center consumption × wind generation (yearly average)",
+   "energiaConsumidaPorAnoTotal": "Energy consumed per year: total / IT only",
+   "energiaEolicaPorAnoConsumo": "Wind energy per year / data center consumption",
+   "energiaRecebidaPelaCorrente": "ENERGY RECEIVED THROUGH THE STREAM",
+   "entradaPlacasFrias": "Inlet (cold plates)",
+   "esteDatacenter": "This data center",
+   "evaporacaoReposicaoDaTorreCiclos": "Tower evaporation / makeup ({{v0}} cycles)",
+   "excedenteEolico": "Wind surplus",
+   "faltaNaMediaDoAno": "Shortfall in the yearly average (comes from the grid)",
+   "geracaoEolica": "Wind generation",
+   "gwh": "{{v0}} / {{v1}} GWh",
+   "gwhOVentoGeraDo": "{{v0}} / {{v1}} GWh (the wind generates {{v2}} % of the consumption)",
+   "gwhPorAno": "{{v0}} / {{v1}} GWh per year",
+   "iluminacaoEscritoriosEAuxiliares": "Lighting, offices and auxiliaries",
+   "informeOAquecimentoDaAgua": "enter the water temperature rise in the racks (greater than 0.5 °C)",
+   "kgSMHL": "{{v0}} kg/s ({{v1}} m³/h; {{v2}} L/min per rack)",
+   "kwGpusWPorGpu": "{{v0}} × {{v1}} kW / {{v2}} GPUs ({{v3}} W per GPU with the server)",
+   "lKwh": "L/kWh",
+   "mHMDia": "{{v0}} / {{v1}} m³/h ({{v2}} m³/day)",
+   "mKwM": "{{v0}} m² / {{v1}} kW/m²",
+   "mesAMesConsumoDo": "Month by month: data center consumption, wind used directly and grid energy (GWh)",
+   "mw": "{{v0}} / {{v1}} MW ({{v2}} %)",
+   "oDatacenterDeveTerDe": "the data center must have 1 to 20 000 racks",
+   "oMesmoConsumoDeCasas": "Same consumption as homes in the USA ({{v0}} MWh per year each)",
+   "paraGerar100DoConsumo": "To generate 100 % of the consumption over the year (on average)",
+   "paraOndeVaiAPotencia": "Where the data center power goes (MW)",
+   "perdasNosNoBreaksNos": "Losses in the UPS / in the transformers and cables",
+   "potenciaDeTiNominalMedia": "IT power: nominal / average at {{v0}} % load",
+   "potenciaMediaRecebidaConsumoMedio": "Average power received / average consumption",
+   "potenciaTotalDaInstalacaoMedia": "Total facility power (average)",
+   "pueCargaDasGpusCom": "PUE × GPU load: at low load, pumps and auxiliaries weigh more",
+   "puePotenciaTotalPotenciaDe": "PUE = total power ÷ IT power (world average ≈ 1.56; new liquid-cooled data centers: 1.1 to 1.2)",
+   "racksDeKwAcimaDa": "racks of {{v0}} kW: above the current generation (about 130 kW per 72-GPU rack); check the power supply and the flow per rack",
+   "racksPotenciaNominalGpusNo": "Racks × nominal power / total GPUs",
+   "saidaDosRacks": "Rack outlet",
+   "salaoDosRacksCercaDe": "Rack hall (about 3 m² per rack with aisles) / density",
+   "soComARedeCusto": "Grid only: energy cost / CO₂ per year",
+   "soDoCalorNoLiquido": "only {{v0}} % of the heat in the liquid with {{v1}} kW racks: air cannot handle densities above 30 to 40 kW per rack",
+   "sobraNaMediaDoAno": "Surplus in the yearly average (goes to the grid)",
+   "temperaturaDaAguaNaSaida": "Water temperature at the rack outlet × GPU load (same flow)",
+   "tiGpusCpusMemoriaE": "IT (GPUs, CPUs, memory and network)",
+   "tiGpusCpusRede": "IT (GPUs, CPUs, network)",
+   "torreECondensacao": "Tower and condenser water",
+   "transformadoresECabos": "Transformers and cables",
+   "usMilhoes": "US$ {{v0}} / {{v1}} million",
+   "usMilhoesT": "US$ {{v0}} million / {{v1}} t",
+   "ventiladoresDaTorreEBombas": "Tower fans and condenser-water pumps (estimate)",
+   "ventoUsadoDireto": "Wind used directly",
+   "wueAguaDeReposicaoEnergia": "WUE = makeup water ÷ IT energy"
   },
   "airProps": {
    "aTemperaturaDeBulboUmido": "",
@@ -13643,6 +13812,7 @@
    "balancoDeAguaDaTorre": "Tower water balance (m³/h)",
    "balancoDeEnergiaDaCentral": "CHILLED WATER PLANT ENERGY BALANCE",
    "balancoDeEnergiaDaCentral2": "Chilled water plant energy balance (kW)",
+   "balancoDeEnergiaSemChillers": "ENERGY BALANCE (no chillers: the tower directly cools the water coming from the exchanger)",
    "biocida": "Biocide",
    "biocidaChoque": "Biocide (shock)",
    "biocidaContinuo": "Continuous biocide",
@@ -13653,6 +13823,7 @@
    "cEWGKg": "{{v0}} °C and W = {{v1}} g/kg / {{v2}} °C saturated and W = {{v3}} g/kg",
    "cEficienciaDaTorre": "{{v0}} °C; tower efficiency {{v1}} %",
    "calorRejeitadoNaTorreCarga": "Heat rejected in the tower = load + compressors",
+   "calorRejeitadoNaTorreTrazido": "Heat rejected in the tower (brought by the hot water)",
    "cargaDoPredio": "Building load",
    "cargaTermicaDoPredioEvaporadores": "Building heat load (chiller evaporators)",
    "choqueDeBiocidaPpmEm": "Biocide shock ({{v0}}, {{v1}} ppm in {{v2}} h)",
@@ -13674,6 +13845,7 @@
    "kw": "",
    "kwKwPorCelula": "{{v0}} kW ({{v1}} kW per cell)",
    "kwTr": "{{v0}} kW ({{v1}} TR)",
+   "kwTrDeTorre": "{{v0}} kW ({{v1}} tower TR)",
    "kwTrDeTorreA": "{{v0}} kW ({{v1}} tower TR; {{v2}} × the load)",
    "lGPertoDoMaximo": "",
    "lHDeLDia": "{{v0}} L/h of {{v1}} ({{v2}} L/day of product; {{v3}} kg/day of {{v4}})",

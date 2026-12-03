@@ -215,7 +215,7 @@
    "etohMccabeEnergiaColunaMccabe": "etoh-mccabe energia-coluna mccabe-refluxo coluna-mccabe-preaquecida extractive fug ponchon-savarit acido-nitrico-azeotropo r410a-destilacao-extrativa-li",
    "flashExtracaoAbsorcaoEAdsorcao": "Flash, extracción, absorción y adsorción",
    "flashLleEllTernarioLeach": "flash lle ell-ternario leach gas adsorcao-mn co2-liquido-ionico metanol-agua-pcsaft metanol-agua-softsaft r410a-liquido-ionico-softsaft",
-   "hxBombaAfogadaGeradorVapor": "hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw refrig cag-shopping-torre r407c-evaporador",
+   "hxBombaAfogadaGeradorVapor": "hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica refrig cag-shopping-torre r407c-evaporador",
    "industriaQuimica": "Industria química",
    "mineracaoEMetalurgia": "Minería y metalurgia",
    "mineracaoMetalurgiaESolidos": "Minería, metalurgia y sólidos",
@@ -249,6 +249,7 @@
    "acoComercialRugosidade0046": "",
    "aguaEArea": "",
    "aguaECalor": "",
+   "aguaECusto": "Agua y costo",
    "aguaPura": "Agua pura",
    "aguaQuenteDe85Para": "",
    "aguaQuenteEGelada": "",
@@ -634,6 +635,7 @@
    "nH0CristalAnidro": "",
    "nivelDaDescargaZD": "",
    "nivelDaSuccaoZS": "",
+   "noBreaksDe971": "SAI (UPS) del 97 %, 1,5 % de pérdidas en transformadores y cables, 2 % de servicios auxiliares y 2 % del calor en los ventiladores de la torre y las bombas de condensación.",
    "nosModelosIndianoEChines": "",
    "nucleo": "",
    "numeroDeReatoresEVolumes": "",
@@ -700,6 +702,7 @@
    "r6000KwR": "R$ 6 000/kW, R$ 140/(kW·año), 25 años al 8 % anual, venta a R$ 200/MWh; 5 % de otras pérdidas.",
    "r6500KwR": "R$ 6 500/kW, R$ 150/(kW·año) de O&amp;M, 25 años al 8 % anual, venta a R$ 200/MWh; factor de emisión de la red de 0,0385 tCO₂/MWh y de una térmica a gas de 0,40.",
    "r7000KwR": "R$ 7 000/kW, R$ 90/(kW·año), 50 años al 8 % anual; evaporación neta de 600 mm al año; emisiones del lago de 0,02 tCO₂e/MWh (orden de magnitud).",
+   "racks": "Racks",
    "radiacaoEPerdas": "",
    "rastreadorOcupacaoDe035": "seguidor: ocupación de 0,35; fija: inclinación igual a la latitud (mínimo 10°) y distancia sin sombra de 9 h a 15 h en el solsticio de invierno; más 15 % de caminos, inversores y subestación.",
    "razaoEntreOTrabalhoIdeal": "",
@@ -824,9 +827,12 @@
    "t6Ternos965De": "",
    "t70CPor8H": "",
    "t75CBarraDeslizantePor": "",
+   "t80RacksDe125Kw": "80 racks de 125 kW con 72 GPU cada uno (10 MW de TI nominales) y carga media del 85 %; la sala ocupa unos 3 m² por rack con los pasillos.",
    "t82DeGorduraE16": "",
    "t82KgSDeAr": "",
    "t850C600KjKg": "",
+   "t85DoCalorPelasPlacas": "85 % del calor por las placas frías de los chips y el resto por las baterías de puerta trasera, en la misma agua; agua a 32 °C con calentamiento de 10 °C (sin corriente conectada); 2,5 bar de pérdida de carga y bombas del 70 %.",
+   "t85DoCalorSaiPor": "el 85 % del calor sale por evaporación en la torre, con 4 ciclos de concentración; red a US$ 70/MWh y 0,37 tCO₂/MWh (ERCOT), viento a US$ 30/MWh.",
    "t8VeiosBarraDeslizanteDe": "",
    "t90KgSDeAr": "",
    "t92DasUnidadesDisponiveisEm": "92 % de las unidades disponibles; cada mes enciende el número de unidades que da más potencia, cada una entre el caudal mínimo de la turbina y el nominal.",
@@ -1590,6 +1596,7 @@
   "controle": "Control",
   "correntes": "Corrientes",
   "cosmeticosShampoo": "Cosméticos (champú)",
+  "datacentersDeIa": "Centros de datos de IA",
   "energiasRenovaveis": "Energías renovables",
   "evaporadores": "Evaporadores",
   "extratores": "Extractores",
@@ -2345,6 +2352,63 @@
     },
     "uMode": {
      "rotulo": "Velocidad del fluido"
+    }
+   }
+  },
+  "ai_datacenter": {
+   "nome": "DATACENTER IA (centro de datos de inteligencia artificial): racks de GPU, refrigeración líquida directa al chip, PUE, agua y energía",
+   "param": {
+    "Tsup": {
+     "rotulo": "Temperatura del agua que llega a las placas frías{{v0}}"
+    },
+    "cc": {
+     "rotulo": "Ciclos de concentración de la torre (estimación del agua; el bloque de la torre da el valor exacto)"
+    },
+    "dP": {
+     "rotulo": "Pérdida de carga del circuito de los racks (placas frías, mangueras, colectores e intercambiador)"
+    },
+    "dT": {
+     "rotulo": "Calentamiento del agua en los racks a carga nominal (da el caudal sin corriente conectada)"
+    },
+    "etaB": {
+     "rotulo": "Eficiencia de las bombas del circuito de los racks"
+    },
+    "etaUPS": {
+     "rotulo": "Eficiencia de los SAI (UPS) que alimentan los racks"
+    },
+    "fLiq": {
+     "rotulo": "Calor retirado por el líquido en las placas frías de los chips (el resto sale al aire y va a las baterías de puerta trasera, en la misma agua)"
+    },
+    "feRede": {
+     "rotulo": "Factor de emisión de la red local (Texas, ERCOT: unas 0,37 tCO₂/MWh)"
+    },
+    "kCool": {
+     "rotulo": "Ventiladores de la torre y bombas del agua de condensación (% del calor rechazado)"
+    },
+    "kWr": {
+     "rotulo": "Potencia nominal de cada rack (72 GPU con CPU, memoria y red: unos 120 a 140 kW)"
+    },
+    "nG": {
+     "rotulo": "GPU por rack"
+    },
+    "nR": {
+     "rotulo": "Número de racks de GPU"
+    },
+    "pAux": {
+     "rotulo": "Iluminación, oficinas, seguridad y aire de las salas eléctricas (% de la potencia de TI nominal)"
+    },
+    "pDist": {
+     "rotulo": "Pérdidas en transformadores y cables (% de la potencia que pasa por ellos)"
+    },
+    "pEol": {
+     "rotulo": "Precio de la energía eólica en el contrato a largo plazo (PPA)"
+    },
+    "pRede": {
+     "rotulo": "Precio de la energía comprada a la red",
+     "unidade": "US$/MWh"
+    },
+    "util": {
+     "rotulo": "Carga media de las GPU (entrenamiento: 80 a 90 %; inferencia: 40 a 70 %)"
     }
    }
   },
@@ -8581,6 +8645,22 @@
    },
    "titulo": "CSTR transitorio con camisa (A → B exotérmica)"
   },
+  "datacenter_ia_eolica": {
+   "descricao": "80 racks de GPU (10 MW de TI), placas frías en los chips, intercambiador de placas (CDU), torre de enfriamiento sin enfriadoras y 6 aerogeneradores de 4,2 MW: PUE, agua y cuánto cubre el viento hora a hora",
+   "item": {
+    "aguaDaCdu32C": "Agua de la CDU (32 °C)",
+    "aguaDaTorre28C": "Agua de la torre (28 °C)",
+    "arUmidoEvaporacao": "Aire húmedo (evaporación)",
+    "datacenterDeIaComResfriamento": "Centro de datos de IA con refrigeración por agua y parque eólico (Texas)",
+    "datacenterIaDc10110": "DATACENTER IA DC-101 (10 MW de TI)",
+    "parqueEolicoPe1016": "Parque eólico PE-101 (6 × 4,2 MW)",
+    "purgaEsgoto": "Purga (alcantarillado)",
+    "torreTrf1014Celulas": "Torre TRF-101 (4 celdas)",
+    "voltaAoTrocador28C": "Retorno al intercambiador (28 °C)",
+    "voltaAosRacks32C": "Retorno a los racks (32 °C)"
+   },
+   "nome": "Centro de datos de IA en el oeste de Texas refrigerado por agua, con parque eólico"
+  },
   "degomagem_oleo_soja": {
    "item": {
     "aguaDeHidratacao70C": "Agua de hidratación (70 °C)",
@@ -9525,6 +9605,7 @@
    "efluenteCoagulado": "Efluente coagulado",
    "elementos": "Elementos",
    "eluato": "Eluato",
+   "energiaEolica": "Energía eólica",
    "enxofre": "Azufre",
    "escape": "Escape",
    "escapeDaAlta": "Escape de alta",
@@ -9742,6 +9823,7 @@
    "aguaFiltrada": "agua filtrada",
    "aguaFloculada": "agua floculada",
    "aguaFriaDaBaciaAos": "agua fría de la balsa (hacia los condensadores)",
+   "aguaFriaParaAsPlacas": "agua fría para las placas frías de los racks",
    "aguaGelada": "agua helada",
    "aguaGeladaResfriamento": "agua helada (enfriamiento)",
    "aguaOuAcidoDiluido": "agua o ácido diluido",
@@ -9751,6 +9833,7 @@
    "aguaPurificada": "agua purificada",
    "aguaQuenteAquecimento": "agua caliente (calentamiento)",
    "aguaQuenteDosCondensadores": "agua caliente (de los condensadores)",
+   "aguaQuenteParaOTrocador": "agua caliente hacia el intercambiador (CDU)",
    "aguaRecuperadaVoltaAEta": "agua recuperada (vuelve a la ETAP)",
    "aguaSeparadaDreno": "agua separada (drenaje)",
    "aguaTratada": "agua tratada",
@@ -9832,6 +9915,7 @@
    "energiaDoCondensadorAcopladoPara": "energía del condensador acoplado (para otro equipo)",
    "energiaDoMotor": "energía del motor",
    "energiaEletricaGeradaPotenciaMedia": "energía eléctrica generada (potencia media)",
+   "energiaEletricaRecebidaPotenciaMedia": "energía eléctrica recibida (potencia media)",
    "energiaUtilDoCondensador": "energía útil del condensador",
    "entradaVaporOuGasDe": "entrada (vapor o gas a alta presión)",
    "enxofreFundidoOuConcentradoDe": "azufre fundido o concentrado de sulfuros",
@@ -10135,6 +10219,9 @@
   }
  },
  "icones": {
+  "ai_datacenter": {
+   "datacenterIa": "DATACENTER IA"
+  },
   "ball_mill": {
    "bond": "Bond"
   },
@@ -10459,12 +10546,13 @@
    "novoNa521Autoclave": "<0>🥫</0> <1>Novedad en la 5.21:</1> autoclave para alimentos en la paleta: calentamiento del punto frío de la lata, valor F₀ y esterilización de C. botulinum (12D), con vapor y agua de enfriamiento <2>→</2>",
    "novoNa522Energias": "<0>🌬️</0> <1>Novedad en la 5.22:</1> energías renovables: aerogenerador y planta fotovoltaica en la paleta, con un ejemplo que compara los dos en el mismo lugar (energía, factor de capacidad, área, costo y CO₂) <2>→</2>",
    "novoNa523Energia": "<0>⚡</0> <1>Novedad en la 5.23:</1> energía eléctrica completa: parque eólico con 100 o más aerogeneradores, conjunto de placas fotovoltaicas, hidroeléctrica tipo Itaipú y termoeléctrica de carbón de Europa, con dos ejemplos: Itaipú y cuatro fuentes de 1 000 MW comparadas (energía, costo, área y CO₂) <2>→</2>",
+   "novoNa524Datacenter": "<0>🖥️</0> <1>Novedad en la 5.24:</1> DATACENTER IA en la paleta: racks de GPU refrigerados por agua directamente en el chip, PUE y agua de la torre, con un ejemplo de centro de datos de IA en el oeste de Texas conectado a un intercambiador de placas, a una torre de enfriamiento sin enfriadoras y a un parque eólico <2>→</2>",
    "novoNa52A": "<0>🍫</0> <1>Novedad en la 5.2:</1> La Fábrica de Chocolate de los Sueños, con apertura animada y corrientes animadas en los diagramas de flujo <2>→</2>",
    "novoNa53Estacao": "<0>💧</0> <1>Novedad en la 5.3:</1> estación de tratamiento de agua potable (ETAP) convencional para 100 mil habitantes, con apertura animada, diez equipos nuevos (con el tratamiento del fango y la recuperación de agua) y la verificación de la Portaria 888/2021 <2>→</2>",
    "novoNa54Fabrica": "<0>🏭</0> <1>Novedad en la 5.4:</1> fábrica de cemento completa (CP II-E con escoria de alto horno) y plantas de ácido sulfúrico por combustión de azufre y por gas metalúrgico, con seis equipos nuevos <2>→</2>",
    "novoNa592": "<0>🧪</0> <1>Novedad en la 5.9.2:</1> torre de refrigeración y central de agua helada de un centro comercial, con purga automática y bombas dosificadoras <2>→</2>",
    "pularParaOConteudo": "Saltar al contenido",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSIÓN 5.23.0</0><1><2>EN PRUEBAS</2></1><3>Simulador de procesos químicos, bioprocesos, alimentos, nuclear, minería y metalurgia</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSIÓN 5.24.0</0><1><2>EN PRUEBAS</2></1><3>Simulador de procesos químicos, bioprocesos, alimentos, nuclear, minería y metalurgia</3>",
    "title": "Uso académico y docente · versión en fase de pruebas (leer el aviso)",
    "tutoriaisEPassoAPasso": "🎬 Tutoriales y paso a paso",
    "versaoParaNotebookPreferencialE": "<0>💻</0> Versión para portátil (preferente) · <1>📱</1> y para móvil",
@@ -10810,6 +10898,7 @@
   "nenhumSoOCombustivelPrincipal": "Ninguno (solo el combustible principal)",
   "noModeloFisicamenteF0": "en el modelo (físicamente: F ≥ 0 o C_A0 ≥ 0)",
   "numericaNoPontoDeMaxima": "numérica en el punto de máxima curvatura (como en el código MATLAB)",
+  "oesteDoTexasEuaAbilene": "Oeste de Texas, EE. UU. (Abilene/Sweetwater)",
   "oleoCombustivelBpf": "Fuelóleo (BPF)",
   "oleoDiesel": "Gasóleo",
   "paraleloASuperficieH0": "paralelo a la superficie (h = 0,0204 G^0,8)",
@@ -10819,6 +10908,7 @@
   "pchTipicaDeMinasGerais": "PCH típica de Minas Gerais: 2 × 10 MW",
   "pelaCargaDosChillersTr": "por la carga de los enfriadores (TR y COP)",
   "pelaCorrenteDeAguaQuente": "por la corriente de agua caliente conectada (caudal y temperatura)",
+  "pelaCorrenteDeAguaQuente2": "por la corriente de agua caliente, sin enfriadoras (centro de datos o proceso)",
   "pelosDoisLadosEsteiraPerfurada": "por ambos lados (cinta perforada o calentamiento radiante): L_ef = L/2",
   "pelton": "Pelton",
   "pequenoPorte10KwRotor": "Pequeño porte: 10 kW, rotor de 7 m, torre de 24 m",
@@ -11362,7 +11452,7 @@
    "title": "Abrir el simulador con el ejemplo La Fábrica de Chocolate de los Sueños"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>VERSIÓN 5.23.0</0><1>EN PRUEBAS</1>"
+   "texto": "SIMULA FÁCIL IA <0>VERSIÓN 5.24.0</0><1>EN PRUEBAS</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 la historia del diagrama y el artículo original · Marina · 4:02",
@@ -12156,6 +12246,85 @@
    "vazaoDeLiquidoNulaNa": "",
    "velocidadeIntersticialU": "Velocidad intersticial u",
    "zX2fCmT": ""
+  },
+  "ai_datacenter": {
+   "aAguaEsquentaCNos": "el agua se calienta {{v0}} °C en los racks: poco caudal, los chips del final del circuito quedan calientes (use de 8 a 15 °C)",
+   "aAguaEsquentaSoC": "el agua se calienta solo {{v0}} °C en los racks: caudal demasiado alto, las bombas gastan más de lo necesario",
+   "aEnergiaRecebidaCobreSo": "la energía recibida cubre solo el {{v0}} % del consumo medio: el resto viene de la red",
+   "aPotenciaDeCadaRack": "la potencia de cada rack debe estar entre 0 y 600 kW",
+   "aguaACFriaDemais": "agua a {{v0}} °C: demasiado fría para refrigeración directa al chip (riesgo de condensación en los racks); de 25 a 40 °C la torre hace el trabajo sin enfriadoras",
+   "aguaACNasPlacas": "agua a {{v0}} °C en las placas frías: por encima de la clase W45 de ASHRAE; los chips se calientan demasiado y reducen la frecuencia",
+   "aguaDaTorreEArea": "AGUA DE LA TORRE Y ÁREA (estimaciones)",
+   "aguaDeSaidaAC": "agua de salida a {{v0}} °C: por encima del límite usual de las placas frías y las mangueras (unos 60 a 65 °C)",
+   "aguaDosRacks": "agua de los racks",
+   "aguaDosRacksEntradaSaida": "Agua de los racks: entrada → salida",
+   "aguaDosRacksVazao": "Agua de los racks: caudal",
+   "auxiliares": "Auxiliares",
+   "bombasDoCircuitoDosRacks": "Bombas del circuito de los racks ({{v0}} bar)",
+   "bombasDosRacks": "Bombas de los racks",
+   "calorParaAAguaPlacas": "Calor hacia el agua: placas frías de los chips / baterías de puerta trasera / bombas",
+   "cargaMediaDasGpus": "Carga media de las GPU (%)",
+   "cercaDeAerogeradoresIguaisHoje": "unos {{v0}} aerogeneradores iguales (hoy: {{v1}})",
+   "coDaEnergiaCompradaPor": "CO₂ de la energía comprada por año: solo la red / con el viento",
+   "compradoDaRede": "Comprado a la red",
+   "compradoDaRedeExcedenteEolico": "Comprado a la red / excedente eólico vendido a la red",
+   "consumoAtendidoDiretoPelaFonte": "Consumo atendido directamente por la fuente, a la hora en que genera (sin baterías)",
+   "consumoDeEnergiaEPue": "CONSUMO DE ENERGÍA Y PUE",
+   "consumoDoDatacenter": "Consumo del centro de datos",
+   "contaHoraAHoraPela": "cálculo hora a hora con la distribución de Weibull del viento en cada hora de cada mes, sin baterías: en las calmas el centro de datos compra a la red y, con viento fuerte, sobra energía para vender",
+   "contaHoraAHoraPela2": "cálculo hora a hora con la media de cada hora en cada mes: los días nublados quedan ocultos, y con datos horarios reales la red cubre más de lo mostrado",
+   "custoDaEnergiaPorAno": "Costo de la energía por año: solo la red / viento (PPA) + red",
+   "datacenterEnergiaEolica": "CENTRO DE DATOS × ENERGÍA EÓLICA ({{v0}})",
+   "datacenterIaCentralDeDados": "DATACENTER IA: centro de datos de inteligencia artificial (refrigeración líquida directa al chip)",
+   "diaTipicoConsumoDoDatacenter": "Día típico: consumo del centro de datos × generación eólica (media del año)",
+   "energiaConsumidaPorAnoTotal": "Energía consumida por año: total / solo la TI",
+   "energiaEolicaPorAnoConsumo": "Energía eólica por año / consumo del centro de datos",
+   "energiaRecebidaPelaCorrente": "ENERGÍA RECIBIDA POR LA CORRIENTE",
+   "entradaPlacasFrias": "Entrada (placas frías)",
+   "esteDatacenter": "Este centro de datos",
+   "evaporacaoReposicaoDaTorreCiclos": "Evaporación / reposición de la torre ({{v0}} ciclos)",
+   "excedenteEolico": "Excedente eólico",
+   "faltaNaMediaDoAno": "Falta en la media del año (viene de la red)",
+   "geracaoEolica": "Generación eólica",
+   "gwh": "{{v0}} / {{v1}} GWh",
+   "gwhOVentoGeraDo": "{{v0}} / {{v1}} GWh (el viento genera el {{v2}} % del consumo)",
+   "gwhPorAno": "{{v0}} / {{v1}} GWh por año",
+   "iluminacaoEscritoriosEAuxiliares": "Iluminación, oficinas y auxiliares",
+   "informeOAquecimentoDaAgua": "indique el calentamiento del agua en los racks (mayor que 0,5 °C)",
+   "kgSMHL": "{{v0}} kg/s ({{v1}} m³/h; {{v2}} L/min por rack)",
+   "kwGpusWPorGpu": "{{v0}} × {{v1}} kW / {{v2}} GPU ({{v3}} W por GPU con el servidor)",
+   "lKwh": "L/kWh",
+   "mHMDia": "{{v0}} / {{v1}} m³/h ({{v2}} m³/día)",
+   "mKwM": "{{v0}} m² / {{v1}} kW/m²",
+   "mesAMesConsumoDo": "Mes a mes: consumo del centro de datos, viento usado directamente y energía de la red (GWh)",
+   "mw": "{{v0}} / {{v1}} MW ({{v2}} %)",
+   "oDatacenterDeveTerDe": "el centro de datos debe tener de 1 a 20 000 racks",
+   "oMesmoConsumoDeCasas": "El mismo consumo que casas en EE. UU. ({{v0}} MWh por año cada una)",
+   "paraGerar100DoConsumo": "Para generar el 100 % del consumo en el año (en la media)",
+   "paraOndeVaiAPotencia": "Adónde va la potencia del centro de datos (MW)",
+   "perdasNosNoBreaksNos": "Pérdidas en los SAI / en los transformadores y cables",
+   "potenciaDeTiNominalMedia": "Potencia de TI: nominal / media con {{v0}} % de carga",
+   "potenciaMediaRecebidaConsumoMedio": "Potencia media recibida / consumo medio",
+   "potenciaTotalDaInstalacaoMedia": "Potencia total de la instalación (media)",
+   "pueCargaDasGpusCom": "PUE × carga de las GPU: con poca carga, las bombas y los auxiliares pesan más",
+   "puePotenciaTotalPotenciaDe": "PUE = potencia total ÷ potencia de TI (media mundial ≈ 1,56; centros de datos nuevos con líquido: 1,1 a 1,2)",
+   "racksDeKwAcimaDa": "racks de {{v0}} kW: por encima de la generación actual (unos 130 kW por rack de 72 GPU); revise la alimentación eléctrica y el caudal por rack",
+   "racksPotenciaNominalGpusNo": "Racks × potencia nominal / GPU en total",
+   "saidaDosRacks": "Salida de los racks",
+   "salaoDosRacksCercaDe": "Sala de racks (unos 3 m² por rack con pasillos) / densidad",
+   "soComARedeCusto": "Solo con la red: costo de la energía / CO₂ por año",
+   "soDoCalorNoLiquido": "solo el {{v0}} % del calor en el líquido con racks de {{v1}} kW: el aire no alcanza para densidades por encima de 30 a 40 kW por rack",
+   "sobraNaMediaDoAno": "Sobra en la media del año (va a la red)",
+   "temperaturaDaAguaNaSaida": "Temperatura del agua a la salida de los racks × carga de las GPU (mismo caudal)",
+   "tiGpusCpusMemoriaE": "TI (GPU, CPU, memoria y red)",
+   "tiGpusCpusRede": "TI (GPU, CPU, red)",
+   "torreECondensacao": "Torre y condensación",
+   "transformadoresECabos": "Transformadores y cables",
+   "usMilhoes": "US$ {{v0}} / {{v1}} millones",
+   "usMilhoesT": "US$ {{v0}} millones / {{v1}} t",
+   "ventiladoresDaTorreEBombas": "Ventiladores de la torre y bombas del agua de condensación (estimación)",
+   "ventoUsadoDireto": "Viento usado directamente",
+   "wueAguaDeReposicaoEnergia": "WUE = agua de reposición ÷ energía de TI"
   },
   "airProps": {
    "aTemperaturaDeBulboUmido": "",
@@ -13643,6 +13812,7 @@
    "balancoDeAguaDaTorre": "Balance de agua de la torre (m³/h)",
    "balancoDeEnergiaDaCentral": "BALANCE DE ENERGÍA DE LA CENTRAL DE AGUA HELADA",
    "balancoDeEnergiaDaCentral2": "Balance de energía de la central de agua helada (kW)",
+   "balancoDeEnergiaSemChillers": "BALANCE DE ENERGÍA (sin enfriadoras: la torre enfría directamente el agua que viene del intercambiador)",
    "biocida": "Biocida",
    "biocidaChoque": "Biocida (choque)",
    "biocidaContinuo": "Biocida continuo",
@@ -13653,6 +13823,7 @@
    "cEWGKg": "{{v0}} °C y W = {{v1}} g/kg / {{v2}} °C saturado y W = {{v3}} g/kg",
    "cEficienciaDaTorre": "{{v0}} °C; eficiencia de la torre {{v1}} %",
    "calorRejeitadoNaTorreCarga": "Calor rechazado en la torre = carga + compresores",
+   "calorRejeitadoNaTorreTrazido": "Calor rechazado en la torre (traído por el agua caliente)",
    "cargaDoPredio": "Carga del edificio",
    "cargaTermicaDoPredioEvaporadores": "Carga térmica del edificio (evaporadores de las enfriadoras)",
    "choqueDeBiocidaPpmEm": "Choque de biocida ({{v0}}, {{v1}} ppm en {{v2}} h)",
@@ -13674,6 +13845,7 @@
    "kw": "",
    "kwKwPorCelula": "{{v0}} kW ({{v1}} kW por celda)",
    "kwTr": "{{v0}} kW ({{v1}} TR)",
+   "kwTrDeTorre": "{{v0}} kW ({{v1}} TR de torre)",
    "kwTrDeTorreA": "{{v0}} kW ({{v1}} TR de torre; {{v2}} × la carga)",
    "lGPertoDoMaximo": "",
    "lHDeLDia": "{{v0}} L/h de {{v1}} ({{v2}} L/día de producto; {{v3}} kg/día de {{v4}})",

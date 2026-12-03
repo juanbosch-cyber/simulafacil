@@ -215,7 +215,7 @@
    "etohMccabeEnergiaColunaMccabe": "etoh-mccabe energia-coluna mccabe-refluxo coluna-mccabe-preaquecida extractive fug ponchon-savarit acido-nitrico-azeotropo r410a-destilacao-extrativa-li",
    "flashExtracaoAbsorcaoEAdsorcao": "闪蒸、萃取、吸收与吸附",
    "flashLleEllTernarioLeach": "flash lle ell-ternario leach gas adsorcao-mn co2-liquido-ionico metanol-agua-pcsaft metanol-agua-softsaft r410a-liquido-ionico-softsaft",
-   "hxBombaAfogadaGeradorVapor": "hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw refrig cag-shopping-torre r407c-evaporador",
+   "hxBombaAfogadaGeradorVapor": "hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica refrig cag-shopping-torre r407c-evaporador",
    "industriaQuimica": "化学工业",
    "mineracaoEMetalurgia": "采矿与冶金",
    "mineracaoMetalurgiaESolidos": "采矿、冶金与固体",
@@ -249,6 +249,7 @@
    "acoComercialRugosidade0046": "",
    "aguaEArea": "",
    "aguaECalor": "",
+   "aguaECusto": "水与成本",
    "aguaPura": "纯水",
    "aguaQuenteDe85Para": "",
    "aguaQuenteEGelada": "",
@@ -634,6 +635,7 @@
    "nH0CristalAnidro": "",
    "nivelDaDescargaZD": "",
    "nivelDaSuccaoZS": "",
+   "noBreaksDe971": "UPS 效率 97 %，变压器和电缆损耗 1.5 %，辅助用电 2 %，冷却塔风机和冷却水泵耗电为热负荷的 2 %。",
    "nosModelosIndianoEChines": "",
    "nucleo": "",
    "numeroDeReatoresEVolumes": "",
@@ -700,6 +702,7 @@
    "r6000KwR": "R$ 6 000/kW，R$ 140/(kW·年)，25 年、年利率 8 %，售价 R$ 200/MWh；其他损失 5 %。",
    "r6500KwR": "R$ 6 500/kW，运维 R$ 150/(kW·年)，25 年、年利率 8 %，售电价 R$ 200/MWh；电网排放因子 0.0385 tCO₂/MWh，燃气电厂 0.40。",
    "r7000KwR": "R$ 7 000/kW，R$ 90/(kW·年)，50 年、年利率 8 %；净蒸发 600 mm/年；水库排放 0.02 tCO₂e/MWh（数量级）。",
+   "racks": "机柜",
    "radiacaoEPerdas": "",
    "rastreadorOcupacaoDe035": "跟踪支架：地面覆盖率 0.35；固定支架：倾角等于纬度（至少 10°），冬至 9 时至 15 时无遮挡间距；另加 15 % 道路、逆变器和变电站用地。",
    "razaoEntreOTrabalhoIdeal": "",
@@ -824,9 +827,12 @@
    "t6Ternos965De": "",
    "t70CPor8H": "",
    "t75CBarraDeslizantePor": "",
+   "t80RacksDe125Kw": "80 个 125 kW 机柜，每柜 72 块 GPU（额定 IT 功率 10 MW），平均负载 85 %；机房含通道约每柜 3 m²。",
    "t82DeGorduraE16": "",
    "t82KgSDeAr": "",
    "t850C600KjKg": "",
+   "t85DoCalorPelasPlacas": "85 % 的热量经芯片冷板带走，其余经同一水路的背板换热器带走；水温 32 °C，温升 10 °C（未连接物流时）；压降 2.5 bar，泵效率 70 %。",
+   "t85DoCalorSaiPor": "85 % 的热量在冷却塔中以蒸发方式排出，浓缩倍数 4；电网电价 70 美元/MWh、0.37 tCO₂/MWh（ERCOT），风电 30 美元/MWh。",
    "t8VeiosBarraDeslizanteDe": "",
    "t90KgSDeAr": "",
    "t92DasUnidadesDisponiveisEm": "92 % 的机组可用；每月开启使出力最大的机组台数，每台在水轮机最小流量和额定流量之间运行。",
@@ -1590,6 +1596,7 @@
   "controle": "控制",
   "correntes": "物流",
   "cosmeticosShampoo": "化妆品（洗发水）",
+  "datacentersDeIa": "AI 数据中心",
   "energiasRenovaveis": "可再生能源",
   "evaporadores": "蒸发器",
   "extratores": "萃取器",
@@ -2345,6 +2352,63 @@
     },
     "uMode": {
      "rotulo": "流体速度"
+    }
+   }
+  },
+  "ai_datacenter": {
+   "nome": "AI 数据中心（人工智能数据中心）：GPU 机柜、芯片直接液冷、PUE、水与能源",
+   "param": {
+    "Tsup": {
+     "rotulo": "进入冷板的水温{{v0}}"
+    },
+    "cc": {
+     "rotulo": "冷却塔浓缩倍数（用于估算用水；冷却塔模块给出准确值）"
+    },
+    "dP": {
+     "rotulo": "机柜水路压降（冷板、软管、分水器和换热器）"
+    },
+    "dT": {
+     "rotulo": "额定负载下机柜内水温升（未连接物流时据此求流量）"
+    },
+    "etaB": {
+     "rotulo": "机柜水路水泵效率"
+    },
+    "etaUPS": {
+     "rotulo": "为机柜供电的 UPS 效率"
+    },
+    "fLiq": {
+     "rotulo": "芯片冷板中由液体带走的热量（其余进入空气，由同一水路的背板换热器带走）"
+    },
+    "feRede": {
+     "rotulo": "当地电网排放因子（得克萨斯州 ERCOT：约 0.37 tCO₂/MWh）"
+    },
+    "kCool": {
+     "rotulo": "冷却塔风机和冷却水泵（占排热量的 %）"
+    },
+    "kWr": {
+     "rotulo": "每个机柜的额定功率（72 块 GPU 加 CPU、内存和网络：约 120 至 140 kW）"
+    },
+    "nG": {
+     "rotulo": "每柜 GPU 数"
+    },
+    "nR": {
+     "rotulo": "GPU 机柜数量"
+    },
+    "pAux": {
+     "rotulo": "照明、办公、安保和配电室空调（占额定 IT 功率的 %）"
+    },
+    "pDist": {
+     "rotulo": "变压器和电缆损耗（占通过功率的 %）"
+    },
+    "pEol": {
+     "rotulo": "长期购电协议（PPA）中的风电价格"
+    },
+    "pRede": {
+     "rotulo": "从电网购电的价格",
+     "unidade": "美元/MWh"
+    },
+    "util": {
+     "rotulo": "GPU 平均负载（训练：80 至 90 %；推理：40 至 70 %）"
     }
    }
   },
@@ -8581,6 +8645,22 @@
    },
    "titulo": "带夹套的瞬态 CSTR（A → B 放热反应）"
   },
+  "datacenter_ia_eolica": {
+   "descricao": "80 个 GPU 机柜（10 MW IT）、芯片冷板、板式换热器（CDU）、无冷水机组的冷却塔和 6 台 4.2 MW 风机：PUE、用水以及风电逐小时的覆盖率",
+   "item": {
+    "aguaDaCdu32C": "来自 CDU 的水（32 °C）",
+    "aguaDaTorre28C": "冷却塔来水（28 °C）",
+    "arUmidoEvaporacao": "湿空气（蒸发）",
+    "datacenterDeIaComResfriamento": "水冷 AI 数据中心与风电场（得克萨斯州）",
+    "datacenterIaDc10110": "AI 数据中心 DC-101（10 MW IT）",
+    "parqueEolicoPe1016": "风电场 PE-101（6 × 4.2 MW）",
+    "purgaEsgoto": "排污（下水道）",
+    "torreTrf1014Celulas": "冷却塔 TRF-101（4 格）",
+    "voltaAoTrocador28C": "返回换热器（28 °C）",
+    "voltaAosRacks32C": "返回机柜（32 °C）"
+   },
+   "nome": "得克萨斯州西部水冷 AI 数据中心与风电场"
+  },
   "degomagem_oleo_soja": {
    "item": {
     "aguaDeHidratacao70C": "水化用水（70 °C）",
@@ -9525,6 +9605,7 @@
    "efluenteCoagulado": "混凝后污水",
    "elementos": "燃料组件",
    "eluato": "洗脱液",
+   "energiaEolica": "风电",
    "enxofre": "硫磺",
    "escape": "排汽",
    "escapeDaAlta": "高压缸排汽",
@@ -9742,6 +9823,7 @@
    "aguaFiltrada": "滤后水",
    "aguaFloculada": "絮凝后水",
    "aguaFriaDaBaciaAos": "集水池冷水（去冷凝器）",
+   "aguaFriaParaAsPlacas": "供给机柜冷板的冷水",
    "aguaGelada": "冷冻水",
    "aguaGeladaResfriamento": "冷冻水（冷却）",
    "aguaOuAcidoDiluido": "水或稀酸",
@@ -9751,6 +9833,7 @@
    "aguaPurificada": "纯化水",
    "aguaQuenteAquecimento": "热水（加热）",
    "aguaQuenteDosCondensadores": "热水（来自冷凝器）",
+   "aguaQuenteParaOTrocador": "去往换热器（CDU）的热水",
    "aguaRecuperadaVoltaAEta": "回收水（返回净水厂）",
    "aguaSeparadaDreno": "分离水（疏水）",
    "aguaTratada": "处理后水",
@@ -9832,6 +9915,7 @@
    "energiaDoCondensadorAcopladoPara": "耦合冷凝器能量（供其他设备）",
    "energiaDoMotor": "电机能量",
    "energiaEletricaGeradaPotenciaMedia": "发电量（平均功率）",
+   "energiaEletricaRecebidaPotenciaMedia": "接收的电能（平均功率）",
    "energiaUtilDoCondensador": "冷凝器有效能量",
    "entradaVaporOuGasDe": "入口（高压蒸汽或气体）",
    "enxofreFundidoOuConcentradoDe": "熔融硫或硫化物精矿",
@@ -10135,6 +10219,9 @@
   }
  },
  "icones": {
+  "ai_datacenter": {
+   "datacenterIa": "AI 数据中心"
+  },
   "ball_mill": {
    "bond": "Bond"
   },
@@ -10459,12 +10546,13 @@
    "novoNa521Autoclave": "<0>🥫</0> <1>5.21 版新增：</1>设备面板中的食品杀菌锅：罐内冷点升温、F₀ 值和肉毒梭菌（12D）灭菌，并计算蒸汽和冷却水 <2>→</2>",
    "novoNa522Energias": "<0>🌬️</0> <1>5.22 版新增：</1>可再生能源：设备面板中的风力发电机和光伏电站，并附有在同一地点比较两者的示例（发电量、容量因子、占地、成本和 CO₂） <2>→</2>",
    "novoNa523Energia": "<0>⚡</0> <1>5.23 版新增：</1>完整的电力板块：100 台以上风机的风电场、光伏阵列、伊泰普式水电站和欧洲燃煤电厂，并附两个示例：伊泰普，以及四种 1 000 MW 电源的比较（发电量、成本、占地和 CO₂） <2>→</2>",
+   "novoNa524Datacenter": "<0>🖥️</0> <1>5.24 版新增：</1>组件面板新增 AI 数据中心：GPU 机柜芯片直接水冷、PUE 和冷却塔用水，并附得克萨斯州西部 AI 数据中心示例，连接板式换热器、无冷水机组的冷却塔和风电场 <2>→</2>",
    "novoNa52A": "<0>🍫</0> <1>5.2 新增：</1>梦幻巧克力工厂，带开场动画，流程图中的物流可动态显示 <2>→</2>",
    "novoNa53Estacao": "<0>💧</0> <1>5.3 版新增：</1>服务 10 万人口的常规净水厂，配有开场动画、十种新设备（含污泥处理和回收水）以及 888/2021 号法规核对 <2>→</2>",
    "novoNa54Fabrica": "<0>🏭</0> <1>5.4 版新增：</1>完整的水泥厂（掺高炉矿渣的 CP II-E）以及硫磺制酸和冶炼烟气制酸厂，新增六种设备 <2>→</2>",
    "novoNa592": "<0>🧪</0> <1>5.9.2 版新增：</1>购物中心的冷却塔和冷冻水站，配有自动排污和计量泵 <2>→</2>",
    "pularParaOConteudo": "跳到正文",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>版本 5.23.0</0><1><2>测试版</2></1><3>化工、生物过程、食品、核能、采矿与冶金过程模拟器</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>版本 5.24.0</0><1><2>测试版</2></1><3>化工、生物过程、食品、核能、采矿与冶金过程模拟器</3>",
    "title": "仅供学术和教学使用 · 测试阶段版本（阅读说明）",
    "tutoriaisEPassoAPasso": "🎬 教程与分步指南",
    "versaoParaNotebookPreferencialE": "<0>💻</0> 电脑版（推荐）· <1>📱</1> 及手机版",
@@ -10810,6 +10898,7 @@
   "nenhumSoOCombustivelPrincipal": "无（仅主燃料）",
   "noModeloFisicamenteF0": "在模型中（物理上：F ≥ 0 或 C_A0 ≥ 0）",
   "numericaNoPontoDeMaxima": "在最大曲率点数值计算（与 MATLAB 代码相同）",
+  "oesteDoTexasEuaAbilene": "美国得克萨斯州西部（阿比林/斯威特沃特）",
   "oleoCombustivelBpf": "燃料油（低倾点重油）",
   "oleoDiesel": "柴油",
   "paraleloASuperficieH0": "平行于表面（h = 0.0204 G^0.8）",
@@ -10819,6 +10908,7 @@
   "pchTipicaDeMinasGerais": "米纳斯吉拉斯州典型小水电站：2 × 10 MW",
   "pelaCargaDosChillersTr": "按冷水机组负荷（冷吨和 COP）",
   "pelaCorrenteDeAguaQuente": "按所连接的热水物流（流量和温度）",
+  "pelaCorrenteDeAguaQuente2": "按连接的热水物流，无冷水机组（数据中心或工艺）",
   "pelosDoisLadosEsteiraPerfurada": "双面（多孔输送带或辐射加热）：L_ef = L/2",
   "pelton": "冲击式（Pelton）",
   "pequenoPorte10KwRotor": "小型：10 kW，风轮 7 m，塔高 24 m",
@@ -11360,7 +11450,7 @@
    "title": "打开模拟器并载入示例“梦幻巧克力工厂”"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>版本 5.23.0</0><1>测试版</1>"
+   "texto": "SIMULA FÁCIL IA <0>版本 5.24.0</0><1>测试版</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 图解法的历史和原始论文 · Marina · 4:02",
@@ -12154,6 +12244,85 @@
    "vazaoDeLiquidoNulaNa": "",
    "velocidadeIntersticialU": "间隙流速 u",
    "zX2fCmT": ""
+  },
+  "ai_datacenter": {
+   "aAguaEsquentaCNos": "水在机柜中升温 {{v0}} °C：流量太小，水路末端的芯片过热（建议 8 至 15 °C）",
+   "aAguaEsquentaSoC": "水在机柜中只升温 {{v0}} °C：流量过大，水泵耗电超出所需",
+   "aEnergiaRecebidaCobreSo": "接收的电能只覆盖平均用电的 {{v0}} %：其余来自电网",
+   "aPotenciaDeCadaRack": "每个机柜的功率应在 0 至 600 kW 之间",
+   "aguaACFriaDemais": "{{v0}} °C 的水：对芯片直接液冷来说太冷（机柜内有结露风险）；25 至 40 °C 时冷却塔无需冷水机组即可完成冷却",
+   "aguaACNasPlacas": "冷板进水 {{v0}} °C：高于 ASHRAE W45 等级；芯片过热并降频",
+   "aguaDaTorreEArea": "冷却塔用水与面积（估算）",
+   "aguaDeSaidaAC": "出水 {{v0}} °C：超过冷板和软管的常规上限（约 60 至 65 °C）",
+   "aguaDosRacks": "机柜用水",
+   "aguaDosRacksEntradaSaida": "机柜用水：进口 → 出口",
+   "aguaDosRacksVazao": "机柜用水：流量",
+   "auxiliares": "辅助用电",
+   "bombasDoCircuitoDosRacks": "机柜水路水泵（{{v0}} bar）",
+   "bombasDosRacks": "机柜水泵",
+   "calorParaAAguaPlacas": "进入水中的热量：芯片冷板 / 背板换热器 / 水泵",
+   "cargaMediaDasGpus": "GPU 平均负载（%）",
+   "cercaDeAerogeradoresIguaisHoje": "约 {{v0}} 台相同风机（目前：{{v1}} 台）",
+   "coDaEnergiaCompradaPor": "每年购电的 CO₂：仅电网 / 加风电",
+   "compradoDaRede": "从电网购入",
+   "compradoDaRedeExcedenteEolico": "从电网购入 / 风电余量售给电网",
+   "consumoAtendidoDiretoPelaFonte": "电源发电时直接满足的用电（无电池）",
+   "consumoDeEnergiaEPue": "能耗与 PUE",
+   "consumoDoDatacenter": "数据中心用电",
+   "contaHoraAHoraPela": "按每月每小时风速的威布尔分布逐小时计算，无电池：无风时数据中心从电网购电，大风时有余电出售",
+   "contaHoraAHoraPela2": "按每月每小时的平均值逐小时计算：阴天被平均掉，若用实际逐时数据，电网需补充的比显示的更多",
+   "custoDaEnergiaPorAno": "每年电费：仅电网 / 风电（PPA）+ 电网",
+   "datacenterEnergiaEolica": "数据中心 × 风电（{{v0}}）",
+   "datacenterIaCentralDeDados": "AI 数据中心：人工智能数据中心（芯片直接液冷）",
+   "diaTipicoConsumoDoDatacenter": "典型日：数据中心用电 × 风电出力（全年平均）",
+   "energiaConsumidaPorAnoTotal": "年用电量：总计 / 仅 IT",
+   "energiaEolicaPorAnoConsumo": "年风电量 / 数据中心用电量",
+   "energiaRecebidaPelaCorrente": "经物流接收的能量",
+   "entradaPlacasFrias": "进口（冷板）",
+   "esteDatacenter": "本数据中心",
+   "evaporacaoReposicaoDaTorreCiclos": "冷却塔蒸发 / 补水（浓缩倍数 {{v0}}）",
+   "excedenteEolico": "风电余量",
+   "faltaNaMediaDoAno": "全年平均缺口（来自电网）",
+   "geracaoEolica": "风电出力",
+   "gwh": "{{v0}} / {{v1}} GWh",
+   "gwhOVentoGeraDo": "{{v0}} / {{v1}} GWh（风电相当于用电量的 {{v2}} %）",
+   "gwhPorAno": "每年 {{v0}} / {{v1}} GWh",
+   "iluminacaoEscritoriosEAuxiliares": "照明、办公和辅助用电",
+   "informeOAquecimentoDaAgua": "请输入机柜内的水温升（大于 0.5 °C）",
+   "kgSMHL": "{{v0}} kg/s（{{v1}} m³/h；每柜 {{v2}} L/min）",
+   "kwGpusWPorGpu": "{{v0}} × {{v1}} kW / {{v2}} 块 GPU（含服务器每块 GPU {{v3}} W）",
+   "lKwh": "L/kWh",
+   "mHMDia": "{{v0}} / {{v1}} m³/h（{{v2}} m³/天）",
+   "mKwM": "{{v0}} m² / {{v1}} kW/m²",
+   "mesAMesConsumoDo": "逐月：数据中心用电、直接使用的风电和电网电量（GWh）",
+   "mw": "{{v0}} / {{v1}} MW（{{v2}} %）",
+   "oDatacenterDeveTerDe": "数据中心的机柜数应为 1 至 20 000 个",
+   "oMesmoConsumoDeCasas": "相当于美国家庭的用电量（每户每年 {{v0}} MWh）",
+   "paraGerar100DoConsumo": "要全年（平均）发出 100 % 的用电量",
+   "paraOndeVaiAPotencia": "数据中心的功率去向（MW）",
+   "perdasNosNoBreaksNos": "UPS 损耗 / 变压器和电缆损耗",
+   "potenciaDeTiNominalMedia": "IT 功率：额定 / {{v0}} % 负载时的平均值",
+   "potenciaMediaRecebidaConsumoMedio": "接收的平均功率 / 平均用电",
+   "potenciaTotalDaInstalacaoMedia": "设施总功率（平均）",
+   "pueCargaDasGpusCom": "PUE × GPU 负载：负载低时，水泵和辅助用电占比更大",
+   "puePotenciaTotalPotenciaDe": "PUE = 总功率 ÷ IT 功率（全球平均 ≈ 1.56；新建液冷数据中心：1.1 至 1.2）",
+   "racksDeKwAcimaDa": "{{v0}} kW 的机柜：超过当前一代（72 块 GPU 的机柜约 130 kW）；请核对供电和每柜流量",
+   "racksPotenciaNominalGpusNo": "机柜数 × 额定功率 / GPU 总数",
+   "saidaDosRacks": "机柜出口",
+   "salaoDosRacksCercaDe": "机房（含通道约每柜 3 m²）/ 功率密度",
+   "soComARedeCusto": "仅用电网：每年电费 / CO₂",
+   "soDoCalorNoLiquido": "{{v1}} kW 的机柜只有 {{v0}} % 的热量进入液体：每柜超过 30 至 40 kW 时空气无法散热",
+   "sobraNaMediaDoAno": "全年平均余量（送入电网）",
+   "temperaturaDaAguaNaSaida": "机柜出口水温 × GPU 负载（流量不变）",
+   "tiGpusCpusMemoriaE": "IT（GPU、CPU、内存和网络）",
+   "tiGpusCpusRede": "IT（GPU、CPU、网络）",
+   "torreECondensacao": "冷却塔与冷却水",
+   "transformadoresECabos": "变压器和电缆",
+   "usMilhoes": "{{v0}} / {{v1}} 百万美元",
+   "usMilhoesT": "{{v0}} 百万美元 / {{v1}} t",
+   "ventiladoresDaTorreEBombas": "冷却塔风机和冷却水泵（估算）",
+   "ventoUsadoDireto": "直接使用的风电",
+   "wueAguaDeReposicaoEnergia": "WUE = 补水量 ÷ IT 电量"
   },
   "airProps": {
    "aTemperaturaDeBulboUmido": "",
@@ -13641,6 +13810,7 @@
    "balancoDeAguaDaTorre": "冷却塔水量衡算（m³/h）",
    "balancoDeEnergiaDaCentral": "冷冻水站能量衡算",
    "balancoDeEnergiaDaCentral2": "冷冻水站能量衡算（kW）",
+   "balancoDeEnergiaSemChillers": "能量平衡（无冷水机组：冷却塔直接冷却来自换热器的水）",
    "biocida": "杀菌剂",
    "biocidaChoque": "杀菌剂（冲击）",
    "biocidaContinuo": "连续杀菌剂",
@@ -13651,6 +13821,7 @@
    "cEWGKg": "{{v0}} °C，W = {{v1}} g/kg / {{v2}} °C 饱和，W = {{v3}} g/kg",
    "cEficienciaDaTorre": "{{v0}} °C；冷却塔效率 {{v1}} %",
    "calorRejeitadoNaTorreCarga": "冷却塔排热 = 负荷 + 压缩机",
+   "calorRejeitadoNaTorreTrazido": "冷却塔排热量（由热水带来）",
    "cargaDoPredio": "建筑负荷",
    "cargaTermicaDoPredioEvaporadores": "建筑热负荷（冷水机组蒸发器）",
    "choqueDeBiocidaPpmEm": "杀菌剂冲击（{{v0}}，{{v1}} ppm，{{v2}} h）",
@@ -13672,6 +13843,7 @@
    "kw": "",
    "kwKwPorCelula": "{{v0}} kW（每格 {{v1}} kW）",
    "kwTr": "{{v0}} kW（{{v1}} RT）",
+   "kwTrDeTorre": "{{v0}} kW（冷却塔 {{v1}} 冷吨）",
    "kwTrDeTorreA": "{{v0}} kW（冷却塔 {{v1}} RT；负荷的 {{v2}} 倍）",
    "lGPertoDoMaximo": "",
    "lHDeLDia": "{{v1}} {{v0}} L/h（每天药剂 {{v2}} L；每天 {{v4}} {{v3}} kg）",

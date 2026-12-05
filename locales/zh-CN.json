@@ -1130,6 +1130,8 @@
    "nadaEncontradoNoBancoAmpliado": "扩展数据库中未找到结果。"
   },
   "fieldHTML": {
+   "automatico": "自动：{{v0}}",
+   "automaticoCalculadoAoSimular": "自动：模拟时计算",
    "fracaoSaida1": "比例 → 出口 1",
    "molLSolventeCompleta": "mol/L（溶剂补足）",
    "valor": "{{v0}}（数值）"
@@ -5277,10 +5279,10 @@
      "rotulo": "批量实验投加量（炭质量 ÷ 体积）"
     },
     "dpB": {
-     "rotulo": "平均粒径（留空 = 该炭的典型值）"
+     "rotulo": "颗粒平均粒径（默认为该炭的典型值）"
     },
     "epsB": {
-     "rotulo": "床层孔隙率（留空 = 该炭的典型值）"
+     "rotulo": "床层孔隙率（默认为该炭的典型值）"
     },
     "isoData": {
      "rotulo": "等温线（批量，平衡态）：Ce（mg/L）与 qe（mg/g），每行一次实验"
@@ -5292,7 +5294,7 @@
      "rotulo": "动力学（批量）：时间 t（min）与 qt（mg/g），每行一个样品"
     },
     "lim": {
-     "rotulo": "定义穿透点的出口限值（留空 = CONAMA 430）"
+     "rotulo": "定义穿透的出水限值（默认为该金属的 CONAMA 430 限值）"
     },
     "metal": {
      "rotulo": "重金属（污染离子）"
@@ -5301,7 +5303,7 @@
      "rotulo": "自定义炭：Sips 指数 ns（1 = Langmuir）"
     },
     "pH": {
-     "rotulo": "水的 pH（留空 = 该金属的最佳 pH）"
+     "rotulo": "水的 pH（默认为该金属的最佳 pH）"
     },
     "pzc": {
      "rotulo": "自定义炭：零电荷点 pH"
@@ -5310,7 +5312,7 @@
      "rotulo": "自定义炭：Langmuir qm"
     },
     "rhoB": {
-     "rotulo": "床层密度（留空 = 该炭的典型值）"
+     "rotulo": "床层密度（默认为该炭的典型值）"
     },
     "tEnd": {
      "rotulo": "吸附柱运行时间（留空 = 化学计量时间的 1.6 倍）"
@@ -12713,6 +12715,15 @@
   "TD_MOD": {
    "bateladaModeloTaxaConstanteConveccao": "间歇式：模型，恒速期（空气对流）+ 降速期"
   },
+  "TYPES": {
+   "faixaUsual035A": "常见范围：0.35 至 0.55",
+   "faixaUsual05A": "常见范围：0.5 至 10 1/h；留空 = 由动力学拟合计算",
+   "faixaUsual15A": "常见范围：化学计量时间的 1.5 至 2 倍，以便看到完整曲线",
+   "faixaUsual200A450": "常见范围：生物炭 200 至 450 kg/m³，活性炭 450 至 550，骨炭 650 至 850",
+   "faixaUsualEmColunasDe": "实验室柱的常见范围：0.3 至 2 mm",
+   "faixaUsualEmLaboratorio1": "实验室常见范围：1 至 5 cm（至少为颗粒粒径的 20 倍）",
+   "faixaUsualEmLaboratorio3": "实验室常见范围：3 至 30 cm"
+  },
   "UHE": {
    "deMinasGerais": "米纳斯吉拉斯州",
    "parana": "巴拉那",
@@ -15688,6 +15699,12 @@
    "iapwsIf97CorrenteDeAgua": "IAPWS-IF97（纯水物流，精确状态）",
    "propriedadesDaAgua": "水的物性"
   },
+  "hmHintLim": {
+   "conama430LancamentoParaO": "{{v0}} 的 CONAMA 430（排放）限值：{{v1}} mg/L；河流（CONAMA 357，2 类）：{{v2}} mg/L"
+  },
+  "hmHintPH": {
+   "phOtimoDoFaixaUsual": "{{v0}} 的最佳 pH：{{v1}}。试验常见范围：阳离子 4 至 6.5；Cr(VI) 和 As(V) 2 至 4"
+  },
   "hmMechText": {
    "cOhHAsoC": "≡C–OH₂⁺ + H₂AsO₄⁻ ⇌ ≡C–OH₂⁺···⁻O–AsO(OH)₂（离子对和氢键）",
    "cOhHcroCOcro": "≡C–OH + HCrO₄⁻ ⇌ ≡C–OCrO₃⁻ + H₂O（配体交换）；生成的 Cr³⁺ 以 ≡COO–Cr²⁺ 形式被固定",
@@ -15744,7 +15761,6 @@
    "comoConfirmarNoLaboratorio": "如何在实验室验证",
    "comparacaoDosCarvoesParaLangmuir": "各种炭对 {{v0}} 的比较（Langmuir，pH {{v1}} 时的典型值）",
    "composicaoTipica": "典型组成",
-   "conama430": "（CONAMA 430）",
    "concentracaoDeEntradaC": "入口浓度 C₀",
    "concentracaoDeNaEntradaNula": "入口 {{v0}} 浓度为零",
    "conecteACorrenteDeAgua": "请连接受污染水的物流",
@@ -15755,6 +15771,8 @@
    "dadosExperimentais": "实验数据",
    "dadosIlustrativos": "（示例数据）",
    "dadosIlustrativos2": "示例数据",
+   "densidadeDoLeitoInformada": "床层密度（给定值）",
+   "densidadeDoLeitoTipicaDo": "床层密度（该炭的典型值）",
    "desvioDaEdpEmRelacao": "偏微分方程与吸附柱数据的偏差（C/C₀ 的 RMSE）",
    "difusaoIntraparticulaWeberMorris": "颗粒内扩散（Weber–Morris）",
    "dispersaoAxialDeChungE": "轴向弥散 De（Chung 和 Wen）",
@@ -15773,11 +15791,13 @@
    "isotermaDeAdsorcaoEm": "吸附等温线：{{v0}} 在{{v1}}上{{v2}}",
    "isotermaQueMelhorDescreveOs": "最能描述数据的等温线",
    "langmuirR": "Langmuir（R² = {{v0}}）",
+   "ldfKfAutomaticoKDa": "LDF：kf（自动：拟一级动力学的 k₁）",
    "leitoAlturaDiametro": "床层：高度 · 直径",
    "leitoCurtoParaOTamanho": "相对于粒径床层太短（床层 Peclet 数 {{v0}}）：轴向弥散使曲线明显变宽。",
    "limiteDeMgLC": "限值 {{v0}} mg/L（C/C₀ = {{v1}}）",
    "limiteNoRioConama357": "河流限值（CONAMA 357，2 类水体）",
-   "limiteParaLancamentoUsadoNa": "用于穿透点的排放限值{{v0}}",
+   "limiteParaLancamentoUsadoNa": "用于穿透点的排放限值（CONAMA 430）",
+   "limiteParaLancamentoUsadoNa2": "用于穿透点的排放限值（给定值）",
    "massaDeCarvaoNoLeito": "床层中炭的质量",
    "mecanismoDeAdsorcaoDoEm": "{{v0}} 在{{v1}}上的吸附机理（估计贡献）",
    "medirOCaKE": "测定释放的 Ca²⁺、K⁺ 和 Mg²⁺（离子交换）、pH 下降（络合释放 H⁺）、用过的炭的 XRD（沉淀物，如磷氯铅矿）和 FTIR（–COOH 和 –OH 谱带）",
@@ -15799,10 +15819,13 @@
    "oDiametroDaColunaE": "柱径小于粒径的 10 倍：壁效应会使流动偏离。",
    "oEfluenteNaoChegouAo": "在模拟时间内出水未达到限值（{{v0}} mg/L）：请延长运行时间。",
    "origemComumNosRios": "河流中的常见来源",
-   "phDaAgua": "水的 pH",
-   "phDaAgua2": "水的 pH（{{v0}}）",
+   "phDaAgua": "水的 pH（{{v0}}）",
+   "phDaAguaInformado": "水的 pH（给定值）",
+   "phDaAguaPhOtimo": "水的 pH（金属的最佳 pH）",
    "phDoPontoDeCarga": "零电荷点 pH（pHpzc）",
    "phpczDo": "{{v0}}的 pHpzc（{{v1}}）",
+   "porosidadeDoLeitoInformada": "床层孔隙率（给定值）",
+   "porosidadeDoLeitoTipicaDo": "床层孔隙率（该炭的典型值）",
    "poucosPontos": "点太少",
    "pseudo1OrdemLagergrenQe": "准一级（Lagergren）：qe · k₁",
    "pseudo1OrdemR": "准一级（R² = {{v0}}）",
@@ -15830,7 +15853,11 @@
    "t4ColunaDeLeitoFixo": "— 4. 固定床吸附柱",
    "t5AumentoDeEscalaMesmo": "— 5. 放大（相同 EBCT）",
    "t90DeSaturacao": "90 % 饱和",
+   "tamanhoMedioDasParticulasInformado": "颗粒平均粒径（给定值）",
+   "tamanhoMedioDasParticulasTipico": "颗粒平均粒径（该炭的典型值）",
    "tempoDeContatoNoLeito": "空床接触时间（EBCT）",
+   "tempoDeOperacaoSimuladoAutomatico": "模拟运行时间（自动：1.6 × 化学计量时间）",
+   "tempoDeOperacaoSimuladoInformado": "模拟运行时间（给定值）",
    "tempoEstequiometricoLangmuirAjustado": "化学计量时间（拟合的 Langmuir）",
    "thomasR": "Thomas（R² = {{v0}}）",
    "vazao": "流量",
@@ -17580,7 +17607,7 @@
    "fracaoMolarNoEquilibrio": "平衡摩尔分数",
    "gFTDoBanco": "",
    "gRtMinimoPorMol": "最小 G/RT（每摩尔进料）",
-   "informado": "",
+   "informado": "（给定值）",
    "iteracoesMetodoRand": "迭代次数（RAND 法）",
    "moduloDeEquilibrioGibbsJs": "",
    "multiplicadorLagrangeanoGAN": "乘子 λ{{v0}}（拉格朗日：G + Σλ(Σaₖᵢnᵢ − Aₖ)）",

@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.27.1';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.27.2';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -941,6 +941,7 @@ body.mobile .drawer-head .max-btn { display: none; }
 .field { display: grid; grid-template-columns: 1fr 120px; gap: 8px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--panel-2); }
 .field label { font-size: 13px; } .field .u { color: var(--muted); font-size: 11px; display: block; }
 .field .fl { min-width: 0; } .field .fh { color: var(--muted); font-size: 11px; margin-top: 2px; line-height: 1.35; }   /* faixa usual do valor, fora do rótulo (traduzida à parte) */
+.field .fh.fa { color: var(--ink); font-weight: 600; }   /* valor automático da última simulação */
 .field input, .field select { width: 100%; text-align: right; font-family: var(--mono); font-size: 13px; }
 .field select { text-align: left; font-family: var(--font); }
 .subhead { font: 600 12px var(--font-cond); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 14px 0 6px; }
@@ -1876,7 +1877,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.27.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.27.2</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2032,7 +2033,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.27.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.27.2</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -5821,7 +5822,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     hm_char: { label: 'Adsorção de metais pesados em carvões (osso, ativado, capim-elefante e outros): isotermas, cinética, mecanismo e curva de ruptura, com ajuste de dados', cat: 'Adsorção e difusão', ins: ['feed'], outs: ['product'], params: [
       { k: 'metal', label: 'Metal pesado (íon contaminante)', type: 'select', options: HM_MET_N, def: HM_MET_N[0], link: (q, old) => hmLinkMet(q, old) },
       { k: 'ads', label: 'Adsorvente (carvão)', type: 'select', options: HM_ADS_N.concat([HM_CUSTOM_N]), def: HM_ADS_N[0], link: (q, old) => hmLinkAds(q, old) },
-      { k: 'pH', label: 'pH da água (vem com o pH ótimo do metal)', u: '', def: 5, hint: q => hmHintPH(q) },
+      { k: 'pH', label: 'pH da água (vem com o pH ótimo do metal)', u: '', def: 5, fill: q => hmMetOf(q.metal).pHo, hint: q => hmHintPH(q) },
       { k: 'C0', label: 'Concentração do metal na entrada (usada só se o íon não estiver na corrente)', u: 'mg/L', def: 50 },
       { k: 'data', label: 'Dados experimentais para o ajuste', type: 'select', options: HM_DATA, def: HM_DATA[0] },
       { k: 'isoData', label: 'Isoterma (batelada, no equilíbrio): Ce (mg/L) e qe (mg/g), um ensaio por linha', type: 'matrix', def: HM_ISO_DEF, when: q => String(q.data || '').startsWith('meus') },
@@ -5837,11 +5838,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'pzc', label: 'Carvão personalizado: pH do ponto de carga zero', u: '', def: 7, when: q => q.ads === HM_CUSTOM_N },
       { k: 'Lc', label: 'Coluna: altura do leito', u: 'cm', def: 5, hint: 'faixa usual em laboratório: 3 a 30 cm' },
       { k: 'Dc', label: 'Coluna: diâmetro interno', u: 'cm', def: 1.5, hint: 'faixa usual em laboratório: 1 a 5 cm (pelo menos 20 vezes o tamanho das partículas)' },
-      { k: 'rhoB', label: 'Densidade do leito (vem com o valor típico do carvão)', u: 'kg/m³', def: 750, hint: 'faixa usual: 200 a 450 kg/m³ nos biocarvões, 450 a 550 no carvão ativado e 650 a 850 no carvão de osso' },
-      { k: 'epsB', label: 'Porosidade do leito (vem com o valor típico do carvão)', u: '0–1', def: 0.4, hint: 'faixa usual: 0,35 a 0,55' },
-      { k: 'dpB', label: 'Tamanho médio das partículas (vem com o valor típico do carvão)', u: 'mm', def: 1, hint: 'faixa usual em colunas de laboratório: 0,3 a 2 mm' },
+      { k: 'rhoB', label: 'Densidade do leito (vem com o valor típico do carvão)', u: 'kg/m³', def: 750, fill: q => hmAdsOf(q.ads).rho, hint: 'faixa usual: 200 a 450 kg/m³ nos biocarvões, 450 a 550 no carvão ativado e 650 a 850 no carvão de osso' },
+      { k: 'epsB', label: 'Porosidade do leito (vem com o valor típico do carvão)', u: '0–1', def: 0.4, fill: q => hmAdsOf(q.ads).eps, hint: 'faixa usual: 0,35 a 0,55' },
+      { k: 'dpB', label: 'Tamanho médio das partículas (vem com o valor típico do carvão)', u: 'mm', def: 1, fill: q => hmAdsOf(q.ads).dp, hint: 'faixa usual em colunas de laboratório: 0,3 a 2 mm' },
       { k: 'kf', label: 'Coeficiente de transferência de massa kf (LDF) (vazio = k₁ da pseudo-1ª ordem)', u: '1/h', def: '', auto: r => hmAuto(r, 'kf'), hint: 'faixa usual: 0,5 a 10 1/h; vazio = calculado pelo ajuste da cinética' },
-      { k: 'lim', label: 'Limite de saída que define a ruptura (vem com o limite da CONAMA 430 do metal)', u: 'mg/L', def: 0.5, hint: q => hmHintLim(q) },
+      { k: 'lim', label: 'Limite de saída que define a ruptura (vem com o limite da CONAMA 430 do metal)', u: 'mg/L', def: 0.5, fill: q => hmMetOf(q.metal).c430, hint: q => hmHintLim(q) },
       { k: 'tEnd', label: 'Tempo de operação da coluna (vazio = 1,6 vez o tempo estequiométrico)', u: 'h', def: '', auto: r => hmAuto(r, 'tEnd'), hint: 'faixa usual: 1,5 a 2 vezes o tempo estequiométrico, para ver a curva inteira' },
       { k: 'Qp', label: 'Vazão de projeto para o aumento de escala', u: 'm³/h', def: 1 }] },
     ro_membrane: { label: 'Osmose reversa (membranas em espiral): pressão osmótica, fluxo de permeado, área, número de elementos, recuperação e energia da bomba', cat: 'Membranas e troca iônica', ins: ['feed'], outs: ['permeate', 'concentrate'], params: [
@@ -30540,6 +30541,8 @@ def pfr_transiente(P, nome):
       '<nav class="props-jump" aria-label="Seções das propriedades"><span>Leia:</span>' + (hasM ? '<button type="button" data-jump="pEq">📐 as equações</button>' : '') + (hasT ? '<button type="button" data-jump="pTh">📖 a modelagem</button>' : '') +
       (r ? '<button type="button" data-jump="pRes">📊 os resultados do exemplo</button>' : '<button type="button" data-runjump="1">📊 os resultados do exemplo</button>') + '</nav></div>';
     h += '<div class="subhead" id="pDados">Dados de entrada</div>';
+    // campo vazio com valor típico conhecido (fluxograma salvo numa versão anterior): mostra o valor típico
+    T.params.forEach(f => { if (f.fill && b.params && (b.params[f.k] === '' || b.params[f.k] == null)) b.params[f.k] = f.fill(b.params); });
     if (T.params.length) T.params.forEach(f => { if (!f.when || f.when(b.params || {})) h += fieldHTML(b, f); });   // campos que o modo de operação não usa ficam ocultos
     if (FIELD_HELP[b.type]) h += fieldHelpHTML(b.type);                         // o que significa cada campo (CSTR, PFR...)
     if (T.params.some(f => f.type === 'reactions')) h += rxHelpHTML(b.type);   // explicação da tabela de reações, logo depois das variáveis de entrada
@@ -30598,10 +30601,14 @@ def pfr_transiente(P, nome):
     if (f.type === 'chemkin') return chemKinSummary(b);   // cinética química: resumo e botão da janela do bloco
     if (f.type === 'reactions') return reactionsHTML(b);
     const hint = typeof f.hint === 'function' ? f.hint(b.params || {}) : f.hint;
-    let ph = '';
-    if (f.auto) { const a = f.auto(results && results.blocks && results.blocks[b.id]); ph = ' placeholder="' + esc(a == null ? 'automático: calculado ao simular' : 'automático: ' + a) + '"'; }
+    let ph = '', fa = '';
+    if (f.auto) {
+      const a = f.auto(results && results.blocks && results.blocks[b.id]);
+      ph = ' placeholder="' + esc('automático') + '"';
+      fa = '<div class="fh fa">' + esc(a == null ? 'automático: calculado ao simular' : 'valor automático na última simulação: ' + a + (f.u ? ' ' + f.u : '')) + '</div>';
+    }
     const lbl = '<label for="f_' + f.k + '">' + esc(f.label) + (f.u ? '<span class="u">' + esc(f.u) + '</span>' : '') + '</label>';
-    return '<div class="field">' + (hint ? '<div class="fl">' + lbl + '<div class="fh">' + esc(hint) + '</div></div>' : lbl) + '<input id="f_' + f.k + '" type="number" step="any" data-k="' + f.k + '"' + ph + ' value="' + (v == null ? '' : esc(v)) + '"></div>';
+    return '<div class="field">' + (hint || fa ? '<div class="fl">' + lbl + (hint ? '<div class="fh">' + esc(hint) + '</div>' : '') + fa + '</div>' : lbl) + '<input id="f_' + f.k + '" type="number" step="any" data-k="' + f.k + '"' + ph + ' value="' + (v == null ? '' : esc(v)) + '"></div>';
   }
   // o que significa cada campo de dados de entrada, com os valores do exemplo pronto
   const FIELD_HELP = {

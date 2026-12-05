@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.25.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.26.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1765,6 +1765,14 @@ body.mobile .agua-ctl .ac-t { display: none; }
 .wexc.wexc-aluminio { --c: #4f6578; background: linear-gradient(135deg, #f2f5f8, #d6dee6); }
 :root[data-theme="dark"] .wexc.wexc-aluminio { background: linear-gradient(135deg, #222c36, #12181e); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-aluminio { background: linear-gradient(135deg, #222c36, #12181e); } }
+/* versão 5.26 — exemplo do zinco: correntes cinza-azuladas (zinco SHG) */
+#pfd.zinco { --stream: #4d7586; }
+:root[data-theme="dark"] #pfd.zinco { --stream: #a9c6d2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pfd.zinco { --stream: #a9c6d2; } }
+#pfd.zinco .str:not(.sel) { stroke-width: 3; stroke-linecap: round; }
+.wexc.wexc-zinco { --c: #4d7586; background: linear-gradient(135deg, #eef5f7, #cfe0e6); }
+:root[data-theme="dark"] .wexc.wexc-zinco { background: linear-gradient(135deg, #1d2c32, #0f181c); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-zinco { background: linear-gradient(135deg, #1d2c32, #0f181c); } }
 @media (prefers-reduced-motion: reduce) { .ai-k, .ai-txt h2, .ai-s { animation: none; opacity: 1; transform: none; } .agua-intro { transition: none; } }
 /* exemplo com vídeo de abertura (McCabe e Thiele): botão no fluxograma */
 .vid-ctl { position: absolute; top: 10px; right: 10px; z-index: 6; }
@@ -1867,7 +1875,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.25.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.26.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2023,7 +2031,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.25.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.26.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -3702,7 +3710,23 @@ window.SIMULAFACIL_CONFIG = {
     { id: 'gibbsite', name: 'Gibbsita: hidróxido de alumínio (mineral da bauxita e hidrato do processo Bayer)', formula: 'Al(OH)3', mw: 78.0, rho: 2420, solid: true, cpl: 93, tags: 'gibbsita bauxita hidrato alumina bayer alumínio' },
     { id: 'naaloh4', name: 'Aluminato de sódio dissolvido (NaAl(OH)₄, soluto não volátil)', formula: 'NaAl(OH)4', mw: 118.0, rho: 1500, nv: true, cpl: 160, tags: 'aluminato de sódio licor bayer alumina' },
     { id: 'dsp', name: 'Sodalita (DSP, produto de dessilicação; vai para a lama vermelha)', formula: 'Na2Al2Si2O8·2H2O', mw: 320.14, rho: 2300, solid: true, cpl: 300, tags: 'sodalita dsp lama vermelha bayer sílica reativa' },
-    { id: 'aluminium', name: 'Alumínio metálico', formula: 'Al', mw: 26.982, rho: 2700, solid: true, cpl: 24.2, tags: 'alumínio metal lingote hall-héroult redução' }
+    { id: 'aluminium', name: 'Alumínio metálico', formula: 'Al', mw: 26.982, rho: 2700, solid: true, cpl: 24.2, tags: 'alumínio metal lingote hall-héroult redução' },
+    // versão 5.26: zinco, da blenda ao metal (ustulação, lixiviação neutra e ácida a quente, jarosita, cementação e eletrólise)
+    { id: 'greenockite', name: 'Greenockita: sulfeto de cádmio (o cádmio da blenda)', formula: 'CdS', mw: 144.48, rho: 4820, solid: true, cpl: 47.4, tags: 'greenockita cádmio sulfeto blenda zinco flotação' },
+    { id: 'zinc-ferrite', name: 'Ferrita de zinco (ZnFe₂O₄, formada na ustulação; só se dissolve na lixiviação ácida a quente)', formula: 'ZnFe2O4', mw: 241.07, rho: 5300, solid: true, cpl: 145.3, tags: 'ferrita de zinco franklinita calcinado ustulação lixiviação ácida a quente' },
+    { id: 'pbo', name: 'Óxido de chumbo (PbO, do calcinado)', formula: 'PbO', mw: 223.2, rho: 9530, solid: true, cpl: 45.8, tags: 'óxido de chumbo litargírio calcinado ustulação' },
+    { id: 'cuo', name: 'Óxido de cobre (CuO, do calcinado)', formula: 'CuO', mw: 79.545, rho: 6310, solid: true, cpl: 42.3, tags: 'óxido de cobre calcinado ustulação' },
+    { id: 'cdo', name: 'Óxido de cádmio (CdO, do calcinado)', formula: 'CdO', mw: 128.41, rho: 8150, solid: true, cpl: 43.4, tags: 'óxido de cádmio calcinado ustulação' },
+    { id: 'znso4', name: 'Sulfato de zinco dissolvido (soluto não volátil)', formula: 'ZnSO4', mw: 161.44, rho: 3540, nv: true, cpl: 99.2, tags: 'sulfato de zinco solução neutra eletrólito eletrólise zinco' },
+    { id: 'cuso4', name: 'Sulfato de cobre dissolvido (soluto não volátil)', formula: 'CuSO4', mw: 159.6, rho: 3600, nv: true, cpl: 100, tags: 'sulfato de cobre impureza cementação' },
+    { id: 'cdso4', name: 'Sulfato de cádmio dissolvido (soluto não volátil)', formula: 'CdSO4', mw: 208.47, rho: 4690, nv: true, cpl: 100, tags: 'sulfato de cádmio impureza cementação' },
+    { id: 'fe2so43', name: 'Sulfato férrico dissolvido (soluto não volátil)', formula: 'Fe2(SO4)3', mw: 399.86, rho: 3100, nv: true, cpl: 264, tags: 'sulfato férrico ferro lixiviação ácida jarosita' },
+    { id: 'pbso4', name: 'Sulfato de chumbo (anglesita; vai para o resíduo de chumbo e prata)', formula: 'PbSO4', mw: 303.26, rho: 6290, solid: true, cpl: 103.2, tags: 'sulfato de chumbo anglesita resíduo chumbo prata' },
+    { id: 'goethite', name: 'Goetita (FeOOH, ferro precipitado na lixiviação neutra)', formula: 'FeOOH', mw: 88.85, rho: 4270, solid: true, cpl: 74.5, tags: 'goetita hidróxido férrico ferro lixiviação neutra' },
+    { id: 'jarosite', name: 'Jarosita de amônio (NH₄Fe₃(SO₄)₂(OH)₆, resíduo de ferro)', formula: 'NH4Fe3(SO4)2(OH)6', mw: 479.73, rho: 3000, solid: true, cpl: 390, tags: 'jarosita amônio ferro resíduo zinco lixiviação' },
+    { id: 'zinc', name: 'Zinco metálico (cátodos, lingotes e pó de zinco)', formula: 'Zn', mw: 65.38, rho: 7140, solid: true, cpl: 25.4, tags: 'zinco metal cátodo lingote pó de zinco shg eletrólise' },
+    { id: 'copper', name: 'Cobre metálico (cemento)', formula: 'Cu', mw: 63.546, rho: 8960, solid: true, cpl: 24.4, tags: 'cobre metal cemento cementação' },
+    { id: 'cadmium', name: 'Cádmio metálico (cemento)', formula: 'Cd', mw: 112.41, rho: 8650, solid: true, cpl: 26.0, tags: 'cádmio metal cemento cementação' }
   ];
   /* ------------------------------------------------------------------ alimentos e lodos: a matéria seca de cada um é um componente (M = 100 g/mol, como
      os "Sólidos secos do produto"), com a composição centesimal. Propriedades pelas correlações de Choi e Okos (1986), T em °C:
@@ -5890,6 +5914,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     sulfur_burner: { label: 'Forno de enxofre ou ustulador de sulfetos: gás com SO₂ para a fábrica de ácido', cat: 'Ácido sulfúrico', ins: ['feed', 'air'], outs: ['gas', 'calcine'], eouts: ['q_out'], params: [
       { k: 'mode', label: 'Equipamento', type: 'select', options: [SB_S, SB_R], def: SB_S },
       { k: 'Tbed', label: 'Temperatura do leito fluidizado (o calor que sobra vai para as serpentinas de vapor)', u: '°C', type: 'range', min: 850, max: 1000, step: 5, def: 950, when: q => q.mode === SB_R },
+      { k: 'fFer', label: 'Ferro do calcinado que se combina com o ZnO como ferrita de zinco (ZnFe₂O₄; só se ela estiver na lista de componentes)', u: '%', def: 90, when: q => q.mode === SB_R },
       { k: 'QlossB', label: 'Perdas térmicas pelas paredes', u: 'kW', def: 800 }] },
     so2_converter: { label: 'Conversor catalítico de SO₂ (leitos de V₂O₅): equilíbrio, retas adiabáticas e resfriamento entre os leitos', cat: 'Ácido sulfúrico', ins: ['gas_in'], outs: ['gas_out'], eouts: ['q_out'], params: [
       { k: 'nB', label: 'Número de leitos neste conversor', type: 'select', options: ['1', '2', '3', '4', '5'], def: '3' },
@@ -6165,6 +6190,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     flotation: { label: 'Banco de células de flotação (cinética de 1ª ordem): recuperação, teor do concentrado e volume das células', cat: 'Mineração', ins: ['feed'], outs: ['froth', 'sink'], params: [
       { k: 'mode', label: 'Tipo de flotação', type: 'select', options: [FL_REV, FL_DIR], def: FL_REV },
       { k: 'val', label: 'Mineral útil (vazio = Hematita, se existir, ou o primeiro sólido)', type: 'comp', def: '' },
+      { k: 'val2', label: 'Outro mineral que flota junto com o útil, com a mesma cinética (vazio = nenhum; por exemplo, o cádmio da blenda)', type: 'comp', def: '' },
       { k: 'mF', label: 'Vazão de sólidos na polpa' + SEMC, u: 't/h', def: 700 },
       { k: 'wHem', label: 'Hematita (Fe₂O₃) nos sólidos; o restante é sílica' + SEMC, u: '0–1', def: 0.64 },
       { k: 'wSf', label: 'Fração mássica de sólidos na polpa de alimentação' + SEMC, u: '0–1', def: 0.60 },
@@ -7167,7 +7193,57 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         { k: 'dPhp', label: 'Perda de carga da coluna de alta', u: 'bar', def: 0.1 },
         { k: 'purge', label: 'Purga contínua de LOX do condensador principal (% do oxigênio produzido)', u: '%', def: 0.5 },
         { k: 'Qleak', label: 'Entrada de calor na caixa fria (perdas pelo isolamento de perlita)', u: 'kW', def: 150 },
-        { k: 'Tsub', label: 'Temperatura do N₂ puro e do residual na saída do sub-resfriador', u: '°C', def: -178 }] }
+        { k: 'Tsub', label: 'Temperatura do N₂ puro e do residual na saída do sub-resfriador', u: '°C', def: -178 }] },
+    // versão 5.26: zinco, da blenda ao metal (rota RLE: ustulação, lixiviação, jarosita, cementação e eletrólise)
+    zn_leach_n: { label: 'Lixiviação neutra do calcinado (pH 5) com espessador: o ZnO livre se dissolve no eletrólito exausto e a ferrita fica no underflow', cat: 'Zinco (da blenda ao metal)', ins: ['calcine', 'spent', 'ret'], outs: ['solution', 'underflow'], params: [
+      { k: 'cZn', label: 'Zinco na solução neutra (a água de lavagem e de reposição completa o volume)', u: 'g/L', type: 'range', min: 100, max: 180, step: 5, def: 150 },
+      { k: 'xZnO', label: 'Dissolução do ZnO livre, quando há ácido (o resto segue no underflow)', u: '%', def: 99 },
+      { k: 'T', label: 'Temperatura da lixiviação neutra', u: '°C', def: 65 },
+      { k: 'sol', label: 'Sólidos no underflow do espessador', u: '%', def: 45 },
+      { k: 'tR', label: 'Tempo de residência nos tanques agitados', u: 'h', def: 2 },
+      { k: 'Vt', label: 'Volume de cada tanque', u: 'm³', def: 300 }] },
+    zn_leach_h: { label: 'Lixiviação ácida a quente (90 a 95 °C): dissolve a ferrita de zinco; o resíduo de chumbo e prata sai filtrado', cat: 'Zinco (da blenda ao metal)', ins: ['feed', 'acid', 'h2so4'], outs: ['solution', 'residue'], params: [
+      { k: 'xFer', label: 'Dissolução da ferrita de zinco (ZnFe₂O₄), se houver ácido', u: '%', type: 'range', min: 50, max: 99, step: 1, def: 92 },
+      { k: 'xHem', label: 'Dissolução da hematita livre (Fe₂O₃)', u: '%', def: 50 },
+      { k: 'acF', label: 'Acidez livre no fim (o ácido concentrado de reposição, de 98,5 %, completa o que faltar)', u: 'g/L', def: 40 },
+      { k: 'T', label: 'Temperatura', u: '°C', def: 95 },
+      { k: 'sol', label: 'Sólidos na torta do resíduo de chumbo e prata', u: '%', def: 60 },
+      { k: 'etaW', label: 'Lavagem do resíduo: soluto retido que volta à solução', u: '%', def: 95 },
+      { k: 'tR', label: 'Tempo de residência nos tanques agitados', u: 'h', def: 4 },
+      { k: 'Vt', label: 'Volume de cada tanque', u: 'm³', def: 300 }] },
+    zn_jarosite: { label: 'Precipitação da jarosita de amônio (95 °C, pH 1,5): o ferro sai como NH₄Fe₃(SO₄)₂(OH)₆ e o calcinado neutraliza o ácido', cat: 'Zinco (da blenda ao metal)', ins: ['feed', 'nh3', 'calcine'], outs: ['solution', 'jarosite'], params: [
+      { k: 'xFe', label: 'Ferro precipitado como jarosita (se a amônia bastar)', u: '%', type: 'range', min: 50, max: 99, step: 1, def: 95 },
+      { k: 'nh3x', label: 'Excesso de amônia dosada pelo bloco sobre o estequiométrico (sem corrente de amônia ligada; o excesso vira sulfato de amônio, que se acumula no circuito)', u: '%', def: 0 },
+      { k: 'acF', label: 'Acidez final da solução (H₂SO₄ livre): o calcinado neutraliza o ácido até ela', u: 'g/L', def: 8 },
+      { k: 'T', label: 'Temperatura', u: '°C', def: 95 },
+      { k: 'sol', label: 'Sólidos na torta de jarosita', u: '%', def: 55 },
+      { k: 'etaW', label: 'Lavagem da jarosita: soluto retido que volta à solução', u: '%', def: 90 },
+      { k: 'tR', label: 'Tempo de residência nos tanques agitados', u: 'h', def: 6 },
+      { k: 'Vt', label: 'Volume de cada tanque', u: 'm³', def: 300 }] },
+    zn_purif: { label: 'Purificação da solução neutra por cementação com pó de zinco: o cobre e o cádmio saem no cemento', cat: 'Zinco (da blenda ao metal)', ins: ['feed', 'dust'], outs: ['purified', 'cement'], params: [
+      { k: 'eCu', label: 'Remoção do cobre (Cu²⁺ + Zn → Cu + Zn²⁺)', u: '%', def: 99.9 },
+      { k: 'eCd', label: 'Remoção do cádmio (Cd²⁺ + Zn → Cd + Zn²⁺)', u: '%', type: 'range', min: 80, max: 99.99, step: 0.01, def: 99.7 },
+      { k: 'T', label: 'Temperatura da cementação', u: '°C', def: 75 },
+      { k: 'sol', label: 'Sólidos na torta de cemento (filtro-prensa)', u: '%', def: 60 },
+      { k: 'etaW', label: 'Lavagem do cemento: soluto retido que volta à solução', u: '%', def: 90 },
+      { k: 'tR', label: 'Tempo de residência nos tanques agitados', u: 'h', def: 2 },
+      { k: 'Vt', label: 'Volume de cada tanque', u: 'm³', def: 150 }] },
+    zn_ew: { label: 'Eletrólise do zinco (cátodos de alumínio e ânodos de Pb-Ag): lei de Faraday, células, kWh/t, eletrólito exausto e torres de resfriamento', cat: 'Zinco (da blenda ao metal)', ins: ['feed'], outs: ['cathode', 'spent', 'gas'], params: [
+      { k: 'cZnS', label: 'Zinco no eletrólito exausto (a eletrólise deposita o zinco até este teor)', u: 'g/L', type: 'range', min: 30, max: 80, step: 1, def: 55 },
+      { k: 'i', label: 'Densidade de corrente no cátodo', u: 'A/m²', type: 'range', min: 300, max: 700, step: 10, def: 500 },
+      { k: 'CE', label: 'Eficiência de corrente (Faraday; o resto da corrente gera H₂)', u: '%', def: 90 },
+      { k: 'U', label: 'Tensão por célula', u: 'V', def: 3.4 },
+      { k: 'dAC', label: 'Distância entre o ânodo e o cátodo', u: 'cm', def: 3.5 },
+      { k: 'Ac', label: 'Área de um cátodo (as duas faces)', u: 'm²', def: 3.2 },
+      { k: 'nC', label: 'Cátodos por célula', u: '', def: 96 },
+      { k: 'tC', label: 'Ciclo de deposição (o zinco é arrancado das placas a cada ciclo)', u: 'h', def: 48 },
+      { k: 'T', label: 'Temperatura do eletrólito nas células (torres de resfriamento)', u: '°C', def: 38 }] },
+    zn_melt: { label: 'Forno de indução: fusão dos cátodos e lingotamento do zinco SHG (99,995 %); a borra volta ao processo', cat: 'Zinco (da blenda ao metal)', ins: ['cathode'], outs: ['ingot', 'dross'], params: [
+      { k: 'T', label: 'Temperatura do banho de zinco', u: '°C', def: 470 },
+      { k: 'fD', label: 'Zinco que vai para a borra (dross)', u: '%', def: 2.5 },
+      { k: 'fOx', label: 'Parte da borra oxidada a ZnO pelo ar (o resto é zinco metálico preso)', u: '%', def: 30 },
+      { k: 'eta', label: 'Rendimento do forno de indução', u: '%', def: 70 },
+      { k: 'mI', label: 'Massa de cada lingote', u: 'kg', def: 25 }] }
   };
   Object.keys(TYPES).forEach(k => { TYPES[k].type = k; });
 
@@ -12243,7 +12319,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const wFr = num(p.wFr, 0.3), eg = num(p.eg, 0.15), wC = p.wC === '' || p.wC == null ? null : num(p.wC, null);
     if (!(tau > 0 && kF >= 0 && kS >= 0 && RF >= 0 && RF <= 1 && RS >= 0 && RS <= 1)) throw new Error('o tempo de residência e as constantes cinéticas devem ser positivos, e as recuperações máximas devem ficar entre 0 e 1');
     if (!(wFr > 0 && wFr < 1 && eg >= 0 && eg < 0.6)) throw new Error('a fração de sólidos da espuma deve ficar entre 0 e 1 e o holdup de ar, entre 0 e 0,6');
-    const floats = id => (id === val) !== rev;   // reversa: flota quem não é o mineral útil
+    const val2 = p.val2 && p.val2 !== val && ids.indexOf(p.val2) >= 0 ? p.val2 : null;   // versão 5.26: mineral que acompanha o útil (CdS na blenda)
+    const floats = id => (id === val || id === val2) !== rev;   // reversa: flota quem não é o mineral útil
     const rec = (id, t) => bankR(floats(id) ? kF : kS, floats(id) ? RF : RS, t, N);
     const wAdd = wC == null ? 0 : Math.max(0, q.ms * (1 - wC) / wC - q.mw), mw = q.mw + wAdd, Qp = q.ms / q.rhoS + mw / 1000;
     const split = t => { const fr = {}, sk = {}; let mf = 0, msk = 0; ids.forEach(id => { const R = rec(id, t); fr[id] = q.sol[id] * R; sk[id] = q.sol[id] - fr[id]; mf += fr[id]; msk += sk[id]; });
@@ -17430,6 +17507,287 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     return { out: { metal: chOut(th, kg, Tb, s.P), gas: chOut(th, kG, 150, s.P) }, massUtil: mO2air / 3600, res: decBR(decK(res)), warn: decW(warn), plots, duty: P * 1e6 };
   };
 
+  /* ================================================================== versão 5.26: zinco, da blenda ao metal (rota RLE: ustulação, lixiviação e eletrólise)
+     O calcinado do ustulador (ZnO, ferrita de zinco ZnFe₂O₄, PbO, CuO, CdO, Fe₂O₃ e SiO₂) é lixiviado com o eletrólito exausto da
+     eletrólise. A lixiviação neutra (pH cerca de 5) dissolve o ZnO livre; a ácida a quente dissolve a ferrita; o ferro sai como jarosita de
+     amônio; a solução neutra é purificada com pó de zinco (cementação do Cu e do Cd) e eletrolisada: o zinco deposita nos cátodos de alumínio
+     e o ácido sulfúrico volta à lixiviação no eletrólito exausto (reciclo). Vazões em kg/h, com os auxiliares do ciclo do urânio.
+     Os blocos aceitam correntes ainda vazias (reciclo na primeira passagem): só param se a entrada nem estiver ligada. */
+  const ZN = { Zn: 65.38, Fe: 55.845, Cu: 63.546, Cd: 112.41, Pb: 207.2, A: 98.079, F: 96485.33, h: 8760,
+    // volume molar aparente dos solutos no eletrólito (cm³/mol): a solução com 150 g/L de Zn fica com cerca de 1,34 kg/L, e o eletrólito exausto, com cerca de 1,26 kg/L
+    phiV: { znso4: 10, 'sulfuric-acid': 17, cuso4: 10, cdso4: 10, fe2so43: 30, 'ammonium-sulfate': 70, 'nh3-aq': 24 } };
+  const znVol = (th, kg) => { let v = 0; kg.forEach((m, i) => { const c = th.c[i]; if (!(m > 0) || c.solid) return; if (c.id === 'water') v += m / 997; else if (ZN.phiV[c.id] != null) v += m / c.mw * ZN.phiV[c.id] / 1000; else v += m / (c.rho || 1500); }); return v; };   // m³/h
+  const znGL = (th, kg, id, el) => { const V = znVol(th, kg); return V > 1e-12 ? urN(th, kg, id) * (el || urMW(th, id)) / V : 0; };   // g/L do soluto (ou do elemento el, em kg/kmol)
+  const znHas = (th, id) => th.ids.indexOf(id) >= 0;
+  // zinco (kg/h) em todas as formas que o bloco conhece
+  const znZn = (th, kg) => (urN(th, kg, 'znso4') + urN(th, kg, 'zno') + urN(th, kg, 'zinc-ferrite') + urN(th, kg, 'zinc') + urN(th, kg, 'sphalerite')) * ZN.Zn;
+  // óxido + ácido → sulfato + água, limitado pelo ácido livre (st = mols de ácido por mol de óxido); devolve os kmol/h de óxido que reagiram
+  function znAcid(th, kg, ox, prods, st, frac, what) {
+    const n0 = urN(th, kg, ox), nA = urN(th, kg, 'sulfuric-acid'); if (!(n0 > 0) || !(nA > 0)) return 0;
+    const n = Math.min(n0 * frac, nA / st); if (!(n > 0)) return 0;
+    urAddN(th, kg, ox, -n, what); urAddN(th, kg, 'sulfuric-acid', -st * n, what);
+    prods.forEach(([id, c]) => urAddN(th, kg, id, c * n, what));
+    return n;
+  }
+  // corrente vazia (reciclo ainda sem vazão): o bloco devolve as saídas vazias, sem erro
+  const znEmpty = (th, ports, T, P) => { const o = {}; ports.forEach(k => { o[k] = mkStream(th, new Array(th.n).fill(0), C2K(T), P || 101325); }); return o; };
+  const znTanks = (V, tR, Vt) => Math.max(1, Math.ceil(V * tR / Vt));
+
+  /* 1) lixiviação neutra: o ferro férrico que volta da jarosita precipita como goetita, Fe₂(SO₄)₃ + 3 ZnO + H₂O → 2 FeOOH + 3 ZnSO₄;
+     o ácido do eletrólito exausto dissolve o PbO (vira PbSO₄), o CuO, o CdO e o ZnO livre (ZnO + H₂SO₄ → ZnSO₄ + H₂O) até acabar (pH cerca de 5).
+     A ferrita não se dissolve no pH 5. A água de lavagem completa o volume até o teor de zinco pedido. */
+  IMPL.zn_leach_n = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'lixiviação neutra', sc = ins && ins.calcine, ss = ins && ins.spent, sr = ins && ins.ret;
+    if (!sc) throw new Error('conecte o calcinado');
+    urNeed(th, ['water', 'zno', 'znso4', 'sulfuric-acid'], what);
+    const cZn = clamp(num(p.cZn, 150), 20, 250), xZ = clamp(num(p.xZnO, 99), 0, 100) / 100, T = num(p.T, 65), sol = clamp(num(p.sol, 45), 5, 95) / 100;
+    const tR = Math.max(0.05, num(p.tR, 2)), Vt = Math.max(1, num(p.Vt, 300)), P = sc.P || 101325;
+    const list = [sc, ss, sr], kg = urSum(th, list), Tin = urT(list);
+    if (!(sum(kg) > 0)) return { out: znEmpty(th, ['solution', 'underflow'], T, P), res: [], warn: [] };
+    const kC = connected(sc) ? kgOf(th, sc) : urZ(th), mC = sum(kC), ZnC = znZn(th, kC), kS = connected(ss) ? kgOf(th, ss) : urZ(th);
+    const nA0 = urN(th, kg, 'sulfuric-acid'), nZO0 = urN(th, kg, 'zno');
+    let nG = 0; const nF3 = urN(th, kg, 'fe2so43');
+    if (nF3 > 0) { urNeed(th, ['fe2so43', 'goethite'], what); const n = Math.min(nF3, urN(th, kg, 'zno') / 3, urN(th, kg, 'water'));
+      if (n > 0) { urAddN(th, kg, 'fe2so43', -n, what); urAddN(th, kg, 'zno', -3 * n, what); urAddN(th, kg, 'goethite', 2 * n, what); urAddN(th, kg, 'znso4', 3 * n, what); urAddN(th, kg, 'water', -n, what); nG = 2 * n; }
+      if (n < nF3 * 0.999) warn.push('falta ZnO para precipitar o ferro que chega: ' + f((nF3 - n) * 2 * ZN.Fe, 0) + ' kg/h de ferro seguem dissolvidos'); }
+    if (urN(th, kg, 'pbo') > 0) { urNeed(th, ['pbso4'], what); znAcid(th, kg, 'pbo', [['pbso4', 1], ['water', 1]], 1, 1, what); }
+    if (urN(th, kg, 'cuo') > 0) { urNeed(th, ['cuso4'], what); znAcid(th, kg, 'cuo', [['cuso4', 1], ['water', 1]], 1, 1, what); }
+    if (urN(th, kg, 'cdo') > 0) { urNeed(th, ['cdso4'], what); znAcid(th, kg, 'cdo', [['cdso4', 1], ['water', 1]], 1, 1, what); }
+    const nZd = znAcid(th, kg, 'zno', [['znso4', 1], ['water', 1]], 1, xZ, what), nZleft = urN(th, kg, 'zno'), nAleft = urN(th, kg, 'sulfuric-acid');
+    // água de lavagem e de reposição até o teor de zinco pedido
+    const nZn = urN(th, kg, 'znso4'), Vneed = nZn * ZN.Zn / cZn, V0 = znVol(th, kg), wAdd = Math.max(0, (Vneed - V0) * 997);
+    if (wAdd > 0) etaAdd(th, kg, 'water', wAdd, what);
+    const V = znVol(th, kg), gZn = V > 0 ? nZn * ZN.Zn / V : 0, gA = znGL(th, kg, 'sulfuric-acid');
+    if (nZn > 0 && gZn < cZn * 0.98) warn.push('a solução sai com ' + f(gZn, 1) + ' g/L de zinco, abaixo dos ' + f(cZn, 0) + ' g/L pedidos: chega água demais (eletrólito exausto e solução da jarosita)');
+    if (gA > 1) warn.push('sobra ácido: a solução neutra sai com ' + f(gA, 1) + ' g/L de H₂SO₄ (pH baixo), e o ferro, o arsênio e o antimônio não precipitam. Mande mais calcinado ou menos eletrólito exausto para a lixiviação neutra');
+    if (nZO0 > 0 && nZleft > 0.25 * nZO0) warn.push(f(100 * nZleft / nZO0, 0) + ' % do ZnO livre não encontrou ácido e segue no underflow para a lixiviação ácida a quente');
+    const c = rCake(th, kg, sol, 0), kO = c.liq, kU = c.cake, mU = sum(liSolid(th, kU)), ZnU = znZn(th, liSolid(th, kU));
+    const Qh = chHeat(th, kg, Tin, T), nT = znTanks(V, tR, Vt);
+    const gS = znVol(th, kS) > 0 ? [znGL(th, kS, 'znso4', ZN.Zn), znGL(th, kS, 'sulfuric-acid')] : [0, 0];
+    const res = [{ k: 'Calcinado', v: f(mC / 1000, 2) + ' t/h com ' + f(100 * ZnC / Math.max(mC, 1e-12), 1) + ' % de Zn (' + f(100 * urN(th, kC, 'zinc-ferrite') * ZN.Zn / Math.max(ZnC, 1e-12), 1) + ' % do zinco como ferrita)', u: '' },
+      { k: 'Eletrólito exausto recebido', v: f(znVol(th, kS), 0) + ' m³/h com ' + f(gS[0], 0) + ' g/L de Zn e ' + f(gS[1], 0) + ' g/L de H₂SO₄', u: '' },
+      { k: 'Ácido livre que entra / que sobra', v: f(nA0 * ZN.A / 1000, 2) + ' / ' + f(nAleft * ZN.A / 1000, 3) + ' t/h de H₂SO₄', u: '' },
+      { k: 'ZnO dissolvido / que segue no underflow', v: f(nZd * ZN.Zn / 1000, 2) + ' / ' + f(nZleft * ZN.Zn / 1000, 2) + ' t/h de Zn', u: '' },
+      { k: 'Ferro precipitado como goetita', v: f(nG * ZN.Fe, 0), u: 'kg/h' },
+      { k: 'Água de lavagem e de reposição', v: f(wAdd / 1000, 1), u: 't/h' },
+      { k: 'SOLUÇÃO NEUTRA (para a purificação)', v: f(znVol(th, kO), 0) + ' m³/h com ' + f(gZn, 0) + ' g/L de Zn, ' + f(1000 * znGL(th, kg, 'cuso4', ZN.Cu), 0) + ' mg/L de Cu, ' + f(1000 * znGL(th, kg, 'cdso4', ZN.Cd), 0) + ' mg/L de Cd e ' + f(gA, 1) + ' g/L de H₂SO₄', u: '' },
+      { k: 'Underflow (para a lixiviação ácida a quente)', v: f(mU / 1000, 2) + ' t/h de sólidos com ' + f(ZnU / 1000, 2) + ' t/h de Zn; ' + f(100 * sol, 0) + ' % de sólidos', u: '' },
+      { k: 'Tanques de ' + f(Vt, 0) + ' m³ (' + br(tR) + ' h)', v: nT, u: '' },
+      { k: 'Calor para levar a polpa a ' + f(T, 0) + ' °C (+ aquecer, − resfriar)', v: f(Qh / 1000, 2), u: 'MW' }];
+    const plots = [{ kind: 'bars', title: 'Zinco do calcinado (t/h de Zn)', data: { categories: ['ZnO dissolvido', 'ZnO no underflow', 'Na ferrita (underflow)'], yLabel: 't/h', series: [{ name: 'Zn', y: [nZd * ZN.Zn / 1000, nZleft * ZN.Zn / 1000, urN(th, kU, 'zinc-ferrite') * ZN.Zn / 1000], color: '#5a7f8f' }] } }];
+    return { out: { solution: chOut(th, kO, T, P), underflow: chOut(th, kU, T, P) }, massUtil: wAdd / 3600, res: decBR(decK(res)), warn: decW(warn), plots, duty: Qh * 1000 };
+  };
+
+  /* 2) lixiviação ácida a quente: o eletrólito exausto dissolve a 90–95 °C o ZnO que sobrou, a ferrita, ZnFe₂O₄ + 4 H₂SO₄ → ZnSO₄ + Fe₂(SO₄)₃ + 4 H₂O,
+     a goetita e parte da hematita. O ácido concentrado de reposição (98,5 %, da fábrica de ácido) completa o que falta para as dissoluções e
+     para a acidez livre pedida: assim o reciclo de ácido não acumula nem falta. O sulfato de chumbo, a sílica e a ferrita que resiste formam o
+     resíduo de chumbo e prata, filtrado e lavado. */
+  IMPL.zn_leach_h = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'lixiviação ácida a quente', sf = ins && ins.feed, sa = ins && ins.acid, sh = ins && ins.h2so4;
+    if (!sf) throw new Error('conecte o underflow da lixiviação neutra'); if (!sa) throw new Error('conecte o eletrólito exausto (ácido)');
+    urNeed(th, ['water', 'znso4', 'sulfuric-acid', 'fe2so43'], what);
+    const xF = clamp(num(p.xFer, 92), 0, 100) / 100, xH = clamp(num(p.xHem, 50), 0, 100) / 100, acF = Math.max(0, num(p.acF, 40)), T = num(p.T, 95), sol = clamp(num(p.sol, 60), 5, 95) / 100, etaW = clamp(num(p.etaW, 95), 0, 100) / 100;
+    const tR = Math.max(0.05, num(p.tR, 4)), Vt = Math.max(1, num(p.Vt, 300)), P = sf.P || 101325;
+    const list = [sf, sa, sh], kg = urSum(th, list), Tin = urT(list);
+    if (!(sum(kg) > 0)) return { out: znEmpty(th, ['solution', 'residue'], T, P), res: [], warn: [] };
+    const nA0 = urN(th, kg, 'sulfuric-acid'), nF0 = urN(th, kg, 'zinc-ferrite'), nH0 = urN(th, kg, 'hematite'), mS0 = sum(liSolid(th, kg));
+    const nAh = connected(sh) ? urN(th, kgOf(th, sh), 'sulfuric-acid') : 0;
+    // ácido de reposição (98,5 %): o que falta para as dissoluções pedidas e para a acidez livre no fim
+    const dem = urN(th, kg, 'pbo') + urN(th, kg, 'cuo') + urN(th, kg, 'cdo') + urN(th, kg, 'zno') + 1.5 * urN(th, kg, 'goethite') + 4 * xF * nF0 + 3 * xH * nH0;
+    const nMk = Math.max(0, dem + acF * znVol(th, kg) / ZN.A - nA0), mMk = nMk * ZN.A / 0.985;
+    if (nMk > 0) { etaAdd(th, kg, 'sulfuric-acid', nMk * ZN.A, what); etaAdd(th, kg, 'water', mMk - nMk * ZN.A, what); }
+    if (urN(th, kg, 'pbo') > 0) { urNeed(th, ['pbso4'], what); znAcid(th, kg, 'pbo', [['pbso4', 1], ['water', 1]], 1, 1, what); }
+    if (urN(th, kg, 'cuo') > 0) { urNeed(th, ['cuso4'], what); znAcid(th, kg, 'cuo', [['cuso4', 1], ['water', 1]], 1, 1, what); }
+    if (urN(th, kg, 'cdo') > 0) { urNeed(th, ['cdso4'], what); znAcid(th, kg, 'cdo', [['cdso4', 1], ['water', 1]], 1, 1, what); }
+    const nZ = znAcid(th, kg, 'zno', [['znso4', 1], ['water', 1]], 1, 1, what);
+    const nGo = urN(th, kg, 'goethite') > 0 ? znAcid(th, kg, 'goethite', [['fe2so43', 0.5], ['water', 2]], 1.5, 1, what) : 0;   // 2 FeOOH + 3 H₂SO₄ → Fe₂(SO₄)₃ + 4 H₂O
+    const nF = nF0 > 0 ? znAcid(th, kg, 'zinc-ferrite', [['znso4', 1], ['fe2so43', 1], ['water', 4]], 4, xF, what) : 0;
+    const nH = nH0 > 0 ? znAcid(th, kg, 'hematite', [['fe2so43', 1], ['water', 3]], 3, xH, what) : 0;
+    const c = rCake(th, kg, sol, etaW), kL = c.liq, kR = c.cake, kRs = liSolid(th, kR), mR = sum(kRs), V = znVol(th, kL);
+    const gA = znGL(th, kL, 'sulfuric-acid'), gFe = znGL(th, kL, 'fe2so43', 2 * ZN.Fe), ZnR = znZn(th, kR), PbR = (urN(th, kRs, 'pbso4') + urN(th, kRs, 'pbo') + urN(th, kRs, 'galena')) * ZN.Pb;
+    if (nF0 > 0 && nF < xF * nF0 * 0.995) warn.push('o ácido acabou: só ' + f(100 * nF / nF0, 1) + ' % da ferrita dissolveu (pedido: ' + f(100 * xF, 0) + ' %). Mande mais eletrólito exausto ou ácido concentrado para a lixiviação ácida a quente');
+    else if (gA < 20 && nF0 > 0) warn.push('acidez final de ' + f(gA, 1) + ' g/L: abaixo de cerca de 20 g/L de H₂SO₄ a ferrita quase não se dissolve (as refinarias trabalham com 30 a 90 g/L no fim da ácida a quente)');
+    if (gA > 120) warn.push('acidez final de ' + f(gA, 0) + ' g/L: ácido demais, que o calcinado terá de neutralizar na jarosita');
+    if (T < 85) warn.push('a ' + f(T, 0) + ' °C a ferrita se dissolve devagar: a lixiviação ácida a quente trabalha a 90–95 °C');
+    const Qh = chHeat(th, kg, Tin, T), nT = znTanks(V, tR, Vt);
+    const res = [{ k: 'Sólidos que entram (underflow da neutra)', v: f(mS0 / 1000, 2) + ' t/h com ' + f(nF0 * 241.07 / 1000, 2) + ' t/h de ferrita de zinco', u: '' },
+      { k: 'Ácido que entra no eletrólito exausto' + (nAh > 0 ? ' e no ácido concentrado ligado' : ''), v: f(nA0 * ZN.A / 1000, 2), u: 't/h de H₂SO₄' },
+      { k: 'ÁCIDO DE REPOSIÇÃO (98,5 %, da fábrica de ácido)', v: f(mMk / 1000, 2) + ' t/h = ' + f(mMk * 24 / 1000, 0) + ' t/d', u: '' },
+      { k: 'Ferrita dissolvida', v: f(nF0 > 0 ? 100 * nF / nF0 : 0, 1) + ' % (' + f(nF * ZN.Zn / 1000, 2) + ' t/h de Zn e ' + f(2 * nF * ZN.Fe / 1000, 2) + ' t/h de Fe)', u: '' },
+      { k: 'ZnO / goetita / hematita dissolvidos', v: f(nZ * ZN.Zn / 1000, 2) + ' t/h de Zn / ' + f(nGo * ZN.Fe, 0) + ' kg/h de Fe / ' + f(2 * nH * ZN.Fe, 0) + ' kg/h de Fe', u: '' },
+      { k: 'SOLUÇÃO ÁCIDA (para a jarosita)', v: f(V, 1) + ' m³/h com ' + f(znGL(th, kL, 'znso4', ZN.Zn), 0) + ' g/L de Zn, ' + f(gFe, 1) + ' g/L de Fe³⁺ e ' + f(gA, 0) + ' g/L de H₂SO₄', u: '' },
+      { k: 'RESÍDUO DE CHUMBO E PRATA (seco)', v: f(mR / 1000, 2) + ' t/h com ' + f(100 * PbR / Math.max(mR, 1e-12), 1) + ' % de Pb e ' + f(100 * ZnR / Math.max(mR, 1e-12), 1) + ' % de Zn; torta com ' + f(100 * sol, 0) + ' % de sólidos', u: '' },
+      { k: 'Zinco perdido no resíduo (sólidos e solução retida)', v: f(ZnR, 0), u: 'kg/h' },
+      { k: 'Tanques de ' + f(Vt, 0) + ' m³ (' + br(tR) + ' h)', v: nT, u: '' },
+      { k: 'Vapor para aquecer a ' + f(T, 0) + ' °C', v: f(Qh / 1000, 2), u: 'MW' }];
+    const ff = [], yy = []; for (let j = 0; j <= 30; j++) { const x = 0.5 + 0.49 * j / 30; ff.push(100 * x); yy.push(nF0 * x * 4 * ZN.A / 1000); }
+    const plots = [{ kind: 'curves', title: 'Ácido para dissolver a ferrita × dissolução', data: { xLabel: 'Ferrita dissolvida (%)', yLabel: 'H₂SO₄ gasto pela ferrita (t/h)', series: [
+        { name: 'ZnFe₂O₄ + 4 H₂SO₄', x: ff, y: yy, color: '#b5452b', width: 3.2 }, { name: 'Operação', x: [nF0 > 0 ? 100 * nF / nF0 : 0], y: [nF * 4 * ZN.A / 1000], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' }] } }];
+    return { out: { solution: chOut(th, kL, T, P), residue: chOut(th, kR, T, P) }, massUtil: mMk / 3600, res: decBR(decK(res)), warn: decW(warn), plots, duty: Qh * 1000 };
+  };
+
+  /* 3) jarosita de amônio: 3 Fe₂(SO₄)₃ + 2 NH₃ + 12 H₂O → 2 NH₄Fe₃(SO₄)₂(OH)₆ + 5 H₂SO₄ (95 °C, pH 1,5, com semente de jarosita).
+     O ácido livre e o liberado na precipitação são neutralizados pelo calcinado (ZnO + H₂SO₄ → ZnSO₄ + H₂O) até a acidez final; a ferrita
+     desse calcinado não se dissolve e sai com a jarosita. A solução, quase sem ferro, volta à lixiviação neutra. Sem corrente de amônia
+     ligada, o bloco dosa a amônia aquosa (25 % de NH₃) para o ferro pedido, com o excesso informado. */
+  IMPL.zn_jarosite = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'precipitação da jarosita', sf = ins && ins.feed, sn = ins && ins.nh3, sc = ins && ins.calcine;
+    if (!sf) throw new Error('conecte a solução da lixiviação ácida a quente');
+    urNeed(th, ['water', 'znso4', 'sulfuric-acid', 'fe2so43', 'jarosite', 'nh3-aq'], what);
+    const xFe = clamp(num(p.xFe, 95), 0, 100) / 100, nh3x = clamp(num(p.nh3x, 0), 0, 100) / 100, acF = Math.max(0, num(p.acF, 8)), T = num(p.T, 95), sol = clamp(num(p.sol, 55), 5, 95) / 100, etaW = clamp(num(p.etaW, 90), 0, 100) / 100;
+    const tR = Math.max(0.05, num(p.tR, 6)), Vt = Math.max(1, num(p.Vt, 300)), P = sf.P || 101325;
+    const list = [sf, sn, sc], kg = urSum(th, list), Tin = urT(list);
+    if (!(sum(kg) > 0)) return { out: znEmpty(th, ['solution', 'jarosite'], T, P), res: [], warn: [] };
+    const kC = connected(sc) ? kgOf(th, sc) : urZ(th), nZOc = urN(th, kC, 'zno'), mC = sum(kC);
+    // amônia dosada pelo bloco (sem corrente ligada): estequiométrico do ferro pedido mais o excesso, como NH₃ aquosa a 25 %
+    const nFeIn = 2 * urN(th, kg, 'fe2so43'), mNd = sn ? 0 : (1 + nh3x) * xFe * nFeIn / 3 * 17.031 / 0.25;
+    if (mNd > 0) { etaAdd(th, kg, 'nh3-aq', 0.25 * mNd, what); etaAdd(th, kg, 'water', 0.75 * mNd, what); }
+    const nFe0 = 2 * urN(th, kg, 'fe2so43'), nN = urN(th, kg, 'nh3-aq'), nA0 = urN(th, kg, 'sulfuric-acid'), V0 = znVol(th, kgOf(th, sf));
+    // jarosita, limitada pela amônia
+    const nP = Math.min(xFe * nFe0, 3 * nN, urN(th, kg, 'water') / 2);
+    if (nP > 0) { urAddN(th, kg, 'fe2so43', -nP / 2, what); urAddN(th, kg, 'nh3-aq', -nP / 3, what); urAddN(th, kg, 'water', -2 * nP, what); urAddN(th, kg, 'jarosite', nP / 3, what); urAddN(th, kg, 'sulfuric-acid', 5 * nP / 6, what); }
+    if (nFe0 > 0 && nP < xFe * nFe0 * 0.995) warn.push('falta amônia: só ' + f(100 * nP / nFe0, 1) + ' % do ferro precipitou (pedido: ' + f(100 * xFe, 0) + ' %); são ' + f(xFe * nFe0 / 3 * 17.031, 0) + ' kg/h de NH₃');
+    // a amônia que sobra vira sulfato de amônio (2 NH₃ + H₂SO₄ → (NH₄)₂SO₄)
+    const nNx = urN(th, kg, 'nh3-aq'); if (nNx > 0) { urNeed(th, ['ammonium-sulfate'], what); const n = Math.min(nNx / 2, urN(th, kg, 'sulfuric-acid')); urAddN(th, kg, 'nh3-aq', -2 * n, what); urAddN(th, kg, 'sulfuric-acid', -n, what); urAddN(th, kg, 'ammonium-sulfate', n, what); }
+    // neutralização com o calcinado até a acidez final: PbO, CuO e CdO reagem primeiro, depois o ZnO
+    const nA1 = urN(th, kg, 'sulfuric-acid'), Vl = znVol(th, kg), nTgt = acF * Vl / ZN.A, nExc = Math.max(0, nA1 - nTgt);
+    let nAuse = nExc;
+    const neut = (ox, prods) => { if (!(nAuse > 0) || !(urN(th, kg, ox) > 0)) return 0; const n = Math.min(urN(th, kg, ox), nAuse); urAddN(th, kg, ox, -n, what); urAddN(th, kg, 'sulfuric-acid', -n, what); prods.forEach(([id, c]) => urAddN(th, kg, id, c * n, what)); nAuse -= n; return n; };
+    if (urN(th, kg, 'pbo') > 0) { urNeed(th, ['pbso4'], what); neut('pbo', [['pbso4', 1], ['water', 1]]); }
+    if (urN(th, kg, 'cuo') > 0) { urNeed(th, ['cuso4'], what); neut('cuo', [['cuso4', 1], ['water', 1]]); }
+    if (urN(th, kg, 'cdo') > 0) { urNeed(th, ['cdso4'], what); neut('cdo', [['cdso4', 1], ['water', 1]]); }
+    const nZd = neut('zno', [['znso4', 1], ['water', 1]]), nZleft = urN(th, kg, 'zno');
+    const c = rCake(th, kg, sol, etaW), kL = c.liq, kJ = c.cake, kJs = liSolid(th, kJ), mJ = sum(kJs), V = znVol(th, kL), gA = znGL(th, kL, 'sulfuric-acid');
+    const nJ = urN(th, kJ, 'jarosite'), ZnJ = znZn(th, kJ);
+    if (nAuse > 1e-9 && mC > 0 && gA > acF + 1) warn.push('falta calcinado para neutralizar o ácido: a solução sai com ' + f(gA, 1) + ' g/L de H₂SO₄ (pedido: ' + f(acF, 0) + ' g/L); com ácido demais a jarosita não precipita bem');
+    if (nZOc > 0 && nZleft > 0.05 * nZOc) warn.push(f(100 * nZleft / nZOc, 0) + ' % do ZnO do calcinado neutralizante sobrou e vai embora com a jarosita: mande menos calcinado para a jarosita');
+    if (T < 90) warn.push('a ' + f(T, 0) + ' °C a jarosita precipita devagar e sai fina, ruim de filtrar: o processo trabalha a 95 °C');
+    const Qh = chHeat(th, kg, Tin, T), nT = znTanks(V, tR, Vt);
+    const res = [{ k: 'Solução ácida que entra', v: f(V0, 1) + ' m³/h com ' + f(znGL(th, kgOf(th, sf), 'fe2so43', 2 * ZN.Fe), 1) + ' g/L de Fe³⁺ e ' + f(znGL(th, kgOf(th, sf), 'sulfuric-acid'), 0) + ' g/L de H₂SO₄', u: '' },
+      { k: 'Ferro precipitado como jarosita', v: f(nP * ZN.Fe / 1000, 3) + ' t/h (' + f(nFe0 > 0 ? 100 * nP / nFe0 : 0, 1) + ' %)', u: '' },
+      { k: 'Amônia gasta / alimentada', v: f(nP / 3 * 17.031, 0) + ' / ' + f(nN * 17.031, 0) + ' kg/h de NH₃', u: '' },
+      { k: 'AMÔNIA AQUOSA (25 % de NH₃) dosada pelo bloco', v: sn ? '—' : f(mNd, 0), u: sn ? '' : 'kg/h' },
+      { k: 'Ácido liberado pela precipitação', v: f(5 * nP / 6 * ZN.A / 1000, 2), u: 't/h de H₂SO₄' },
+      { k: 'Calcinado neutralizante: ZnO dissolvido / que sobra', v: f(mC / 1000, 2) + ' t/h de calcinado: ' + f(nZd * ZN.Zn / 1000, 2) + ' / ' + f(nZleft * ZN.Zn / 1000, 3) + ' t/h de Zn', u: '' },
+      { k: 'RESÍDUO DE JAROSITA (seco)', v: f(mJ / 1000, 2) + ' t/h, ' + f(nJ * 479.73 / 1000, 2) + ' t/h de jarosita (' + f(nJ * 479.73 / Math.max(nP * ZN.Fe, 1e-12), 2) + ' t por t de Fe); torta com ' + f(100 * sol, 0) + ' % de sólidos', u: '' },
+      { k: 'Zinco perdido com a jarosita (ferrita do calcinado, ZnO e solução retida)', v: f(ZnJ, 0), u: 'kg/h' },
+      { k: 'SOLUÇÃO (volta à lixiviação neutra)', v: f(V, 1) + ' m³/h com ' + f(znGL(th, kL, 'znso4', ZN.Zn), 0) + ' g/L de Zn, ' + f(znGL(th, kL, 'fe2so43', 2 * ZN.Fe), 2) + ' g/L de Fe e ' + f(gA, 1) + ' g/L de H₂SO₄', u: '' },
+      { k: 'Tanques de ' + f(Vt, 0) + ' m³ (' + br(tR) + ' h)', v: nT, u: '' },
+      { k: 'Vapor para manter ' + f(T, 0) + ' °C', v: f(Qh / 1000, 2), u: 'MW' }];
+    const ids = th.ids.filter((id, i) => kJs[i] > 1);
+    const plots = [{ kind: 'bars', title: 'Resíduo de jarosita (t/h, base seca)', data: { categories: ids.map(id => shortName(th, id)), yLabel: 't/h', series: [{ name: 't/h', y: ids.map(id => kJs[th.ids.indexOf(id)] / 1000), color: '#c9a227' }] } }];
+    return { out: { solution: chOut(th, kL, T, P), jarosite: chOut(th, kJ, T, P) }, massUtil: mNd / 3600, res: decBR(decK(res)), warn: decW(warn), plots, duty: Qh * 1000 };
+  };
+
+  /* 4) purificação por cementação: o zinco, menos nobre (E° = −0,76 V), reduz o cobre (+0,34 V) e o cádmio (−0,40 V):
+     Zn + CuSO₄ → Cu + ZnSO₄ e Zn + CdSO₄ → Cd + ZnSO₄. O pó de zinco em excesso fica no cemento. */
+  IMPL.zn_purif = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'purificação por cementação', sf = ins && ins.feed, sd = ins && ins.dust;
+    if (!sf) throw new Error('conecte a solução neutra'); if (!sd) throw new Error('conecte o pó de zinco');
+    urNeed(th, ['water', 'znso4', 'zinc'], what);
+    const eCu = clamp(num(p.eCu, 99.9), 0, 100) / 100, eCd = clamp(num(p.eCd, 99.7), 0, 100) / 100, T = num(p.T, 75), sol = clamp(num(p.sol, 60), 5, 95) / 100, etaW = clamp(num(p.etaW, 90), 0, 100) / 100;
+    const tR = Math.max(0.05, num(p.tR, 2)), Vt = Math.max(1, num(p.Vt, 150)), P = sf.P || 101325;
+    const list = [sf, sd], kg = urSum(th, list), Tin = urT(list);
+    if (!connected(sf)) return { out: znEmpty(th, ['purified', 'cement'], T, P), res: [], warn: [] };
+    const kF = kgOf(th, sf), V0 = znVol(th, kF), cu0 = 1000 * znGL(th, kF, 'cuso4', ZN.Cu), cd0 = 1000 * znGL(th, kF, 'cdso4', ZN.Cd), nD = urN(th, kg, 'zinc');
+    const nCu = eCu * urN(th, kg, 'cuso4'), nCd = eCd * urN(th, kg, 'cdso4');
+    let nZ = nD;
+    const cem = (sulf, met, n) => { const m = Math.min(n, nZ); if (!(m > 0)) return 0; urNeed(th, [met], what); urAddN(th, kg, sulf, -m, what); urAddN(th, kg, 'zinc', -m, what); urAddN(th, kg, met, m, what); urAddN(th, kg, 'znso4', m, what); nZ -= m; return m; };
+    const mCu = nCu > 0 ? cem('cuso4', 'copper', nCu) : 0, mCd = nCd > 0 ? cem('cdso4', 'cadmium', nCd) : 0;
+    if (mCu + mCd < (nCu + nCd) * 0.999) warn.push('falta pó de zinco: o estequiométrico para o Cu e o Cd é ' + f((nCu + nCd) * ZN.Zn, 0) + ' kg/h, e as usinas usam de 2 a 4 vezes isso');
+    if (znGL(th, kg, 'sulfuric-acid') > 1) warn.push('a solução tem ácido livre: o pó de zinco se dissolve e libera hidrogênio (perigo de explosão); a solução neutra deve chegar com pH perto de 5');
+    const c = rCake(th, kg, sol, etaW), kP = c.liq, kC = c.cake, kCs = liSolid(th, kC), mCm = sum(kCs), V = znVol(th, kP);
+    const cu1 = 1000 * znGL(th, kP, 'cuso4', ZN.Cu), cd1 = 1000 * znGL(th, kP, 'cdso4', ZN.Cd);
+    if (cd1 > 1) warn.push('ficam ' + f(cd1, 2) + ' mg/L de cádmio: acima de cerca de 1 mg/L o cádmio deposita junto com o zinco nos cátodos e baixa a eficiência de corrente');
+    if (cu1 > 0.5) warn.push('ficam ' + f(cu1, 2) + ' mg/L de cobre: o cobre que chega à eletrólise faz o zinco redissolver nos cátodos');
+    const Qh = chHeat(th, kg, Tin, T), nT = znTanks(V, tR, Vt), xs = nCu + nCd > 0 ? nD / (nCu + nCd) : 0;
+    const pc = id => f(100 * etaG(th, kCs, id) / Math.max(mCm, 1e-12), 1);
+    const res = [{ k: 'Solução neutra que entra', v: f(V0, 0) + ' m³/h com ' + f(znGL(th, kF, 'znso4', ZN.Zn), 0) + ' g/L de Zn, ' + f(cu0, 0) + ' mg/L de Cu e ' + f(cd0, 0) + ' mg/L de Cd', u: '' },
+      { k: 'Pó de zinco: estequiométrico / alimentado', v: f((nCu + nCd) * ZN.Zn, 0) + ' / ' + f(nD * ZN.Zn, 0) + ' kg/h (' + f(xs, 2) + ' vezes o estequiométrico)', u: '' },
+      { k: 'Cobre e cádmio cementados', v: f(mCu * ZN.Cu, 1) + ' kg/h de Cu e ' + f(mCd * ZN.Cd, 1) + ' kg/h de Cd', u: '' },
+      { k: 'SOLUÇÃO PURIFICADA (para a eletrólise)', v: f(V, 0) + ' m³/h com ' + f(znGL(th, kP, 'znso4', ZN.Zn), 0) + ' g/L de Zn, ' + f(cu1, 2) + ' mg/L de Cu e ' + f(cd1, 2) + ' mg/L de Cd', u: '' },
+      { k: 'CEMENTO (seco)', v: f(mCm, 0) + ' kg/h com ' + pc('copper') + ' % de Cu, ' + pc('cadmium') + ' % de Cd e ' + pc('zinc') + ' % de Zn (vai para a recuperação do cádmio)', u: '' },
+      { k: 'Tanques de ' + f(Vt, 0) + ' m³ (' + br(tR) + ' h)', v: nT, u: '' },
+      { k: 'Calor para levar a ' + f(T, 0) + ' °C (+ aquecer, − resfriar)', v: f(Qh / 1000, 2), u: 'MW' }];
+    const plots = [{ kind: 'bars', title: 'Impurezas antes e depois da cementação (mg/L)', data: { categories: ['Cobre', 'Cádmio'], yLabel: 'mg/L', series: [
+        { name: 'Solução neutra', y: [cu0, cd0], color: '#b5452b' }, { name: 'Solução purificada', y: [cu1, cd1], color: '#2e9e6b' }] } }];
+    return { out: { purified: chOut(th, kP, T, P), cement: chOut(th, kC, T, P) }, res: decBR(decK(res)), warn: decW(warn), plots, duty: Qh * 1000 };
+  };
+
+  /* 5) eletrólise: ZnSO₄ + H₂O → Zn + H₂SO₄ + ½ O₂ (E_rev ≈ 1,99 V; termoneutra 2,28 V). Faraday: ṅ_Zn = η·I/(2F). A corrente perdida (1 − η)
+     gera H₂ no cátodo. O calor (U − 2,28 V na corrente útil, U − 1,48 V na perdida) e o calor sensível da solução quente saem nas torres de
+     resfriamento, que evaporam água. A eletrólise deposita o zinco até o teor pedido no eletrólito exausto, que volta à lixiviação com o ácido. */
+  IMPL.zn_ew = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'eletrólise do zinco', s = ins && ins.feed;
+    if (!s) throw new Error('conecte a solução purificada');
+    urNeed(th, ['water', 'znso4', 'sulfuric-acid', 'zinc', 'oxygen'], what);
+    const cS = clamp(num(p.cZnS, 55), 5, 200), iD = Math.max(10, num(p.i, 500)), CE = clamp(num(p.CE, 90), 30, 100) / 100, U = Math.max(2.3, num(p.U, 3.4)), dAC = Math.max(0.5, num(p.dAC, 3.5));
+    const Ac = Math.max(0.1, num(p.Ac, 3.2)), nC = Math.max(1, Math.round(num(p.nC, 96))), tC = Math.max(1, num(p.tC, 48)), T = num(p.T, 38), P = s.P || 101325;
+    if (!connected(s)) return { out: znEmpty(th, ['cathode', 'spent', 'gas'], T, P), res: [], warn: [] };
+    const kF = kgOf(th, s), Tin = K2C(s.T), nZ0 = urN(th, kF, 'znso4'), V0 = znVol(th, kF), cpF = chCp(th, kF, (Tin + T) / 2), mF = sum(kF), hasH2 = znHas(th, 'hydrogen');
+    // calor por kmol/h de zinco depositado (kW): corrente útil com a tensão termoneutra 2,279 V e corrente perdida com 1,481 V (água → H₂ + ½ O₂)
+    const qPer = 2 * ZN.F * 1000 / 3600 * ((U - 2.279) + (U - 1.481) * (1 / CE - 1)) / 1000;
+    const Qsens = mF * cpF * (Tin - T) / 3600;   // kW
+    // as torres de resfriamento tiram cerca de 80 % do calor evaporando água (o resto aquece o ar); calor latente de cerca de 2400 kJ/kg
+    const spent = n => { const k = kF.slice(), nH = hasH2 ? n * (1 / CE - 1) : 0, ev = Math.max(0, 0.8 * (qPer * n + Qsens) * 3600 / 2400);
+      urAddN(th, k, 'znso4', -n, what); urAddN(th, k, 'sulfuric-acid', n, what); urAddN(th, k, 'water', -(n + nH), what);
+      const ew = Math.min(ev, Math.max(0, etaG(th, k, 'water') - 1e-9)); etaAdd(th, k, 'water', -ew, what); return { k, nH, ev: ew }; };
+    const gOf = n => { const z = spent(n); const v = znVol(th, z.k); return v > 0 ? (nZ0 - n) * ZN.Zn / v : 0; };
+    let n = 0;
+    if (nZ0 > 0 && gOf(0) > cS) n = N.brent(x => gOf(x) - cS, 0, nZ0 * 0.999, 1e-10);
+    else if (nZ0 > 0) warn.push('a solução já chega com ' + f(gOf(0), 0) + ' g/L de zinco, menos que os ' + f(cS, 0) + ' g/L pedidos no eletrólito exausto: nada deposita');
+    const z = spent(n), kS = z.k, nH = z.nH, kG = urZ(th), kK = urZ(th);
+    etaAdd(th, kG, 'oxygen', (n + nH) / 2 * 31.998, what); if (hasH2) etaAdd(th, kG, 'hydrogen', nH * 2.016, what); etaAdd(th, kG, 'water', z.ev, what);
+    if (!hasH2 && CE < 1) warn.push('inclua o Hidrogênio na lista de componentes para ver o H₂ da corrente perdida');
+    etaAdd(th, kK, 'zinc', n * ZN.Zn, what);
+    const mZn = n * ZN.Zn, I = n * 1000 / 3600 * 2 * ZN.F / CE, Acell = nC * Ac, nCell = Math.ceil(I / (iD * Acell)), kWh = U * 2 * ZN.F / (3600 * CE * ZN.Zn), Pw = kWh * mZn / 1000;
+    const V = znVol(th, kS), gZ = znGL(th, kS, 'znso4', ZN.Zn), gA = znGL(th, kS, 'sulfuric-acid'), mCat = iD * Ac * tC * 3600 * CE * ZN.Zn / (2 * ZN.F) / 1000, esp = mCat / (7140 * Ac / 2 * 2) * 1000;
+    const Erev = 1.99, etaC = 0.1, etaA = 0.6 + 0.12 * Math.log10(iD / 500), IR = 1.2 * iD * dAC / 100 / 55, rest = U - Erev - etaC - etaA - IR;
+    if (rest < 0) warn.push('a tensão de ' + br(U) + ' V não cobre a decomposição, as sobretensões e a queda ôhmica (' + f(U - rest, 2) + ' V): aumente a tensão por célula');
+    if (CE < 0.85) warn.push('eficiência de corrente de ' + f(100 * CE, 0) + ' %: impurezas (Co, Ni, Sb, Ge) e temperatura alta fazem o zinco redissolver e o hidrogênio sair no cátodo; as células trabalham com 88 a 93 %');
+    if (T > 42) warn.push('eletrólito a ' + f(T, 0) + ' °C: acima de cerca de 40 °C a eficiência de corrente cai e os ânodos se desgastam mais');
+    if (gA > 0 && (gA < 130 || gA > 220)) warn.push('eletrólito exausto com ' + f(gA, 0) + ' g/L de H₂SO₄: as células trabalham com 150 a 200 g/L');
+    const cO = urN(th, kF, 'cuso4'), cD = urN(th, kF, 'cdso4'); if (cO + cD > 0 && 1000 * (znGL(th, kF, 'cuso4', ZN.Cu) + znGL(th, kF, 'cdso4', ZN.Cd)) > 2) warn.push('a solução chega com cobre e cádmio: purifique antes (cementação), senão eles depositam junto com o zinco');
+    const res = [{ k: 'ZINCO CATÓDICO', v: f(mZn / 1000, 2) + ' t/h = ' + f(mZn * ZN.h / 1e6, 1) + ' mil t por ano', u: '' },
+      { k: 'Corrente de cada célula (as células ficam em série) / densidade de corrente', v: f(iD * Acell / 1000, 0) + ' kA / ' + f(iD, 0) + ' A/m²', u: '' },
+      { k: 'Células de ' + nC + ' cátodos de ' + br(Ac) + ' m² (' + f(Acell, 0) + ' m² por célula)', v: nCell, u: '' },
+      { k: 'Energia elétrica (U = ' + br(U) + ' V, η = ' + f(100 * CE, 0) + ' %)', v: f(kWh * 1000, 0) + ' kWh por t de zinco; ' + f(Pw, 1) + ' MW = ' + f(Pw * ZN.h / 1e6, 2) + ' TWh por ano', u: '' },
+      { k: 'Solução purificada → eletrólito exausto', v: f(V0, 0) + ' → ' + f(V, 0) + ' m³/h; Zn ' + f(znGL(th, kF, 'znso4', ZN.Zn), 0) + ' → ' + f(gZ, 0) + ' g/L; H₂SO₄ ' + f(znGL(th, kF, 'sulfuric-acid'), 0) + ' → ' + f(gA, 0) + ' g/L', u: '' },
+      { k: 'Oxigênio no ânodo / hidrogênio da corrente perdida', v: f((n + nH) / 2 * 22.414, 0) + ' / ' + f(nH * 22.414, 0) + ' Nm³/h', u: '' },
+      { k: 'Torres de resfriamento: calor retirado / água evaporada', v: f((qPer * n + Qsens) / 1000, 1) + ' MW / ' + f(z.ev / 1000, 1) + ' t/h', u: '' },
+      { k: 'Zinco por cátodo em ' + f(tC, 0) + ' h / espessura em cada face', v: f(mCat, 1) + ' kg / ' + f(esp, 2) + ' mm', u: '' },
+      { k: 'Tensão: decomposição + sobretensões (cátodo, ânodo) + queda ôhmica + contatos', v: br(Erev) + ' + ' + br(etaC) + ' + ' + f(etaA, 2) + ' + ' + f(IR, 2) + ' + ' + f(rest, 2) + ' = ' + br(U) + ' V', u: '' }];
+    const ee = [], kk = []; for (let j = 0; j <= 40; j++) { const e = 0.8 + 0.18 * j / 40; ee.push(100 * e); kk.push(U * 2 * ZN.F / (3600 * e * ZN.Zn) * 1000); }
+    const plots = [{ kind: 'curves', title: 'Energia por tonelada de zinco × eficiência de corrente (U = ' + br(U) + ' V)', data: { xLabel: 'Eficiência de corrente (%)', yLabel: 'kWh por t de Zn', series: [
+        { name: 'kWh/t = 2F·U/(η·M)', x: ee, y: kk, color: '#5a7f8f', width: 3.5 }, { name: 'Operação', x: [100 * CE], y: [kWh * 1000], mode: 'markers', size: 13, symbol: 'diamond', color: '#d1302b' }] } },
+      { kind: 'bars', title: 'Tensão da célula (V)', data: { categories: ['Decomposição', 'Sobretensão catódica', 'Sobretensão anódica (O₂)', 'Queda ôhmica', 'Contatos e bolhas'], yLabel: 'V', series: [{ name: 'V', y: [Erev, etaC, etaA, IR, Math.max(0, rest)], color: '#7a3db8' }] } }];
+    return { out: { cathode: chOut(th, kK, T, P), spent: chOut(th, kS, T, P), gas: chOut(th, kG, T, P) }, res: decBR(decK(res)), warn: decW(warn), plots, duty: Pw * 1e6, power: true };
+  };
+
+  /* 6) forno de indução: os cátodos (placas de zinco arrancadas do alumínio) fundem a cerca de 470 °C (Zn funde a 419,5 °C) e o zinco é
+     lingotado; parte do zinco oxida no ar e forma a borra (dross), que volta ao processo. Energia = [c_p·ΔT + calor de fusão]/rendimento. */
+  IMPL.zn_melt = function (th, b, ins) {
+    const p = b.params, warn = [], f = urF, what = 'forno de indução', s = ins && ins.cathode;
+    if (!s) throw new Error('conecte os cátodos de zinco');
+    urNeed(th, ['zinc'], what);
+    const T = num(p.T, 470), fD = clamp(num(p.fD, 2.5), 0, 50) / 100, fOx = clamp(num(p.fOx, 30), 0, 100) / 100, eta = clamp(num(p.eta, 70), 10, 100) / 100, mI = Math.max(1, num(p.mI, 25)), P = s.P || 101325;
+    if (!connected(s)) return { out: znEmpty(th, ['ingot', 'dross'], T, P), res: [], warn: [] };
+    const kg = kgOf(th, s), mZ = etaG(th, kg, 'zinc'), Tin = K2C(s.T);
+    const mD = fD * mZ, nOx = fOx * mD / ZN.Zn, kI = kg.slice(), kD = urZ(th);
+    etaAdd(th, kI, 'zinc', -mD, what); etaAdd(th, kD, 'zinc', mD - nOx * ZN.Zn, what);
+    if (nOx > 0) { urNeed(th, ['zno'], what); urAddN(th, kD, 'zno', nOx, what); }
+    const q = 0.39 * (419.5 - Tin) + 112 + 0.48 * Math.max(0, T - 419.5), kWt = q / 3.6 / eta, Pw = kWt * mZ / 1000;   // kJ/kg; kWh/t; kW
+    if (T < 440) warn.push('banho a ' + f(T, 0) + ' °C: perto do ponto de fusão (419,5 °C) o zinco engrossa e o lingotamento entope');
+    if (T > 520) warn.push('banho a ' + f(T, 0) + ' °C: quente demais, mais zinco oxida e a borra aumenta');
+    const mIn = sum(kI);
+    const res = [{ k: 'LINGOTES DE ZINCO SHG (99,995 %)', v: f(mIn / 1000, 2) + ' t/h = ' + f(mIn * ZN.h / 1e6, 1) + ' mil t por ano; ' + f(mIn / mI, 0) + ' lingotes de ' + f(mI, 0) + ' kg por hora', u: '' },
+      { k: 'Borra (zinco metálico e ZnO; volta à lixiviação ou ao ustulador)', v: f(sum(kD), 0) + ' kg/h', u: '' },
+      { k: 'Calor teórico (aquecer, fundir a 419,5 °C e superaquecer)', v: f(q, 0) + ' kJ/kg = ' + f(q / 3.6, 0) + ' kWh/t', u: '' },
+      { k: 'Energia elétrica do forno (rendimento de ' + f(100 * eta, 0) + ' %)', v: f(kWt, 0) + ' kWh/t; ' + f(Pw, 0) + ' kW', u: '' },
+      { k: 'Cloreto de amônio (fundente que limpa a borra; estimativa)', v: f(0.5 * mZ / 1000, 1), u: 'kg/h' }];
+    return { out: { ingot: chOut(th, kI, T, P), dross: chOut(th, kD, T, P) }, massUtil: nOx * 15.999 / 3600, res: decBR(decK(res)), warn: decW(warn), plots: [], duty: Pw * 1000, power: true };
+  };
+
   /* ================================================================== versão 5.4: fábrica de cimento completa
      Torre de ciclones com pré-calcinador, resfriador de clínquer de grelha e moinho de cimento (ou de cru). A torre e o resfriador
      usam as mesmas entalpias de formação e os mesmos c_p médios do forno (MET), para que os balanços dos três fechem entre si. */
@@ -17714,7 +18072,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
      a 298,15 K (ChemSep e tabelas usuais) e c_p de gás ideal do banco, como no restante do programa. */
   const SA_SO2 = 'cs-sulfur-dioxide', SA_SO3 = 'cs-sulfur-trioxide', SA_ACID = 'sulfuric-acid', SA_MWA = 98.079;
   const SA_HF = { 'cs-sulfur-dioxide': -296840, 'cs-sulfur-trioxide': -395720, water: -241820, co2: -393510, 'sulfuric-acid': -813990,
-    sphalerite: -206000, zno: -350460, pyrite: -178200, hematite: -824200, silica: -910700, cao: -635090, caco3: -1206920 };   // J/mol
+    sphalerite: -206000, zno: -350460, pyrite: -178200, hematite: -824200, silica: -910700, cao: -635090, caco3: -1206920,
+    galena: -100400, pbo: -219000, chalcopyrite: -190400, cuo: -157300, greenockite: -161900, cdo: -258400, 'zinc-ferrite': -1174660 };   // J/mol (versão 5.26: PbS, CuFeS₂, CdS, óxidos e ferrita)
   // entalpia molar (J/mol): formação + calor sensível (gás ideal pelo polinômio do banco; sólidos e líquidos com c_p constante)
   function saH(th, id, T, liq) {
     const c = th.c[th.ids.indexOf(id)];
@@ -17739,17 +18098,27 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     if (i2 < 0) throw new Error('inclua o dióxido de enxofre (Sulfur dioxide, do banco ChemSep) na lista de componentes');
     if (iO < 0 || !(a.flows[iO] > 0)) throw new Error('o ar precisa de oxigênio');
     const nf = f.flows, nS = iS >= 0 ? nf[iS] : 0, nZ = iZ >= 0 ? nf[iZ] : 0, nP = iP >= 0 ? nf[iP] : 0;
-    if (!(nS + nZ + nP > 0)) throw new Error('a alimentação não tem enxofre nem sulfetos (ZnS, FeS₂)');
+    // versão 5.26: galena (PbS), calcopirita (CuFeS₂) e greenockita (CdS) do concentrado de zinco também queimam
+    const iGa = ix('galena'), iCp = ix('chalcopyrite'), iCd = ix('greenockite'), nGa = iGa >= 0 ? nf[iGa] : 0, nCp = iCp >= 0 ? nf[iCp] : 0, nCd = iCd >= 0 ? nf[iCd] : 0;
+    if (!(nS + nZ + nP + nGa + nCp + nCd > 0)) throw new Error('a alimentação não tem enxofre nem sulfetos (ZnS, FeS₂)');
     if (!roast && nZ + nP > 0) warn.push('a alimentação tem sulfetos: para concentrados, escolha o ustulador de leito fluidizado');
     const iZo = ix('zno'), iH = ix('hematite');
     if (nZ > 0 && iZo < 0) throw new Error('inclua o óxido de zinco (calcinado) na lista de componentes');
     if (nP > 0 && iH < 0) throw new Error('inclua a hematita (Fe₂O₃, do calcinado) na lista de componentes');
-    const O2req = nS + 1.5 * nZ + 2.75 * nP, nSO2 = nS + nZ + 2 * nP, ex = a.flows[iO] - O2req;
+    const iPbO = ix('pbo'), iCuO = ix('cuo'), iCdO = ix('cdo');
+    if (nGa > 0 && iPbO < 0) throw new Error('inclua o óxido de chumbo (PbO, do calcinado) na lista de componentes');
+    if (nCp > 0 && (iCuO < 0 || iH < 0)) throw new Error('inclua o óxido de cobre (CuO) e a hematita (Fe₂O₃) na lista de componentes');
+    if (nCd > 0 && iCdO < 0) throw new Error('inclua o óxido de cádmio (CdO, do calcinado) na lista de componentes');
+    const O2req = nS + 1.5 * nZ + 2.75 * nP + 1.5 * nGa + 3.25 * nCp + 1.5 * nCd, nSO2 = nS + nZ + 2 * nP + nGa + 2 * nCp + nCd, ex = a.flows[iO] - O2req;
     if (ex < 0) throw new Error('ar insuficiente: a queima pede ' + (O2req * 31.998 / 1000).toFixed(3) + ' kg/s de O₂ e o ar traz ' + (a.flows[iO] * 31.998 / 1000).toFixed(3) + ' kg/s');
     const g = a.flows.slice(), c = new Array(th.n).fill(0);
     g[iO] -= O2req; g[i2] += nSO2; if (iW >= 0) g[iW] += nf[iW];
-    nf.forEach((v, k) => { if (k !== iS && k !== iZ && k !== iP && k !== iW && v > 0) c[k] += v; });
+    nf.forEach((v, k) => { if (k !== iS && k !== iZ && k !== iP && k !== iW && k !== iGa && k !== iCp && k !== iCd && v > 0) c[k] += v; });
     if (nZ > 0) c[iZo] += nZ; if (nP > 0) c[iH] += nP / 2;
+    if (nGa > 0) c[iPbO] += nGa; if (nCp > 0) { c[iCuO] += nCp; c[iH] += nCp / 2; } if (nCd > 0) c[iCdO] += nCd;
+    // ferrita de zinco: no leito, parte do Fe₂O₃ se combina com o ZnO (ZnO + Fe₂O₃ → ZnFe₂O₄, calor de reação desprezível)
+    const iFer = ix('zinc-ferrite'); let nFer = 0;
+    if (roast && iFer >= 0 && iZo >= 0 && iH >= 0) { nFer = Math.min(c[iH] * clamp(num(p.fFer, 90), 0, 100) / 100, c[iZo]); c[iFer] += nFer; c[iZo] -= nFer; c[iH] -= nFer; }
     const Qloss = Math.max(0, num(p.QlossB, 800)) * 1000, Hin = saHs(th, nf.map((v, k) => (k === iW ? 0 : v)), f.T, true) + (iW >= 0 ? nf[iW] * saH(th, 'water', f.T, true) : 0) + saHs(th, a.flows, a.T, false);
     const Hout = T => saHs(th, g, T, false) + saHs(th, c, T, false);
     const Hr = (saHs(th, nf.map((v, k) => (k === iW ? 0 : v)), 298.15, true) + saHs(th, a.flows, 298.15, false)) - (saHs(th, g.map((v, k) => (k === iW ? v - nf[iW] : v)), 298.15, false) + saHs(th, c, 298.15, false));   // calor de reação a 25 °C (W)
@@ -17772,6 +18141,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'Capacidade equivalente de ácido (todo o SO₂ como H₂SO₄ 100 %)', v: (acid * 86.4).toFixed(0) + ' t/d', u: '' }];
     if (roast) res.push({ k: 'Calor retirado pelas serpentinas do leito (vapor)', v: +(Qrem / 1e6).toFixed(2), u: 'MW' },
       { k: 'Calcinado (para a lixiviação)', v: (sum(c.map((v, k) => v * th.c[k].mw)) / 1000).toFixed(3) + ' kg/s' + (nZ > 0 ? ', com ' + (100 * nZ * 65.38 / sum(c.map((v, k) => v * th.c[k].mw))).toFixed(1) + ' % de Zn' : ''), u: '' });
+    if (nFer > 0) res.push({ k: 'Zinco do calcinado combinado como ferrita de zinco (ZnFe₂O₄)', v: (100 * nFer / Math.max(nFer + c[iZo], 1e-12)).toFixed(1), u: '%' });
     res.push({ k: 'Perdas pelas paredes', v: +(Qloss / 1e6).toFixed(2), u: 'MW' });
     const plots = [];
     if (!roast) {
@@ -18955,6 +19325,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       name: 'Forno de enxofre e ustulador de sulfetos',
       eqs: [eq('S + O₂ → SO₂ &nbsp;(Δ' + sub(i('H'), '298') + ' = −297 kJ/mol)', 'forno de enxofre'),
         eq('2 ZnS + 3 O₂ → 2 ZnO + 2 SO₂,&nbsp; 4 FeS₂ + 11 O₂ → 2 Fe₂O₃ + 8 SO₂', 'ustulação'),
+        eq('2 PbS + 3 O₂ → 2 PbO + 2 SO₂,&nbsp; 4 CuFeS₂ + 13 O₂ → 4 CuO + 2 Fe₂O₃ + 8 SO₂,&nbsp; ZnO + Fe₂O₃ → ZnFe₂O₄', 'impurezas do concentrado de zinco e ferrita'),
         eq(sum('j') + ' ' + sub(i('ṅ'), 'j,s') + sub(i('h'), 'j') + '(' + T + ') = ' + sub(i('H'), 'e') + ' − ' + sub(Q, 'perdas') + ' − ' + sub(Q, 'serpentinas'), 'balanço de energia: T adiabática (forno) ou Q das serpentinas a T do leito (ustulador)'),
         eq(sub(i('h'), 'j') + '(' + T + ') = ' + sub(i('H'), 'f,j') + ' + ∫' + sub(i('c'), 'p,j') + 'd' + T, 'entalpia com formação; c_p de gás ideal do banco')],
       sym: [['O₂/SO₂', 'relação molar no gás; o conversor pede de 0,9 a 1,2'], [sub(Q, 'serpentinas'), 'calor retirado do leito para gerar vapor']],
@@ -19816,6 +20187,57 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       sym: [[i('I'), 'corrente da linha'], ['η', 'eficiência de corrente'], [i('U'), 'tensão por cuba']],
       note: 'A alumina dissolvida em criolita fundida (Na₃AlF₆) a cerca de 960 °C é eletrolisada: o alumínio líquido se junta no fundo da cuba e o oxigênio queima os ânodos de carbono. As cubas ficam em série, por isso a mesma corrente passa por todas. É um dos processos que mais gastam eletricidade: cerca de 13 a 15 kWh por kg.'
     }),
+    zn_leach_n: () => ({
+      name: 'Lixiviação neutra do calcinado',
+      eqs: [eq('ZnO + H₂SO₄ → ZnSO₄ + H₂O', 'o ZnO livre se dissolve até o ácido acabar (pH cerca de 5)'),
+        eq('CuO, CdO + H₂SO₄ → CuSO₄, CdSO₄ + H₂O;&nbsp; PbO + H₂SO₄ → PbSO₄↓ + H₂O', 'impurezas que vão para a solução ou ficam no sólido'),
+        eq('Fe₂(SO₄)₃ + 3 ZnO + H₂O → 2 FeOOH↓ + 3 ZnSO₄', 'o ferro que volta da jarosita precipita como goetita'),
+        eq(sub(i('V'), 'solução') + ' = ' + fr(sub(i('m'), 'Zn'), sub(i('c'), 'Zn')), 'a água de lavagem completa o volume até o teor de zinco pedido')],
+      sym: [[sub(i('c'), 'Zn'), 'zinco na solução neutra (cerca de 150 g/L)'], ['ZnFe₂O₄', 'ferrita de zinco: não se dissolve no pH 5']],
+      note: 'O calcinado entra em excesso: o ácido do eletrólito exausto acaba antes do ZnO, e o pH sobe até cerca de 5. Nesse pH o ferro, o arsênio, o antimônio e o germânio precipitam e saem com o underflow do espessador, junto com a ferrita, que segue para a lixiviação ácida a quente.'
+    }),
+    zn_leach_h: () => ({
+      name: 'Lixiviação ácida a quente',
+      eqs: [eq('ZnFe₂O₄ + 4 H₂SO₄ → ZnSO₄ + Fe₂(SO₄)₃ + 4 H₂O', 'a ferrita só se dissolve com ácido forte a 90–95 °C'),
+        eq('Fe₂O₃ + 3 H₂SO₄ → Fe₂(SO₄)₃ + 3 H₂O;&nbsp; 2 FeOOH + 3 H₂SO₄ → Fe₂(SO₄)₃ + 4 H₂O', 'hematita e goetita'),
+        eq(sub(i('n'), 'H₂SO₄') + ' = ' + sub(i('n'), 'ZnO') + ' + 4' + sub(i('n'), 'ferrita') + ' + 3' + sub(i('n'), 'Fe₂O₃') + ' + ' + sub(i('n'), 'livre'), 'ácido gasto e ácido livre no fim')],
+      sym: [[sub(i('n'), 'livre'), 'ácido que sobra: 30 a 90 g/L de H₂SO₄']],
+      note: 'A ferrita de zinco se forma na ustulação, quando o ZnO encontra o Fe₂O₃ da pirita e da marmatita, e prende de 5 a 15 % do zinco. Sem a lixiviação ácida a quente, esse zinco se perderia. O que não se dissolve (PbSO₄, sílica, prata e a ferrita que resiste) é o resíduo de chumbo e prata, vendido às fundições de chumbo.'
+    }),
+    zn_jarosite: () => ({
+      name: 'Precipitação da jarosita de amônio',
+      eqs: [eq('3 Fe₂(SO₄)₃ + 2 NH₃ + 12 H₂O → 2 NH₄Fe₃(SO₄)₂(OH)₆↓ + 5 H₂SO₄', 'a 95 °C e pH cerca de 1,5, com semente de jarosita'),
+        eq('ZnO + H₂SO₄ → ZnSO₄ + H₂O', 'o calcinado neutraliza o ácido livre e o liberado'),
+        eq(sub(i('m'), 'jarosita') + ' ≈ 2,86·' + sub(i('m'), 'Fe'), 'massa de jarosita por massa de ferro')],
+      sym: [['NH₄Fe₃(SO₄)₂(OH)₆', 'jarosita de amônio (cristalina, filtra bem)']],
+      note: 'Na jarosita, o ferro sai num sólido cristalino que filtra bem, mesmo com a solução ácida. O processo foi criado em 1965 e permitiu recuperar o zinco da ferrita. O custo é o resíduo: cerca de 3 t de jarosita por tonelada de ferro, guardadas em barragens revestidas. A ferrita do calcinado neutralizante não se dissolve no pH 1,5 e se perde com a jarosita.'
+    }),
+    zn_purif: () => ({
+      name: 'Purificação por cementação com pó de zinco',
+      eqs: [eq('Zn + CuSO₄ → Cu↓ + ZnSO₄ &nbsp;(E° Cu²⁺/Cu = +0,34 V)', 'o zinco reduz os metais mais nobres'),
+        eq('Zn + CdSO₄ → Cd↓ + ZnSO₄ &nbsp;(E° Cd²⁺/Cd = −0,40 V; E° Zn²⁺/Zn = −0,76 V)', 'cádmio'),
+        eq(sub(i('m'), 'pó') + ' = λ·' + sub('M', 'Zn') + '·(' + sub(i('n'), 'Cu') + ' + ' + sub(i('n'), 'Cd') + ')', 'pó de zinco: λ de 2 a 4 vezes o estequiométrico')],
+      sym: [['λ', 'excesso de pó de zinco']],
+      note: 'O cobre, o cádmio, o cobalto e o níquel que chegam à eletrólise depositam junto com o zinco, ou fazem o zinco redissolver nos cátodos, e derrubam a eficiência de corrente. Por isso a solução precisa sair com menos de 0,1 mg/L de cobre e de 1 mg/L de cádmio. O cobalto e o níquel pedem ativadores (óxido de arsênio ou de antimônio) e outro estágio a quente, que este bloco não calcula. O cemento vai para a recuperação do cádmio.'
+    }),
+    zn_ew: () => ({
+      name: 'Eletrólise do zinco',
+      eqs: [eq('cátodo: Zn²⁺ + 2e⁻ → Zn &nbsp;(E° = −0,76 V);&nbsp; ânodo: H₂O → ½ O₂ + 2 H⁺ + 2e⁻ &nbsp;(+1,23 V)', 'reação global: ZnSO₄ + H₂O → Zn + H₂SO₄ + ½ O₂'),
+        eq(sub(i('ṁ'), 'Zn') + ' = ' + fr(i('I') + '·η·' + i('M'), '2' + i('F')), 'lei de Faraday'),
+        eq(i('w') + ' = ' + fr('2' + i('F') + '·' + i('U'), 'η·' + i('M')) + ' ≈ 0,82·' + fr(i('U'), 'η') + ' kWh/kg', 'energia por kg de zinco'),
+        eq(i('U') + ' = ' + sub(i('E'), 'rev') + ' + ' + sub('η', 'c') + ' + ' + sub('η', 'a') + ' + ' + fr(i('i') + '·' + i('d'), 'κ') + ' + ' + sub(i('U'), 'contatos'), 'tensão da célula'),
+        eq(sub(i('Q'), 'torres') + ' = (' + i('U') + ' − 2,28)·η' + i('I') + ' + (' + i('U') + ' − 1,48)·(1 − η)' + i('I'), 'calor retirado nas torres de resfriamento (evapora água)')],
+      sym: [['η', 'eficiência de corrente (88 a 93 %)'], [i('i'), 'densidade de corrente (400 a 600 A/m²)'], ['κ', 'condutividade do eletrólito (cerca de 55 S/m)']],
+      note: 'O zinco é menos nobre que o hidrogênio, mas deposita porque o hidrogênio tem sobretensão alta no zinco. Impurezas (Cu, Cd, Co, Ni, Ge, Sb) baixam essa sobretensão e o hidrogênio passa a sair no lugar do zinco. O ácido formado volta à lixiviação no eletrólito exausto: a eletrólise regenera o ácido que dissolveu o calcinado. Cerca de 3 MWh por tonelada de zinco tornam a eletrólise a maior conta de energia da refinaria.'
+    }),
+    zn_melt: () => ({
+      name: 'Fusão e lingotamento do zinco',
+      eqs: [eq(i('q') + ' = ' + sub(i('c'), 'p,s') + '(419,5 − ' + sub(i('T'), 'e') + ') + Δ' + sub(i('H'), 'fus') + ' + ' + sub(i('c'), 'p,l') + '(' + T + ' − 419,5)', 'calor teórico por kg (Δ' + sub(i('H'), 'fus') + ' = 112 kJ/kg)'),
+        eq(sub(i('E'), 'forno') + ' = ' + fr(i('q'), 'η'), 'energia elétrica do forno de indução'),
+        eq('2 Zn + O₂ → 2 ZnO', 'oxidação no ar: a borra (dross)')],
+      sym: [['η', 'rendimento do forno (60 a 80 %)']],
+      note: 'Os cátodos arrancados das placas de alumínio são fundidos em fornos de indução, com um pouco de cloreto de amônio para separar a borra. O zinco SHG (Special High Grade, 99,995 %) é lingotado em blocos de cerca de 25 kg ou ligado com alumínio para a galvanização.'
+    }),
     eta_disinfect: () => ({
       name: 'Tanque de contato: desinfecção (CT), fluoretação e correção do pH',
       eqs: [eq('Cl₂ + H₂O → HOCl + HCl,&nbsp; HOCl ⇌ H⁺ + OCl⁻ (p' + sub(i('K'), 'a') + ' ≈ 7,5)', 'cloro livre'),
@@ -20611,6 +21033,30 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'Nas cubas eletrolíticas, a alumina é dissolvida em criolita fundida e reduzida a alumínio pela corrente elétrica. O alumínio líquido é sifonado do fundo e vai para a fundição; os ânodos de carbono são consumidos e trocados.',
       'O bloco faz a reação, calcula o alumínio pela alumina, as cubas pela lei de Faraday, a energia elétrica, o carbono e o CO₂.',
       'No exemplo, cerca de 53 t/h de alumínio (460 mil t por ano) em cerca de 420 cubas de 400 kA, com cerca de 13,3 kWh/kg e 700 MW.'] },
+    zn_leach_n: { ex: ex('zinco-blenda-metal', 'Zinco: da blenda ao metal'), p: [
+      'Na lixiviação neutra, o calcinado é misturado ao eletrólito exausto da eletrólise em tanques agitados a cerca de 65 °C. O ácido dissolve o ZnO livre; como o calcinado entra em excesso, o ácido acaba e o pH sobe até cerca de 5, onde o ferro e outras impurezas precipitam. Um espessador separa a solução neutra do underflow, que leva a ferrita de zinco para a lixiviação ácida a quente.',
+      'O bloco precipita como goetita o ferro que volta da jarosita, dissolve o PbO (que vira PbSO₄), o CuO, o CdO e o ZnO até acabar o ácido, completa a água até o teor de zinco pedido e separa a solução neutra do underflow, com a solução retida.',
+      'No exemplo, o calcinado dá uma solução neutra com 150 g/L de zinco e cerca de 0,5 g/L de cádmio, e quase toda a ferrita segue no underflow.'] },
+    zn_leach_h: { ex: ex('zinco-blenda-metal', 'Zinco: da blenda ao metal'), p: [
+      'Na lixiviação ácida a quente, o underflow da neutra recebe eletrólito exausto e ácido sulfúrico concentrado e é aquecido a 90–95 °C com vapor. Nessas condições a ferrita de zinco se dissolve e libera o zinco e o ferro (como Fe³⁺). O resíduo, com o sulfato de chumbo, a sílica e a prata, é filtrado e lavado.',
+      'O bloco dissolve, nesta ordem e enquanto houver ácido, os óxidos de Pb, Cu e Cd, o ZnO que sobrou, a goetita, a ferrita (até a fração pedida) e parte da hematita, e separa a solução do resíduo com a solução retida e a lavagem.',
+      'No exemplo, cerca de 92 % da ferrita se dissolve e a solução segue com dezenas de g/L de ferro e de ácido livre para a jarosita.'] },
+    zn_jarosite: { ex: ex('zinco-blenda-metal', 'Zinco: da blenda ao metal'), p: [
+      'Na precipitação da jarosita, a solução da ácida a quente recebe amônia e um pouco de calcinado a 95 °C. O ferro precipita como jarosita de amônio, um sólido cristalino que filtra bem, e o ácido liberado é neutralizado pelo ZnO do calcinado. A solução, quase sem ferro, volta à lixiviação neutra.',
+      'O bloco precipita a fração de ferro pedida (limitada pela amônia), transforma a amônia que sobra em sulfato de amônio, neutraliza o ácido com o calcinado até a acidez final e separa a jarosita, com a ferrita do calcinado neutralizante e a solução retida.',
+      'No exemplo, cerca de 0,65 t/h de ferro sai como jarosita (cerca de 2,3 t/h de resíduo seco), e o zinco que se perde nela vem quase todo da ferrita do calcinado neutralizante.'] },
+    zn_purif: { ex: ex('zinco-blenda-metal', 'Zinco: da blenda ao metal'), p: [
+      'Na purificação, o pó de zinco é agitado com a solução neutra a cerca de 75 °C. O zinco, menos nobre, reduz o cobre e o cádmio, que precipitam como metal (cementação). O cemento é filtrado em filtros-prensa e vai para a recuperação do cádmio.',
+      'O bloco cementa o cobre e o cádmio até as remoções pedidas, limitado pelo pó de zinco, deixa o pó em excesso no cemento e separa a solução purificada com a solução retida e a lavagem.',
+      'No exemplo, cerca de 110 kg/h de pó de zinco (cerca de 2,5 vezes o estequiométrico) levam o cádmio de cerca de 500 mg/L para cerca de 0,5 mg/L.'] },
+    zn_ew: { ex: ex('zinco-blenda-metal', 'Zinco: da blenda ao metal'), p: [
+      'Na nave de eletrólise, a solução purificada circula em células de concreto revestido, com ânodos de chumbo-prata e cátodos de alumínio. A corrente deposita o zinco nos cátodos e libera oxigênio nos ânodos; o ácido sulfúrico fica na solução. A cada 24 a 72 horas, os cátodos saem e o zinco é arrancado das placas.',
+      'O bloco deposita o zinco até o teor pedido no eletrólito exausto, calcula pela lei de Faraday a corrente, as células e a energia, o hidrogênio da corrente perdida, o calor e a água evaporada nas torres de resfriamento, e mostra a tensão da célula por partes.',
+      'No exemplo, cerca de 10,4 t/h de zinco (mais de 90 mil t por ano), com cerca de 3 100 kWh por tonelada e o eletrólito exausto com 55 g/L de zinco e cerca de 205 g/L de ácido.'] },
+    zn_melt: { ex: ex('zinco-blenda-metal', 'Zinco: da blenda ao metal'), p: [
+      'Os cátodos de zinco são fundidos em fornos de indução a cerca de 470 °C e o zinco líquido é vazado em lingoteiras. A borra, uma mistura de zinco e óxido que se forma na superfície do banho, é retirada e volta ao processo.',
+      'O bloco separa a borra (parte oxidada a ZnO pelo ar), calcula o calor teórico de aquecimento e fusão, a energia elétrica do forno e o número de lingotes.',
+      'No exemplo saem cerca de 10 t/h de lingotes de zinco SHG, com cerca de 115 kWh por tonelada.'] },
     eta_filter: { ex: ex('eta-convencional', 'ETA convencional para 100 mil habitantes'), p: [
       'O filtro rápido é a barreira final contra a turbidez e os cistos de protozoários. A água desce por uma camada de antracito, que retém a maior parte dos flocos em profundidade, e por uma de areia fina, que faz o polimento. Quando a perda de carga chega ao limite, o filtro é lavado com água de baixo para cima, que expande o leito e solta o material retido.',
       'O bloco usa o modelo de Iwasaki para a remoção (C/C₀ = exp(−λL) em cada camada), a equação de Carman–Kozeny para a perda de carga do leito limpo, um aumento linear da perda de carga com a massa retida para a carreira e a equação de Richardson–Zaki para a expansão na lavagem.',
@@ -20676,7 +21122,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   const SF = root.SF = root.SF || {};
   const U = SF.units, N = SF.num;
   // entradas opcionais: sem corrente conectada, esses equipamentos usam os campos (vazão, composição) e ainda geram as correntes de saída
-  const OPTIONAL_IN = { mixer: ['in2', 'in3', 'in4'], mhx: ['h1', 'h2', 'h3', 'c1', 'c2', 'c3', 'c4'], asu_column: ['liq_air', 'lp_air'], retort: ['feed'], ai_datacenter: ['in'], column: ['feed2', 'feed3'], crystallizer: ['feed'], tray_dryer: ['feed'], spray_dryer: ['feed'], freeze_dryer: ['feed'], microwave_dryer: ['feed'], solar_dryer: ['feed'], centrifuge: ['feed'], biodigester: ['feed', 'water'],
+  const OPTIONAL_IN = { mixer: ['in2', 'in3', 'in4'], zn_leach_n: ['spent', 'ret'], zn_leach_h: ['h2so4'], zn_jarosite: ['calcine', 'nh3'], mhx: ['h1', 'h2', 'h3', 'c1', 'c2', 'c3', 'c4'], asu_column: ['liq_air', 'lp_air'], retort: ['feed'], ai_datacenter: ['in'], column: ['feed2', 'feed3'], crystallizer: ['feed'], tray_dryer: ['feed'], spray_dryer: ['feed'], freeze_dryer: ['feed'], microwave_dryer: ['feed'], solar_dryer: ['feed'], centrifuge: ['feed'], biodigester: ['feed', 'water'],
     bioreactor_tosetto: ['feed', 'side'], bioreactor_1: ['feed'], bioreactor_2: ['feed', 'side'], bioreactor_monod: ['feed'], bioreactor_verhulst: ['feed'],
     biodiesel_reactor: ['oil', 'alcohol'], pid_cstr: ['feed'],
     blast_furnace: ['ore', 'coke', 'flux', 'blast'], cement_kiln: ['meal', 'fuel', 'air'], cyclone_preheater: ['meal', 'kiln_gas', 'fuel', 'ter_air'], clinker_cooler: ['air'], cement_mill: ['gypsum', 'slag', 'filler'], acid_tower: ['liq_in'], silo: ['feed'], thickener: ['feed'], kraft_digester: ['chips', 'white_liquor'],
@@ -20747,7 +21193,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const S = {}; const tearGuess = {};
     tears.forEach(id => { tearGuess[id] = { flows: new Array(th.n).fill(0), T: 298.15, P: 101325 }; });
     const blockRes = {};
-    const maxIt = opts.maxIter || 80; let it = 0, converged = tears.length === 0, tearErr = 0;
+    // versão 5.26: o fluxograma pode pedir mais iterações e um passo de Wegstein mais contido (reciclos com muitos componentes acoplados)
+    const sol = fs.solver || {}, maxIt = opts.maxIter || sol.maxIter || 80, qMin = sol.qMin != null ? Math.min(0, sol.qMin) : -5; let it = 0, converged = tears.length === 0, tearErr = 0;
     let prevX = null, prevG = null;
     const vec = st => st.flows.concat([st.T / 100]);
     for (it = 0; it < (tears.length ? maxIt : 1); it++) {
@@ -20784,7 +21231,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       if (prevX && it >= 2) {
         Xn = X.map((x, k) => {
           const dx = x - prevX[k]; if (Math.abs(dx) < 1e-14) return G[k];
-          const s = (G[k] - prevG[k]) / dx; let q = s / (s - 1); if (!isFinite(q)) q = 0; q = Math.max(-5, Math.min(0, q));
+          const s = (G[k] - prevG[k]) / dx; let q = s / (s - 1); if (!isFinite(q)) q = 0; q = Math.max(qMin, Math.min(0, q));
           return q * x + (1 - q) * G[k];
         });
       } else Xn = G.slice();
@@ -20885,6 +21332,12 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     bayer_precip: { feed: 'licor rico', hydrate: 'hidrato (Al(OH)₃)', spent: 'licor pobre (volta à digestão)' },
     bayer_calciner: { feed: 'hidrato', product: 'alumina', gas: 'vapor d’água' },
     hall_heroult: { feed: 'alumina', anode: 'ânodos de carbono', metal: 'alumínio líquido', gas: 'gases (CO₂)' },
+    zn_leach_n: { calcine: 'calcinado', spent: 'eletrólito exausto (ácido)', ret: 'solução da jarosita (opcional)', solution: 'solução neutra', underflow: 'underflow (para a lixiviação ácida a quente)' },
+    zn_leach_h: { feed: 'underflow da lixiviação neutra', acid: 'eletrólito exausto (ácido)', h2so4: 'ácido sulfúrico concentrado (opcional; sem ele, a reposição é calculada)', solution: 'solução ácida com ferro', residue: 'resíduo de chumbo e prata' },
+    zn_jarosite: { feed: 'solução ácida com ferro', nh3: 'amônia (opcional; sem ela, o bloco dosa a NH₃ aquosa)', calcine: 'calcinado neutralizante (opcional)', solution: 'solução (volta à lixiviação neutra)', jarosite: 'resíduo de jarosita' },
+    zn_purif: { feed: 'solução neutra', dust: 'pó de zinco', purified: 'solução purificada', cement: 'cemento (Cu e Cd)' },
+    zn_ew: { feed: 'solução purificada', cathode: 'zinco catódico', spent: 'eletrólito exausto (volta à lixiviação)', gas: 'O₂, H₂ e vapor das torres' },
+    zn_melt: { cathode: 'cátodos de zinco', ingot: 'lingotes de zinco', dross: 'borra (dross)' },
     eta_intake: { feed: 'água bruta do rio', product: 'água para a ETA', grit: 'areia retirada', q_in: 'bombas de água bruta' },
     eta_coag: { feed: 'água bruta', product: 'água coagulada' },
     eta_floc: { feed: 'água coagulada', product: 'água floculada' },
@@ -21137,7 +21590,13 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     bayer_calciner: { w: 190, h: 120, ports: { feed: P(0, 40, 'l', 'in'), gas: P(140, 0, 'u', 'out'), product: P(190, 96, 'r', 'out') } },
     hall_heroult: { w: 240, h: 120, ports: { feed: P(0, 40, 'l', 'in'), anode: P(60, 0, 'u', 'in'), gas: P(180, 0, 'u', 'out'), metal: P(240, 96, 'r', 'out') } },
     asu_column: { w: 150, h: 300, ports: { lp_air: P(0, 104, 'l', 'in'), liq_air: P(0, 214, 'l', 'in'), air: P(0, 262, 'l', 'in'),
-      gan: P(150, 14, 'r', 'out'), waste: P(150, 44, 'r', 'out'), gox: P(150, 146, 'r', 'out'), lox: P(150, 172, 'r', 'out'), purge: P(150, 190, 'r', 'out') } }
+      gan: P(150, 14, 'r', 'out'), waste: P(150, 44, 'r', 'out'), gox: P(150, 146, 'r', 'out'), lox: P(150, 172, 'r', 'out'), purge: P(150, 190, 'r', 'out') } },
+    zn_leach_n: { w: 200, h: 120, ports: { calcine: P(0, 30, 'l', 'in'), spent: P(0, 62, 'l', 'in'), ret: P(0, 94, 'l', 'in'), solution: P(200, 30, 'r', 'out'), underflow: P(160, 120, 'd', 'out') } },
+    zn_leach_h: { w: 190, h: 120, ports: { feed: P(0, 30, 'l', 'in'), acid: P(0, 62, 'l', 'in'), h2so4: P(0, 94, 'l', 'in'), solution: P(190, 40, 'r', 'out'), residue: P(150, 120, 'd', 'out') } },
+    zn_jarosite: { w: 190, h: 120, ports: { feed: P(0, 40, 'l', 'in'), nh3: P(40, 0, 'u', 'in'), calcine: P(90, 0, 'u', 'in'), solution: P(190, 40, 'r', 'out'), jarosite: P(150, 120, 'd', 'out') } },
+    zn_purif: { w: 170, h: 110, ports: { feed: P(0, 40, 'l', 'in'), dust: P(50, 0, 'u', 'in'), purified: P(170, 40, 'r', 'out'), cement: P(140, 110, 'd', 'out') } },
+    zn_ew: { w: 240, h: 120, ports: { feed: P(0, 60, 'l', 'in'), gas: P(180, 0, 'u', 'out'), cathode: P(240, 96, 'r', 'out'), spent: P(120, 120, 'd', 'out') } },
+    zn_melt: { w: 150, h: 100, ports: { cathode: P(0, 40, 'l', 'in'), ingot: P(150, 70, 'r', 'out'), dross: P(75, 100, 'd', 'out') } }
   };
 
   /* primitivas: rect (x,y,w,h,r), circ (cx,cy,r), line (polilinha aberta), poly (polígono fechado), text.
@@ -21520,6 +21979,45 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         L([[0, 104], [48, 104]]), L([[0, 214], [48, 214]]), L([[0, 262], [48, 262]]),
         L([[100, 14], [150, 14]]), L([[100, 44], [150, 44]]), L([[100, 146], [150, 146]]), L([[100, 172], [150, 172]]), L([[100, 190], [126, 190], [150, 190]], 'lnd'),
         T(74, 92, 'BP'), T(74, 248, 'AP'), T(124, 136, 'O₂'), T(124, 10, 'N₂'));
+      return o; },
+    // versão 5.26: zinco, da blenda ao metal
+    zn_leach_n: () => { // dois tanques agitados da lixiviação neutra e o espessador, com o underflow saindo pelo cone
+      const o = [L([[0, 30], [10, 30]]), L([[0, 62], [10, 62]]), L([[0, 94], [10, 94]]), L([[10, 30], [10, 94]])];
+      [10, 58].forEach(x => { o.push(R(x, 18, 40, 82, 5), L([[x + 20, 8], [x + 20, 78]]), L([[x + 10, 78], [x + 30, 78]]), L([[x + 4, 36], [x + 36, 36]], 'cold')); });
+      o.push(L([[50, 90], [58, 90]]), L([[98, 90], [108, 90], [108, 40], [112, 40]]),
+        Pg([[112, 18], [198, 18], [198, 58], [166, 92], [154, 92], [112, 58]]), L([[114, 28], [196, 28]], 'cold'), L([[155, 10], [155, 80]]), L([[130, 64], [155, 80], [180, 64]]),
+        L([[198, 30], [200, 30]], 'cold'), L([[160, 92], [160, 120]], 'hot'), T(130, 112, 'pH 5'));
+      return o; },
+    zn_leach_h: () => { // dois tanques aquecidos a vapor (ácida a quente) e o filtro do resíduo de chumbo e prata
+      const o = [L([[0, 30], [8, 30]]), L([[0, 62], [8, 62]]), L([[0, 94], [8, 94]]), L([[8, 30], [8, 94]])];
+      [8, 56].forEach(x => { o.push(R(x, 16, 40, 84, 5), L([[x + 20, 6], [x + 20, 80]]), L([[x + 10, 80], [x + 30, 80]]), L([[x + 5, 46], [x + 13, 40], [x + 21, 46], [x + 29, 40], [x + 37, 46]], 'hot')); });
+      o.push(L([[48, 90], [56, 90]]), L([[96, 90], [106, 90]]), R(106, 52, 70, 50, 3), L([[118, 52], [118, 102]], 'ln'), L([[130, 52], [130, 102]], 'ln'), L([[142, 52], [142, 102]], 'ln'), L([[154, 52], [154, 102]], 'ln'), L([[166, 52], [166, 102]], 'ln'),
+        L([[176, 60], [182, 60], [182, 40], [190, 40]], 'cold'), L([[150, 102], [150, 120]], 'hot'), T(141, 40, '95 °C'));
+      return o; },
+    zn_jarosite: () => { // três tanques agitados (95 °C) com a amônia e o calcinado por cima, e o espessador da jarosita
+      const o = [L([[0, 40], [8, 40]]), L([[40, 0], [40, 18]]), L([[90, 0], [90, 18]])];
+      [8, 54].forEach((x, k) => { o.push(R(x, 18, 40, 82, 5), L([[x + 20 + (k ? 8 : 0), 10], [x + 20 + (k ? 8 : 0), 80]]), L([[x + 10, 80], [x + 30, 80]]), L([[x + 5, 50], [x + 13, 44], [x + 21, 50], [x + 29, 44], [x + 37, 50]], 'hot')); if (!k) o.push(L([[x + 40, 90], [x + 46, 90]])); });
+      o.push(L([[94, 90], [104, 90], [104, 34], [110, 34]]), Pg([[110, 22], [188, 22], [188, 58], [156, 92], [144, 92], [110, 58]]), L([[112, 32], [186, 32]], 'cold'),
+        L([[188, 40], [190, 40]], 'cold'), L([[150, 92], [150, 120]], 'hot'), T(149, 78, 'Fe'), T(48, 114, 'jarosita'));
+      return o; },
+    zn_purif: () => { // dois tanques de cementação com o pó de zinco e o filtro-prensa do cemento
+      const o = [L([[0, 40], [8, 40]]), L([[50, 0], [50, 14]])];
+      [8, 54].forEach(x => { o.push(R(x, 14, 40, 76, 5), L([[x + 20, 4], [x + 20, 70]]), L([[x + 10, 70], [x + 30, 70]]), C(x + 12, 52, 2, 'bodyw'), C(x + 27, 58, 2, 'bodyw'), C(x + 18, 40, 2, 'bodyw')); });
+      o.push(L([[48, 82], [54, 82]]), L([[94, 82], [104, 82]]), R(104, 46, 56, 46, 2), L([[114, 46], [114, 92]], 'ln'), L([[126, 46], [126, 92]], 'ln'), L([[138, 46], [138, 92]], 'ln'), L([[150, 46], [150, 92]], 'ln'),
+        L([[160, 54], [164, 54], [164, 40], [170, 40]], 'cold'), L([[140, 92], [140, 110]], 'hot'), T(50, 106, 'Zn em pó'));
+      return o; },
+    zn_ew: () => { // nave de eletrólise: células com ânodos de Pb-Ag e cátodos de alumínio alternados, barramento e torre de resfriamento
+      const o = [L([[0, 60], [10, 60]]), L([[10, 14], [216, 14]], 'hot'), L([[180, 0], [180, 8]], 'lnd')];
+      [10, 82, 154].forEach(x => { o.push(R(x, 28, 66, 70, 3), L([[x + 2, 40], [x + 64, 40]], 'cold'));
+        [8, 20, 32, 44, 56].forEach((dx, j) => o.push(R(x + dx - 1.5, 30, 3, 56, 0, j % 2 ? 'bodyw' : 'bodyb'))); if (x < 150) o.push(L([[x + 66, 70], [x + 72, 70]])); });
+      o.push(R(222, 20, 14, 38, 2), L([[224, 26], [234, 26]], 'cold'), L([[229, 8], [229, 20]], 'lnd'), L([[220, 92], [228, 92], [228, 96], [240, 96]]), L([[120, 98], [120, 120]]), T(96, 114, 'Zn'));
+      return o; },
+    zn_melt: () => { // forno de indução (cadinho com a bobina) e a fila de lingoteiras
+      const o = [L([[0, 40], [10, 40]]), R(10, 18, 52, 64, 6), Pg([[18, 30], [54, 30], [50, 74], [22, 74]], 'bodyw'), L([[20, 52], [52, 52]], 'hot')];
+      [28, 40, 52, 64, 76].forEach(y => o.push(C(10, y - 4, 2.5, 'hot'), C(62, y - 4, 2.5, 'hot')));
+      o.push(L([[62, 36], [76, 36], [76, 44]]), L([[66, 64], [144, 64]], 'ln'));
+      [80, 100, 120].forEach(x => o.push(Pg([[x, 50], [x + 16, 50], [x + 13, 62], [x + 3, 62]], 'bodyw')));
+      o.push(L([[144, 64], [144, 70], [150, 70]]), L([[36, 82], [36, 90], [75, 90], [75, 100]], 'lnd'), T(108, 86, 'lingotes'));
       return o; },
     feed: () => [Pg([[2, 6], [36, 6], [50, 15], [36, 24], [2, 24]], 'bodyb'), T(22, 19, 'F', 'lblb')],
     product: () => [Pg([[4, 6], [38, 6], [52, 15], [38, 24], [4, 24]], 'bodyw'), T(24, 19, 'P', 'lblb')],
@@ -26939,6 +27437,92 @@ def pfr_transiente(P, nome):
       streams: [S('1', 'F1', 'out', 'DG', 'bauxite', 'Bauxita'), S('2', 'F2', 'out', 'DG', 'liquor', 'Licor'), S('3', 'DG', 'mud', 'P1', 'in', 'Lama'), S('4', 'DG', 'pls', 'PR', 'feed', 'Licor rico'),
         S('5', 'PR', 'spent', 'P2', 'in', 'Licor pobre'), S('6', 'PR', 'hydrate', 'CL', 'feed', 'Hidrato'), S('7', 'CL', 'gas', 'P3', 'in', 'Vapor'), S('8', 'CL', 'product', 'HH', 'feed', 'Alumina'),
         S('9', 'F3', 'out', 'HH', 'anode', 'Ânodos'), S('10', 'HH', 'metal', 'P4', 'in', 'Alumínio'), S('11', 'HH', 'gas', 'P5', 'in', 'CO₂')] } },
+    { key: 'zinco-blenda-metal', title: 'Zinco: da blenda ao metal — mina, britagem, moagem, flotação do chumbo e do zinco, ustulação, fábrica de ácido sulfúrico, lixiviação neutra e ácida a quente, jarosita, purificação com pó de zinco, eletrólise e lingotamento', fs: {
+      name: 'Zinco: minério sulfetado → concentrado de blenda → calcinado → zinco SHG (180 t/h de minério)', theme: 'zinco', fixedLayout: true,
+      // reciclos acoplados (eletrólito exausto, jarosita e moagem): substituição direta, sem a aceleração de Wegstein, converge com qualquer ajuste
+      solver: { qMin: 0, maxIter: 150 },
+      components: ['water', 'sphalerite', 'galena', 'chalcopyrite', 'greenockite', 'pyrite', 'silica', 'oxygen', 'nitrogen', 'cs-sulfur-dioxide', 'cs-sulfur-trioxide', 'sulfuric-acid',
+        'zno', 'zinc-ferrite', 'hematite', 'pbo', 'cuo', 'cdo', 'znso4', 'cuso4', 'cdso4', 'fe2so43', 'pbso4', 'goethite', 'jarosite', 'nh3-aq', 'ammonium-sulfate', 'zinc', 'copper', 'cadmium', 'hydrogen'], model: 'IDEAL',
+      blocks: [
+        // mina, britagem, moagem e flotação seletiva (chumbo, depois zinco)
+        { id: 'ROM', x: 0, y: 30, type: 'feed', name: 'Mina: minério sulfetado de zinco e chumbo', params: { T: 25, P: 1.01325, vf: '', flow: 185.567, flowUnit: 't/h', basis: 'mássica',
+          composition: { sphalerite: 0.097, galena: 0.02425, chalcopyrite: 0.0097, greenockite: 0.000388, pyrite: 0.4365, silica: 0.402162, water: 0.03 } } },
+        { id: 'BR1', x: 90, y: 20, type: 'crusher', name: 'Britador primário de mandíbulas BR-1', params: { tipo: 'britador de mandíbulas (primário)', F80: 400, P80: 100, Wi: 13, nRR: 1.0 } },
+        { id: 'BR2', x: 230, y: 90, type: 'crusher', name: 'Britador secundário cônico BR-2', params: { tipo: 'britador cônico (secundário ou terciário)', P80: 12, Wi: 13, nRR: 1.1 } },
+        { id: 'MB', x: 370, y: 140, type: 'ball_mill', name: 'Moinho de bolas MB-1', params: { P80: 75, D80: 180, Wi: 12, wS: 0.68 } },
+        { id: 'HC', x: 560, y: 110, type: 'hydrocyclone', name: 'Ciclones HC-1 (circuito fechado)', params: { wC: 0.40, Nc: 8, Dc: 50, Di: 13, Do: 16, Du: 6, h: 150 } },
+        { id: 'FL1', x: 690, y: 70, type: 'flotation', name: 'Flotação do chumbo FL-1', params: { mode: 'direta: o mineral útil flota (sulfetos com xantato, fosfato com ácido graxo)', val: 'galena', wC: 0.33, N: 6, tau: 8, kF: 1.2, RF: 0.88, kS: 0.015, RS: 0.06, wFr: 0.35, dosC: 30, dosD: 400 } },
+        { id: 'PPB', x: 880, y: 10, type: 'product', name: 'Concentrado de chumbo (galena)' },
+        { id: 'FL2', x: 880, y: 120, type: 'flotation', name: 'Flotação rougher do zinco FL-2', params: { mode: 'direta: o mineral útil flota (sulfetos com xantato, fosfato com ácido graxo)', val: 'sphalerite', val2: 'greenockite', wC: 0.33, N: 6, tau: 10, kF: 1.0, RF: 0.96, kS: 0.06, RS: 0.30, wFr: 0.35, dosC: 60, dosD: 1500 } },
+        { id: 'FL3', x: 1070, y: 50, type: 'flotation', name: 'Flotação cleaner do zinco FL-3', params: { mode: 'direta: o mineral útil flota (sulfetos com xantato, fosfato com ácido graxo)', val: 'sphalerite', val2: 'greenockite', wC: 0.25, N: 4, tau: 6, kF: 0.8, RF: 0.97, kS: 0.1, RS: 0.4, wFr: 0.40, dosC: 20, dosD: 500 } },
+        { id: 'MXT', x: 1290, y: 190, type: 'mixer', name: 'Caixa de rejeitos', params: { P: '' } },
+        { id: 'PT', x: 1380, y: 207, type: 'product', name: 'Rejeito piritoso (barragem)' },
+        { id: 'SC', x: 1270, y: 20, type: 'thickener', name: 'Espessador de concentrado SED-1', params: { rhos: 4000, v0: 0.5, tL: 600, kc: 0.002, CU: 1800, eta: 0.999, Hs: 3, QlT: 0 } },
+        { id: 'PW1', x: 1460, y: -10, type: 'product', name: 'Água recuperada (volta à moagem)' },
+        { id: 'FP', x: 1460, y: 70, type: 'filter_plate', name: 'Filtro-prensa do concentrado FP-1', params: { dP: 1000, alpha: 5e11, rhos: 4000, eps: 0.3, Uc: 0.085, eta: 0.995, tf: 5, td: 15, Ap: 2, esp: 60 } },
+        { id: 'PW2', x: 1640, y: 40, type: 'product', name: 'Filtrado (volta à moagem)' },
+        // ustulação em leito fluidizado e fábrica de ácido sulfúrico com o gás metalúrgico
+        { id: 'FAF', x: 1450, y: 400, type: 'feed', name: 'Ar de fluidização', params: { T: 25, P: 1.35, vf: '', flow: 13.5, flowUnit: 'kg/s', basis: 'mássica', composition: { oxygen: 0.2301, nitrogen: 0.758, water: 0.0119 } } },
+        { id: 'US', x: 1580, y: 360, type: 'sulfur_burner', name: 'Ustulador de leito fluidizado US-1', params: { mode: 'ustulador de leito fluidizado: sulfetos (ZnS, FeS₂) + O₂ → óxidos + SO₂', Tbed: 950, QlossB: 1000, fFer: 90 } },
+        { id: 'ES', x: 1690, y: 500, type: 'energy', name: 'Vapor das serpentinas do leito', params: { Q: '' } },
+        { id: 'CR', x: 1780, y: 362, type: 'cooler', name: 'Caldeira de recuperação CR-1', params: { mode: 'Temperatura de saída', T: 350, dP: 0 } },
+        { id: 'EV', x: 1840, y: 470, type: 'energy', name: 'Vapor da caldeira', params: { Q: '' } },
+        { id: 'LV', x: 1880, y: 338, type: 'flash', name: 'Lavagem e resfriamento do gás LV-1', params: { mode: 'T e P', T: 35, P: 1.3 } },
+        { id: 'PAF', x: 1975, y: 450, type: 'product', name: 'Ácido fraco da lavagem (tratamento de efluentes)' },
+        { id: 'FAD', x: 1900, y: 270, type: 'feed', name: 'Ar de diluição', params: { T: 25, P: 1.3, vf: '', flow: 6.5, flowUnit: 'kg/s', basis: 'mássica', composition: { oxygen: 0.2301, nitrogen: 0.758, water: 0.0119 } } },
+        { id: 'MXA', x: 2020, y: 330, type: 'mixer', name: 'Entrada de ar de diluição', params: { P: '' } },
+        { id: 'TS', x: 2120, y: 250, type: 'acid_tower', name: 'Torre de secagem TS-1', params: { mode: 'torre de secagem: o ácido retira a umidade do gás', w: 96, resid: 50, TaIn: 50, TaOut: 65, Tgo: 55, ug: 2.2 } },
+        { id: 'RQ1', x: 2280, y: 230, type: 'heater', name: 'Aquecimento do gás frio (trocadores gás–gás)', params: { mode: 'Temperatura de saída', T: 420, dP: 0 } },
+        { id: 'CV1', x: 2410, y: 242, type: 'so2_converter', name: 'Conversor CV-1 (leitos 1 a 3)', params: { nB: '3', bed0: 1, Tin: '420; 440; 430', fEq: 0.97, ToutC: 180, GHSV: '2200; 1800; 1700' } },
+        { id: 'TAI', x: 2560, y: 430, type: 'acid_tower', name: 'Torre de absorção intermediária TAI-1', params: { mode: 'torre de absorção de SO₃ (intermediária ou final)', w: 98.5, eta: 99.9, TaIn: 75, TaOut: 110, Tgo: 80 } },
+        { id: 'EA', x: 2720, y: 540, type: 'energy', name: 'Resfriadores de ácido', params: { Q: '' } },
+        { id: 'RQ2', x: 2720, y: 410, type: 'heater', name: 'Reaquecimento (trocadores gás–gás)', params: { mode: 'Temperatura de saída', T: 420, dP: 0 } },
+        { id: 'CV2', x: 2820, y: 410, type: 'so2_converter', name: 'Conversor CV-1 (leito 4)', params: { nB: '1', bed0: 4, Tin: '420', fEq: 0.97, ToutC: 170, GHSV: '1400' } },
+        { id: 'TAF', x: 2970, y: 470, type: 'acid_tower', name: 'Torre de absorção final TAF-1', params: { mode: 'torre de absorção de SO₃ (intermediária ou final)', w: 98.5, eta: 99.9, TaIn: 80, TaOut: 95, Tgo: 80 } },
+        { id: 'PCH', x: 3130, y: 455, type: 'product', name: 'Gases para a chaminé' },
+        { id: 'MIX', x: 3150, y: 680, type: 'mixer', name: 'Tanque de ácido produto', params: { P: '' } },
+        { id: 'PAC', x: 3250, y: 697, type: 'product', name: 'Ácido sulfúrico 98,5 % (venda)' },
+        // calcinado: resfriamento e lixiviação (rota RLE com jarosita)
+        { id: 'CC', x: 1790, y: 560, type: 'cooler', name: 'Resfriador de calcinado CC-1', params: { mode: 'Temperatura de saída', T: 80, dP: 0 } },
+        { id: 'ECC', x: 1920, y: 630, type: 'energy', name: 'Água de resfriamento do calcinado', params: { Q: '' } },
+        { id: 'DVC', x: 1900, y: 700, type: 'splitter', name: 'Divisão do calcinado', params: { f1: 0.865, f2: 0.135 } },
+        { id: 'NL', x: 2010, y: 800, type: 'zn_leach_n', name: 'LN-01 Lixiviação neutra', params: {} },
+        { id: 'FZD', x: 2220, y: 650, type: 'feed', name: 'Pó de zinco', params: { T: 25, P: 1.01325, vf: '', flow: 110, flowUnit: 'kg/h', basis: 'mássica', composition: { zinc: 1 } } },
+        { id: 'PU', x: 2260, y: 790, type: 'zn_purif', name: 'PU-01 Purificação (cementação)', params: { eCd: 99.9 } },
+        { id: 'PCE', x: 2440, y: 930, type: 'product', name: 'Cemento de cobre e cádmio' },
+        { id: 'EW', x: 2480, y: 770, type: 'zn_ew', name: 'EL-01 Nave de eletrólise', params: {} },
+        { id: 'PGAS', x: 2690, y: 690, type: 'product', name: 'O₂, H₂ e vapor das torres de resfriamento' },
+        { id: 'MELT', x: 2770, y: 830, type: 'zn_melt', name: 'FI-01 Forno de indução e lingotamento', params: {} },
+        { id: 'PING', x: 2960, y: 885, type: 'product', name: 'Lingotes de zinco SHG (99,995 %)' },
+        { id: 'PDR', x: 2880, y: 960, type: 'product', name: 'Borra (volta ao processo)' },
+        { id: 'DVE', x: 2640, y: 1000, type: 'splitter', name: 'Divisão do eletrólito exausto', params: { f1: 0.02, f2: 0.62 } },
+        { id: 'PPUR', x: 2740, y: 985, type: 'product', name: 'Purga do eletrólito (controle de Mg e Mn)' },
+        { id: 'HAL', x: 2760, y: 1060, type: 'zn_leach_h', name: 'LA-01 Lixiviação ácida a quente', params: {} },
+        { id: 'PRES', x: 2950, y: 1200, type: 'product', name: 'Resíduo de chumbo e prata' },
+        { id: 'JAR', x: 3000, y: 1060, type: 'zn_jarosite', name: 'JA-01 Precipitação da jarosita', params: {} },
+        { id: 'PJAR', x: 3190, y: 1200, type: 'product', name: 'Resíduo de jarosita (barragem revestida)' },
+        { id: 'MXN', x: 3240, y: 1010, type: 'mixer', name: 'Retorno à lixiviação neutra', params: { P: '' } }],
+      streams: [S('1', 'ROM', 'out', 'BR1', 'feed', 'ROM'), S('2', 'BR1', 'product', 'BR2', 'feed', 'Britado primário'), S('3', 'BR2', 'product', 'MB', 'feed', 'Britado secundário'),
+        S('4', 'MB', 'product', 'HC', 'feed', 'Descarga do moinho'), S('5', 'HC', 'underflow', 'MB', 'recycle', 'Underflow (carga circulante)'), S('6', 'HC', 'overflow', 'FL1', 'feed', 'Overflow (P80 de 75 µm)'),
+        S('7', 'FL1', 'froth', 'PPB', 'in', 'Concentrado de Pb'), S('8', 'FL1', 'sink', 'FL2', 'feed', 'Afundado do chumbo'), S('9', 'FL2', 'froth', 'FL3', 'feed', 'Concentrado rougher'),
+        S('10', 'FL2', 'sink', 'MXT', 'in2', 'Rejeito rougher'), S('11', 'FL3', 'sink', 'MXT', 'in1', 'Rejeito cleaner'), S('12', 'MXT', 'out', 'PT', 'in', 'Rejeito'),
+        S('13', 'FL3', 'froth', 'SC', 'feed', 'Concentrado de zinco'), S('14', 'SC', 'overflow', 'PW1', 'in', 'Água'), S('15', 'SC', 'underflow', 'FP', 'feed', 'Polpa espessada'),
+        S('16', 'FP', 'filtrate', 'PW2', 'in', 'Filtrado'), S('17', 'FP', 'cake', 'US', 'feed', 'Concentrado de blenda'),
+        S('18', 'FAF', 'out', 'US', 'air', 'Ar'), S('E1', 'US', 'q_out', 'ES', 'ei', 'Vapor'), S('19', 'US', 'gas', 'CR', 'in', 'Gás de ustulação'), S('E2', 'CR', 'q_out', 'EV', 'ei', 'Vapor'),
+        S('20', 'CR', 'out', 'LV', 'in', 'Gás a 350 °C'), S('21', 'LV', 'liquid', 'PAF', 'in', 'Ácido fraco'), S('22', 'LV', 'vapor', 'MXA', 'in1', 'Gás limpo'), S('23', 'FAD', 'out', 'MXA', 'in2', 'Ar de diluição'),
+        S('24', 'MXA', 'out', 'TS', 'gas_in', 'Gás úmido'), S('25', 'TS', 'gas_out', 'RQ1', 'in', 'Gás seco'), S('26', 'RQ1', 'out', 'CV1', 'gas_in', 'Gás a 420 °C'), S('27', 'CV1', 'gas_out', 'TAI', 'gas_in', 'Gás com SO₃'),
+        S('28', 'TS', 'liq_out', 'TAI', 'liq_in', 'Umidade retirada'), S('E3', 'TAI', 'q_out', 'EA', 'ei', 'Calor do ácido'), S('29', 'TAI', 'gas_out', 'RQ2', 'in', 'Gás sem SO₃'),
+        S('30', 'RQ2', 'out', 'CV2', 'gas_in', 'Gás reaquecido'), S('31', 'CV2', 'gas_out', 'TAF', 'gas_in', 'Gás com SO₃'), S('32', 'TAF', 'gas_out', 'PCH', 'in', 'Gases finais'),
+        S('33', 'TAI', 'liq_out', 'MIX', 'in1', 'Ácido'), S('34', 'TAF', 'liq_out', 'MIX', 'in2', 'Ácido'), S('35', 'MIX', 'out', 'PAC', 'in', 'Ácido 98,5 %'),
+        S('36', 'US', 'calcine', 'CC', 'in', 'Calcinado a 950 °C'), S('E4', 'CC', 'q_out', 'ECC', 'ei', 'Calor do calcinado'), S('37', 'CC', 'out', 'DVC', 'in', 'Calcinado'),
+        S('38', 'DVC', 'out1', 'NL', 'calcine', 'Calcinado'), S('39', 'DVC', 'out2', 'JAR', 'calcine', 'Calcinado neutralizante'),
+        S('40', 'NL', 'solution', 'PU', 'feed', 'Solução neutra'), S('41', 'FZD', 'out', 'PU', 'dust', 'Pó de zinco'), S('42', 'PU', 'cement', 'PCE', 'in', 'Cemento'),
+        S('43', 'PU', 'purified', 'EW', 'feed', 'Solução purificada'), S('44', 'EW', 'gas', 'PGAS', 'in', 'Gases'), S('45', 'EW', 'cathode', 'MELT', 'cathode', 'Zinco catódico'),
+        S('46', 'MELT', 'ingot', 'PING', 'in', 'Lingotes'), S('47', 'MELT', 'dross', 'PDR', 'in', 'Borra'),
+        S('48', 'EW', 'spent', 'DVE', 'in', 'Eletrólito exausto'), S('49', 'DVE', 'out1', 'PPUR', 'in', 'Purga'), S('50', 'DVE', 'out2', 'MXN', 'in2', 'Exausto para a neutra'),
+        S('51', 'DVE', 'out3', 'HAL', 'acid', 'Exausto para a ácida a quente'), S('52', 'NL', 'underflow', 'HAL', 'feed', 'Underflow'),
+        S('54', 'HAL', 'residue', 'PRES', 'in', 'Resíduo de Pb-Ag'), S('55', 'HAL', 'solution', 'JAR', 'feed', 'Solução com Fe³⁺'),
+        S('57', 'JAR', 'jarosite', 'PJAR', 'in', 'Jarosita'), S('58', 'JAR', 'solution', 'MXN', 'in1', 'Solução sem ferro'), S('59', 'MXN', 'out', 'NL', 'spent', 'Retorno ácido')] } },
     { key: 'mineracao-ferro-completo', title: 'Mineração: processo completo do minério de ferro — mina, britagem, moagem, classificador espiral, hidrociclones, sedimentadores e flotação reversa', fs: {
       name: 'Beneficiamento de itabirito: da mina ao concentrado', components: ['water', 'hematite', 'silica'], model: 'IDEAL', fixedLayout: true,
       blocks: [
@@ -29282,7 +29866,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
+  const PREFIX = { feed: 'F', product: 'P', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -29400,7 +29984,7 @@ def pfr_transiente(P, nome):
     else state.streams = state.streams.filter(s => s.id !== sel.id);
     pfd.sel = null; afterChange(true); renderProps();
   }
-  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); sv.classList.toggle('terras', state.theme === 'terras'); sv.classList.toggle('cana', state.theme === 'cana'); sv.classList.toggle('aluminio', state.theme === 'aluminio'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
+  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); sv.classList.toggle('terras', state.theme === 'terras'); sv.classList.toggle('cana', state.theme === 'cana'); sv.classList.toggle('aluminio', state.theme === 'aluminio'); sv.classList.toggle('zinco', state.theme === 'zinco'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
   function afterChange(structural) {
     results = null; setStatus('idle', 'Alterado — simule novamente');
     $('#emptyHint').hidden = state.blocks.length > 0; $('#projName').value = state.name;
@@ -29759,6 +30343,25 @@ def pfr_transiente(P, nome):
     hall_heroult: { ex: 'Alumínio: da bauxita à alumina e ao metal', items: [
       ['Correntes', 'entradas <b>alumina</b> e <b>ânodos de carbono</b>; saídas <b>alumínio líquido</b> e <b>gases</b> (CO₂). O oxigênio do ar que queima parte dos ânodos entra pelo campo.'],
       ['Operação', '400 kA; 94 % de eficiência de corrente; 4,2 V por cuba; 99,5 % da alumina aproveitada; banho a 960 °C; 20 kg de AlF₃ por t.']] },
+    zn_leach_n: { ex: 'Zinco: da blenda ao metal', items: [
+      ['Correntes', 'entradas <b>calcinado</b>, <b>eletrólito exausto</b> (ácido) e <b>solução da jarosita</b> (opcional); saídas <b>solução neutra</b> e <b>underflow</b> (para a lixiviação ácida a quente).'],
+      ['Componentes', 'Óxido de zinco, Ferrita de zinco, Sulfato de zinco dissolvido, Ácido sulfúrico e água; com impurezas, os óxidos e sulfatos de Pb, Cu e Cd e a Goetita.'],
+      ['Operação', '150 g/L de zinco na solução neutra (barra deslizante); 99 % do ZnO livre dissolvido; 65 °C; underflow com 45 % de sólidos; 2 h em tanques de 300 m³.']] },
+    zn_leach_h: { ex: 'Zinco: da blenda ao metal', items: [
+      ['Correntes', 'entradas <b>underflow da neutra</b>, <b>eletrólito exausto</b> e <b>ácido concentrado</b> (opcional); saídas <b>solução ácida</b> (com Fe³⁺) e <b>resíduo de chumbo e prata</b>.'],
+      ['Operação', '92 % da ferrita dissolvida (barra deslizante), 50 % da hematita; 95 °C; torta com 60 % de sólidos e 95 % de lavagem; 4 h.']] },
+    zn_jarosite: { ex: 'Zinco: da blenda ao metal', items: [
+      ['Correntes', 'entradas <b>solução da ácida a quente</b>, <b>amônia</b> e <b>calcinado neutralizante</b> (opcional); saídas <b>solução</b> (volta à neutra) e <b>resíduo de jarosita</b>.'],
+      ['Operação', '95 % do ferro como jarosita (barra deslizante), limitado pela amônia; acidez final de 8 g/L; 95 °C; torta com 55 % de sólidos e 90 % de lavagem; 6 h.']] },
+    zn_purif: { ex: 'Zinco: da blenda ao metal', items: [
+      ['Correntes', 'entradas <b>solução neutra</b> e <b>pó de zinco</b>; saídas <b>solução purificada</b> e <b>cemento</b> (Cu, Cd e o zinco em excesso).'],
+      ['Operação', 'remoção de 99,9 % do cobre e de 99,7 % do cádmio (barra deslizante); 75 °C; torta com 60 % de sólidos e 90 % de lavagem.']] },
+    zn_ew: { ex: 'Zinco: da blenda ao metal', items: [
+      ['Correntes', 'entrada <b>solução purificada</b>; saídas <b>zinco catódico</b>, <b>eletrólito exausto</b> (volta à lixiviação) e <b>gases</b> (O₂, H₂ e o vapor das torres). Inclua Oxigênio e Hidrogênio na lista.'],
+      ['Operação', '55 g/L de zinco no eletrólito exausto e 500 A/m² (barras deslizantes); 90 % de eficiência de corrente; 3,4 V; 3,5 cm entre os eletrodos; 96 cátodos de 3,2 m² por célula; ciclo de 48 h; 38 °C.']] },
+    zn_melt: { ex: 'Zinco: da blenda ao metal', items: [
+      ['Correntes', 'entrada <b>cátodos de zinco</b>; saídas <b>lingotes</b> e <b>borra</b> (zinco e ZnO). O oxigênio do ar que oxida a borra entra pelo campo.'],
+      ['Operação', '470 °C; 2,5 % do zinco na borra, 30 % dela oxidada; rendimento do forno de 70 %; lingotes de 25 kg.']] },
     eta_disinfect: { ex: 'ETA convencional para 100 mil habitantes', items: [
       ['Correntes', 'entrada <b>água filtrada</b>; saída <b>água tratada</b> com cloro, flúor e pH corrigido. Os produtos entram pelas doses (mg/L).'],
       ['Operação', '2 mg/L de cloro gás com 0,5 mg/L de demanda; 30 min de contato com T₁₀/T = 0,5; 0,7 mg/L de fluoreto; 16 mg/L de cal depois do contato.']] },
@@ -30384,7 +30987,7 @@ def pfr_transiente(P, nome):
     if (!results.ok) { el.innerHTML = '<div class="note err"><b>A simulação parou.</b><br>' + results.errors.map(e => esc(e.msg)).join('<br>') + '</div><p class="small muted">Corrija a especificação indicada e simule novamente, ou peça ajuda ao agente.</p>'; return; }
     const t = totals(), L = streamList(), th = results.th;
     let close = results.massIn > 0 ? (results.massOut - results.massIn) / results.massIn * 100 : 0; if (Math.abs(close) < 1e-9) close = 0;   // erro de arredondamento
-    let h = '<div class="note ' + (results.converged ? (results.warnings.length ? 'warn' : 'ok') : 'err') + '">' + (results.converged ? 'Fluxograma convergido' : 'Reciclo não convergiu') + ' em ' + results.ms + ' ms · ' + state.blocks.length + ' equipamentos · ' + L.length + ' correntes' + (results.tears.length ? ' · reciclo: ' + results.iterations + ' iterações (Wegstein)' : '') + ' · fechamento do balanço de massa global: ' + nf(close, 4) + ' %</div>';
+    let h = '<div class="note ' + (results.converged ? (results.warnings.length ? 'warn' : 'ok') : 'err') + '">' + (results.converged ? 'Fluxograma convergido' : 'Reciclo não convergiu') + ' em ' + results.ms + ' ms · ' + state.blocks.length + ' equipamentos · ' + L.length + ' correntes' + (results.tears.length ? ' · reciclo: ' + results.iterations + ' iterações (' + (state.solver && state.solver.qMin === 0 ? 'substituição direta' : 'Wegstein') + ')' : '') + ' · fechamento do balanço de massa global: ' + nf(close, 4) + ' %</div>';
     h += '<div class="kpis"><div class="kpi"><b>' + nf(t.heat / 1000, 1) + '</b><span>aquecimento, kW</span></div><div class="kpi"><b>' + nf(Math.abs(t.cool) / 1000, 1) + '</b><span>resfriamento, kW</span></div><div class="kpi"><b>' + nf(t.power / 1000, 2) + '</b><span>potência de eixo, kW</span></div></div>';
     results.warnings.forEach(w => { h += '<div class="note warn small">' + esc(w) + '</div>'; });
     h += '<div class="subhead">Tabela de correntes</div><div class="row-actions"><button id="csvCopy">Copiar CSV</button><button id="csvSave">Baixar CSV</button></div><div class="scroll-x"><table class="grid"><thead><tr><th>Corrente</th>' + L.map(r => '<th>' + esc(r.name) + '</th>').join('') + '</tr></thead><tbody>';
@@ -31200,7 +31803,7 @@ def pfr_transiente(P, nome):
     { id: 'termo', chip: 'Termodinâmica', name: 'Termodinâmica: ciclos e processos com água', keys: 'ciclo-rankine-simples calorimetro-estrangulamento' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica refrig cag-shopping-torre r407c-evaporador' },
     { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'eta-convencional ete-refrigerantes-daf-fosforo' },
-    { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada oxigenio-liquido-siderurgia alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
+    { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'zinco-blenda-metal aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada oxigenio-liquido-siderurgia alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
     { id: 'ind', chip: 'Indústria química', name: 'Ácidos, cimento, papel, petróleo e cosméticos', keys: 'acido-sulfurico-enxofre acido-sulfurico-gas-metalurgico acido-nitrico-diluicao cimento-fabrica-completa forno-cimento papel-celulose-fabrica-integrada digestor-kraft-eucalipto refinaria-petroleo shampoo-capilar' },
     { id: 'nuc', chip: 'Nuclear', name: 'Nuclear', keys: 'ciclo-combustivel-nuclear usina-nuclear-pwr cinetica-sem-moderador cinetica-parreira-bosch-neto cinetica-triga-ufmg cinetica-scram-pwr parada-xenonio-angra2' },
     { id: 'outros', chip: 'Outros', name: 'Outros exemplos', keys: '' }
@@ -31401,8 +32004,8 @@ def pfr_transiente(P, nome):
     SF.examples.forEach(ex => {
       const main = (ex.fs.blocks.find(b => b.type !== 'feed' && b.type !== 'product') || ex.fs.blocks[0]).type;
       const b = document.createElement('button'); b.className = 'wexc'; b.type = 'button';
-      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio', ter = ex.fs.theme === 'terras', can = ex.fs.theme === 'cana', alu = ex.fs.theme === 'aluminio'; if (alu) b.classList.add('wexc-aluminio'); if (can) b.classList.add('wexc-cana'); if (lit) b.classList.add('wexc-litio'); if (ter) b.classList.add('wexc-terras'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
-      b.innerHTML = IC.paletteIcon(main) + '<span>' + (alu || can || ter || lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
+      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio', ter = ex.fs.theme === 'terras', can = ex.fs.theme === 'cana', alu = ex.fs.theme === 'aluminio', zin = ex.fs.theme === 'zinco'; if (zin) b.classList.add('wexc-zinco'); if (alu) b.classList.add('wexc-aluminio'); if (can) b.classList.add('wexc-cana'); if (lit) b.classList.add('wexc-litio'); if (ter) b.classList.add('wexc-terras'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
+      b.innerHTML = IC.paletteIcon(main) + '<span>' + (zin || alu || can || ter || lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
       b.onclick = () => { closeWelcome(); loadFlowsheet(ex.fs); runSimulation(true); chocOpen(ex); toast('Exemplo carregado: ' + ex.title); };
       grid.appendChild(b);
     });

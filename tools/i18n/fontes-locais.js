@@ -14,7 +14,8 @@ const SUBS = ['latin-ext', 'latin'];
 const PAGINAS = {
   'index.html': { 'ibm-plex-sans': [400, 500, 600], nunito: [800, 900] },
   'simulador.html': { 'ibm-plex-sans': [400, 500, 600], 'ibm-plex-sans-condensed': [500, 600], 'ibm-plex-mono': [400, 500], nunito: [700, 800, 900] },
-  'zh/index.html': { nunito: [800, 900] }
+  'zh/index.html': { nunito: [800, 900] },
+  'professors/index.html': { nunito: [800, 900] }
 };
 fs.mkdirSync(path.join(RAIZ, 'fontes'), { recursive: true });
 const usados = new Set();

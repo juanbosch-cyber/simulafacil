@@ -1130,6 +1130,8 @@
    "nadaEncontradoNoBancoAmpliado": "Nothing found in the extended database."
   },
   "fieldHTML": {
+   "automatico": "automatic: {{v0}}",
+   "automaticoCalculadoAoSimular": "automatic: calculated when you simulate",
    "fracaoSaida1": "fraction → outlet 1",
    "molLSolventeCompleta": "mol/L (solvent makes up the rest)",
    "valor": "{{v0}} (value)"
@@ -5277,10 +5279,10 @@
      "rotulo": "Dose of the batch tests (char mass ÷ volume)"
     },
     "dpB": {
-     "rotulo": "Mean particle size (blank = typical value of the char)"
+     "rotulo": "Mean particle size (comes with the typical value for the char)"
     },
     "epsB": {
-     "rotulo": "Bed porosity (blank = typical value of the char)"
+     "rotulo": "Bed porosity (comes with the typical value for the char)"
     },
     "isoData": {
      "rotulo": "Isotherm (batch, at equilibrium): Ce (mg/L) and qe (mg/g), one test per line"
@@ -5292,7 +5294,7 @@
      "rotulo": "Kinetics (batch): time t (min) and qt (mg/g), one sample per line"
     },
     "lim": {
-     "rotulo": "Outlet limit that defines breakthrough (blank = CONAMA 430)"
+     "rotulo": "Outlet limit that defines breakthrough (comes with the CONAMA 430 limit for the metal)"
     },
     "metal": {
      "rotulo": "Heavy metal (contaminant ion)"
@@ -5301,7 +5303,7 @@
      "rotulo": "Custom char: Sips exponent ns (1 = Langmuir)"
     },
     "pH": {
-     "rotulo": "Water pH (blank = optimum pH of the metal)"
+     "rotulo": "Water pH (comes with the optimum pH for the metal)"
     },
     "pzc": {
      "rotulo": "Custom char: point of zero charge pH"
@@ -5310,7 +5312,7 @@
      "rotulo": "Custom char: Langmuir qm"
     },
     "rhoB": {
-     "rotulo": "Bed density (blank = typical value of the char)"
+     "rotulo": "Bed density (comes with the typical value for the char)"
     },
     "tEnd": {
      "rotulo": "Column operating time (blank = 1.6 times the stoichiometric time)"
@@ -12715,6 +12717,15 @@
   "TD_MOD": {
    "bateladaModeloTaxaConstanteConveccao": "batch: model, constant rate (air convection) + falling rate"
   },
+  "TYPES": {
+   "faixaUsual035A": "usual range: 0.35 to 0.55",
+   "faixaUsual05A": "usual range: 0.5 to 10 1/h; blank = calculated from the kinetic fit",
+   "faixaUsual15A": "usual range: 1.5 to 2 times the stoichiometric time, to see the whole curve",
+   "faixaUsual200A450": "usual range: 200 to 450 kg/m³ for biochars, 450 to 550 for activated carbon and 650 to 850 for bone char",
+   "faixaUsualEmColunasDe": "usual range in laboratory columns: 0.3 to 2 mm",
+   "faixaUsualEmLaboratorio1": "usual range in the laboratory: 1 to 5 cm (at least 20 times the particle size)",
+   "faixaUsualEmLaboratorio3": "usual range in the laboratory: 3 to 30 cm"
+  },
   "UHE": {
    "deMinasGerais": "in Minas Gerais",
    "parana": "Paraná",
@@ -15690,6 +15701,12 @@
    "iapwsIf97CorrenteDeAgua": "IAPWS-IF97 (pure water stream with exact state)",
    "propriedadesDaAgua": "Water properties"
   },
+  "hmHintLim": {
+   "conama430LancamentoParaO": "CONAMA 430 (discharge) for {{v0}}: {{v1}} mg/L; in the river (CONAMA 357, class 2): {{v2}} mg/L"
+  },
+  "hmHintPH": {
+   "phOtimoDoFaixaUsual": "Optimum pH for {{v0}}: {{v1}}. Usual range in tests: 4 to 6.5 for the cations; 2 to 4 for Cr(VI) and As(V)"
+  },
   "hmMechText": {
    "cOhHAsoC": "≡C–OH₂⁺ + H₂AsO₄⁻ ⇌ ≡C–OH₂⁺···⁻O–AsO(OH)₂ (ion pairs and hydrogen bonds)",
    "cOhHcroCOcro": "≡C–OH + HCrO₄⁻ ⇌ ≡C–OCrO₃⁻ + H₂O (ligand exchange); the Cr³⁺ formed is held as ≡COO–Cr²⁺",
@@ -15746,7 +15763,6 @@
    "comoConfirmarNoLaboratorio": "How to confirm it in the lab",
    "comparacaoDosCarvoesParaLangmuir": "Comparison of the chars for {{v0}} (Langmuir, typical values at pH {{v1}})",
    "composicaoTipica": "Typical composition",
-   "conama430": "(CONAMA 430)",
    "concentracaoDeEntradaC": "Inlet concentration C₀",
    "concentracaoDeNaEntradaNula": "zero inlet concentration of {{v0}}",
    "conecteACorrenteDeAgua": "connect the contaminated water stream",
@@ -15757,6 +15773,8 @@
    "dadosExperimentais": "Experimental data",
    "dadosIlustrativos": "(illustrative data)",
    "dadosIlustrativos2": "Illustrative data",
+   "densidadeDoLeitoInformada": "Bed density (given)",
+   "densidadeDoLeitoTipicaDo": "Bed density (typical for the char)",
    "desvioDaEdpEmRelacao": "Deviation of the PDE from the column data (RMSE of C/C₀)",
    "difusaoIntraparticulaWeberMorris": "Intraparticle diffusion (Weber–Morris)",
    "dispersaoAxialDeChungE": "Axial dispersion De (Chung and Wen)",
@@ -15775,11 +15793,13 @@
    "isotermaDeAdsorcaoEm": "Adsorption isotherm: {{v0}} on {{v1}}{{v2}}",
    "isotermaQueMelhorDescreveOs": "Isotherm that best describes the data",
    "langmuirR": "Langmuir (R² = {{v0}})",
+   "ldfKfAutomaticoKDa": "LDF: kf (automatic: pseudo-first-order k₁)",
    "leitoAlturaDiametro": "Bed: height · diameter",
    "leitoCurtoParaOTamanho": "Short bed for the particle size (bed Peclet number {{v0}}): axial dispersion broadens the curve a lot.",
    "limiteDeMgLC": "Limit of {{v0}} mg/L (C/C₀ = {{v1}})",
    "limiteNoRioConama357": "River limit (CONAMA 357, class 2)",
-   "limiteParaLancamentoUsadoNa": "Discharge limit used for breakthrough{{v0}}",
+   "limiteParaLancamentoUsadoNa": "Discharge limit used for breakthrough (CONAMA 430)",
+   "limiteParaLancamentoUsadoNa2": "Discharge limit used for breakthrough (given)",
    "massaDeCarvaoNoLeito": "Char mass in the bed",
    "mecanismoDeAdsorcaoDoEm": "Adsorption mechanism of {{v0}} on {{v1}} (estimated contribution)",
    "medirOCaKE": "measure the Ca²⁺, K⁺ and Mg²⁺ released (ion exchange), the pH drop (complexation releases H⁺), XRD of the spent char (precipitates such as pyromorphite) and FTIR (–COOH and –OH bands)",
@@ -15801,10 +15821,13 @@
    "oDiametroDaColunaE": "The column diameter is less than 10 times the particle size: the wall effect diverts the flow.",
    "oEfluenteNaoChegouAo": "The effluent did not reach the limit ({{v0}} mg/L) in the simulated time: increase the operating time.",
    "origemComumNosRios": "Common source in rivers",
-   "phDaAgua": "Water pH",
-   "phDaAgua2": "Water pH ({{v0}})",
+   "phDaAgua": "Water pH ({{v0}})",
+   "phDaAguaInformado": "Water pH (given)",
+   "phDaAguaPhOtimo": "Water pH (optimum pH for the metal)",
    "phDoPontoDeCarga": "Point of zero charge pH (pHpzc)",
    "phpczDo": "pHpzc of the {{v0}} ({{v1}})",
+   "porosidadeDoLeitoInformada": "Bed porosity (given)",
+   "porosidadeDoLeitoTipicaDo": "Bed porosity (typical for the char)",
    "poucosPontos": "too few points",
    "pseudo1OrdemLagergrenQe": "Pseudo-first order (Lagergren): qe · k₁",
    "pseudo1OrdemR": "Pseudo-first order (R² = {{v0}})",
@@ -15832,7 +15855,11 @@
    "t4ColunaDeLeitoFixo": "— 4. FIXED-BED COLUMN",
    "t5AumentoDeEscalaMesmo": "— 5. SCALE-UP (same EBCT)",
    "t90DeSaturacao": "90 % saturation",
+   "tamanhoMedioDasParticulasInformado": "Mean particle size (given)",
+   "tamanhoMedioDasParticulasTipico": "Mean particle size (typical for the char)",
    "tempoDeContatoNoLeito": "Empty bed contact time (EBCT)",
+   "tempoDeOperacaoSimuladoAutomatico": "Simulated operating time (automatic: 1.6 × stoichiometric time)",
+   "tempoDeOperacaoSimuladoInformado": "Simulated operating time (given)",
    "tempoEstequiometricoLangmuirAjustado": "Stoichiometric time (fitted Langmuir)",
    "thomasR": "Thomas (R² = {{v0}})",
    "vazao": "Flow rate",
@@ -17582,7 +17609,7 @@
    "fracaoMolarNoEquilibrio": "Equilibrium mole fraction",
    "gFTDoBanco": "",
    "gRtMinimoPorMol": "Minimum G/RT (per mole fed)",
-   "informado": "",
+   "informado": "(given)",
    "iteracoesMetodoRand": "Iterations (RAND method)",
    "moduloDeEquilibrioGibbsJs": "",
    "multiplicadorLagrangeanoGAN": "Multiplier λ{{v0}} (Lagrangian: G + Σλ(Σaₖᵢnᵢ − Aₖ))",

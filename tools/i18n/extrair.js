@@ -33,7 +33,7 @@ const FORA = ['theory.js', 'models.js', 'matlab.js', 'python.js', 'chemsep.js', 
 /* textos que não se traduzem: marcas, siglas e nomes próprios (ficam iguais em todos os idiomas) */
 const MARCAS = new Set(['SIMULA FÁCIL IA', 'SIMULA FÁCIL', 'UFSJ', 'PPGEQ-DEQUI-CAP-UFSJ & CLAUDE', 'Claude', 'Gemini', 'MATLAB', 'Octave', 'MATLAB/Octave', 'Python',
   'NumPy', 'SciPy', 'Matplotlib', 'Plotly', 'ChemSep', 'GitHub', 'YouTube', 'Google', 'NRTL', 'UNIQUAC', 'UNIFAC', 'Wilson', 'PC-SAFT', 'soft-SAFT', 'Peng-Robinson', 'SRK',
-  'Juan Canellas Bosch Neto', 'Prof. Juan Canellas Bosch Neto', 'CSTR', 'PFR', 'PNG', 'SVG', 'CSV', 'JSON', 'PDF', 'HTML']);
+  'Juan Canellas Bosch Neto', 'Prof. Juan Canellas Bosch Neto', 'CSTR', 'PFR', 'PNG', 'SVG', 'CSV', 'JSON', 'PDF', 'HTML', 'Wegstein']);
 
 const html = { simulador: fs.readFileSync(path.join(RAIZ, 'simulador.html'), 'utf8'), inicio: fs.readFileSync(path.join(RAIZ, 'index.html'), 'utf8') };
 const fonteI18n = fs.readFileSync(path.join(__dirname, 'fonte', 'i18n.js'), 'utf8');

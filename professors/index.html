@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Página em inglês para professores (EUA, Índia, Alemanha e outros). Texto fixo no HTML; arquivo único com CSS embutido. -->
+<title>SIMULA FÁCIL IA for Professors – Free Process Simulator for Teaching Chemical, Bioprocess, Food, Metallurgical and Mining Engineering</title>
+<meta name="description" content="SIMULA FÁCIL IA is a free, browser-based process simulator for teaching. No installation: distillation (McCabe-Thiele), reactors, heat exchangers, drying, bioprocess, food, mineral processing and metallurgy flowsheets, 40,358 compounds, 106 ready-made examples, and MATLAB/Octave and Python export. Developed at UFSJ, Brazil.">
+<meta name="keywords" content="free process simulator, chemical engineering education, process simulation teaching, McCabe-Thiele, mass and energy balances, thermodynamics NRTL UNIQUAC UNIFAC Peng-Robinson, bioprocess, food engineering, mineral processing, metallurgy, MATLAB, Python, SIMULA FÁCIL IA">
+<meta name="author" content="Juan Canellas Bosch Neto">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#073b4c">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://juanbosch-cyber.github.io/simulafacil/professors/">
+<link rel="alternate" hreflang="en-US" href="https://juanbosch-cyber.github.io/simulafacil/professors/">
+<link rel="alternate" hreflang="pt-BR" href="https://juanbosch-cyber.github.io/simulafacil/">
+<link rel="alternate" hreflang="zh-CN" href="https://juanbosch-cyber.github.io/simulafacil/zh/">
+<link rel="license" href="https://www.gnu.org/licenses/gpl-3.0.html">
+<link rel="icon" href="../icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="SIMULA FÁCIL IA">
+<meta property="og:title" content="SIMULA FÁCIL IA for Professors – free process simulator for the classroom">
+<meta property="og:description" content="Free, in the browser, nothing to install. 40,358 compounds, 106 ready-made examples, 9 thermodynamic models, MATLAB/Octave and Python export.">
+<meta property="og:url" content="https://juanbosch-cyber.github.io/simulafacil/professors/">
+<meta property="og:image" content="https://juanbosch-cyber.github.io/simulafacil/professors/simulator-en.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="860">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* tema claro/escuro: o mesmo de todo o site (localStorage 'sf-tema'); sem escolha, segue o sistema */
+(function () {
+  var d = document.documentElement, t = null;
+  try { t = localStorage.getItem('sf-tema'); } catch (e) {}
+  if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  d.setAttribute('data-theme', t);
+})();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SIMULA FÁCIL IA",
+  "url": "https://juanbosch-cyber.github.io/simulafacil/simulador.html?lang=en-US",
+  "inLanguage": ["en-US", "pt-BR", "es-ES", "zh-CN"],
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "Chemical process simulation",
+  "operatingSystem": "Web browser (Windows, macOS, Linux, Android, iOS)",
+  "softwareVersion": "5.27.0",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "audience": { "@type": "EducationalAudience", "educationalRole": "teacher" },
+  "description": "Free, browser-based process simulator for teaching chemical, bioprocess, food, metallurgical and mining engineering: 40,358 compounds, 106 ready-made examples, 9 thermodynamic models, MATLAB/Octave and Python export.",
+  "screenshot": "https://juanbosch-cyber.github.io/simulafacil/professors/simulator-en.jpg",
+  "author": { "@type": "Person", "name": "Juan Canellas Bosch Neto", "affiliation": { "@type": "CollegeOrUniversity", "name": "Universidade Federal de São João del-Rei (UFSJ)", "url": "https://ufsj.edu.br" } }
+}
+</script>
+<!-- fontes:inicio (gerado por tools/i18n/fontes-locais.js; não editar à mão) -->
+<style>
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:800;src:url(../fontes/nunito-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:800;src:url(../fontes/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:900;src:url(../fontes/nunito-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:900;src:url(../fontes/nunito-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<!-- fontes:fim -->
+<style>
+/* SIMULA FÁCIL IA — página em inglês. Mesmas cores da página principal. Toque: 44 px (--tap). */
+:root {
+  --ink: #11262d; --muted: #4d6168; --line: #d6e1e4; --bg: #f3f8f8; --panel: #fff; --ocean: #0a6f86; --deep: #073b4c;
+  --sun: #ffc93c; --sun-ink: #2a1b00; --pop: #ff6b4a; --red: #d60f00; --soft: #e2f5f3;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fun: "Nunito", var(--sans);
+  --tap: 44px; --r: 16px;
+  --shadow: 0 1px 2px rgba(7, 59, 76, .06), 0 6px 18px rgba(7, 59, 76, .07);
+  --hero: linear-gradient(105deg, #073b4c 0%, #0a6f86 50%, #10a8a0 100%);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --ink: #e3ecef; --muted: #9db0b7; --line: #2a3a41; --bg: #0f1619; --panel: #162126; --ocean: #5cc8e0; --soft: #133b3a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
+  --hero: linear-gradient(105deg, #04212b 0%, #064656 50%, #0a6662 100%);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 16px/1.6 var(--sans); color: var(--ink); background: var(--bg); }
+a { color: var(--ocean); text-underline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { width: min(1120px, 100% - 32px); margin: 0 auto; }
+:focus-visible { outline: 3px solid var(--ocean); outline-offset: 2px; border-radius: 6px; }
+header :focus-visible { outline-color: var(--sun); }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 20; padding: 10px 16px; border-radius: 10px; background: var(--sun); color: var(--sun-ink); font-weight: 700; text-decoration: none; }
+.skip:focus { top: 8px; }
+
+/* topo e herói */
+header { background: var(--hero); color: #fff; }
+.bar { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; padding: 10px 0; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: var(--tap); color: #fff; text-decoration: none; font: 900 20px var(--fun); white-space: nowrap; }
+.brand img { width: 36px; height: 36px; border-radius: 10px; }
+.langs { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; }
+.langs a, .langs span { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 12px; border-radius: 99px; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; }
+.langs span { background: rgba(255, 255, 255, .18); }
+.langs a:hover { background: rgba(255, 255, 255, .14); }
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: center; padding: 28px 0 64px; }
+.eyebrow { margin: 0 0 10px; font: 800 14px var(--fun); letter-spacing: .12em; color: var(--sun); }
+h1 { margin: 0; font: 800 clamp(30px, 4.4vw, 50px)/1.25 var(--fun); letter-spacing: .01em; }
+h1 .nw { display: inline-block; }
+.lead { margin: 18px 0 0; font-size: 18px; color: #e9f7f6; max-width: 32em; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+.facts li { padding: 8px 14px; border-radius: 12px; background: rgba(255, 255, 255, .13); border: 1px solid rgba(255, 255, 255, .28); font-size: 15px; }
+.facts b { display: block; font: 900 24px/1.2 var(--fun); color: var(--sun); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 99px; font: 800 17px var(--fun); text-decoration: none; transition: transform .15s ease, filter .15s ease, background-color .15s ease; }
+.btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn.sun { background: var(--sun); color: var(--sun-ink); box-shadow: 0 4px 14px rgba(0, 0, 0, .2); }
+.btn.ghost { color: #fff; border: 2px solid rgba(255, 255, 255, .6); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .12); }
+.shot { margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 44px rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .25); background: #fff; }
+.shot a { display: block; }
+.shot img { width: 100%; transition: transform .35s ease; }
+.shot a:hover img { transform: scale(1.02); }
+/* entrada única do herói ao carregar */
+@keyframes sobe { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hero > * { animation: sobe .6s ease both; }
+.hero > .shot { animation-delay: .12s; }
+
+/* seções */
+main section { padding: 72px 0; }
+main section + section { border-top: 1px solid var(--line); }
+.kicker { margin: 0 0 6px; font: 800 14px var(--fun); letter-spacing: .1em; color: var(--ocean); }
+h2 { margin: 0 0 12px; font: 800 clamp(26px, 3.2vw, 36px)/1.3 var(--fun); }
+.sub { margin: 0 0 30px; color: var(--muted); max-width: 46em; font-size: 17px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 22px 20px; box-shadow: var(--shadow); }
+.card h3 { margin: 0 0 8px; font: 800 20px/1.35 var(--fun); color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.card h3 .n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff; font: 800 16px var(--fun); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
+.card p { margin: 0; color: var(--muted); }
+.card p b { color: var(--ink); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.tags li { font-size: 13.5px; padding: 3px 10px; border-radius: 99px; background: var(--soft); color: var(--ink); }
+
+/* guias passo a passo */
+.guias { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.guia { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
+.guia:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(7, 59, 76, .16); }
+.guia .ph { overflow: hidden; aspect-ratio: 720 / 446; background: #edf6f5; }
+.guia .ph img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .35s ease; }
+.guia:hover .ph img { transform: scale(1.03); }
+.guia b { display: block; padding: 14px 18px 16px; font: 800 17px/1.45 var(--fun); }
+.guia.video { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 26px; background: var(--soft); }
+.guia.video b { padding: 0; font-size: 20px; }
+.guia.video span { color: var(--muted); }
+.guia.video .go { color: var(--ocean); font-weight: 700; }
+
+/* sobre */
+.sobre { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
+.sobre p { margin: 0 0 14px; }
+.nota { background: var(--soft); border-left: 6px solid #2a9d98; border-radius: 14px; padding: 16px 20px; }
+.nota p { margin: 0 0 10px; }
+.nota p:last-child { margin: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.links a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px; border-radius: 99px; border: 1.5px solid var(--line); background: var(--panel); text-decoration: none; font-weight: 600; transition: transform .15s ease, border-color .15s ease; }
+.links a:hover { transform: translateY(-2px); border-color: var(--ocean); }
+
+footer { background: #0a1215; color: #c9d6da; padding: 28px 0 34px; font-size: 14.5px; }
+footer a { color: #8fe3f0; }
+footer p { margin: 0 0 8px; }
+footer .fl { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+footer .fl a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 8px; }
+
+@media (max-width: 900px) {
+  .hero, .sobre { grid-template-columns: 1fr; }
+  .hero { gap: 28px; padding-bottom: 48px; }
+  .grid, .guias { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .grid, .guias { grid-template-columns: 1fr; }
+  main section { padding: 52px 0; }
+  .langs { margin-left: 0; width: 100%; }
+  .langs a, .langs span { padding: 0 10px; font-size: 14.5px; }
+  .cta .btn { width: 100%; }
+  h1 .nw { display: inline; }
+  .lead { font-size: 17px; }
+  .facts { gap: 8px; }
+  .facts li { flex: 1 1 0; min-width: 0; padding: 8px 8px; font-size: 13px; overflow-wrap: anywhere; }
+  .facts b { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* página para professores */
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+.steps li { counter-increment: s; display: flex; gap: 14px; align-items: flex-start; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 18px; box-shadow: var(--shadow); }
+.steps li::before { content: counter(s); flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; font: 800 16px var(--fun); }
+.cite { margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 15px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<a class="skip" href="#why">Skip to content</a>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../"><img src="../icon-192.png" alt="" width="36" height="36">SIMULA FÁCIL IA</a>
+      <nav class="langs" aria-label="Language / Idioma">
+        <span aria-current="page">English</span>
+        <a href="../?lang=pt-BR" hreflang="pt-BR" lang="pt-BR">Português</a>
+        <a href="../?lang=es-ES" hreflang="es-ES" lang="es-ES">Español</a>
+        <a href="../zh/" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">FOR PROFESSORS · FREE · NO INSTALLATION</p>
+        <h1><span class="nw">A free process simulator</span> <span class="nw">for your classroom</span></h1>
+        <p class="lead">Students drag in equipment, connect streams, pick components and a thermodynamic model, and press Simulate: mass and energy balances, charts and the final flowsheet appear at once. It runs in any browser, on a laptop or a phone, with an English interface.</p>
+        <ul class="facts">
+          <li><b>40,358</b>compounds</li>
+          <li><b>106</b>ready-made examples</li>
+          <li><b>9</b>thermodynamic models</li>
+        </ul>
+        <div class="cta">
+          <a class="btn sun" href="../simulador.html?lang=en-US">Open the simulator</a>
+          <a class="btn ghost" href="#class">Try a 15-minute class activity</a>
+        </div>
+      </div>
+      <figure class="shot"><a href="../simulador.html?lang=en-US" aria-label="Open the simulator"><img src="simulator-en.jpg" width="1440" height="860" alt="Step-by-step guide: ethanol–water distillation flowsheet, stream table and results in SIMULA FÁCIL IA" fetchpriority="high"></a></figure>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="why">
+  <div class="wrap">
+    <p class="kicker">WHY USE IT IN CLASS</p>
+    <h2>Built for teaching process modeling and simulation</h2>
+    <p class="sub">Students build the process themselves, watch the mass and energy balances converge, and can take the model to MATLAB, Octave or Python to keep exploring.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Nothing to install</h3>
+        <p>It opens in the browser on Windows, macOS, Linux, Android and iOS. Students can open the same program by scanning a QR code with their phones, so there are no licenses, lab-computer setups or downloads.</p>
+      </div>
+      <div class="card">
+        <h3>Free and open source</h3>
+        <p>Free for students and professors, released under the <b>GPL-3.0</b> license. The source code is on GitHub, and you are welcome to adapt it for your course.</p>
+      </div>
+      <div class="card">
+        <h3>MATLAB, Octave and Python</h3>
+        <p>One click exports the flowsheet as code with the equations, so students can continue to modify and extend the model after class.</p>
+      </div>
+      <div class="card">
+        <h3>Thermodynamic models</h3>
+        <p>Editable binary parameters, and azeotropes visible directly on the Txy diagram. The program suggests a suitable model for the chosen components.</p>
+        <ul class="tags"><li>Ideal</li><li>NRTL</li><li>Wilson</li><li>UNIQUAC</li><li>UNIFAC</li><li>Peng-Robinson</li><li>SRK</li><li>PC-SAFT</li><li>soft-SAFT</li></ul>
+      </div>
+      <div class="card">
+        <h3>Compound database</h3>
+        <p><b>40,358</b> compounds with critical properties, acentric factor, boiling point, liquid density, ideal-gas C<sub>p</sub> and heat of vaporization. Search by English name, formula or CAS number.</p>
+      </div>
+      <div class="card">
+        <h3>Reports for assignments</h3>
+        <p>The final flowsheet, stream tables (CSV) and charts (PNG) can be downloaded for lab reports and problem sets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="courses">
+  <div class="wrap">
+    <p class="kicker">WHERE IT FITS</p>
+    <h2>Courses and topics it can support</h2>
+    <p class="sub">The simulator has 106 ready-made examples, from a single unit operation to complete plants. These are some of the topics covered.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Chemical engineering</h3>
+        <p>Mass and energy balances, thermodynamics, separation processes and reactor engineering: McCabe-Thiele distillation, flash, dynamic CSTR and PFR reactors, heat exchangers, extraction, drying, crystallization, evaporation, pumps and piping.</p>
+      </div>
+      <div class="card">
+        <h3>Bioprocess and food engineering</h3>
+        <p>Bioreactors, centrifuges, pasteurizer, drying, food properties, beverages (beer, soft drinks, cachaça), a biodigester and a complete chocolate factory, from cocoa to bar.</p>
+      </div>
+      <div class="card">
+        <h3>Metallurgy and mining</h3>
+        <p>Crushing, grinding, hydrocyclones and flotation, an integrated steel plant with blast furnace, the zinc route from sphalerite to metal, and examples with lithium, rare earths and aluminium.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="class">
+  <div class="wrap">
+    <p class="kicker">TRY IT TOMORROW</p>
+    <h2>A 15-minute activity: ethanol–water distillation</h2>
+    <p class="sub">This is the same example as Step-by-step Guide 3 below. It works for a separation processes or mass balance class, and students need only a browser.</p>
+    <ol class="steps">
+      <li><span>Open the simulator in English and click <b>New</b> to start an empty flowsheet.</span></li>
+      <li><span>In the <b>Thermodynamics</b> tab, select ethanol and water and choose the NRTL model.</span></li>
+      <li><span>Drag the <b>Feed</b> stream (100 kmol/h, 25 °C, 1 atm, 10 % ethanol), then a <b>Distillation column</b> and two <b>Product</b> streams.</span></li>
+      <li><span>Connect the streams, press <b>Simulate</b>, and read the stream table and the McCabe-Thiele chart in <b>Results</b>.</span></li>
+      <li><span>Ask students to change the reflux or the feed composition, predict the result first, and then check it.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="guides">
+  <div class="wrap">
+    <p class="kicker">TUTORIALS</p>
+    <h2>Five step-by-step guides in English, one picture each</h2>
+    <p class="sub">The top half of each guide shows the program, with red numbers marking the order of the clicks. The bottom half gives the steps in writing. They are ready to print or to send to students.</p>
+    <div class="guias">
+      <a class="guia" href="../passo-a-passo/en-US/passo-a-passo-1.jpg"><span class="ph"><img src="guide-1.jpg" width="720" height="446" alt="Guide 1: get to know the program" loading="lazy"></span><b>1. Get to know the program</b></a>
+      <a class="guia" href="../passo-a-passo/en-US/passo-a-passo-2.jpg"><span class="ph"><img src="guide-2.jpg" width="720" height="446" alt="Guide 2: feed with several components" loading="lazy"></span><b>2. Feed with several components</b></a>
+      <a class="guia" href="../passo-a-passo/en-US/passo-a-passo-3.jpg"><span class="ph"><img src="guide-3.jpg" width="720" height="446" alt="Guide 3: ethanol–water distillation in 8 steps" loading="lazy"></span><b>3. Ethanol–water distillation in 8 steps</b></a>
+      <a class="guia" href="../passo-a-passo/en-US/passo-a-passo-4.jpg"><span class="ph"><img src="guide-4.jpg" width="720" height="446" alt="Guide 4: unit operations in series" loading="lazy"></span><b>4. Unit operations in series</b></a>
+      <a class="guia" href="../passo-a-passo/en-US/passo-a-passo-5.jpg"><span class="ph"><img src="guide-5.jpg" width="720" height="446" alt="Guide 5: Thermodynamics tab, components and models" loading="lazy"></span><b>5. Thermodynamics tab: components and models</b></a>
+      <a class="guia video" href="../simulador.html?lang=en-US"><b>Video tutorials</b><span>The <b>Videos</b> button inside the program has short teaching videos on the main steps.</span><span class="go">Open the simulator →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <p class="kicker">ABOUT AND CITATION</p>
+    <h2>Teaching software from the Chemical Engineering program at UFSJ, Brazil</h2>
+    <div class="sobre">
+      <div>
+        <p>Author: Prof. Juan Canellas Bosch Neto, Chemical Engineering, Universidade Federal de São João del-Rei (UFSJ), Brazil, who teaches process modeling and simulation. Code, numerical engine and AI assistant were developed with the help of CLAUDE (Anthropic).</p>
+        <p>The program is free and open source (GPL-3.0). Professors from any university are welcome to use it in their courses, and feedback and suggestions are appreciated.</p>
+        <p class="cite"><b>How to cite:</b> BOSCH NETO, J. C. <i>SIMULA FÁCIL IA: process simulator for teaching</i>, version 5.27.0. Universidade Federal de São João del-Rei, 2026. https://juanbosch-cyber.github.io/simulafacil/</p>
+        <div class="links">
+          <a href="https://github.com/juanbosch-cyber/simulafacil">Source code (GitHub)</a>
+          <a href="https://github.com/juanbosch-cyber/simulafacil/issues">Report a problem or suggest a topic</a>
+          <a href="../Manual_SIMULA_FACIL_IA.pdf">User manual (PDF, in Portuguese)</a>
+        </div>
+      </div>
+      <div class="nota">
+        <p><b>Please note</b></p>
+        <p>This is teaching software, still in testing. Check important results against your textbook or other software, and do not use it to design or assess the safety of real plants.</p>
+        <p>Simulation, compound database, charts and code export all run in the browser. The optional AI assistant needs a connection to Claude or Gemini.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>SIMULA FÁCIL IA · Prof. Juan Canellas Bosch Neto · UFSJ (Brazil) · License <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a> · ChemSep data: Artistic License 2.0</p>
+    <p class="fl"><a href="../simulador.html?lang=en-US">Open the simulator</a><a href="../?lang=en-US">Home page</a><a href="../?lang=pt-BR" lang="pt-BR">Página em português</a><a href="../?lang=es-ES" lang="es-ES">Español</a><a href="../zh/" lang="zh-CN">简体中文</a></p>
+  </div>
+</footer>
+</body>
+</html>

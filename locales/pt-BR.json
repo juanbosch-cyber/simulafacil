@@ -286,7 +286,7 @@
    "banco": "Banco",
    "bancoDeDados": "Banco de dados",
    "bandejas": "Bandejas",
-   "barrasVazaoDeAr100": "barras: vazão de ar (100 m³/h numa seção de 0,1 m² dá 0,28 m/s), temperatura (60 °C), umidade relativa (15 %), espessura e irradiância IR (1 500 W/m²; 85 % absorvido).",
+   "barrasVazaoDeAr100": "barras: vazão de ar (100 m³/h numa seção de 0,1 m² dá 0,28 m/s), temperatura (60 °C), umidade relativa (15 %), espessura e irradiância IR (1 000 W/m²; 85 % absorvido). Com 100 m³/h o ar da câmara sobe a 29 % de UR; com pouca vazão ele satura e a secagem trava.",
    "batecao": "Bateção",
    "batelada": "Batelada",
    "bateladaBandejaSobOsEmissores": "<0>batelada</0>: bandeja sob os emissores; <1>contínua</1>: esteira ligada ao fluxograma (produto úmido → produto seco + vapor; a porta de energia mostra a eletricidade); <2>ajuste de dados</2>: só compara os modelos cinéticos com a sua curva de secagem.",
@@ -632,7 +632,7 @@
    "madeira": "Madeira",
    "maquina": "Máquina",
    "margulesAntoineOModeloDo": "<0>Margules + Antoine</0>: o modelo do código original, com os parâmetros A12, A21 e as constantes de Antoine abaixo; <1>modelo termodinâmico do fluxograma</1>: usa o NRTL escolhido na aba Termodinâmica.",
-   "massaDeAlimentoUmido2": "massa de alimento úmido (2 kg) e espessura (20 mm) dão a área (0,67 m²); ou informe a área e a espessura. Umidade inicial 50 % e final 10 % em base úmida (X = 1,00 → 0,11 kg/kg).",
+   "massaDeAlimentoUmido2": "massa de alimento úmido (2 kg) e espessura (10 mm) dão a área (1,33 m²); ou informe a área e a espessura. Umidade inicial 50 % e final 10 % em base úmida (X = 1,00 → 0,11 kg/kg).",
    "material": "Material",
    "materialEVentoBatelada": "Material e vento (batelada)",
    "max045HKs": "μmáx = 0,45 h⁻¹, Ks = 5 g/L, Ki = 42 g/L (inibição pelo substrato), Pmáx = 93 g/L e n = 2 (inibição pelo produto). Xmáx = 90 g/L e m = 1,4 estão no código, mas o termo da biomassa vale 1 (desligado).",
@@ -5540,7 +5540,7 @@
      "rotulo": "Espessura da fatia ou da camada de alimento"
     },
     "er": {
-     "rotulo": "Espessura da fatia no experimento de referência (k varia com a espessura)"
+     "rotulo": "Espessura da fatia no experimento de referência, com um lado exposto (k varia com a espessura)"
     },
     "etaE": {
      "rotulo": "Eficiência dos emissores (eletricidade → radiação)"
@@ -5555,6 +5555,9 @@
      "rotulo": "Constante k na temperatura de referência (1/min; no modelo de Page, 1/min^n)",
      "unidade": "1/min"
     },
+    "kf": {
+     "rotulo": "Condutividade térmica do produto úmido (aviso de gradiente de temperatura dentro da camada)"
+    },
     "mat": {
      "rotulo": "Material (banco de dados: ao escolher, preenche as umidades, a espessura e os parâmetros cinéticos típicos)"
     },
@@ -5565,13 +5568,13 @@
      "rotulo": "Unidade da massa nos dados"
     },
     "mv": {
-     "rotulo": "Expoente da velocidade do ar na constante k (k ∝ v^m)"
+     "rotulo": "Expoente da velocidade do ar na constante k (k ∝ v^m; 0 = o ar só age pelo limite de evaporação)"
     },
     "n": {
      "rotulo": "Expoente n"
     },
     "pL": {
-     "rotulo": "Expoente da espessura na constante k (k ∝ L^−p; p = 2 na difusão pura)"
+     "rotulo": "Expoente da espessura na constante k (k ∝ L^−p, com L = espessura/faces expostas; p = 2 na difusão pura)"
     },
     "rhoB": {
      "rotulo": "Massa específica aparente da camada úmida (fatia: do alimento; leito de partículas: a granel)"
@@ -9906,7 +9909,7 @@
     "secadorIrDeBagacoIr": "Secador IR de bagaço IR-101",
     "secagemDeBagacoDeCana": "Secagem de bagaço de cana por infravermelho (batelada)"
    },
-   "titulo": "Secador infravermelho em batelada: bagaço de cana (50 % de umidade) em camada de 20 mm, curva X × t, taxa de secagem × X, temperatura do produto e consumo de energia"
+   "titulo": "Secador infravermelho em batelada: bagaço de cana (50 % de umidade) em camada de 10 mm, curva X × t, taxa de secagem × X, temperatura do produto e consumo de energia"
   },
   "secador_ir_bagaco_continuo": {
    "item": {
@@ -11302,7 +11305,7 @@
    "novoNa527Metais": "<0>🦴</0> <1>Novo na 5.27:</1> metais pesados em carvões: chumbo, cádmio, cobre, zinco, níquel, mercúrio, cromo e arsênio em carvão de osso, carvão ativado e biocarvões de capim-elefante, bagaço, casca de arroz e esterco, com isotermas (Langmuir, Freundlich e Sips), cinética, mecanismo e curva de ruptura ajustados a dados <2>→</2>",
    "novoNa528Secador": "<0>🔥</0> <1>Novo na 5.28:</1> secador infravermelho em batelada e contínuo, com bagaço de cana, abacaxi, morango, lodo, café e soja: massa e espessura da fatia, umidade inicial em base úmida, barras de vazão, temperatura e umidade do ar, curvas X × t e taxa × X, e ajuste de cinco modelos cinéticos (Page, Lewis, Henderson e Pabis, logarítmico e Midilli) a dados de secagem <2>→</2>",
    "pularParaOConteudo": "Pular para o conteúdo",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSÃO 5.28.1</0><1><2>EM TESTES</2></1><3>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSÃO 5.28.2</0><1><2>EM TESTES</2></1><3>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</3>",
    "title": "Uso acadêmico e de ensino · versão em fase de testes (ler o aviso)",
    "tutoriaisEPassoAPasso": "🎬 Tutoriais e passo a passo",
    "versaoParaNotebookPreferencialE": "<0>💻</0> Versão para notebook (preferencial) · <1>📱</1> e para celular",
@@ -12135,7 +12138,7 @@
    "title": "Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>VERSÃO 5.28.1</0><1>EM TESTES</1>"
+   "texto": "SIMULA FÁCIL IA <0>VERSÃO 5.28.2</0><1>EM TESTES</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 a história do diagrama e o artigo original · Marina · 4:02",
@@ -12388,7 +12391,7 @@
    "osEstagiosNaoAvancamPinch": "os estágios não avançam (pinch): aumente a razão S/F"
   },
   "parseMatrix": {
-   "linha1DosDadosDeve": "linha {{v0}}1 dos dados deve ter {{v1}} números"
+   "linhaDosDadosDeveTer": "linha {{v0}} dos dados deve ter {{v1}} números"
   }
  },
  "transporte": {
@@ -14142,7 +14145,7 @@
    "temperaturaDoReatorIsotermicoDe": "Temperatura do reator (isotérmico) / de referência dos k"
   },
   "ckData": {
-   "linha1TempoInvalido": "linha {{v0}}1: tempo inválido",
+   "linhaTempoInvalido": "linha {{v0}}: tempo inválido",
    "oCabecalhoPrecisaDeUma": "o cabeçalho precisa de uma coluna t (tempo, min)"
   },
   "ckEdoText": {
@@ -16179,7 +16182,7 @@
    "haMassaMenorQueA": "há massa menor que a do sólido seco (m_0·(1 − umidade inicial)): confira a umidade inicial da amostra",
    "haMassaUmPoucoAbaixo": "há massa um pouco abaixo da do sólido seco (erro de pesagem): os valores negativos de X foram trocados por zero",
    "informePeloMenos6Pontos": "informe pelo menos 6 pontos da curva de secagem para ajustar os modelos",
-   "osTemposDosDadosDevem": "os tempos dos dados devem ser crescentes (linha {{v0}}1)"
+   "osTemposDosDadosDevem": "os tempos dos dados devem ser crescentes (linha {{v0}})"
   },
   "irFitPlots": {
    "comoUsarNoSecador": "Como usar no secador",
@@ -16204,6 +16207,7 @@
   "ir_dryer": {
    "aAbsortividadeEAEficiencia": "a absortividade e a eficiência dos emissores devem estar entre 0 e 1",
    "aAreaDeveSerPositiva": "a área deve ser positiva",
+   "aFaceExpostaAoInfravermelho": "a face exposta ao infravermelho pode passar do limite de {{v0}} °C: com k = {{v1}} W/(m·K) e {{v2}} mm, a estimativa q·L/(2k) dá ~{{v3}} °C entre a face exposta e o interior (o modelo usa a temperatura média do produto); reduza a espessura ou a irradiância, ou exponha os dois lados",
    "aMassaDeveSerPositiva": "a massa deve ser positiva",
    "aTemperaturaDoProdutoChega": "a temperatura do produto chega a {{v0}} °C, acima do limite de {{v1}} °C: risco de queima ou perda de qualidade; reduza a irradiância ou aumente a vazão de ar",
    "aUmidadeFinalDesejadaX": "a umidade final desejada (X_f = {{v0}}) está abaixo de X_e = {{v1}} (a 10 % de UR): com o ar úmido ela pode nunca ser atingida",
@@ -16226,13 +16230,14 @@
    "continuaEsteiraSobEmissoresIr": "contínua: esteira sob emissores IR ({{v0}}){{v1}}",
    "curvaDeSecagemUmidadeX": "Curva de secagem: umidade X (base seca) × tempo",
    "dadosExperimentaisEOAjuste": "Dados experimentais e o ajuste usado na cinética (condições do experimento)",
+   "diferencaDeTemperaturaEstimadaEntre": "Diferença de temperatura estimada entre a face exposta e o interior (q·L/(2k), fluxo médio de evaporação)",
    "doisLadosExpostos": "dois lados expostos",
    "efeitoDaEspessuraDaFatia": "Efeito da espessura da fatia e da temperatura do ar no tempo de secagem",
    "efeitoDaIrradianciaEDa": "Efeito da irradiância e da vazão de ar no tempo de secagem até X_f",
    "espessuraAreaDoAlimentoCarga": "Espessura ({{v0}}) / área do alimento / carga de sólido seco",
    "espessuraMassaEspecificaVazaoE": "espessura, massa específica, vazão e seção de ar, e os dados do experimento de referência devem ser positivos (irradiância ≥ 0)",
    "espessuraMm": "Espessura (mm)",
-   "fatorMedioDeAceleracaoDa": "Fator médio de aceleração da cinética s = f_T·f_v·f_L·f_H (em relação ao experimento de referência)",
+   "fatorMedioDeAceleracaoDa": "Fator médio de aceleração da cinética s = f_T·f_v·f_L (em relação ao experimento de referência)",
    "irradianciaIrAbsorvidaPeloAlimento": "Irradiância IR / absorvida pelo alimento / potência emitida",
    "irradianciaIrWM": "Irradiância IR (W/m²)",
    "kENDevemSer": "k e n devem ser positivos",
@@ -16242,14 +16247,15 @@
    "kwhKgDeAguaMj": "{{v0}} kWh/kg de água ({{v1}} MJ/kg)",
    "materialModeloCinetico": "Material / modelo cinético",
    "melhorModelo": "melhor modelo",
+   "minDoTempoDeSecagem": "{{v0}} min ({{v1}} % do tempo de secagem)",
    "minH": "{{v0}} min ({{v1}} h)",
    "mmMKgM": "{{v0}} mm / {{v1}} m² / {{v2}} kg/m²",
    "modeloEscolhido": "modelo escolhido",
    "naBateladaACorrenteDe": "na batelada a corrente de alimentação não é usada: escolha a operação contínua para ligar o secador ao fluxograma",
-   "oArSaiQuaseSaturado": "o ar sai quase saturado (UR ≈ {{v0}} %): aumente a vazão de ar para não frear a secagem (o modelo não acopla a umidade do ar de saída com a da superfície)",
+   "oArSaiQuaseSaturado": "o ar sai quase saturado (UR ≈ {{v0}} %): a umidade do ar freia a evaporação; aumente a vazão de ar",
    "oMelhorModeloFicouCom": "o melhor modelo ficou com R² abaixo de 0,97: confira os dados, X_e e a umidade inicial da amostra",
    "oModeloEscolhidoDaMr": "o modelo escolhido dá MR(0) ≤ 0,05: confira os coeficientes a e c",
-   "oProdutoNaoChegaA": "o produto não chega à umidade final desejada em {{v0}} min nessas condições: aumente a irradiância, a temperatura do ar ou reduza a umidade do ar e a espessura",
+   "oProdutoNaoChegaA": "o produto não chega à umidade final desejada em {{v0}} min nessas condições (o ar da câmara pode estar quase saturado, e a umidade de equilíbrio sobe): aumente a vazão de ar, a irradiância ou a temperatura do ar, ou reduza a umidade do ar e a espessura",
    "parametrosDosCampos": "parâmetros dos campos ({{v0}})",
    "potenciaEletricaEmissoresAquecerO": "Potência elétrica: emissores (η = {{v0}}) / aquecer o ar / total",
    "produtoSecoAguaEvaporada": "Produto seco / água evaporada",
@@ -16259,6 +16265,7 @@
    "temperaturaDoProdutoMaximaAo": "Temperatura do produto: máxima / ao fim",
    "temperaturaDoProdutoTempoBalanco": "Temperatura do produto × tempo (balanço de energia: IR absorvido = convecção + radiação + evaporação + calor sensível)",
    "tempoAteXFMin": "Tempo até X_f (min)",
+   "tempoComAEvaporacaoLimitada": "Tempo com a evaporação limitada pelo ar (período de taxa constante)",
    "tempoDeResidenciaInformado": "tempo de residência informado",
    "tempoDeSecagemAteX": "Tempo de secagem até X_f",
    "umLadoExposto": "um lado exposto",

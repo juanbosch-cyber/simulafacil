@@ -286,7 +286,7 @@
    "banco": "",
    "bancoDeDados": "",
    "bandejas": "",
-   "barrasVazaoDeAr100": "sliders: air flow rate (100 m³/h through a 0.1 m² section gives 0.28 m/s), temperature (60 °C), relative humidity (15 %), thickness and IR irradiance (1,500 W/m²; 85 % absorbed).",
+   "barrasVazaoDeAr100": "sliders: air flow (100 m³/h through a 0.1 m² section gives 0.28 m/s), temperature (60 °C), relative humidity (15 %), thickness and IR irradiance (1,000 W/m²; 85 % absorbed). At 100 m³/h the chamber air rises to 29 % RH; with too little flow it saturates and drying stalls.",
    "batecao": "",
    "batelada": "",
    "bateladaBandejaSobOsEmissores": "<0>batch</0>: tray under the emitters; <1>continuous</1>: belt connected to the flowsheet (wet product → dry product + vapor; the energy port shows the electricity); <2>data fitting</2>: only compares the kinetic models with your drying curve.",
@@ -632,7 +632,7 @@
    "madeira": "",
    "maquina": "",
    "margulesAntoineOModeloDo": "",
-   "massaDeAlimentoUmido2": "wet food mass (2 kg) and thickness (20 mm) give the area (0.67 m²); or enter the area and the thickness. Initial moisture 50 % and final 10 % on a wet basis (X = 1.00 → 0.11 kg/kg).",
+   "massaDeAlimentoUmido2": "wet food mass (2 kg) and thickness (10 mm) give the area (1.33 m²); or enter the area and thickness. Initial moisture 50 % and final 10 % on a wet basis (X = 1.00 → 0.11 kg/kg).",
    "material": "Material",
    "materialEVentoBatelada": "",
    "max045HKs": "",
@@ -5540,7 +5540,7 @@
      "rotulo": "Thickness of the slice or food layer"
     },
     "er": {
-     "rotulo": "Slice thickness in the reference experiment (k varies with thickness)"
+     "rotulo": "Slice thickness in the reference experiment, with one side exposed (k varies with thickness)"
     },
     "etaE": {
      "rotulo": "Emitter efficiency (electricity → radiation)"
@@ -5555,6 +5555,9 @@
      "rotulo": "Constant k at the reference temperature (1/min; in the Page model, 1/min^n)",
      "unidade": "1/min"
     },
+    "kf": {
+     "rotulo": "Thermal conductivity of the wet product (warning about the temperature gradient inside the layer)"
+    },
     "mat": {
      "rotulo": "Material (database: when chosen, fills in the moistures, thickness and typical kinetic parameters)"
     },
@@ -5565,13 +5568,13 @@
      "rotulo": "Mass unit in the data"
     },
     "mv": {
-     "rotulo": "Exponent of the air velocity in the constant k (k ∝ v^m)"
+     "rotulo": "Air-velocity exponent in the constant k (k ∝ v^m; 0 = the air acts only through the evaporation limit)"
     },
     "n": {
      "rotulo": "Exponent n"
     },
     "pL": {
-     "rotulo": "Exponent of the thickness in the constant k (k ∝ L^−p; p = 2 for pure diffusion)"
+     "rotulo": "Thickness exponent in the constant k (k ∝ L^−p, with L = thickness/exposed faces; p = 2 for pure diffusion)"
     },
     "rhoB": {
      "rotulo": "Apparent density of the wet layer (slice: that of the food; particle bed: bulk density)"
@@ -9906,7 +9909,7 @@
     "secadorIrDeBagacoIr": "Bagasse IR dryer IR-101",
     "secagemDeBagacoDeCana": "Sugarcane bagasse drying by infrared (batch)"
    },
-   "titulo": "Batch infrared dryer: sugarcane bagasse (50 % moisture) in a 20 mm layer, X × t curve, drying rate × X, product temperature and energy consumption"
+   "titulo": "Batch infrared dryer: sugarcane bagasse (50 % moisture) in a 10 mm layer, X × t curve, drying rate × X, product temperature and energy use"
   },
   "secador_ir_bagaco_continuo": {
    "item": {
@@ -12388,7 +12391,7 @@
    "osEstagiosNaoAvancamPinch": "the stages do not advance (pinch): increase the S/F ratio"
   },
   "parseMatrix": {
-   "linha1DosDadosDeve": "data line {{v0}}1 must have {{v1}} numbers"
+   "linhaDosDadosDeveTer": "data row {{v0}} must have {{v1}} numbers"
   }
  },
  "transporte": {
@@ -14142,7 +14145,7 @@
    "temperaturaDoReatorIsotermicoDe": "Reactor temperature (isothermal) / reference temperature of the k"
   },
   "ckData": {
-   "linha1TempoInvalido": "line {{v0}}1: invalid time",
+   "linhaTempoInvalido": "row {{v0}}: invalid time",
    "oCabecalhoPrecisaDeUma": ""
   },
   "ckEdoText": {
@@ -16179,7 +16182,7 @@
    "haMassaMenorQueA": "there is a mass below the dry solid mass (m_0·(1 − initial moisture)): check the initial moisture of the sample",
    "haMassaUmPoucoAbaixo": "there is a mass slightly below the dry solid mass (weighing error): the negative values of X were replaced by zero",
    "informePeloMenos6Pontos": "enter at least 6 points of the drying curve to fit the models",
-   "osTemposDosDadosDevem": "the times in the data must be increasing (line {{v0}}1)"
+   "osTemposDosDadosDevem": "the data times must be increasing (row {{v0}})"
   },
   "irFitPlots": {
    "comoUsarNoSecador": "How to use in the dryer",
@@ -16204,6 +16207,7 @@
   "ir_dryer": {
    "aAbsortividadeEAEficiencia": "the absorptivity and the efficiency of the emitters must be between 0 and 1",
    "aAreaDeveSerPositiva": "the area must be positive",
+   "aFaceExpostaAoInfravermelho": "the face exposed to the infrared may exceed the {{v0}} °C limit: with k = {{v1}} W/(m·K) and {{v2}} mm, the estimate q·L/(2k) gives ~{{v3}} °C between the exposed face and the interior (the model uses the mean product temperature); reduce the thickness or the irradiance, or expose both sides",
    "aMassaDeveSerPositiva": "the mass must be positive",
    "aTemperaturaDoProdutoChega": "the product temperature reaches {{v0}} °C, above the limit of {{v1}} °C: risk of scorching or quality loss; reduce the irradiance or increase the air flow rate",
    "aUmidadeFinalDesejadaX": "the desired final moisture (X_f = {{v0}}) is below X_e = {{v1}} (at 10 % RH): with humid air it may never be reached",
@@ -16226,13 +16230,14 @@
    "continuaEsteiraSobEmissoresIr": "continuous: belt under IR emitters ({{v0}}){{v1}}",
    "curvaDeSecagemUmidadeX": "Drying curve: moisture X (dry basis) × time",
    "dadosExperimentaisEOAjuste": "Experimental data and the fit used in the kinetics (experiment conditions)",
+   "diferencaDeTemperaturaEstimadaEntre": "Estimated temperature difference between the exposed face and the interior (q·L/(2k), mean evaporation flux)",
    "doisLadosExpostos": "both sides exposed",
    "efeitoDaEspessuraDaFatia": "Effect of the slice thickness and the air temperature on the drying time",
    "efeitoDaIrradianciaEDa": "Effect of the irradiance and the air flow rate on the drying time to X_f",
    "espessuraAreaDoAlimentoCarga": "Thickness ({{v0}}) / food area / dry solid load",
    "espessuraMassaEspecificaVazaoE": "the thickness, density, air flow rate and section, and the reference experiment data must be positive (irradiance ≥ 0)",
    "espessuraMm": "Thickness (mm)",
-   "fatorMedioDeAceleracaoDa": "Mean kinetics acceleration factor s = f_T·f_v·f_L·f_H (relative to the reference experiment)",
+   "fatorMedioDeAceleracaoDa": "Mean kinetic acceleration factor s = f_T·f_v·f_L (relative to the reference experiment)",
    "irradianciaIrAbsorvidaPeloAlimento": "IR irradiance / absorbed by the food / emitted power",
    "irradianciaIrWM": "IR irradiance (W/m²)",
    "kENDevemSer": "k and n must be positive",
@@ -16242,14 +16247,15 @@
    "kwhKgDeAguaMj": "{{v0}} kWh/kg of water ({{v1}} MJ/kg)",
    "materialModeloCinetico": "Material / kinetic model",
    "melhorModelo": "best model",
+   "minDoTempoDeSecagem": "{{v0}} min ({{v1}} % of the drying time)",
    "minH": "{{v0}} min ({{v1}} h)",
    "mmMKgM": "{{v0}} mm / {{v1}} m² / {{v2}} kg/m²",
    "modeloEscolhido": "chosen model",
    "naBateladaACorrenteDe": "in batch the feed stream is not used: choose continuous operation to connect the dryer to the flowsheet",
-   "oArSaiQuaseSaturado": "the air leaves almost saturated (RH ≈ {{v0}} %): increase the air flow rate so as not to slow the drying (the model does not couple the outlet air humidity with the surface humidity)",
+   "oArSaiQuaseSaturado": "the air leaves almost saturated (RH ≈ {{v0}} %): the air humidity slows evaporation; increase the air flow",
    "oMelhorModeloFicouCom": "the best model has R² below 0.97: check the data, X_e and the initial moisture of the sample",
    "oModeloEscolhidoDaMr": "the chosen model gives MR(0) ≤ 0.05: check the coefficients a and c",
-   "oProdutoNaoChegaA": "the product does not reach the desired final moisture in {{v0}} min under these conditions: increase the irradiance or the air temperature, or reduce the air humidity and the thickness",
+   "oProdutoNaoChegaA": "the product does not reach the desired final moisture in {{v0}} min under these conditions (the chamber air may be nearly saturated, raising the equilibrium moisture): increase the air flow, the irradiance or the air temperature, or reduce the air humidity and the thickness",
    "parametrosDosCampos": "parameters in the fields ({{v0}})",
    "potenciaEletricaEmissoresAquecerO": "Electrical power: emitters (η = {{v0}}) / heating the air / total",
    "produtoSecoAguaEvaporada": "Dry product / water evaporated",
@@ -16259,6 +16265,7 @@
    "temperaturaDoProdutoMaximaAo": "Product temperature: maximum / at the end",
    "temperaturaDoProdutoTempoBalanco": "Product temperature × time (energy balance: absorbed IR = convection + radiation + evaporation + sensible heat)",
    "tempoAteXFMin": "Time to X_f (min)",
+   "tempoComAEvaporacaoLimitada": "Time with evaporation limited by the air (constant-rate period)",
    "tempoDeResidenciaInformado": "residence time given",
    "tempoDeSecagemAteX": "Drying time to X_f",
    "umLadoExposto": "one side exposed",

@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.27.2';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.28.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1877,7 +1877,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.27.2</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.28.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2033,7 +2033,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.27.2</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.28.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -5029,6 +5029,29 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   const MW_CONT = 'contínuo: túnel de micro-ondas com esteira (alimentação → produto)', MW_BAT = 'batelada: bandeja na cavidade de micro-ondas';
   const MW_SX = 'umidade final X_f (calcula a potência de micro-ondas)', MW_SP = 'potência de micro-ondas (calcula a umidade final)';
   const isMwSP = q => isCont(q) && /^potência/.test(q.spec || '');
+  // versão 5.28: secador por radiação infravermelha (batelada, contínuo e ajuste de curvas de secagem)
+  const IR_CONT = 'contínuo: esteira sob emissores infravermelhos (alimentação → produto)', IR_BAT = 'batelada: bandeja sob emissores infravermelhos', IR_FIT = 'ajuste de dados: comparar modelos cinéticos (tempo × massa ou umidade)';
+  const IR_SPT = 'tempo de residência τ (calcula a umidade final)', IR_SPX = 'umidade final desejada (calcula o tempo e o tamanho da esteira)';
+  const IR_GM = 'massa de alimento úmido e espessura (calcula a área)', IR_GA = 'área do alimento e espessura (calcula a massa)';
+  const IR_MODELS = ['Page', 'Lewis (Newton)', 'Henderson e Pabis', 'Logarítmico', 'Midilli'];
+  const IR_SRC_P = 'parâmetros dos campos (banco do material ou digitados)', IR_SRC_B = 'ajustar aos dados experimentais: melhor modelo dos cinco', IR_SRC_M = 'ajustar aos dados experimentais: só o modelo escolhido';
+  const IR_CUSTOM = 'Personalizado (use os valores dos campos)';
+  const isIrFit = q => /^ajuste/.test(q.mode || ''), isIrSim = q => !isIrFit(q), isIrSpT = q => isCont(q) && /^tempo/.test(q.spec || ''), isIrNeedX = q => !isIrSpT(q) && !isIrFit(q);
+  const isIrData = q => isIrFit(q) || /^ajustar/.test(q.src || ''), isIrPar = q => isIrSim(q) && !/^ajustar/.test(q.src || '');
+  const irHasN = q => /^(Page|Midilli)/.test(q.model || 'Page'), irHasA = q => /^(Henderson|Logar|Midilli)/.test(q.model || '');
+  const IR_PRESETS = (function () { // alimentos e resíduos: umidades típicas e parâmetros cinéticos representativos (ordem de grandeza da literatura; ajuste aos seus dados)
+    const m = (xwb, xwf, Xe, rhoB, e, cps, k, n, Ea, Tr, Tmax, extra) => Object.assign({ xwb, cxwb: xwb, xwf, Xe, rhoB, e, cps, model: 'Page', k, n, a: 1, b: 0, c: 0, Ea, Tr, er: e, vr: 1, Tmax }, extra || {});
+    return {
+      'Bagaço de cana': m(50, 10, 0.06, 150, 20, 1.5, 0.03, 1.1, 25, 60, 150),
+      'Abacaxi (fatias)': m(86, 15, 0.10, 1050, 5, 1.6, 0.010, 1.1, 30, 60, 70),
+      'Maçã (fatias)': m(85, 15, 0.08, 830, 5, 1.5, 0.014, 1.1, 28, 60, 70),
+      'Banana (fatias)': m(75, 15, 0.08, 980, 5, 1.5, 0.011, 1.05, 30, 60, 70),
+      'Manga (fatias)': m(83, 15, 0.10, 1060, 5, 1.6, 0.011, 1.1, 30, 60, 70),
+      'Lodo de ETE (desaguado)': m(78, 10, 0.03, 1050, 10, 1.4, 0.012, 1.1, 35, 80, 120),
+      'Sementes de café (grãos)': m(50, 12, 0.12, 700, 8, 1.4, 0.004, 1.05, 40, 50, 55),
+      'Soja (grãos)': m(20, 13, 0.09, 780, 6, 1.5, 0.0025, 1.0, 35, 50, 60)
+    };
+  })();
   const SD_CONT = 'contínuo (alimentação → pó)', SD_BAT = 'batelada: um lote de alimentação seco de uma vez', isSdBat = q => /^batelada/.test(q.mode || '');
   const BD_CONT = 'contínuo: CSTR com cinética global de 2ª ordem', BD_BAT = 'batelada: 3 etapas reversíveis (Noureddini & Zhu)';
   const SEMC = ' (só sem corrente conectada; com corrente, vem dela)';
@@ -5481,6 +5504,52 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'Lb', label: 'Carga de produto úmido na esteira', u: 'kg/m²', def: 8, when: isCont },
       { k: 'We', label: 'Largura da esteira', u: 'm', def: 0.6, when: isCont },
       { k: 'Ab', label: 'Área da bandeja', u: 'm²', def: 0.06, when: notCont }] },
+    ir_dryer: { label: 'Secador infravermelho: esteira contínua ou bandeja em batelada; bagaço de cana, frutas, lodo, sementes; curvas X × t e taxa × X; ajuste de modelos cinéticos aos dados', cat: 'Secagem e cristalização', ins: ['feed'], outs: ['product', 'vapor'], eins: ['q_in'], params: [
+      { k: 'mode', label: 'Operação', type: 'select', options: [IR_CONT, IR_BAT, IR_FIT], def: IR_BAT },
+      { k: 'mat', label: 'Material (banco de dados: ao escolher, preenche as umidades, a espessura e os parâmetros cinéticos típicos)', type: 'select', options: [IR_CUSTOM].concat(Object.keys(IR_PRESETS)), def: 'Abacaxi (fatias)', presets: IR_PRESETS },
+      { k: 'geo', label: 'Dados da carga', type: 'select', options: [IR_GM, IR_GA], def: IR_GM, when: q => notCont(q) && isIrSim(q) },
+      { k: 'spec', label: 'Especificar', type: 'select', options: [IR_SPT, IR_SPX], def: IR_SPX, when: isCont },
+      { k: 'Fd', label: 'Vazão de produto úmido' + SEMC, u: 'kg/h', def: 20, when: isCont },
+      { k: 'cxwb', label: 'Umidade inicial do alimento em base úmida' + SEMC, u: '% (kg água/kg úmido)', def: 86, when: isCont },
+      { k: 'Tf', label: 'Temperatura da alimentação' + SEMC, u: '°C', def: 25, when: isCont },
+      { k: 'xwb', label: 'Umidade inicial do alimento em base úmida', u: '% (kg água/kg úmido)', def: 86, when: q => notCont(q) && isIrSim(q) },
+      { k: 'Mb', label: 'Massa de alimento úmido a secar', u: 'kg', def: 0.5, when: q => notCont(q) && isIrSim(q) && /^massa/.test(q.geo || IR_GM) },
+      { k: 'Ab', label: 'Área do alimento exposta aos emissores (soma das fatias)', u: 'm²', def: 0.1, when: q => notCont(q) && isIrSim(q) && /^área/.test(q.geo || '') },
+      { k: 'T0', label: 'Temperatura inicial do alimento', u: '°C', def: 25, when: q => notCont(q) && isIrSim(q) },
+      { k: 'xwf', label: 'Umidade final desejada em base úmida', u: '% (kg água/kg úmido)', def: 15, when: isIrNeedX },
+      { k: 'tau', label: 'Tempo de residência na esteira τ', u: 'min', type: 'range', min: 5, max: 600, step: 5, def: 180, when: isIrSpT },
+      { k: 'e', label: 'Espessura da fatia ou da camada de alimento', u: 'mm', type: 'range', min: 0.5, max: 50, step: 0.5, def: 5, when: isIrSim },
+      { k: 'faces', label: 'Faces expostas (emissores e ar)', type: 'select', options: ['um lado (a face de baixo apoia na bandeja ou na esteira)', 'dois lados (esteira ou grade vazada, emissores acima e abaixo)'], def: 'um lado (a face de baixo apoia na bandeja ou na esteira)', when: isIrSim },
+      { k: 'rhoB', label: 'Massa específica aparente da camada úmida (fatia: do alimento; leito de partículas: a granel)', u: 'kg/m³', def: 1050, when: isIrSim },
+      { k: 'We', label: 'Largura da esteira', u: 'm', def: 0.6, when: isCont },
+      { k: 'I', label: 'Irradiância infravermelha na superfície do alimento (por face)', u: 'W/m²', type: 'range', min: 0, max: 6000, step: 50, def: 1500, when: isIrSim },
+      { k: 'alfa', label: 'Absortividade do alimento ao infravermelho', u: '0–1', def: 0.9, when: isIrSim },
+      { k: 'etaE', label: 'Eficiência dos emissores (eletricidade → radiação)', u: '0–1', def: 0.8, when: isIrSim },
+      { k: 'Ta', label: 'Temperatura do ar de secagem', u: '°C', type: 'range', min: 20, max: 120, step: 1, def: 50, when: isIrSim },
+      { k: 'Qa', label: 'Vazão de ar que atravessa a câmara', u: 'm³/h', type: 'range', min: 5, max: 2000, step: 5, def: 100, when: isIrSim },
+      { k: 'Ac', label: 'Seção de passagem do ar na câmara', u: 'm²', def: 0.1, when: isIrSim },
+      { k: 'UR', label: 'Umidade relativa do ar de entrada (na temperatura do ar de secagem)', u: '%', type: 'range', min: 2, max: 90, step: 1, def: 20, when: isIrSim },
+      { k: 'Tamb', label: 'Temperatura do ar ambiente, antes do aquecedor (só para a energia do ar)', u: '°C', def: 25, when: isIrSim },
+      { k: 'Tmax', label: 'Temperatura máxima admissível do produto (aviso de queima ou perda de qualidade)', u: '°C', def: 70, when: isIrSim },
+      { k: 'src', label: 'Fonte da cinética', type: 'select', options: [IR_SRC_P, IR_SRC_B, IR_SRC_M], def: IR_SRC_P, when: isIrSim },
+      { k: 'model', label: 'Modelo cinético da razão de umidade MR = (X − X_e)/(X_0 − X_e)', type: 'select', options: IR_MODELS, def: 'Page', when: q => isIrSim(q) && !/^ajustar.*melhor/.test(q.src || '') },
+      { k: 'k', label: 'Constante k na temperatura de referência (1/min; no modelo de Page, 1/min^n)', u: '1/min', def: 0.010, when: isIrPar },
+      { k: 'n', label: 'Expoente n', u: '', def: 1.1, when: q => isIrPar(q) && irHasN(q) },
+      { k: 'a', label: 'Coeficiente a', u: '', def: 1, when: q => isIrPar(q) && irHasA(q) },
+      { k: 'b', label: 'Coeficiente b (Midilli)', u: '1/min', def: 0, when: q => isIrPar(q) && /^Midilli/.test(q.model || '') },
+      { k: 'c', label: 'Coeficiente c (logarítmico)', u: '', def: 0, when: q => isIrPar(q) && /^Logar/.test(q.model || '') },
+      { k: 'Xe', label: 'Umidade de equilíbrio X_e com o ar a 10 % de umidade relativa (cresce com a umidade do ar)', u: 'kg/kg', def: 0.10 },
+      { k: 'Ea', label: 'Energia de ativação da secagem (k cresce com a temperatura do produto)', u: 'kJ/mol', def: 30, when: isIrSim },
+      { k: 'Tr', label: 'Temperatura do produto no experimento de referência dos parâmetros k, n, a, b, c', u: '°C', def: 60, when: isIrSim },
+      { k: 'er', label: 'Espessura da fatia no experimento de referência (k varia com a espessura)', u: 'mm', def: 5, when: isIrSim },
+      { k: 'vr', label: 'Velocidade do ar no experimento de referência', u: 'm/s', def: 1, when: isIrSim },
+      { k: 'mv', label: 'Expoente da velocidade do ar na constante k (k ∝ v^m)', u: '', def: 0.2, when: isIrSim },
+      { k: 'pL', label: 'Expoente da espessura na constante k (k ∝ L^−p; p = 2 na difusão pura)', u: '', def: 2, when: isIrSim },
+      { k: 'cps', label: 'Calor específico do sólido seco', u: 'kJ/(kg·K)', def: 1.6, when: isIrSim },
+      { k: 'dtype', label: 'Tipo dos dados experimentais', type: 'select', options: ['tempo (min) × massa do alimento', 'tempo (min) × umidade X em base seca (kg/kg)'], def: 'tempo (min) × massa do alimento', when: isIrData },
+      { k: 'munit', label: 'Unidade da massa nos dados', type: 'select', options: ['g', 'kg'], def: 'g', when: isIrData },
+      { k: 'xwbD', label: 'Umidade inicial da amostra do experimento em base úmida (dá a massa de sólido seco)', u: '% (kg água/kg úmido)', def: 86, when: isIrData },
+      { k: 'data', label: 'Curva de secagem experimental: tempo (min) e massa do alimento (ou X), uma pesagem por linha', type: 'matrix', def: '0 50.00\n15 42.63\n30 35.50\n45 30.10\n60 25.27\n90 18.69\n120 14.33\n150 11.74\n180 10.10\n210 9.14\n240 8.56\n270 8.20\n300 7.99', when: isIrData }] },
     solar_dryer: { label: 'Secador solar: coletor solar de ar + câmara de bandejas; túnel contínuo ou batelada ao longo dos dias', cat: 'Secagem e cristalização', ins: ['feed'], outs: ['product', 'exhaust'], eins: ['q_in'], params: [
       { k: 'mode', label: 'Operação', type: 'select', options: [SO_CONT, SO_BAT], def: SO_CONT },
       { k: 'type', label: 'Tipo de secador solar', type: 'select', options: [SO_MIX, SO_IND, SO_DIR], def: SO_MIX },
@@ -9775,6 +9844,199 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     plots.push({ kind: 'curves', title: 'Taxa de secagem × umidade', data: { xLabel: 'X (kg de água/kg de sólido seco)', yLabel: '−dX/dt (kg/(kg·min))', series: [{ name: 'Taxa de secagem', x: Xr, y: Rr, color: col.r, width: 3.5 }] } });
     plots.push(etaPlot(X0));
     return { out: {}, duty: Pb / etaG, res: decBR(res), warn: decW(warn), plots, mwb: { Mb, Ms, X0, T0, Xf, Xe, Xa, etaM, etaG, cps, Tp, lam: kin.lam, Pb, tf, th: th_, E, Eabs, Eel, e, Dp } };
+  };
+  /* ------------------------------------------------------------------ secador por radiação infravermelha (versão 5.28)
+     Camada de alimento de espessura e (fatia, grão ou bagaço) sob emissores IR e ar quente. Cinética: razão de umidade MR(τ) de um modelo conhecido
+     (Page, Lewis, Henderson e Pabis, logarítmico, Midilli), em "tempo efetivo" τ = ∫ s dt, com s = f_T·f_v·f_L·f_H (Arrhenius na temperatura do produto,
+     velocidade do ar, espessura e umidade do ar). A temperatura do produto vem do balanço de energia: IR absorvido = convecção + radiação + evaporação + calor sensível. */
+  const irModelFn = (model, q) => {
+    const k = q.k, n = q.n, a = q.a, b = q.b, c = q.c;
+    if (model === 'Lewis (Newton)') return t => Math.exp(-k * t);
+    if (model === 'Henderson e Pabis') return t => a * Math.exp(-k * t);
+    if (model === 'Logarítmico') return t => a * Math.exp(-k * t) + c;
+    if (model === 'Midilli') return t => a * Math.exp(-k * Math.pow(t, n)) + b * t;
+    return t => Math.exp(-k * Math.pow(t, n));
+  };
+  const irNP = { 'Lewis (Newton)': 1, 'Page': 2, 'Henderson e Pabis': 2, 'Logarítmico': 3, 'Midilli': 4 };
+  const irVec = (model, v) => { const e = Math.exp;   // vetor de otimização → parâmetros (k e n são positivos: ficam em logaritmo)
+    if (model === 'Lewis (Newton)') return { k: e(v[0]), n: 1, a: 1, b: 0, c: 0 };
+    if (model === 'Page') return { k: e(v[0]), n: e(v[1]), a: 1, b: 0, c: 0 };
+    if (model === 'Henderson e Pabis') return { k: e(v[1]), n: 1, a: v[0], b: 0, c: 0 };
+    if (model === 'Logarítmico') return { k: e(v[1]), n: 1, a: v[0], b: 0, c: v[2] };
+    return { k: e(v[1]), n: e(v[2]), a: v[0], b: v[3], c: 0 };
+  };
+  function nelderMead(f, x0, step, maxIt) {
+    const n = x0.length; let S = [x0.slice()];
+    for (let i = 0; i < n; i++) { const x = x0.slice(); x[i] += step[i]; S.push(x); }
+    let F = S.map(f);
+    for (let it = 0; it < maxIt; it++) {
+      const idx = F.map((_, i) => i).sort((a, b) => F[a] - F[b]); S = idx.map(i => S[i]); F = idx.map(i => F[i]);
+      if (Math.abs(F[n] - F[0]) <= 1e-15 * (1 + Math.abs(F[0])) && it > 20) break;
+      const c = new Array(n).fill(0); for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) c[j] += S[i][j] / n;
+      const pt = t => c.map((cj, j) => cj + t * (S[n][j] - cj)), xr = pt(-1), fr = f(xr);
+      if (fr < F[0]) { const xe = pt(-2), fe = f(xe); if (fe < fr) { S[n] = xe; F[n] = fe; } else { S[n] = xr; F[n] = fr; } }
+      else if (fr < F[n - 1]) { S[n] = xr; F[n] = fr; }
+      else { const xc = pt(fr < F[n] ? -0.5 : 0.5), fc = f(xc);
+        if (fc < Math.min(fr, F[n])) { S[n] = xc; F[n] = fc; } else for (let i = 1; i <= n; i++) { S[i] = S[0].map((v, j) => v + 0.5 * (S[i][j] - v)); F[i] = f(S[i]); } }
+    }
+    let ib = 0; for (let i = 1; i <= n; i++) if (F[i] < F[ib]) ib = i; return { x: S[ib], f: F[ib] };
+  }
+  function irFit(model, t, X, X0, Xe) { // ajuste não linear (mínimos quadrados em X); t em min
+    const N = t.length, p = irNP[model], D = X0 - Xe, tl = t[N - 1];
+    const MRl = Math.min(0.95, Math.max(1e-3, (X[N - 1] - Xe) / D)), k1 = -Math.log(MRl) / tl;
+    const sse = v => { const f = irModelFn(model, irVec(model, v)); let s = 0; for (let i = 0; i < N; i++) { const r = X[i] - Xe - D * f(t[i]); s += r * r; } return isFinite(s) ? s : 1e12; };
+    const lk = Math.log(k1), starts = model === 'Lewis (Newton)' ? [[lk]]
+      : model === 'Page' ? [[Math.log(-Math.log(MRl) / Math.pow(tl, 1.0)), 0], [Math.log(-Math.log(MRl) / Math.pow(tl, 1.3)), Math.log(1.3)], [Math.log(-Math.log(MRl) / Math.pow(tl, 0.8)), Math.log(0.8)]]
+      : model === 'Henderson e Pabis' ? [[1, lk], [1.05, lk]] : model === 'Logarítmico' ? [[1, lk, 0], [1.05, lk, -0.02]]
+      : [[1, lk, 0, -1e-5], [1, lk - 0.3, Math.log(1.2), -1e-5]];
+    let best = null;
+    starts.forEach(s0 => { let r = nelderMead(sse, s0, s0.map(() => 0.15), 1500); for (let j = 0; j < 3; j++) r = nelderMead(sse, r.x, r.x.map(() => 0.05), 1500);
+      if (!best || r.f < best.f) best = r; });
+    const q = irVec(model, best.x), f = irModelFn(model, q), Xm = t.map(ti => Xe + D * f(ti)), S = best.f;
+    const mean = X.reduce((a, b) => a + b, 0) / N, sst = X.reduce((a, b) => a + (b - mean) * (b - mean), 0);
+    return { model, q, sse: S, rmse: Math.sqrt(S / N), r2: sst > 0 ? 1 - S / sst : 1, chi2: N > p ? S / (N - p) : NaN, p, Xm, f };
+  }
+  const irPar = (model, q) => { const g = v => br(+v.toPrecision(4)); return model === 'Lewis (Newton)' ? 'k = ' + g(q.k) + ' 1/min' : model === 'Page' ? 'k = ' + g(q.k) + '; n = ' + g(q.n)
+    : model === 'Henderson e Pabis' ? 'a = ' + g(q.a) + '; k = ' + g(q.k) + ' 1/min' : model === 'Logarítmico' ? 'a = ' + g(q.a) + '; k = ' + g(q.k) + ' 1/min; c = ' + g(q.c)
+    : 'a = ' + g(q.a) + '; k = ' + g(q.k) + '; n = ' + g(q.n) + '; b = ' + g(q.b) + ' 1/min'; };
+  function irData(p, warn) { // dados experimentais → t (min) e X (kg/kg, base seca)
+    let rows; try { rows = SF.ternary.parseMatrix(p.data, 2); } catch (e) { throw new Error('dados experimentais: duas colunas por linha (tempo em min e massa do alimento, ou X)'); }
+    if (rows.length < 6) throw new Error('informe pelo menos 6 pontos da curva de secagem para ajustar os modelos');
+    for (let i = 1; i < rows.length; i++) if (!(rows[i][0] > rows[i - 1][0])) throw new Error('os tempos dos dados devem ser crescentes (linha ' + (i + 1) + ')');
+    const t = rows.map(r => r[0] - rows[0][0]); let X;
+    if (/massa/.test(p.dtype || 'massa')) {
+      const w = num(p.xwbD, 86) / 100; if (!(w > 0 && w < 1)) throw new Error('a umidade inicial da amostra deve ficar entre 0 e 100 % (base úmida)');
+      const Ms = rows[0][1] * (1 - w); X = rows.map(r => (r[1] - Ms) / Ms);
+      if (X.some(x => x < -1e-6)) throw new Error('há massa menor que a do sólido seco (m_0·(1 − umidade inicial)): confira a umidade inicial da amostra');
+    } else X = rows.map(r => r[1]);
+    if (!(X[0] > X[X.length - 1])) throw new Error('a umidade deve diminuir ao longo dos dados');
+    return { t, X, X0: X[0], N: t.length };
+  }
+  function irSim(o) { // simulação no tempo (min). o: X0, Xe, Ld, faces, Ta, v, Pw, I, alfa, MRn, Ea, Tr, vr, er, e, mv, pL, cps, T0, tstop, Xstop, noExtra
+    const R = 8.314, cpw = 4.18, sig = 5.67e-8, Tak = o.Ta + 273.15, h0 = 5.7 + 3.8 * o.v, fv = Math.pow(Math.max(o.v, 0.02) / o.vr, o.mv), fL = Math.pow(o.er / o.e, o.pL);
+    let t = 0, tau = 0, X = o.X0, Ts = o.T0, dt = 0.01, tstop = o.tstop, tf = null, Tmx = Ts;
+    const T = [0], Xs = [X], Tp = [Ts], Rt = [0], Ss = [0];
+    while (t < tstop - 1e-9 && T.length < 60000) {
+      dt = Math.min(dt, tstop - t); let Tn = Ts, Xn = X, taun = tau, rate = 0, s = 1;
+      for (let it = 0; it < 8; it++) {
+        const phi = Math.min(0.97, o.Pw / STEAM.psat(C2K(Math.max(Tn, 1)))), Xe = Math.min(0.8 * o.X0, o.Xe * Math.sqrt((phi / (1 - phi)) / 0.1111));
+        s = Math.exp(o.Ea * 1000 / R * (1 / (o.Tr + 273.15) - 1 / (Tn + 273.15))) * fv * fL * (1 - phi) / 0.9; taun = tau + s * dt;
+        Xn = Math.min(X, Xe + (o.X0 - Xe) * Math.max(0, o.MRn(taun))); rate = (X - Xn) / dt;
+        const Tnk = Tn + 273.15, h = h0 + 0.9 * sig * (Tnk * Tnk + Tak * Tak) * (Tnk + Tak), lam = (STEAM.hV(C2K(Math.min(Math.max(Tn, 1), 150))) - STEAM.hL(C2K(Math.min(Math.max(Tn, 1), 150)))) * 1000;
+        const C = o.Ld * (o.cps + X * cpw) * 1000 / (dt * 60), E = lam * o.Ld * rate / 60;   // J/(m²·s)
+        const Tnew = (C * Ts + o.faces * (o.alfa * o.I + h * o.Ta) - E) / (C + o.faces * h); Tn = 0.5 * Tn + 0.5 * Tnew;
+      }
+      const tn = t + dt; if (tf == null && Xn <= o.Xstop) { tf = t + dt * (X - o.Xstop) / Math.max(X - Xn, 1e-15); if (o.noExtra) tstop = tn; else tstop = Math.min(tstop, 1.25 * tf); }
+      t = tn; tau = taun; X = Xn; Ts = Tn; Tmx = Math.max(Tmx, Ts); T.push(t); Xs.push(X); Tp.push(Ts); Rt.push(rate); Ss.push(s); dt = Math.min(dt * 1.004, 0.4);
+    }
+    return { t: T, X: Xs, Ts: Tp, R: Rt, s: Ss, tf, Tmx, tEnd: t };
+  }
+  const irThin = (arrs, n) => { const N = arrs[0].length; if (N <= n) return arrs; const ix = []; for (let i = 0; i < n; i++) ix.push(Math.round(i * (N - 1) / (n - 1))); return arrs.map(a => ix.map(i => a[i])); };
+  const IR_COL = ['#7a3db8', '#2563c9', '#2e9e6b', '#e07b39', '#d1302b'];
+  function irFitPlots(dat, fits, Xe, best, res, warn) {
+    const D = dat.X0 - Xe, tEnd = dat.t[dat.t.length - 1], tg = [], N = 240; for (let i = 0; i <= N; i++) tg.push(tEnd * i / N);
+    res.push({ k: 'Dados: pontos / umidade inicial X_0 / final / X_e dos campos', v: dat.N + ' / ' + dat.X0.toFixed(3) + ' / ' + dat.X[dat.N - 1].toFixed(3) + ' / ' + br(Xe) + ' kg/kg', u: '' });
+    fits.forEach(f => res.push({ k: (f === best ? '★ ' : '') + f.model + ' (' + f.p + ' parâmetro' + (f.p > 1 ? 's' : '') + ')', v: irPar(f.model, f.q) + '  |  R² = ' + f.r2.toFixed(5) + ';  RMSE = ' + f.rmse.toFixed(4) + ' kg/kg;  χ² = ' + (isFinite(f.chi2) ? f.chi2.toExponential(2) : '—'), u: '' }));
+    res.push({ k: 'Melhor modelo (menor χ² reduzido, que desconta o número de parâmetros)', v: best.model + ': ' + irPar(best.model, best.q), u: '' },
+      { k: 'Como usar no secador', v: 'na operação batelada ou contínua, escolha “Fonte da cinética: ajustar aos dados experimentais” e informe a temperatura do produto, a espessura e a velocidade do ar do experimento de referência', u: '' });
+    const ser = fits.map((f, j) => ({ name: f.model + ' (R² = ' + f.r2.toFixed(4) + ')', x: tg, y: tg.map(t => Xe + D * f.f(t)), color: IR_COL[j], width: f === best ? 3.5 : 1.8, dash: f === best ? undefined : 'dash' }));
+    const plots = [{ kind: 'curves', title: 'Curva de secagem: X × tempo (dados e cinco modelos)', data: { xLabel: 'Tempo (min)', yLabel: 'X (kg de água/kg de sólido seco)', xRange: [0, tEnd], series: [{ name: 'Dados experimentais', x: dat.t, y: dat.X, mode: 'markers', size: 9, color: '#111' }].concat(ser), hlines: [{ y: Xe, name: 'X_e = ' + br(Xe), color: '#8a8f98' }] } }];
+    const xr = [], rr = []; for (let i = 0; i < dat.N - 1; i++) { xr.push((dat.X[i] + dat.X[i + 1]) / 2); rr.push((dat.X[i] - dat.X[i + 1]) / (dat.t[i + 1] - dat.t[i])); }
+    const rs = fits.map((f, j) => { const h = 1e-3 * tEnd, x = [], y = []; for (let i = 1; i <= N; i++) { const t = tg[i]; x.push(Xe + D * f.f(t)); y.push(-D * (f.f(t + h) - f.f(Math.max(0, t - h))) / (t + h - Math.max(0, t - h))); }
+      return { name: f.model, x, y, color: IR_COL[j], width: f === best ? 3.5 : 1.8, dash: f === best ? undefined : 'dash' }; });
+    plots.push({ kind: 'curves', title: 'Taxa de secagem × umidade X (curva de taxa)', data: { xLabel: 'X (kg de água/kg de sólido seco)', yLabel: '−dX/dt (kg/(kg·min))', series: [{ name: 'Dados (diferenças finitas)', x: xr, y: rr, mode: 'markers', size: 9, color: '#111' }].concat(rs) } });
+    plots.push({ kind: 'curves', title: 'Resíduos (X medido − X do modelo)', data: { xLabel: 'Tempo (min)', yLabel: 'resíduo (kg/kg)', xRange: [0, tEnd], series: fits.map((f, j) => ({ name: f.model, x: dat.t, y: dat.X.map((x, i) => x - f.Xm[i]), mode: 'lines+markers', size: 6, color: IR_COL[j], width: f === best ? 3 : 1.5 })) } });
+    return plots;
+  }
+  const irBest = fits => { let b = fits[0]; fits.forEach(f => { const a = isFinite(f.chi2) ? f.chi2 : f.rmse, c = isFinite(b.chi2) ? b.chi2 : b.rmse; if (a < c) b = f; }); return b; };
+  const IR_XW = w => w / (1 - w);
+  IMPL.ir_dryer = function (th, b, ins) {
+    const p = b.params, warn = [], cont = isCont(p), Xe = num(p.Xe, 0.1);
+    if (!(Xe >= 0)) throw new Error('X_e deve ser positiva ou zero');
+    let dat = null, fits = null, best = null;
+    if (isIrData(p)) { dat = irData(p, warn); if (!(dat.X0 > Xe)) throw new Error('a umidade inicial dos dados deve ser maior que X_e'); fits = IR_MODELS.map(m => irFit(m, dat.t, dat.X, dat.X0, Xe)); best = irBest(fits); }
+    if (isIrFit(p)) {
+      const res = [{ k: 'Operação', v: 'ajuste de modelos cinéticos aos dados de secagem (sem simular o secador)', u: '' }], plots = irFitPlots(dat, fits, Xe, best, res, warn);
+      if (fits.some(f => f.r2 < 0.97)) warn.push('algum modelo ficou com R² abaixo de 0,97: confira os dados, X_e e a umidade inicial da amostra');
+      return { out: {}, res: decBR(res), warn: decW(warn), plots, irfit: { model: best.model, q: best.q } };
+    }
+    // ---- cinética do simulador
+    let model = IR_MODELS.indexOf(p.model) >= 0 ? p.model : 'Page', q = { k: num(p.k, 0.01), n: num(p.n, 1), a: num(p.a, 1), b: num(p.b, 0), c: num(p.c, 0) }, fonte = 'parâmetros dos campos (' + (p.mat || IR_CUSTOM) + ')';
+    if (/^ajustar/.test(p.src || '')) { const f = /melhor/.test(p.src) ? best : fits.find(x => x.model === model); model = f.model; q = f.q; fonte = 'ajuste dos dados experimentais: ' + (/melhor/.test(p.src) ? 'melhor modelo' : 'modelo escolhido') + ', R² = ' + f.r2.toFixed(4); }
+    if (!(q.k > 0 && q.n > 0)) throw new Error('k e n devem ser positivos');
+    const f0 = irModelFn(model, q); const m0 = f0(0); if (!(m0 > 0.05)) throw new Error('o modelo escolhido dá MR(0) ≤ 0,05: confira os coeficientes a e c');
+    const MRn = t => f0(t) / m0;
+    // ---- ar, emissores e alimento
+    const Ta = num(p.Ta, 50), Qa = num(p.Qa, 100), Ac = num(p.Ac, 0.1), UR = num(p.UR, 20) / 100, Tamb = num(p.Tamb, 25), I = num(p.I, 1500), alfa = num(p.alfa, 0.9), etaE = num(p.etaE, 0.8), Tmax = num(p.Tmax, 70);
+    const e = num(p.e, 5), faces = /^dois/.test(p.faces || '') ? 2 : 1, rhoB = num(p.rhoB, 1050), Ea = num(p.Ea, 30), Tr = num(p.Tr, 60), er = num(p.er, 5), vr = num(p.vr, 1), mv = num(p.mv, 0.2), pL = num(p.pL, 2), cps = num(p.cps, 1.6);
+    if (!(e > 0 && rhoB > 0 && Qa > 0 && Ac > 0 && er > 0 && vr > 0 && cps > 0 && Ea >= 0 && I >= 0)) throw new Error('espessura, massa específica, vazão e seção de ar, e os dados do experimento de referência devem ser positivos (irradiância ≥ 0)');
+    if (!(alfa > 0 && alfa <= 1 && etaE > 0 && etaE <= 1)) throw new Error('a absortividade e a eficiência dos emissores devem estar entre 0 e 1');
+    if (!(UR > 0 && UR < 1 && Ta > 0 && Ta < 250)) throw new Error('umidade relativa entre 0 e 100 % e temperatura do ar entre 0 e 250 °C');
+    const Pat = 101325, Pw = UR * STEAM.psat(C2K(Ta)); if (!(Pw < 0.99 * Pat)) throw new Error('a umidade relativa nessa temperatura passa da pressão total: reduza a umidade relativa');
+    const Hin = 0.622 * Pw / (Pat - Pw), v = Qa / 3600 / Ac, Ga = Qa * (Pat - Pw) / (287.05 * (Ta + 273.15)), cpa = 1.006 + 1.86 * Hin;
+    let fd = null, X0, T0, Mb, Ms, A, Ssm = 0;
+    if (cont) { const w = num(p.cxwb, 86) / 100; if (!(w > 0 && w < 1)) throw new Error('a umidade inicial deve ficar entre 0 e 100 % (base úmida)');
+      fd = wetFeed(th, ins && ins.feed, num(p.Fd, 20), IR_XW(w), num(p.Tf, 25), warn); X0 = fd.Xi; T0 = fd.Tf; Ssm = fd.Ss / 3600; }
+    else { const w = num(p.xwb, 86) / 100; if (!(w > 0 && w < 1)) throw new Error('a umidade inicial deve ficar entre 0 e 100 % (base úmida)'); X0 = IR_XW(w); T0 = num(p.T0, 25);
+      if (ins && connected(ins.feed)) warn.push('na batelada a corrente de alimentação não é usada: escolha a operação contínua para ligar o secador ao fluxograma'); }
+    if (!(X0 > Xe * 1.05)) throw new Error('a umidade inicial (X_0 = ' + X0.toFixed(3) + ') deve ser maior que X_e = ' + Xe);
+    const spT = isIrSpT(p); let Xf = null;
+    if (!spT) { const wf = num(p.xwf, 15) / 100; if (!(wf > 0 && wf < 1)) throw new Error('a umidade final deve ficar entre 0 e 100 % (base úmida)'); Xf = IR_XW(wf);
+      if (!(Xf < X0)) throw new Error('a umidade final deve ser menor que a inicial'); if (!(Xf > Xe)) warn.push('a umidade final desejada (X_f = ' + Xf.toFixed(3) + ') está abaixo de X_e = ' + Xe + ' (a 10 % de UR): com o ar úmido ela pode nunca ser atingida'); }
+    const Ld = rhoB * (e / 1000) / (1 + X0);
+    if (!cont) { if (/^área/.test(p.geo || '')) { A = num(p.Ab, 0.1); if (!(A > 0)) throw new Error('a área deve ser positiva'); Ms = Ld * A; Mb = Ms * (1 + X0); }
+      else { Mb = num(p.Mb, 0.5); if (!(Mb > 0)) throw new Error('a massa deve ser positiva'); Ms = Mb / (1 + X0); A = Ms / Ld; } }
+    const base = { X0, Xe, Ld, faces, Ta, v, Pw, I, alfa, MRn, Ea, Tr, vr, er, e, mv, pL, cps, T0, Xstop: Xf == null ? -1 : Xf, tstop: 2000 };
+    let s;
+    if (spT) { const tau0 = num(p.tau, 180); if (!(tau0 > 0)) throw new Error('o tempo de residência deve ser positivo'); s = irSim(Object.assign({}, base, { tstop: tau0 })); Xf = s.X[s.X.length - 1]; }
+    else { s = irSim(base); if (s.tf == null) throw new Error('o produto não chega à umidade final desejada em ' + Math.round(s.tEnd) + ' min nessas condições: aumente a irradiância, a temperatura do ar ou reduza a umidade do ar e a espessura'); }
+    const tf = spT ? s.tEnd : s.tf, iF = Math.max(0, s.t.findIndex(x => x >= tf - 1e-9)), Ts_f = s.Ts[iF];
+    if (cont) { Ms = Ssm * tf * 60; Mb = Ms * (1 + X0); A = Ms / Ld; }
+    const E = Ms * (X0 - Xf), Pir = I * A * faces, Pel = Pir / etaE, Pair = Ga / 3600 * cpa * 1000 * Math.max(0, Ta - Tamb), Ptot = Pel + Pair;
+    const Rmax = Math.max.apply(null, s.R) * Ms * 60, Hout = Hin + (cont ? fd.Ss * (X0 - Xf) : Rmax) / Ga;   // kg/h de água no pico (batelada) ou média (contínuo)
+    const Tout = Ta, phiOut = Math.min(2, Hout * Pat / ((0.622 + Hout) * STEAM.psat(C2K(Tout))));
+    if (s.Tmx > Tmax) warn.push('a temperatura do produto chega a ' + s.Tmx.toFixed(0) + ' °C, acima do limite de ' + Tmax + ' °C: risco de queima ou perda de qualidade; reduza a irradiância ou aumente a vazão de ar');
+    if (phiOut > 0.9) warn.push('o ar sai quase saturado (UR ≈ ' + (100 * Math.min(phiOut, 1)).toFixed(0) + ' %): aumente a vazão de ar para não frear a secagem (o modelo não acopla a umidade do ar de saída com a da superfície)');
+    if (v > 5) warn.push('velocidade do ar de ' + v.toFixed(1) + ' m/s: acima de ~5 m/s a correlação de convecção h = 5,7 + 3,8·v perde validade e as fatias podem voar');
+    if (e / faces > 30) warn.push('camada espessa: a cinética de camada fina (modelos de Page, Lewis, etc.) vale melhor até ~20 mm de meia espessura; o infravermelho só penetra poucos milímetros');
+    const sMean = s.s.slice(1).reduce((a, x) => a + x, 0) / Math.max(1, s.s.length - 1), qIR = alfa * I * faces;
+    const res = [{ k: 'Operação', v: cont ? 'contínua: esteira sob emissores IR (' + (spT ? 'tempo de residência informado' : 'umidade final informada') + ')' + (fd && fd.conn ? ', alimentação pela corrente' : '') : 'batelada: bandeja sob emissores IR', u: '' },
+      { k: 'Material / modelo cinético', v: (p.mat || IR_CUSTOM) + ' / ' + model + ' (' + irPar(model, q) + ')', u: '' },
+      { k: 'Fonte da cinética', v: fonte, u: '' },
+      { k: 'Umidade inicial → final: base úmida (base seca)', v: (100 * X0 / (1 + X0)).toFixed(1) + ' % → ' + (100 * Xf / (1 + Xf)).toFixed(1) + ' %  (' + X0.toFixed(3) + ' → ' + Xf.toFixed(3) + ' kg/kg)', u: '' },
+      { k: 'Alimento: úmido / sólido seco / água retirada', v: Mb.toFixed(cont ? 2 : 3) + ' / ' + Ms.toFixed(cont ? 2 : 4) + ' / ' + E.toFixed(cont ? 2 : 4) + ' kg' + (cont ? ' (carga na esteira)' : ''), u: '' },
+      { k: 'Espessura (' + (faces === 2 ? 'dois lados expostos' : 'um lado exposto') + ') / área do alimento / carga de sólido seco', v: br(e) + ' mm / ' + A.toFixed(3) + ' m² / ' + Ld.toFixed(3) + ' kg/m²', u: '' },
+      { k: 'Tempo de secagem até X_f', v: tf.toFixed(1) + ' min (' + (tf / 60).toFixed(2) + ' h)', u: '' },
+      { k: 'Temperatura do produto: máxima / ao fim', v: s.Tmx.toFixed(1) + ' / ' + Ts_f.toFixed(1) + ' °C', u: '' },
+      { k: 'Ar: T / UR / umidade absoluta / vazão / velocidade na câmara', v: br(Ta) + ' °C / ' + br(100 * UR) + ' % / ' + Hin.toFixed(4) + ' kg/kg / ' + br(Qa) + ' m³/h (' + Ga.toFixed(1) + ' kg ar seco/h) / ' + v.toFixed(2) + ' m/s', u: '' },
+      { k: 'Umidade do ar na saída (média no contínuo; pico na batelada) / UR estimada', v: Hout.toFixed(4) + ' kg/kg / ' + (100 * Math.min(phiOut, 1)).toFixed(0) + ' %', u: '' },
+      { k: 'Irradiância IR / absorvida pelo alimento / potência emitida', v: br(I) + ' / ' + br(+qIR.toFixed(0)) + ' W/m² / ' + (Pir / 1000).toFixed(3) + ' kW', u: '' },
+      { k: 'Potência elétrica: emissores (η = ' + br(etaE) + ') / aquecer o ar / total', v: (Pel / 1000).toFixed(3) + ' / ' + (Pair / 1000).toFixed(3) + ' / ' + (Ptot / 1000).toFixed(3) + ' kW', u: '' },
+      { k: 'Consumo específico de energia (eletricidade total / água evaporada)', v: E > 1e-12 ? (Ptot * tf * 60 / 3.6e6 / E).toFixed(2) + ' kWh/kg de água (' + (Ptot * tf * 60 / E / 1e6).toFixed(1) + ' MJ/kg)' : '—', u: '' },
+      { k: 'Fator médio de aceleração da cinética s = f_T·f_v·f_L·f_H (em relação ao experimento de referência)', v: sMean.toFixed(2), u: '' }];
+    const th_ = irThin([s.t, s.X, s.Ts, s.R], 320), plots = [];
+    plots.push({ kind: 'curves', title: 'Curva de secagem: umidade X (base seca) × tempo', data: { xLabel: 'Tempo (min)', yLabel: 'X (kg de água/kg de sólido seco)', xRange: [0, s.tEnd], series: [
+      { name: 'X(t)', x: th_[0], y: th_[1], color: '#2563c9', width: 3.5 }, { name: 'X_f em ' + tf.toFixed(1) + ' min', x: [tf], y: [Xf], mode: 'markers', size: 12, symbol: 'square', color: '#111' }], hlines: [{ y: Xe, name: 'X_e (10 % UR) = ' + br(Xe), color: '#8a8f98' }] } });
+    plots.push({ kind: 'curves', title: 'Taxa de secagem × umidade X (base seca)', data: { xLabel: 'X (kg de água/kg de sólido seco)', yLabel: '−dX/dt (kg/(kg·min))', series: [{ name: 'Taxa de secagem', x: th_[1].slice(1), y: th_[3].slice(1), color: '#d1302b', width: 3.5 }] } });
+    plots.push({ kind: 'curves', title: 'Temperatura do produto × tempo (balanço de energia: IR absorvido = convecção + radiação + evaporação + calor sensível)', data: { xLabel: 'Tempo (min)', yLabel: 'T do produto (°C)', xRange: [0, s.tEnd], series: [{ name: 'T do produto', x: th_[0], y: th_[2], color: '#d1302b', width: 3.5 }, { name: 'T do ar', x: [0, s.tEnd], y: [Ta, Ta], color: '#8a8f98', width: 2, dash: 'dash' }] } });
+    const tcase = ov => { try { const o = Object.assign({}, base, { noExtra: true, tstop: 2000, Xstop: Xf }, ov); if (ov.Ta != null || ov.UR != null) o.Pw = (ov.UR != null ? ov.UR / 100 : UR) * STEAM.psat(C2K(o.Ta)); if (ov.e != null) o.Ld = rhoB * (ov.e / 1000) / (1 + X0); const r = irSim(o); return r.tf; } catch (er_) { return null; } };
+    const Is = [], pal = ['#7a3db8', '#2563c9', '#e07b39'], serI = [0.5, 1, 2].map((fq, j) => { const x = [], y = []; for (let i = 1; i <= 10; i++) { const Ii = Math.max(I, 200) * 2 * i / 10, tfi = tcase({ I: Ii, v: Qa * fq / 3600 / Ac }); if (tfi != null) { x.push(Ii); y.push(tfi); } }
+      return { name: 'vazão de ar ' + br(+(Qa * fq).toFixed(0)) + ' m³/h', x, y, color: pal[j], width: j === 1 ? 3.5 : 2.5 }; });
+    serI.push({ name: 'Condição atual', x: [I], y: [tf], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' });
+    plots.push({ kind: 'curves', title: 'Efeito da irradiância e da vazão de ar no tempo de secagem até X_f', data: { xLabel: 'Irradiância IR (W/m²)', yLabel: 'Tempo até X_f (min)', series: serI } });
+    const serE = [Ta - 10, Ta, Ta + 10].filter(x => x > 15).map((Tx, j) => { const x = [], y = []; for (let i = 1; i <= 10; i++) { const ei = Math.max(e, 2) * 2 * i / 10, tfi = tcase({ e: ei, Ta: Tx }); if (tfi != null) { x.push(ei); y.push(tfi); } }
+      return { name: 'ar a ' + br(Tx) + ' °C', x, y, color: pal[j], width: Tx === Ta ? 3.5 : 2.5 }; });
+    serE.push({ name: 'Condição atual', x: [e], y: [tf], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' });
+    plots.push({ kind: 'curves', title: 'Efeito da espessura da fatia e da temperatura do ar no tempo de secagem', data: { xLabel: 'Espessura (mm)', yLabel: 'Tempo até X_f (min)', series: serE } });
+    if (dat) { const D = dat.X0 - Xe, tEnd = dat.t[dat.t.length - 1], tg = []; for (let i = 0; i <= 200; i++) tg.push(tEnd * i / 200);
+      plots.push({ kind: 'curves', title: 'Dados experimentais e o ajuste usado na cinética (condições do experimento)', data: { xLabel: 'Tempo (min)', yLabel: 'X (kg/kg)', xRange: [0, tEnd], series: [{ name: 'Dados', x: dat.t, y: dat.X, mode: 'markers', size: 9, color: '#111' },
+        { name: model + ' ajustado', x: tg, y: tg.map(t => Xe + D * irModelFn(model, q)(t)), color: '#2e9e6b', width: 3 }] } }); }
+    const out = {};
+    if (cont && fd.sol) { out.product = solidsStream(th, fd, fd.Ss, fd.Ss * Xf, Ts_f, fd.Pst);
+      if (E > 0) { const kg = new Array(th.n).fill(0); kg[fd.iw] = fd.Ss * (X0 - Xf); out.vapor = mkStream(th, flowsOfKg(th, kg), C2K(Math.min(Ta, 99)), Math.min(fd.Pst, 0.9 * STEAM.psat(C2K(Math.min(Ta, 99))))); } }
+    if (cont) { const We = num(p.We, 0.6), Lt = A / We; res.push({ k: 'Esteira: área / comprimento útil (largura ' + br(We) + ' m) / velocidade', v: A.toFixed(2) + ' m² / ' + Lt.toFixed(2) + ' m / ' + (Lt / tf).toFixed(3) + ' m/min', u: '' },
+      { k: 'Produto seco / água evaporada', v: (fd.Ss * (1 + Xf)).toFixed(2) + ' / ' + (fd.Ss * (X0 - Xf)).toFixed(2) + ' kg/h', u: '' }); }
+    return { out, duty: Ptot, massUtil: cont ? feedUtil(fd) : 0, res: decBR(res), warn: decW(warn), plots, ir: { model, q, X0, Xf, Xe, tf, Tmx: s.Tmx, A, Mb, Ms, Pel, Pair, E, e, I } };
   };
   // calor sensível (W) de uma corrente de alimento entre T1 e T2 (°C) pelo c_p de Choi e Okos (regra de Simpson); null se a corrente não for alimento
   function foodHeat(th, kg, T1, T2) {
@@ -19093,6 +19355,21 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         note: 'Para cada espessura seca l, T_p é obtida igualando o calor que chega pela prateleira ao calor de sublimação (ΔH_s = 2 838 kJ/kg, k_gelo = 2,3 W/(m·K)). O produto não pode passar da temperatura de colapso; o espaço de projeto mostra o tempo de secagem e a T_p máxima para cada par (T_s, P_c).'
       };
     },
+    ir_dryer: (p) => {
+      const fit = /^ajuste/.test((p && p.mode) || ''), cont = /^contínuo/.test((p && p.mode) || ''), X = i('X'), Xe = sub(X, 'e'), X0 = sub(X, '0'), MR = i('MR'), k = i('k'), n = i('n'), tau = i('τ'), Tp = sub(T, 'p'), Ta = sub(T, 'a'), lam = i('λ');
+      const eqs = [eq(MR + ' = ' + fr(X + ' − ' + Xe, X0 + ' − ' + Xe) + ',&nbsp; ' + X + ' = ' + fr(i('m') + ' − ' + sub(i('m'), 's'), sub(i('m'), 's')) + ',&nbsp; ' + sub(i('m'), 's') + ' = ' + sub(i('m'), '0') + '(1 − ' + sub(i('x'), 'bu') + ')', 'razão de umidade; X em base seca a partir da massa e da umidade inicial em base úmida'),
+        eq('Page: ' + MR + ' = exp(−' + k + sup(t, n) + '),&nbsp; Lewis: exp(−' + k + t + '),&nbsp; Henderson e Pabis: a·exp(−' + k + t + '),&nbsp; logarítmico: a·exp(−' + k + t + ') + c,&nbsp; Midilli: a·exp(−' + k + sup(t, n) + ') + b·' + t, 'modelos cinéticos de camada fina')];
+      if (!fit) eqs.push(eq(tau + ' = ∫ s dt,&nbsp; s = ' + sub(i('f'), 'T') + sub(i('f'), 'v') + sub(i('f'), 'L') + sub(i('f'), 'H') + ',&nbsp; ' + sub(i('f'), 'T') + ' = exp[' + fr(sub(i('E'), 'a'), i('R')) + '(' + fr('1', sub(T, 'r')) + ' − ' + fr('1', Tp) + ')],&nbsp; ' + sub(i('f'), 'L') + ' = (' + sub(i('L'), 'r') + '/L)' + sup('', i('p')), 'a cinética em tempo efetivo: temperatura do produto, velocidade do ar, espessura e umidade do ar'),
+        eq(sub(i('c'), 'p') + sub(i('m'), 's') + fr(i('d') + Tp, i('d') + t) + ' = ' + sub(i('n'), 'f') + '[' + i('α') + i('I') + ' − ' + i('h') + '(' + Tp + ' − ' + Ta + ')] − ' + lam + sub(i('m'), 's') + '(−' + od(X, t) + ')', 'balanço de energia do produto por m²: IR absorvido, convecção e radiação, evaporação e calor sensível'),
+        eq(i('h') + ' = 5,7 + 3,8' + i('v') + ' + ' + i('h') + sub('', 'rad') + ',&nbsp; ' + sub(i('X'), 'e') + ' ∝ [' + fr(i('φ'), '1 − ' + i('φ')) + ']' + sup('', '1/2') + ',&nbsp; ' + i('φ') + ' = ' + fr(sub(i('p'), 'v'), sub(i('p'), 'sat') + '(' + Tp + ')'), 'convecção, equilíbrio com o ar e umidade relativa na superfície aquecida'),
+        eq(sub(i('P'), 'el') + ' = ' + fr(sub(i('n'), 'f') + i('I') + i('A'), sub(i('η'), 'emissor')) + ' + ' + sub(i('G'), 'a') + sub(i('c'), 'a') + '(' + Ta + ' − ' + sub(T, 'amb') + ')', 'potência elétrica dos emissores e do aquecedor de ar'));
+      return {
+        name: fit ? 'Ajuste de modelos cinéticos de secagem a dados experimentais (mínimos quadrados não lineares)' : cont ? 'Secador infravermelho contínuo (esteira): cinética de camada fina com balanço de energia da radiação' : 'Secador infravermelho em batelada: cinética de camada fina com balanço de energia da radiação',
+        eqs,
+        sym: [[MR + ', ' + X + ', ' + Xe, 'razão de umidade, umidade em base seca e umidade de equilíbrio'], [k + ', ' + n + ', a, b, c', 'parâmetros do modelo cinético (k em 1/min)'], [Tp + ', ' + Ta, 'temperatura do produto e do ar'], [i('I') + ', ' + i('α'), 'irradiância IR na superfície e absortividade'], [sub(i('n'), 'f'), 'faces expostas (1 ou 2)'], [i('L') + ', ' + sub(i('E'), 'a'), 'espessura da fatia e energia de ativação']],
+        note: 'O infravermelho entrega o calor na superfície, quase sem aquecer o ar: o produto fica mais quente que o ar e a cinética acelera com a temperatura do produto (Arrhenius). Os parâmetros k, n, a, b e c valem para as condições do experimento de referência (T_r, L_r, v_r); o programa corrige a temperatura, a espessura, a velocidade e a umidade do ar. O ajuste compara os cinco modelos pelo χ² reduzido, que desconta o número de parâmetros.'
+      };
+    },
     microwave_dryer: (p) => {
       const cont = /^contínuo/.test((p && p.mode) || ''), X = i('X'), Xe = sub(X, 'e'), Xa = sub(X, 'a'), eta = i('η'), q_ = i('q'), lam = i('λ'), tau = i('τ'), Tp = sub(T, 'p'), T0 = sub(T, '0'), u = i('u');
       const eqs = [eq(eta + '(' + X + ') = ' + sub(eta, 'máx') + '[1 − exp(−' + fr(X + ' − ' + Xe, Xa) + ')]', 'fração da potência absorvida: o produto seco absorve menos'),
@@ -20823,6 +21100,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'O modelo do programa é limitado pela energia: o produto aquece até a temperatura de secagem T_p e, daí em diante, a potência absorvida evapora a água, −dX/dt = η(X)·q/λ, com q = potência emitida por kg de sólido seco. A fração absorvida η(X) = η_máx·[1 − exp(−(X − X_e)/X_a)] cai quando o produto seca, porque o fator de perda dielétrica ε″ diminui com a umidade; é isso que produz o período de taxa decrescente. A equação tem solução analítica, e a potência para chegar a X_f não depende do tempo de residência: o tempo só define a carga na esteira, a potência específica (W/g) e o tamanho do túnel.',
       'Na operação contínua, a fruta úmida entra numa esteira dentro do túnel e sai seca do outro lado; a porta de energia mostra a potência elétrica dos magnétrons (eficiência típica de 0,7 a 2 450 MHz e 0,85 a 915 MHz). Na batelada, uma bandeja fica na cavidade, como num forno doméstico, e o programa calcula o tempo para chegar a X_f e a curva de secagem para três potências.',
       'O exemplo seca 100 kg/h de fatias de maçã com 85,7 % de água (X_i = 6) até X_f = 0,15 em 30 min, a 75 °C: evaporam 83,6 kg/h de água, os magnétrons emitem 78,8 kW (112,6 kW de eletricidade), o produto absorve 75 % disso e o consumo é de 4,85 MJ por kg de água, cerca de duas vezes o calor latente. A esteira de 0,6 m tem 10,4 m e anda a 0,35 m/min; a camada de 13,3 mm fica perto da profundidade de penetração (9,7 mm a 2 450 MHz), por isso o aquecimento é razoavelmente uniforme. Mude a frequência para 915 MHz e veja D_p subir para cerca de 26 mm.'] },
+    ir_dryer: { ex: ex('secador-ir-bagaco-batelada', 'Secador infravermelho: bagaço de cana em batelada'), p: [
+      'No secador infravermelho (IR), os emissores (lâmpadas de quartzo, tubos de cerâmica ou placas) enviam radiação que o alimento absorve na superfície e nos primeiros milímetros: o produto fica mais quente que o ar, a água migra e evapora mais depressa, e o equipamento é compacto e de resposta rápida. O ar que passa pela câmara só arrasta o vapor; sua vazão, sua temperatura e sua umidade decidem o quanto a superfície consegue evaporar. Serve para fatias de frutas, para o bagaço de cana, o lodo de estações de tratamento e as sementes (café, soja), desde que a camada seja fina.',
+      'O programa tem três operações. Na batelada, informe a massa de alimento úmido e a espessura (ou a área e a espessura) e a umidade inicial em base úmida; na contínua, a esteira recebe a corrente do fluxograma, e você fixa o tempo de residência ou a umidade final desejada e o programa devolve o tempo, a área e o comprimento da esteira; no ajuste de dados, você cola a curva de secagem (tempo × massa do alimento, ou tempo × X) e o programa ajusta Page, Lewis (Newton), Henderson e Pabis, logarítmico e Midilli por mínimos quadrados não lineares, mostra R², RMSE e χ² e indica o melhor modelo.',
+      'A cinética usa a razão de umidade MR = (X − X_e)/(X_0 − X_e) do modelo escolhido, em tempo efetivo: o tempo corre mais depressa quando o produto está mais quente (Arrhenius, com a temperatura do produto vinda do balanço de energia: IR absorvido = convecção e radiação + evaporação + calor sensível), quando o ar é mais veloz (k ∝ v^m), quando a fatia é mais fina (k ∝ L^−p, com p = 2 na difusão pura) e quando o ar é mais seco (fator 1 − φ na superfície e X_e crescendo com a umidade relativa). Os parâmetros k, n, a, b e c são os do experimento de referência; os materiais do banco (bagaço, abacaxi, maçã, banana, manga, lodo, café e soja) trazem valores representativos da ordem de grandeza da literatura, que devem ser trocados pelos seus dados.',
+      'As curvas mostram a umidade X × tempo, a taxa de secagem −dX/dt × X, a temperatura do produto e o efeito da irradiância, da vazão e da temperatura do ar e da espessura no tempo de secagem. O exemplo seca 2 kg de bagaço de cana (50 % de umidade em base úmida) em uma camada de 20 mm, com 1 500 W/m² de IR e ar a 60 °C: chega a 10 % em 53 min, com o produto até 124 °C, e consome 2,3 kWh por kg de água. No exemplo contínuo, 100 kg/h de bagaço pedem uma esteira de 28 m² (28 m × 1 m, a 0,56 m/min).'] },
     biodigester: { ex: ex('biodigestor-rural', 'Biodigestor rural: dejetos de uma propriedade'), p: [
       'O biodigestor é um reator anaeróbio, sem oxigênio, em que bactérias e arqueias transformam a matéria orgânica dos dejetos em biogás (de 55 a 70 % de metano e o resto CO₂, com um pouco de H₂S) e num efluente estabilizado, o biofertilizante. A degradação passa por quatro etapas: hidrólise (os polímeros viram açúcares, aminoácidos e ácidos graxos), acidogênese, acetogênese (ácido acético, H₂ e CO₂) e metanogênese, a etapa mais lenta, que limita o processo.',
       'Os modelos rurais mais usados no Brasil são o indiano, com gasômetro flutuante (campânula) sobre a câmara de digestão, que mantém a pressão do gás constante, e o chinês, de cúpula fixa, todo enterrado. Os dois são carregados uma vez por dia pela caixa de entrada; a carga empurra o mesmo volume de efluente pela caixa de saída. O volume útil é a vazão da carga vezes o tempo de retenção hidráulica (V = Q·θ), de 30 a 50 dias sem aquecimento. A carga deve ter de 6 a 10 % de sólidos totais: por isso o esterco é diluído em água.',
@@ -21535,7 +21817,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   const SF = root.SF = root.SF || {};
   const U = SF.units, N = SF.num;
   // entradas opcionais: sem corrente conectada, esses equipamentos usam os campos (vazão, composição) e ainda geram as correntes de saída
-  const OPTIONAL_IN = { mixer: ['in2', 'in3', 'in4'], zn_leach_n: ['spent', 'ret'], zn_leach_h: ['h2so4'], zn_jarosite: ['calcine', 'nh3'], mhx: ['h1', 'h2', 'h3', 'c1', 'c2', 'c3', 'c4'], asu_column: ['liq_air', 'lp_air'], retort: ['feed'], ai_datacenter: ['in'], column: ['feed2', 'feed3'], crystallizer: ['feed'], tray_dryer: ['feed'], spray_dryer: ['feed'], freeze_dryer: ['feed'], microwave_dryer: ['feed'], solar_dryer: ['feed'], centrifuge: ['feed'], biodigester: ['feed', 'water'],
+  const OPTIONAL_IN = { mixer: ['in2', 'in3', 'in4'], zn_leach_n: ['spent', 'ret'], zn_leach_h: ['h2so4'], zn_jarosite: ['calcine', 'nh3'], mhx: ['h1', 'h2', 'h3', 'c1', 'c2', 'c3', 'c4'], asu_column: ['liq_air', 'lp_air'], retort: ['feed'], ai_datacenter: ['in'], column: ['feed2', 'feed3'], crystallizer: ['feed'], tray_dryer: ['feed'], spray_dryer: ['feed'], freeze_dryer: ['feed'], microwave_dryer: ['feed'], ir_dryer: ['feed'], solar_dryer: ['feed'], centrifuge: ['feed'], biodigester: ['feed', 'water'],
     bioreactor_tosetto: ['feed', 'side'], bioreactor_1: ['feed'], bioreactor_2: ['feed', 'side'], bioreactor_monod: ['feed'], bioreactor_verhulst: ['feed'],
     biodiesel_reactor: ['oil', 'alcohol'], pid_cstr: ['feed'],
     blast_furnace: ['ore', 'coke', 'flux', 'blast'], cement_kiln: ['meal', 'fuel', 'air'], cyclone_preheater: ['meal', 'kiln_gas', 'fuel', 'ter_air'], clinker_cooler: ['air'], cement_mill: ['gypsum', 'slag', 'filler'], acid_tower: ['liq_in'], silo: ['feed'], thickener: ['feed'], kraft_digester: ['chips', 'white_liquor'],
@@ -21875,6 +22157,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     tray_dryer: { w: 130, h: 100, ports: { feed: P(0, 74, 'l', 'in'), q_in: P(38, 100, 'd', 'ein'), exhaust: P(130, 12, 'r', 'out'), product: P(130, 74, 'r', 'out') } },
     spray_dryer: { w: 120, h: 150, ports: { feed: P(44, 0, 'u', 'in'), q_in: P(0, 14, 'l', 'ein'), exhaust: P(120, 44, 'r', 'out'), product: P(44, 150, 'd', 'out') } },
     microwave_dryer: { w: 140, h: 96, ports: { feed: P(0, 54, 'l', 'in'), q_in: P(70, 0, 'u', 'ein'), vapor: P(140, 28, 'r', 'out'), product: P(140, 54, 'r', 'out') } },
+    ir_dryer: { w: 140, h: 96, ports: { feed: P(0, 54, 'l', 'in'), q_in: P(70, 0, 'u', 'ein'), vapor: P(140, 28, 'r', 'out'), product: P(140, 54, 'r', 'out') } },
     biodigester: { w: 160, h: 124, ports: { feed: P(0, 28, 'l', 'in'), water: P(0, 42, 'l', 'in'), biogas: P(80, 0, 'u', 'out'), digestate: P(160, 40, 'r', 'out'), q_in: P(80, 124, 'd', 'ein') } },
     centrifuge: { w: 110, h: 132, ports: { feed: P(55, 0, 'u', 'in'), light: P(0, 34, 'l', 'out'), heavy: P(110, 34, 'r', 'out'), sludge: P(110, 84, 'r', 'out'), q_in: P(55, 132, 'd', 'ein') } },
     wind_turbine: { w: 80, h: 110, ports: { q_out: P(80, 74, 'r', 'eout') } },
@@ -22534,6 +22817,14 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       [26, 42, 58, 74, 90, 106].forEach(x => o.push(R(x, 49, 10, 5, 1, 'bodyw')));
       o.push(L([[8, 54], [132, 54]]), L([[12, 62], [128, 62]]), C(12, 58, 4), C(128, 58, 4), L([[0, 54], [8, 54]]), L([[132, 54], [140, 54]]),
         L([[118, 28], [140, 28]], 'lnd'), T(70, 86, 'micro-ondas'));
+      return o;
+    },
+    ir_dryer: () => { // túnel com lâmpadas infravermelhas no teto, raios descendo sobre as fatias na esteira
+      const o = [R(16, 18, 108, 50, 4), L([[70, 0], [70, 20]], 'hot'), L([[38, 20], [102, 20]], 'hot')];
+      [38, 70, 102].forEach(x => { o.push(R(x - 12, 22, 24, 6, 3, 'bodyw'), L([[x - 6, 30], [x - 10, 44]], 'hot'), L([[x, 30], [x, 44]], 'hot'), L([[x + 6, 30], [x + 10, 44]], 'hot')); });
+      [26, 42, 58, 74, 90, 106].forEach(x => o.push(R(x, 49, 10, 5, 1, 'bodyw')));
+      o.push(L([[8, 54], [132, 54]]), L([[12, 62], [128, 62]]), C(12, 58, 4), C(128, 58, 4), L([[0, 54], [8, 54]]), L([[132, 54], [140, 54]]),
+        L([[118, 28], [140, 28]], 'lnd'), T(70, 86, 'infravermelho'));
       return o;
     },
     biodigester: () => { // biodigestor modelo indiano: câmara enterrada com o gasômetro flutuante (campânula), caixa de entrada com tubo até o fundo, caixa de saída do biofertilizante
@@ -28261,6 +28552,27 @@ def pfr_transiente(P, nome):
         { id: 'EQ', type: 'energy', name: 'Eletricidade dos magnétrons', params: { Q: '' } },
         { id: 'PS', type: 'product', name: 'Maçã seca' }, { id: 'PV', type: 'product', name: 'Vapor de água (com o ar de arraste)' }],
       streams: [S('1', 'F', 'out', 'MO', 'feed', 'Maçã úmida'), S('E1', 'EQ', 'eo', 'MO', 'q_in', 'P elétrica'), S('2', 'MO', 'product', 'PS', 'in', 'Seca'), S('3', 'MO', 'vapor', 'PV', 'in', 'Vapor')] } },
+    { key: 'secador-ir-bagaco-batelada', title: 'Secador infravermelho em batelada: bagaço de cana (50 % de umidade) em camada de 20 mm, curva X × t, taxa de secagem × X, temperatura do produto e consumo de energia', fs: {
+      name: 'Secagem de bagaço de cana por infravermelho (batelada)', components: ['water', 'cane-fiber'], model: 'IDEAL',
+      blocks: [
+        { id: 'IR', x: 200, y: 80, type: 'ir_dryer', name: 'Secador IR de bagaço IR-101', params: { mode: 'batelada: bandeja sob emissores infravermelhos', mat: 'Bagaço de cana', geo: 'massa de alimento úmido e espessura (calcula a área)', xwb: 50, Mb: 2, T0: 25, xwf: 10, e: 20, faces: 'um lado (a face de baixo apoia na bandeja ou na esteira)', rhoB: 150,
+          I: 1500, alfa: 0.85, etaE: 0.8, Ta: 60, Qa: 100, Ac: 0.1, UR: 15, Tamb: 25, Tmax: 150, src: 'parâmetros dos campos (banco do material ou digitados)', model: 'Page', k: 0.03, n: 1.1, a: 1, b: 0, c: 0, Xe: 0.06, Ea: 25, Tr: 60, er: 20, vr: 1, mv: 0.2, pL: 2, cps: 1.5 } }],
+      streams: [] } },
+    { key: 'secador-ir-bagaco-continuo', title: 'Secador infravermelho contínuo com esteira: 100 kg/h de bagaço de cana de 50 % a 10 % de umidade, tempo de residência, tamanho da esteira e potência elétrica', fs: {
+      name: 'Secagem contínua de bagaço de cana por infravermelho', components: ['water', 'cane-fiber'], model: 'IDEAL',
+      blocks: [
+        { id: 'F', x: 40, y: 100, type: 'feed', name: 'Bagaço úmido (50 % de água)', params: { T: 30, P: 1.01325, vf: '', flow: 100, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 0.5, 'cane-fiber': 0.5 } } },
+        { id: 'IR', x: 260, y: 80, type: 'ir_dryer', name: 'Esteira IR IR-201', params: { mode: 'contínuo: esteira sob emissores infravermelhos (alimentação → produto)', mat: 'Bagaço de cana', spec: 'umidade final desejada (calcula o tempo e o tamanho da esteira)', xwf: 10, e: 20, faces: 'um lado (a face de baixo apoia na bandeja ou na esteira)', rhoB: 150, We: 1,
+          I: 1500, alfa: 0.85, etaE: 0.8, Ta: 60, Qa: 600, Ac: 0.3, UR: 15, Tamb: 25, Tmax: 150, src: 'parâmetros dos campos (banco do material ou digitados)', model: 'Page', k: 0.03, n: 1.1, a: 1, b: 0, c: 0, Xe: 0.06, Ea: 25, Tr: 60, er: 20, vr: 1, mv: 0.2, pL: 2, cps: 1.5 } },
+        { id: 'EQ', x: 260, y: 10, type: 'energy', name: 'Eletricidade dos emissores e do aquecedor de ar', params: { Q: '' } },
+        { id: 'PS', x: 520, y: 130, type: 'product', name: 'Bagaço seco (10 %)' }, { id: 'PV', x: 520, y: 40, type: 'product', name: 'Vapor de água' }],
+      streams: [S('1', 'F', 'out', 'IR', 'feed', 'Bagaço úmido'), S('E1', 'EQ', 'eo', 'IR', 'q_in', 'Eletricidade'), S('2', 'IR', 'product', 'PS', 'in', 'Seco'), S('3', 'IR', 'vapor', 'PV', 'in', 'Vapor')] } },
+    { key: 'secador-ir-ajuste-abacaxi', title: 'Ajuste de curva de secagem de abacaxi: massa × tempo (infravermelho), umidade inicial em base úmida e comparação de cinco modelos cinéticos (Page, Lewis, Henderson e Pabis, logarítmico e Midilli)', fs: {
+      name: 'Ajuste cinético da secagem de abacaxi', components: ['water', 'food-abacaxi'], model: 'IDEAL',
+      blocks: [
+        { id: 'IR', x: 200, y: 80, type: 'ir_dryer', name: 'Ajuste da curva de secagem do abacaxi', params: { mode: 'ajuste de dados: comparar modelos cinéticos (tempo × massa ou umidade)', mat: 'Abacaxi (fatias)', Xe: 0.1, dtype: 'tempo (min) × massa do alimento', munit: 'g', xwbD: 86,
+          data: '0 50.00\n15 42.63\n30 35.50\n45 30.10\n60 25.27\n90 18.69\n120 14.33\n150 11.74\n180 10.10\n210 9.14\n240 8.56\n270 8.20\n300 7.99' } }],
+      streams: [] } },
     { key: 'secador-solar-abacaxi', title: 'Secador solar contínuo (túnel misto): abacaxi com propriedades de alimento (Choi e Okos), coletor solar, tempo de secagem em dias de sol e tamanho do túnel', fs: {
       name: 'Secagem solar contínua de abacaxi', components: ['water', 'food-abacaxi', 'cs-air'], model: 'IDEAL',
       blocks: [
@@ -29081,7 +29393,7 @@ def pfr_transiente(P, nome):
   // blocos sem parâmetros recebem os valores pré-setados da unidade (secador, cristalizador, biorreatores...)
   if (SF.units) EX.forEach(e => e.fs.blocks.forEach(b => { const T = SF.units.TYPES[b.type]; if (T && b.params && !Object.keys(b.params).length) T.params.forEach(f => { if (f.def !== undefined) b.params[f.k] = f.def; }); }));
   // equipamentos contínuos de sólidos e bioprocessos: os campos que o exemplo não informa recebem o valor pré-setado
-  const FILL = /^(evap_cond|filter_plate|filter_rotary|tray_dryer|spray_dryer|freeze_dryer|microwave_dryer|solar_dryer|centrifuge|biodigester|pasteurizer|butter_churn|crystallizer|bioreactor_|biodiesel_reactor|pid_cstr|blast_furnace|cement_kiln|cyclone_preheater|clinker_cooler|cement_mill|sulfur_burner|so2_converter|acid_tower|silo|thickener|kraft_digester|crusher|ball_mill|spiral_classifier|hydrocyclone|flotation|flot_col_|coke_oven|sinter_plant|bof|caster|rolling_mill|wire_drawing|wood_yard|pulp_washer|bleach_plant|paper_machine|recovery_boiler|causticizing|steam_gen|steam_turbine|nuclear_reactor|pwr_steam_gen|msr|steam_condenser|deaerator|reactor_kinetics|reactor_shutdown|p_precip|daf|act_sludge|cocoa_|conche|temperer)/;
+  const FILL = /^(evap_cond|filter_plate|filter_rotary|tray_dryer|spray_dryer|freeze_dryer|microwave_dryer|ir_dryer|solar_dryer|centrifuge|biodigester|pasteurizer|butter_churn|crystallizer|bioreactor_|biodiesel_reactor|pid_cstr|blast_furnace|cement_kiln|cyclone_preheater|clinker_cooler|cement_mill|sulfur_burner|so2_converter|acid_tower|silo|thickener|kraft_digester|crusher|ball_mill|spiral_classifier|hydrocyclone|flotation|flot_col_|coke_oven|sinter_plant|bof|caster|rolling_mill|wire_drawing|wood_yard|pulp_washer|bleach_plant|paper_machine|recovery_boiler|causticizing|steam_gen|steam_turbine|nuclear_reactor|pwr_steam_gen|msr|steam_condenser|deaerator|reactor_kinetics|reactor_shutdown|p_precip|daf|act_sludge|cocoa_|conche|temperer)/;
   if (SF.units) EX.forEach(e => e.fs.blocks.forEach(b => { const T = SF.units.TYPES[b.type]; if (T && b.params && FILL.test(b.type)) T.params.forEach(f => { if (b.params[f.k] === undefined && f.def !== undefined) b.params[f.k] = f.def; }); }));
   SF.examples = EX;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -30293,7 +30605,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { feed: 'F', product: 'P', hm_char: 'CA', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
+  const PREFIX = { feed: 'F', product: 'P', hm_char: 'CA', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -30862,6 +31174,13 @@ def pfr_transiente(P, nome):
       ['Tempo e temperatura', 'τ = 30 min na esteira (barra deslizante): define a carga, a potência específica (1,6 W/g) e o tamanho do túnel. T_p = 75 °C é a temperatura do produto durante a secagem.'],
       ['Absorção', 'η_máx = 0,85 da potência emitida é absorvida pelo produto úmido; a absorção cai à medida que ele seca, com a umidade característica X_a = 0,5 kg/kg; X_e = 0,05. Magnétrons com eficiência de 0,7.'],
       ['Dielétricas e camada', 'ε′ = 55 e ε″ = 15 dão a profundidade de penetração D_p = 9,7 mm a 2 450 MHz (cerca de 26 mm a 915 MHz). Carga de 8 kg/m² e massa específica de 600 kg/m³ dão uma camada de 13,3 mm; a esteira tem 0,6 m de largura.']] },
+    ir_dryer: { ex: 'Secador infravermelho: bagaço de cana em batelada', items: [
+      ['Operação', '<b>batelada</b>: bandeja sob os emissores; <b>contínua</b>: esteira ligada ao fluxograma (produto úmido → produto seco + vapor; a porta de energia mostra a eletricidade); <b>ajuste de dados</b>: só compara os modelos cinéticos com a sua curva de secagem.'],
+      ['Material', 'o banco preenche as umidades, a espessura, a massa específica e os parâmetros cinéticos típicos de bagaço de cana, abacaxi, maçã, banana, manga, lodo de ETE, café e soja; os valores são representativos e podem ser editados.'],
+      ['Carga', 'massa de alimento úmido (2 kg) e espessura (20 mm) dão a área (0,67 m²); ou informe a área e a espessura. Umidade inicial 50 % e final 10 % em base úmida (X = 1,00 → 0,11 kg/kg).'],
+      ['Ar e infravermelho', 'barras: vazão de ar (100 m³/h numa seção de 0,1 m² dá 0,28 m/s), temperatura (60 °C), umidade relativa (15 %), espessura e irradiância IR (1 500 W/m²; 85 % absorvido).'],
+      ['Cinética', 'modelo de Page com k = 0,03 1/min^n e n = 1,1 a 60 °C, 20 mm e 1 m/s; Arrhenius com E_a = 25 kJ/mol. Troque o modelo ou a fonte: “ajustar aos dados experimentais” usa o melhor dos cinco modelos ajustados à curva colada nos campos de dados.'],
+      ['Dados experimentais', 'uma linha por pesagem: tempo (min) e massa do alimento (g ou kg), ou tempo e X. A massa de sólido seco vem da primeira pesagem e da umidade inicial da amostra em base úmida.']] },
     biodigester: { ex: 'Biodigestor rural: dejetos de uma propriedade', items: [
       ['Cálculo da produção', '<b>planilha original</b> (programa em Flash de Christiano Guirlanda): litros de biogás por kg de dejeto fresco, sem depender do tempo nem da temperatura; ou a <b>cinética de Chen e Hashimoto</b>, que usa os sólidos voláteis, o potencial B₀ de cada dejeto, o tempo de retenção e a temperatura. O outro método aparece nos resultados para comparar.'],
       ['Carga diária', 'kg por dia de esterco fresco de bovinos, suínos, equinos (com cama), aves (cama de frango) e de resíduos vegetais, como na planilha original. Com uma corrente ligada na entrada de dejetos, a carga vem dela (água + matéria seca dos dejetos do banco de componentes; o campo Alimento ou lodo da alimentação preenche a composição).'],

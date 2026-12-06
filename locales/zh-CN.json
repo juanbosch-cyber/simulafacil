@@ -286,7 +286,7 @@
    "banco": "",
    "bancoDeDados": "",
    "bandejas": "",
-   "barrasVazaoDeAr100": "滑块：空气流量（0.1 m² 截面上 100 m³/h 对应 0.28 m/s）、温度（60 °C）、相对湿度（15 %）、厚度和红外辐照度（1 500 W/m²；吸收 85 %）。",
+   "barrasVazaoDeAr100": "滑块：空气流量（0.1 m² 截面上 100 m³/h 对应 0.28 m/s）、温度（60 °C）、相对湿度（15 %）、厚度和红外辐照度（1 000 W/m²；吸收 85 %）。100 m³/h 时干燥室内空气的相对湿度升至 29 %；空气流量过小时空气会饱和，干燥随之停滞。",
    "batecao": "",
    "batelada": "",
    "bateladaBandejaSobOsEmissores": "<0>间歇</0>：托盘置于辐射器下方；<1>连续</1>：传送带接入流程图（湿产品 → 干产品 + 蒸汽；能量端口显示电力）；<2>数据拟合</2>：仅将动力学模型与您的干燥曲线对比。",
@@ -632,7 +632,7 @@
    "madeira": "",
    "maquina": "",
    "margulesAntoineOModeloDo": "",
-   "massaDeAlimentoUmido2": "湿物料质量（2 kg）和厚度（20 mm）给出面积（0.67 m²）；也可直接输入面积和厚度。初始含水率 50 %，最终 10 %（湿基）（X = 1.00 → 0.11 kg/kg）。",
+   "massaDeAlimentoUmido2": "湿物料质量（2 kg）和厚度（10 mm）给出面积（1.33 m²）；也可直接输入面积和厚度。初始含水率 50 %，最终 10 %（湿基）（X = 1.00 → 0.11 kg/kg）。",
    "material": "物料",
    "materialEVentoBatelada": "",
    "max045HKs": "",
@@ -5478,7 +5478,7 @@
      "rotulo": "暴露于辐射器的食品面积（各片之和）"
     },
     "Ac": {
-     "rotulo": "腔室内空气通道截面积"
+     "rotulo": "干燥室内空气通道截面积"
     },
     "Ea": {
      "rotulo": "干燥活化能（k 随产品温度升高而增大）",
@@ -5491,7 +5491,7 @@
      "rotulo": "待干燥的湿食品质量"
     },
     "Qa": {
-     "rotulo": "通过腔室的空气流量"
+     "rotulo": "通过干燥室的空气流量"
     },
     "T0": {
      "rotulo": "食品初始温度"
@@ -5540,7 +5540,7 @@
      "rotulo": "食品切片或料层厚度"
     },
     "er": {
-     "rotulo": "参考实验中的切片厚度（k 随厚度变化）"
+     "rotulo": "参考实验中的切片厚度（单面暴露；k 随厚度变化）"
     },
     "etaE": {
      "rotulo": "辐射器效率（电 → 辐射）"
@@ -5555,6 +5555,9 @@
      "rotulo": "参考温度下的常数 k（1/min；Page 模型中为 1/min^n）",
      "unidade": "1/min"
     },
+    "kf": {
+     "rotulo": "湿产品的导热系数（用于料层内部温度梯度的警告）"
+    },
     "mat": {
      "rotulo": "物料（数据库：选择后会填入典型的含水率、厚度和动力学参数）"
     },
@@ -5565,13 +5568,13 @@
      "rotulo": "数据中的质量单位"
     },
     "mv": {
-     "rotulo": "空气速度在常数 k 中的指数（k ∝ v^m）"
+     "rotulo": "空气速度在常数 k 中的指数（k ∝ v^m；0 表示空气只通过蒸发上限起作用）"
     },
     "n": {
      "rotulo": "指数 n"
     },
     "pL": {
-     "rotulo": "厚度在常数 k 中的指数（k ∝ L^−p；纯扩散时 p = 2）"
+     "rotulo": "厚度在常数 k 中的指数（k ∝ L^−p，L = 厚度/暴露面数；纯扩散时 p = 2）"
     },
     "rhoB": {
      "rotulo": "湿料层表观密度（切片：食品密度；颗粒床：堆密度）"
@@ -9906,7 +9909,7 @@
     "secadorIrDeBagacoIr": "甘蔗渣红外干燥器 IR-101",
     "secagemDeBagacoDeCana": "红外干燥甘蔗渣（间歇）"
    },
-   "titulo": "红外间歇干燥器：20 mm 料层的甘蔗渣（含水率 50 %），X × t 曲线、干燥速率 × X、产品温度和能耗"
+   "titulo": "红外间歇干燥器：10 mm 料层的甘蔗渣（含水率 50 %），X × t 曲线、干燥速率 × X、产品温度和能耗"
   },
   "secador_ir_bagaco_continuo": {
    "item": {
@@ -12386,7 +12389,7 @@
    "osEstagiosNaoAvancamPinch": "级数无法推进（夹点）：请增大 S/F 比"
   },
   "parseMatrix": {
-   "linha1DosDadosDeve": "数据第 {{v0}}1 行应有 {{v1}} 个数值"
+   "linhaDosDadosDeveTer": "数据第 {{v0}} 行应有 {{v1}} 个数值"
   }
  },
  "transporte": {
@@ -14140,7 +14143,7 @@
    "temperaturaDoReatorIsotermicoDe": "反应器温度（等温）/ k 的参考温度"
   },
   "ckData": {
-   "linha1TempoInvalido": "第 {{v0}}1 行：时间无效",
+   "linhaTempoInvalido": "第 {{v0}} 行：时间无效",
    "oCabecalhoPrecisaDeUma": ""
   },
   "ckEdoText": {
@@ -16177,7 +16180,7 @@
    "haMassaMenorQueA": "有质量低于干固体质量（m_0·(1 − 初始含水率)）：请检查样品的初始含水率",
    "haMassaUmPoucoAbaixo": "有质量略低于干固体质量（称重误差）：X 的负值已替换为零",
    "informePeloMenos6Pontos": "请至少提供干燥曲线的 6 个点以拟合模型",
-   "osTemposDosDadosDevem": "数据的时间必须递增（第 {{v0}}1 行）"
+   "osTemposDosDadosDevem": "数据的时间必须递增（第 {{v0}} 行）"
   },
   "irFitPlots": {
    "comoUsarNoSecador": "如何用于干燥器",
@@ -16202,6 +16205,7 @@
   "ir_dryer": {
    "aAbsortividadeEAEficiencia": "吸收率和辐射器效率必须在 0 到 1 之间",
    "aAreaDeveSerPositiva": "面积必须为正",
+   "aFaceExpostaAoInfravermelho": "受红外照射的表面可能超过 {{v0}} °C 的限值：k = {{v1}} W/(m·K)、厚度 {{v2}} mm 时，按 q·L/(2k) 估算，受照面与内部相差约 {{v3}} °C（模型使用产品的平均温度）；请减小厚度或辐照度，或改为两面暴露",
    "aMassaDeveSerPositiva": "质量必须为正",
    "aTemperaturaDoProdutoChega": "产品温度达到 {{v0}} °C，超过 {{v1}} °C 的限值：有烧焦或品质下降的风险；请降低辐照度或增大空气流量",
    "aUmidadeFinalDesejadaX": "期望的最终含水率（X_f = {{v0}}）低于 X_e = {{v1}}（相对湿度 10 % 时）：空气潮湿时可能永远无法达到",
@@ -16216,7 +16220,7 @@
    "alimentacaoPelaCorrente": "，由物流进料",
    "alimentoUmidoSolidoSecoAgua": "食品：湿料 / 干固体 / 脱除水分",
    "arAC": "空气 {{v0}} °C",
-   "arTUrUmidadeAbsoluta": "空气：T / 相对湿度 / 绝对湿度 / 流量 / 腔室内速度",
+   "arTUrUmidadeAbsoluta": "空气：T / 相对湿度 / 绝对湿度 / 流量 / 干燥室内速度",
    "cKgKgMH": "{{v0}} °C / {{v1}} % / {{v2}} kg/kg / {{v3}} m³/h（{{v4}} kg 干空气/h）/ {{v5}} m/s",
    "camadaEspessaACineticaDe": "料层较厚：薄层动力学（Page、Lewis 等模型）在半厚度约 20 mm 以内更适用；红外线只能穿透几毫米",
    "cargaNaEsteira": "（传送带上的载量）",
@@ -16224,13 +16228,14 @@
    "continuaEsteiraSobEmissoresIr": "连续：红外辐射器下的传送带（{{v0}}）{{v1}}",
    "curvaDeSecagemUmidadeX": "干燥曲线：含水率 X（干基）× 时间",
    "dadosExperimentaisEOAjuste": "实验数据及动力学所用的拟合（实验条件下）",
+   "diferencaDeTemperaturaEstimadaEntre": "受照面与内部的估算温差（q·L/(2k)，按平均蒸发热流）",
    "doisLadosExpostos": "两面暴露",
    "efeitoDaEspessuraDaFatia": "切片厚度和空气温度对干燥时间的影响",
    "efeitoDaIrradianciaEDa": "辐照度和空气流量对干燥至 X_f 所需时间的影响",
    "espessuraAreaDoAlimentoCarga": "厚度（{{v0}}）/ 食品面积 / 干固体载量",
    "espessuraMassaEspecificaVazaoE": "厚度、密度、空气流量和截面积以及参考实验数据必须为正（辐照度 ≥ 0）",
    "espessuraMm": "厚度（mm）",
-   "fatorMedioDeAceleracaoDa": "动力学平均加速因子 s = f_T·f_v·f_L·f_H（相对于参考实验）",
+   "fatorMedioDeAceleracaoDa": "动力学平均加速因子 s = f_T·f_v·f_L（相对于参考实验）",
    "irradianciaIrAbsorvidaPeloAlimento": "红外辐照度 / 食品吸收 / 发射功率",
    "irradianciaIrWM": "红外辐照度（W/m²）",
    "kENDevemSer": "k 和 n 必须为正",
@@ -16240,14 +16245,15 @@
    "kwhKgDeAguaMj": "{{v0}} kWh/kg 水（{{v1}} MJ/kg）",
    "materialModeloCinetico": "物料 / 动力学模型",
    "melhorModelo": "最佳模型",
+   "minDoTempoDeSecagem": "{{v0}} min（占干燥时间的 {{v1}} %）",
    "minH": "{{v0}} min（{{v1}} h）",
    "mmMKgM": "{{v0}} mm / {{v1}} m² / {{v2}} kg/m²",
    "modeloEscolhido": "所选模型",
    "naBateladaACorrenteDe": "间歇操作不使用进料物流：请选择连续操作以将干燥器接入流程图",
-   "oArSaiQuaseSaturado": "空气出口接近饱和（相对湿度 ≈ {{v0}} %）：请增大空气流量以免减缓干燥（模型未将出口空气湿度与表面湿度耦合）",
+   "oArSaiQuaseSaturado": "出口空气接近饱和（相对湿度 ≈ {{v0}} %）：空气湿度抑制了蒸发；请增大空气流量",
    "oMelhorModeloFicouCom": "最佳模型的 R² 低于 0.97：请检查数据、X_e 和样品的初始含水率",
    "oModeloEscolhidoDaMr": "所选模型给出 MR(0) ≤ 0.05：请检查系数 a 和 c",
-   "oProdutoNaoChegaA": "在这些条件下，产品在 {{v0}} min 内达不到期望的最终含水率：请提高辐照度或空气温度，或降低空气湿度和厚度",
+   "oProdutoNaoChegaA": "在这些条件下，产品在 {{v0}} min 内达不到期望的最终含水率（干燥室内空气可能接近饱和，平衡含水率随之升高）：请增大空气流量、辐照度或空气温度，或降低空气湿度和厚度",
    "parametrosDosCampos": "各栏中的参数（{{v0}}）",
    "potenciaEletricaEmissoresAquecerO": "电功率：辐射器（η = {{v0}}）/ 加热空气 / 总计",
    "produtoSecoAguaEvaporada": "干产品 / 蒸发水量",
@@ -16257,6 +16263,7 @@
    "temperaturaDoProdutoMaximaAo": "产品温度：最高 / 终了",
    "temperaturaDoProdutoTempoBalanco": "产品温度 × 时间（能量衡算：吸收的红外 = 对流 + 辐射 + 蒸发 + 显热）",
    "tempoAteXFMin": "达到 X_f 的时间（min）",
+   "tempoComAEvaporacaoLimitada": "蒸发受空气限制的时间（恒速干燥阶段）",
    "tempoDeResidenciaInformado": "指定停留时间",
    "tempoDeSecagemAteX": "干燥至 X_f 的时间",
    "umLadoExposto": "单面暴露",

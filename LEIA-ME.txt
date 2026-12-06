@@ -1,3 +1,32 @@
+SIMULA FÁCIL IA 5.28.2 – Secador infravermelho: física revisada, exportação para MATLAB/Octave e Python e chinês revisado (06/12/2026)
+================================================================================================================================
+
+Física do secador infravermelho (revisão):
+- Teto da evaporação pelo ar: enquanto a superfície está molhada, a evaporação não passa de n_f·h_m·[ρ_v(T_p) − ρ_v,ar],
+  com h_m pela analogia de Chilton e Colburn (h_m = h_c/(ρ·c_p·Le^2/3)). É o período de taxa constante; os resultados
+  mostram o tempo em que a secagem ficou limitada pelo ar.
+- Umidade do ar acoplada: na batelada, a câmara é bem misturada (o ar de dentro é o de saída, com o vapor que o produto
+  solta); no contínuo, vale a média entre a entrada e a saída do túnel. Com pouca vazão o ar satura e a secagem trava.
+  Saiu o fator ad hoc (1 − φ) da cinética.
+- Caminho de difusão = espessura/faces expostas (com os dois lados expostos, a meia espessura); emissividade = absortividade.
+- X_e cresce com a umidade relativa junto à superfície aquecida.
+- Campo novo: condutividade térmica do produto úmido. Os resultados mostram a diferença de temperatura estimada entre a
+  face exposta e o interior (q·L/2k); o aviso só aparece se a face puder passar do limite de temperatura.
+- O expoente da velocidade do ar (m) passa a 0 por padrão: o ar age pelo teto da evaporação.
+- Exemplos do bagaço: camada de 10 mm e 1 000 W/m² (29 min na batelada, produto até 109 °C, 1,5 kWh/kg de água;
+  esteira de 34 m² no contínuo).
+- Equações, texto de ajuda e notas atualizados.
+
+Exportação:
+- MATLAB/Octave e Python do secador infravermelho: a mesma simulação (cinética em tempo efetivo, balanço de energia,
+  teto do ar e umidade da câmara, com a água da IAPWS) e o ajuste dos cinco modelos (Page, Lewis, Henderson e Pabis,
+  logarítmico e Midilli, por Nelder–Mead), com os mesmos números do simulador (conferido no Octave 8.4 e no Python).
+
+Idiomas:
+- 17 chaves novas ou alteradas, traduzidas para es, zh e en. Chinês do secador revisado (腔室 → 干燥室).
+- As mensagens "linha N" dos dados de três equipamentos apareciam como "linha {{v0}}1" no catálogo e não eram
+  traduzidas: corrigido.
+
 Novidade da 5.28 na primeira página (06/12/2026) – sem mudar a versão do programa (continua 5.28.1)
 ==================================================================================================
 

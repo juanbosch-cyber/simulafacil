@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.28.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.28.1';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1877,7 +1877,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.28.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.28.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2033,7 +2033,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.28.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.28.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -5043,6 +5043,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const m = (xwb, xwf, Xe, rhoB, e, cps, k, n, Ea, Tr, Tmax, extra) => Object.assign({ xwb, cxwb: xwb, xwf, Xe, rhoB, e, cps, model: 'Page', k, n, a: 1, b: 0, c: 0, Ea, Tr, er: e, vr: 1, Tmax }, extra || {});
     return {
       'Bagaço de cana': m(50, 10, 0.06, 150, 20, 1.5, 0.03, 1.1, 25, 60, 150),
+      'Morango (fatias)': m(91, 15, 0.03, 1070, 10, 1.6, 0.0000313, 1.75, 30, 45, 60, { vr: 0.3 }),
       'Abacaxi (fatias)': m(86, 15, 0.10, 1050, 5, 1.6, 0.010, 1.1, 30, 60, 70),
       'Maçã (fatias)': m(85, 15, 0.08, 830, 5, 1.5, 0.014, 1.1, 28, 60, 70),
       'Banana (fatias)': m(75, 15, 0.08, 980, 5, 1.5, 0.011, 1.05, 30, 60, 70),
@@ -9907,7 +9908,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     if (/massa/.test(p.dtype || 'massa')) {
       const w = num(p.xwbD, 86) / 100; if (!(w > 0 && w < 1)) throw new Error('a umidade inicial da amostra deve ficar entre 0 e 100 % (base úmida)');
       const Ms = rows[0][1] * (1 - w); X = rows.map(r => (r[1] - Ms) / Ms);
-      if (X.some(x => x < -1e-6)) throw new Error('há massa menor que a do sólido seco (m_0·(1 − umidade inicial)): confira a umidade inicial da amostra');
+      if (X.some(x => x < -0.05)) throw new Error('há massa menor que a do sólido seco (m_0·(1 − umidade inicial)): confira a umidade inicial da amostra');
+      if (X.some(x => x < 0)) { warn.push('há massa um pouco abaixo da do sólido seco (erro de pesagem): os valores negativos de X foram trocados por zero'); X = X.map(x => Math.max(0, x)); }
     } else X = rows.map(r => r[1]);
     if (!(X[0] > X[X.length - 1])) throw new Error('a umidade deve diminuir ao longo dos dados');
     return { t, X, X0: X[0], N: t.length };
@@ -9957,7 +9959,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     if (isIrData(p)) { dat = irData(p, warn); if (!(dat.X0 > Xe)) throw new Error('a umidade inicial dos dados deve ser maior que X_e'); fits = IR_MODELS.map(m => irFit(m, dat.t, dat.X, dat.X0, Xe)); best = irBest(fits); }
     if (isIrFit(p)) {
       const res = [{ k: 'Operação', v: 'ajuste de modelos cinéticos aos dados de secagem (sem simular o secador)', u: '' }], plots = irFitPlots(dat, fits, Xe, best, res, warn);
-      if (fits.some(f => f.r2 < 0.97)) warn.push('algum modelo ficou com R² abaixo de 0,97: confira os dados, X_e e a umidade inicial da amostra');
+      if (best.r2 < 0.97) warn.push('o melhor modelo ficou com R² abaixo de 0,97: confira os dados, X_e e a umidade inicial da amostra');
       return { out: {}, res: decBR(res), warn: decW(warn), plots, irfit: { model: best.model, q: best.q } };
     }
     // ---- cinética do simulador
@@ -28572,6 +28574,18 @@ def pfr_transiente(P, nome):
       blocks: [
         { id: 'IR', x: 200, y: 80, type: 'ir_dryer', name: 'Ajuste da curva de secagem do abacaxi', params: { mode: 'ajuste de dados: comparar modelos cinéticos (tempo × massa ou umidade)', mat: 'Abacaxi (fatias)', Xe: 0.1, dtype: 'tempo (min) × massa do alimento', munit: 'g', xwbD: 86,
           data: '0 50.00\n15 42.63\n30 35.50\n45 30.10\n60 25.27\n90 18.69\n120 14.33\n150 11.74\n180 10.10\n210 9.14\n240 8.56\n270 8.20\n300 7.99' } }],
+      streams: [] } },
+    { key: 'secador-ir-ajuste-morango-solar', title: 'Ajuste cinético da secagem solar do morango (fatias de 10 mm, 28 h): dados da Figura 7 de Bosch Neto et al. (2019), lidos do gráfico', fs: {
+      name: 'Ajuste cinético da secagem solar do morango', components: ['water', 'dry-solids'], model: 'IDEAL',
+      blocks: [
+        { id: 'IR', x: 200, y: 80, type: 'ir_dryer', name: 'Curva de secagem solar do morango', params: { mode: 'ajuste de dados: comparar modelos cinéticos (tempo × massa ou umidade)', mat: 'Morango (fatias)', Xe: 0, dtype: 'tempo (min) × massa do alimento', munit: 'g', xwbD: 91.3,
+          data: '0 6.91\n60 6.45\n120 6.35\n180 5.15\n240 4.60\n300 3.75\n360 3.20\n420 2.75\n480 2.05\n540 1.45\n600 1.20\n660 0.90\n720 0.85\n780 0.75\n840 0.67\n900 0.64\n960 0.64\n1020 0.63\n1080 0.61\n1140 0.64\n1200 0.64\n1260 0.63\n1320 0.61\n1380 0.63\n1440 0.60\n1500 0.60\n1560 0.60\n1620 0.60\n1680 0.60' } }],
+      streams: [] } },
+    { key: 'secador-ir-ajuste-morango-microondas', title: 'Ajuste cinético da secagem do morango em micro-ondas (10 min): dados da Figura 8 de Bosch Neto et al. (2019), lidos do gráfico', fs: {
+      name: 'Ajuste cinético da secagem do morango em micro-ondas', components: ['water', 'dry-solids'], model: 'IDEAL',
+      blocks: [
+        { id: 'IR', x: 200, y: 80, type: 'ir_dryer', name: 'Curva de secagem do morango em micro-ondas', params: { mode: 'ajuste de dados: comparar modelos cinéticos (tempo × massa ou umidade)', mat: 'Morango (fatias)', Xe: 0, dtype: 'tempo (min) × massa do alimento', munit: 'g', xwbD: 94.7,
+          data: '0 6.85\n0.5 6.60\n1 6.00\n1.5 4.90\n2 4.00\n2.5 3.50\n3 2.80\n3.5 2.05\n4 1.70\n4.5 1.25\n5 0.95\n5.5 0.80\n6 0.65\n6.5 0.60\n7 0.48\n7.5 0.42\n8 0.38\n8.5 0.36\n9 0.36\n9.5 0.36\n10 0.36' } }],
       streams: [] } },
     { key: 'secador-solar-abacaxi', title: 'Secador solar contínuo (túnel misto): abacaxi com propriedades de alimento (Choi e Okos), coletor solar, tempo de secagem em dias de sol e tamanho do túnel', fs: {
       name: 'Secagem solar contínua de abacaxi', components: ['water', 'food-abacaxi', 'cs-air'], model: 'IDEAL',

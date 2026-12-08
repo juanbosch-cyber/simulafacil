@@ -208,6 +208,7 @@
    "aguaEEfluentes": "Water and wastewater",
    "alimentosEBebidas": "Food and beverages",
    "calorBombeamentoVaporERefrigeracao": "Heat, pumping, steam and refrigeration",
+   "cartaPsicrometricaArCondicionadoCart": "carta-psicrometrica-ar-condicionado carta-psicrometrica-secagem-altitude secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3",
    "cicloCombustivelNuclearUsinaNuclear": "ciclo-combustivel-nuclear usina-nuclear-pwr cinetica-sem-moderador cinetica-parreira-bosch-neto cinetica-triga-ufmg cinetica-scram-pwr parada-xenonio-angra2",
    "cstrPfrPidCstrCinetica": "cstr pfr pid-cstr cinetica-van-de-vusse-bequette cinetica-serie-ajuste-k cinetica-paralela-seletividade cinetica-van-de-vusse-calor gibbs-reforma nox-oxidacao embalagem-o2",
    "destilacaoEColunas": "Distillation and columns",
@@ -223,7 +224,6 @@
    "outros": "Other",
    "outrosExemplos": "Other examples",
    "reatoresCineticaEControle": "Reactors, kinetics and control",
-   "secadorBandejasSprayDryerLeite": "secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3",
    "secagemEEvaporacao": "Drying and evaporation",
    "secagemEvaporacaoECristalizacao": "Drying, evaporation and crystallization",
    "termodinamicaCiclosEProcessosCom": "Thermodynamics: cycles and processes with water"
@@ -271,6 +271,8 @@
    "anticorrosivoEPolimeroEmPpm": "",
    "antoine": "",
    "aquecimentoA105C10": "",
+   "aquecimentoResfriamentoComCondensaca": "heating, cooling (with condensation below the dew point), adiabatic humidification, steam injection and mixing of two streams; with the flow rate in m³/h, you get kW and kg/h of water.",
+   "arA25CE": "Air at 25 °C and 50 % at sea level, preset in the block",
    "arEInfravermelho": "Air and infrared",
    "arETemperaturas": "",
    "arQuenteA150C": "",
@@ -326,7 +328,8 @@
    "cicloDoCombustivelNuclearDa": "",
    "cineticaComModeracaoDeParreira": "",
    "cineticaEEspecificacao": "",
-   "cliqueNoIconeNoFluxograma": "",
+   "cliqueNoIconeNoFluxograma": "click the icon on the flowsheet (or the button below) to open the chart with the sliders, the property table and the processes.",
+   "cliqueNoIconeNoFluxograma2": "click the icon on the flowsheet (or the button below) to open the window with the reaction table, the k sliders, the ODEs, the charts and the summary. The block has no streams: the species are A to F.",
    "coefUWMK": "",
    "coeficientesU": "",
    "cogeracaoABiomassaGeradorDe": "",
@@ -433,6 +436,7 @@
    "eficienciaDe82BarraDeslizante": "",
    "eficienciaLiquidaDeReferenciaCom": "reference net efficiency with hard coal and water at 15 °C: ultra-supercritical 46 %, supercritical 43 %, subcritical 38.5 %; minus 2.5 points with lignite and 0.15 point per °C of warmer water.",
    "emCalculoDaExpansaoIsentropica": "",
+   "emKpaOuPelaAltitude": "in kPa or from the altitude (standard atmosphere); the chart is redrawn for the chosen pressure.",
    "emissoes": "Emissions",
    "energiaInjetadaNaAlimentacaoPelo": "",
    "enfornamentoAQuenteUsaA": "",
@@ -549,6 +553,7 @@
    "escolhaEntreADoseDe": "",
    "escolhaNoBancoDeDados": "",
    "escolhaOCombustivelBiomassaCarvao": "",
+   "escolhaOParBulboSeco": "choose the pair: dry bulb + RH, dry bulb + wet bulb, dry bulb + dew point, dry bulb + W, dry bulb + h, h + RH or wet bulb + RH. You can also click on the chart.",
    "especificacoes": "",
    "espumaCom40DeSolidos": "",
    "espumaEReagentes": "",
@@ -713,6 +718,7 @@
    "pressaoSobreOsNiveisDe": "",
    "pressoes": "",
    "pressoesPSEP": "",
+   "processos": "Processes",
    "produtoA4ERejeito": "",
    "produtoDoCoeficienteGlobalPela": "",
    "projetoDeBombeamentoComBomba": "",
@@ -957,7 +963,8 @@
   },
   "addBlock": {
    "clique": "Click",
-   "noIconeParaAbrirA": "{{v0}} the {{v1}} icon to open the kinetics block window",
+   "noIconeParaAbrirA": "{{v0}} the {{v1}} icon to open the psychrometric chart",
+   "noIconeParaAbrirA2": "{{v0}} the {{v1}} icon to open the kinetics block window",
    "toque": "Tap"
   },
   "afterChange": {
@@ -1207,7 +1214,6 @@
   "onchange": {
    "arquivoInvalido": "Invalid file: {{v0}}",
    "arquivoSemBlocos": "file has no blocks",
-   "processo": "Process",
    "projetoAberto": "Project opened",
    "select": "SELECT"
   },
@@ -1348,6 +1354,137 @@
   "phoneLike": {
    "hoverHover": "(hover: hover)",
    "pointerCoarse": "(pointer: coarse)"
+  },
+  "psyHTML": {
+   "aCartaMudaComA": "The chart changes with pressure: at altitude, the same relative humidity holds more water per kg of dry air. Changing the altitude recalculates the pressure (standard atmosphere).",
+   "altitudeBarraDeslizante": "Altitude (slider)",
+   "altitudeM": "Altitude <0>(m)</0>",
+   "arPadrao25CE": "↺ Standard air (25 °C and 50 %, sea level)",
+   "bulboSecoTbsNoEixo": "<0>Dry bulb (Tdb)</0>: on the bottom axis; vertical lines have constant Tdb.",
+   "bulboUmidoTbuSigaA": "<0>Wet bulb (Twb)</0>: follow the sloped line through the point up to saturation. It almost coincides with constant enthalpy.",
+   "cartaPsicrometrica": "Psychrometric chart",
+   "cliqueOuToqueNaCarta": "Click (or tap) on the chart to move the point there.",
+   "comoLerACarta": "How to read the chart",
+   "duasPropriedadesIndependentesFixamO": "Two independent properties fix the state of moist air. Choose the pair, move the sliders or type the values; you can also <0>click on the chart</0>.",
+   "linhasGuiaDoPonto": "Guide lines through the point",
+   "parDeEntradas": "Input pair",
+   "pontoDeOrvalhoTorvSiga": "<0>Dew point (Tdp)</0>: follow the horizontal line from the point to the saturation curve. Below that temperature, water condenses.",
+   "pressaoAtmosfericaBarraDeslizante": "Atmospheric pressure (slider)",
+   "pressaoAtmosfericaKpa": "Atmospheric pressure <0>(kPa)</0>",
+   "processo": "Process",
+   "processoAPartirDoEstado": "Process starting from state 1",
+   "propriedadesDoAr": "Air properties",
+   "t1EstadoDoAr": "1. Air state",
+   "t2Processos": "2. Processes",
+   "t3PressaoEVazao": "3. Pressure and flow rate",
+   "umidadeAbsolutaWNoEixo": "<0>Humidity ratio (W)</0>: on the right axis; horizontal lines have the same water per kg of dry air.",
+   "umidadeRelativaUrAsCurvas": "<0>Relative humidity (RH)</0>: the curves rising to the right; the 100 % one is the saturation curve.",
+   "ur": "RH (%)",
+   "vazaoDeArNoEstado": "Air flow rate at state 1, for heat and water in kW and kg/h <0>(m³/h)</0>",
+   "volumeEspecifico": "Specific volume",
+   "volumeEspecificoVAsRetas": "<0>Specific volume (v)</0>: the steep straight lines; they convert m³/h into kg/h of dry air."
+  },
+  "psyOpen": {
+   "cartaPsicrometricaDidatica": "{{v0}} — Teaching psychrometric chart"
+  },
+  "psyPlot": {
+   "cartaPsicrometrica": "Psychrometric chart |",
+   "cliqueParaLevarOPonto": "click to move the point",
+   "essePontoFicaAcimaDa": "That point lies above the saturation curve (fog): choose a point below it.",
+   "hKjKg": "h = {{v0}} kJ/kg",
+   "pKpa": "{{v0}}P = {{v1}} kPa",
+   "tbsC": "Tdb {{v0}} °C",
+   "tbsC2": "Tdb = {{v0}} °C",
+   "tbsX1fC": "Tdb = %{x:.1f} °C",
+   "tbuC": "Twb {{v0}} °C",
+   "tbuC2": "Twb = {{v0}} °C",
+   "temperaturaDeBulboSecoTbs": "Dry-bulb temperature Tdb (°C)",
+   "topCenter": "top center",
+   "torvC": "Tdp {{v0}} °C",
+   "vMKg": "v = {{v0}} m³/kg",
+   "wGKg": "W = {{v0}} g/kg",
+   "wY1fGKg": "W = %{y:.1f} g/kg"
+  },
+  "psyProcHTML": {
+   "aAguaEvaporaComO": "Water evaporates using the air's own heat: the point climbs along the constant wet-bulb line (almost constant enthalpy). At 100 %, the air leaves saturated at Twb. This is the evaporative cooler and adiabatic drying.",
+   "acimaDoOrvalhoSoCalor": "Above the dew point, sensible heat only (horizontal, to the left). Below the dew point, the air follows the saturation curve and water condenses: this is how air conditioning dehumidifies.",
+   "correnteBBulboSeco": "Stream B: dry bulb",
+   "correnteBUmidadeRelativa": "Stream B: relative humidity",
+   "eficienciaDeSaturacao": "Saturation efficiency",
+   "escolhaUmProcessoParaVer": "Choose a process to see the air path on the chart, the final state, and the heat and water exchanged.",
+   "fracaoDoArSecoQue": "Fraction of dry air coming from stream A (state 1)",
+   "naMisturaAdiabaticaWE": "In adiabatic mixing, W and h are averages weighted by the dry-air masses: the mixture point lies on the line between A and B, closer to the larger stream (lever rule).",
+   "oVaporTrazAPropria": "The steam brings its own enthalpy: the point rises almost vertically, with slight heating.",
+   "tc": "Tc",
+   "temperaturaDeSaidaDoAr": "Air outlet temperature (coil)",
+   "temperaturaDoVapor": "Steam temperature",
+   "temperaturaFinalDoAr": "Final air temperature",
+   "tv": "Tv",
+   "vaporInjetado": "Steam injected",
+   "wFicaConstanteOPonto": "W stays constant: the point moves horizontally to the right. Relative humidity drops, although the water in the air is the same."
+  },
+  "psyRow": {
+   "barraDeslizante": "{{v0}} (slider)"
+  },
+  "psyRun": {
+   "aguaAdicionadaAoAr": "Water added to the air",
+   "aguaCondensada": "Condensed water",
+   "calorEspecificoDoArUmido": "Specific heat of moist air",
+   "calorNaVazaoInformada": "Heat at the given flow rate",
+   "calorTrocadoPorKgDe": "Heat exchanged per kg of dry air (+ received)",
+   "correnteBWH": "Stream B: W / h",
+   "cs1006186": "cs = 1.006 + 1.86·W",
+   "estado1PKpa": "(state 1, P = {{v0}} kPa)",
+   "estadoFinalBulboSeco": "Final state: dry bulb",
+   "estadoFinalBulboUmidoOrvalho": "Final state: wet bulb / dew point",
+   "estadoFinalEntalpia": "Final state: enthalpy",
+   "estadoFinalUmidadeAbsoluta": "Final state: humidity ratio",
+   "estadoFinalUmidadeRelativa": "Final state: relative humidity",
+   "estadoValidoTbsCUr": "✔ Valid state: Tdb = {{v0}} °C, RH = {{v1}} %, W = {{v2}} g/kg.",
+   "fatorDeCalorSensivel": "Sensible heat ratio",
+   "gKgKjKg": "g/kg / kJ/kg",
+   "grauDeSaturacao": "Degree of saturation",
+   "h1006TbsW": "h = 1.006·Tdb + W·(2501 + 1.86·Tdb)",
+   "hylandEWexlerAshrae": "Hyland and Wexler (ASHRAE)",
+   "mAgua": "ṁ_water",
+   "mKgArSeco": "m³/kg dry air",
+   "massaEspecificaDoArUmido": "Density of moist air",
+   "medidaComTermometroComum": "measured with an ordinary thermometer",
+   "naoHaTrocaDeCalor": "There is no heat exchange with the air: the enthalpy rises from the energy of the injected steam itself.",
+   "oCalorRetiradoDescontaA": "The heat removed discounts the enthalpy of the condensate leaving at Tdb₂ (q = h₂ − h₁ + (W₁ − W₂)·4.186·Tdb₂). The air leaves saturated (ideal coil); in practice it leaves at 85 to 95 % RH.",
+   "parcelaSensivelLatente": "Sensible / latent part",
+   "pressaoDeSaturacaoDoVapor": "Saturation vapor pressure",
+   "pressaoParcialDoVapor": "Partial pressure of vapor",
+   "pvPW0621945": "pv = P·W / (0.621945 + W)",
+   "pwsTorvPv": "pws(Tdp) = pv",
+   "qsQl": "qs / ql",
+   "saturacaoAdiabaticaW25012": "adiabatic saturation: W = [(2501 − 2.326·Twb)·Ws(Twb) − 1.006·(Tdb − Twb)] / (2501 + 1.86·Tdb − 4.186·Twb)",
+   "tbs": "Tdb₂",
+   "tbuTorv": "Twb₂ / Tdp₂",
+   "umidadeAbsolutaNaSaturacao": "Humidity ratio at saturation",
+   "ur": "RH (φ)",
+   "ur2": "RH₂",
+   "urPvPwsTbs": "RH = pv / pws(Tdb)",
+   "v0287042Tbs273": "v = 0.287042·(Tdb + 273.15)·(1 + 1.607858·W) / P",
+   "variacaoDaUmidadeAbsoluta": "Change in humidity ratio",
+   "variacaoDeEntalpia": "Change in enthalpy",
+   "vazaoDeArSeco": "Dry-air flow rate",
+   "w0621945PvP": "W = 0.621945·pv / (P − pv)",
+   "wComPvPwsTbs": "W with pv = pws(Tdb)",
+   "wWs": "μ = W / Ws",
+   "wXWA1": "W₃ = x·W_A + (1 − x)·W_B and h₃ = x·h_A + (1 − x)·h_B, with x the dry-air fraction of stream A.",
+   "ws": "Ws"
+  },
+  "psySummary": {
+   "abrirACartaPsicrometricaBarras": "💧 Open the psychrometric chart (sliders, chart and processes)",
+   "tbsCUrTbuC": "Tdb = {{v0}} °C · RH = {{v1}} % · Twb = {{v2}} °C",
+   "wGKgHKj": "W = {{v0}} g/kg · h = {{v1}} kJ/kg · P = {{v2}} kPa"
+  },
+  "psyTable": {
+   "comoSeCalcula": "How it is calculated",
+   "propriedade": "Property",
+   "simbolo": "Symbol",
+   "unidade": "Unit"
   },
   "reactionsHTML": {
    "adicionarReacao": "+ Add reaction",
@@ -6457,6 +6594,14 @@
   "product": {
    "nome": "Product (outlet)"
   },
+  "psychro_chart": {
+   "nome": "Teaching psychrometric chart: moist-air state from any input pair, sliders and processes (heating, cooling, humidification and mixing)",
+   "param": {
+    "psy": {
+     "rotulo": "Air state, process, pressure and flow rate (in the block window)"
+    }
+   }
+  },
   "pulp_washer": {
    "nome": "Brownstock washing and screening (countercurrent): dilution factor, Nordén E factor, filtrate and rejects",
    "param": {
@@ -8935,6 +9080,20 @@
    },
    "nome": "Thermodynamics: throttling valve with wet steam"
   },
+  "carta_psicrometrica_ar_condicionado": {
+   "descricao": "air at 32 °C and 60 % cooled in the coil down to 13 °C (dehumidification, sensible and latent heat)",
+   "item": {
+    "cp101ArCondicionado": "CP-101 Air conditioning"
+   },
+   "nome": "Psychrometric chart: air conditioning"
+  },
+  "carta_psicrometrica_secagem_altitude": {
+   "item": {
+    "cartaPsicrometricaAquecimentoDoAr": "Psychrometric chart: heating the drying air",
+    "cp101ArDeSecagem": "CP-101 Drying air (900 m)"
+   },
+   "titulo": "Psychrometric chart: air at 900 m altitude heated from 22 °C to 60 °C before the dryer (dry bulb + wet bulb)"
+  },
   "centrifuga_leite": {
    "item": {
     "centrifugaDesnatadeiraCf201": "Skimming centrifuge CF-201",
@@ -11052,6 +11211,9 @@
   "pasteurizer": {
    "reg": "reg."
   },
+  "psychro_chart": {
+   "urTbuW": "RH · Twb · W"
+  },
   "pulp_washer": {
    "agua": "water"
   },
@@ -11298,12 +11460,12 @@
    "licencaGpl30Only": "License: <0>GPL-3.0-only</0>, according to the project's coverage statement (versions, exceptions and open items). Third-party components follow their own licenses.",
    "manualPdf": "📘 Manual (PDF)",
    "monteFluxogramasDeProcessosQuimicos": "Build chemical process and bioprocess flowsheets right in the browser, for free: distillation with McCabe-Thiele, transient CSTR and PFR reactors, heat exchangers, extractors, dryers, crystallizers, bioreactors, biodiesel reactor, centrifuge, pasteurizer, blast furnace, cement kiln, silo, continuous settler and kraft digester, with over 40,000 chemical compounds and 102 ready-made examples, including the nuclear fuel cycle from uraninite to UO₂ pellets, the complete processes of iron ore mining, an integrated steel mill, a pulp and paper mill, a cement plant and two sulfuric acid plants, a biodigester, beer, cachaça and soft drink production, instant coffee and a simplified oil refinery. An artificial intelligence agent discusses the process, reads images and suggests improvements.",
-   "novoNa523Energia": "<0>⚡</0> <1>New in 5.23:</1> complete electric power: wind farm with 100 or more turbines, photovoltaic array, Itaipu-type hydroelectric and European coal plant, with two examples: Itaipu and four 1 000 MW sources compared (energy, cost, area and CO₂) <2>→</2>",
    "novoNa524Datacenter": "<0>🖥️</0> <1>New in 5.24:</1> AI DATA CENTER in the palette: GPU racks water-cooled directly on the chip, PUE and tower water, with an example of an AI data center in West Texas connected to a plate exchanger, a cooling tower without chillers and a wind farm <2>→</2>",
    "novoNa525Liquefacao": "<0>❄️</0> <1>New in 5.25:</1> oxygen liquefaction: air compressed in 5 stages with coolers and condensate drains, multistream cold-box exchanger with composite curves, recycle turboexpander (Claude cycle) and Linde double column, producing gaseous and liquid oxygen <2>→</2>",
    "novoNa526Zinco": "<0>⚡</0> <1>New in 5.26:</1> zinc from sphalerite to metal: mine, lead and zinc flotation, roasting with a sulfuric acid plant, neutral and hot acid leaching, jarosite, zinc dust purification, electrowinning and SHG zinc casting <2>→</2>",
    "novoNa527Metais": "<0>🦴</0> <1>New in 5.27:</1> heavy metals on chars: lead, cadmium, copper, zinc, nickel, mercury, chromium and arsenic on bone char, activated carbon and biochars from elephant grass, bagasse, rice husk and manure, with isotherms (Langmuir, Freundlich and Sips), kinetics, mechanism and breakthrough curve fitted to data <2>→</2>",
    "novoNa528Secador": "<0>🔥</0> <1>New in 5.28:</1> batch and continuous infrared dryer for sugarcane bagasse, pineapple, strawberry, sludge, coffee and soybean: slice mass and thickness, initial wet-basis moisture, sliders for air flow, temperature and humidity, X × t and rate × X curves, and fitting of five kinetic models (Page, Lewis, Henderson and Pabis, logarithmic and Midilli) to drying data <2>→</2>",
+   "novoNa529Carta": "<0>💧</0> <1>New in 5.29:</1> teaching psychrometric chart in the palette: students pick the input pair (dry bulb, wet bulb, relative humidity, dew point, humidity ratio or enthalpy), move the sliders or click on the chart and see every moist-air property with its formula, plus heating, cooling with condensation, humidification, mixing of streams and the effect of altitude <2>→</2>",
    "pularParaOConteudo": "Skip to content",
    "simulaFacilIaVersao5": "",
    "title": "For academic and teaching use · version in testing (read the notice)",
@@ -12875,6 +13037,45 @@
   },
   "PIPE_MAT": {
    "acoComercial": "commercial steel"
+  },
+  "PSY_PAIRS": {
+   "td": "Td"
+  },
+  "PSY_PAIR_LBL": {
+   "bulboSecoBulboUmidoPsicrometro": "Dry bulb + wet bulb (psychrometer)",
+   "bulboSecoEntalpia": "Dry bulb + enthalpy",
+   "bulboSecoPontoDeOrvalho": "Dry bulb + dew point",
+   "bulboSecoUmidadeAbsoluta": "Dry bulb + humidity ratio",
+   "bulboSecoUmidadeRelativa": "Dry bulb + relative humidity",
+   "bulboUmidoUmidadeRelativa": "Wet bulb + relative humidity",
+   "entalpiaUmidadeRelativa": "Enthalpy + relative humidity"
+  },
+  "PSY_PROC": {
+   "aquecimentoSensivel": "Sensible heating",
+   "misturaDeDuasCorrentesDe": "Mixing of two air streams",
+   "nenhumSoOEstadoDo": "None (air state only)",
+   "resfriamentoComCondensacaoAbaixoDo": "Cooling (with condensation below the dew point)",
+   "umidificacaoAdiabaticaResfriamentoEv": "Adiabatic humidification (evaporative cooling)",
+   "umidificacaoComVapor": "Steam humidification"
+  },
+  "PSY_VARS": {
+   "entalpiaEspecifica": "Specific enthalpy",
+   "gKgArSeco": "g/kg dry air",
+   "hKjKgArSeco": "(h, kJ/kg dry air)",
+   "kjKgArSeco": "kJ/kg dry air",
+   "tbs": "Tdb",
+   "tbsC": "(Tdb, °C)",
+   "tbu": "Twb",
+   "tbuC": "(Twb, °C)",
+   "temperaturaDeBulboSeco": "Dry-bulb temperature",
+   "temperaturaDeBulboUmido": "Wet-bulb temperature",
+   "temperaturaDeOrvalho": "Dew-point temperature",
+   "torv": "Tdp",
+   "torvC": "(Tdp, °C)",
+   "umidadeAbsoluta": "Humidity ratio",
+   "umidadeRelativa": "Relative humidity",
+   "ur": "(RH, %)",
+   "wGKgArSeco": "(W, g/kg dry air)"
   },
   "PV_MODS": {
    "filmeFinoCdte": "CdTe thin film",
@@ -17233,6 +17434,40 @@
   "psdPlot": {
    "passanteAcumulado": "Cumulative passing (%)",
    "tamanhoDaParticula": ""
+  },
+  "psyProcess": {
+   "aMisturaPassaDaSaturacao": "the mixture exceeds saturation: fog forms (the saturation curve is concave)",
+   "noAquecimentoATemperaturaFinal": "in heating, the final temperature must be higher than the initial one",
+   "noResfriamentoATemperaturaDe": "in cooling, the outlet temperature must be lower than the inlet one",
+   "vaporDemaisOArPassa": "too much steam: the air exceeds saturation and forms fog; the final state was limited to the saturation curve"
+  },
+  "psyState": {
+   "aCombinacaoDaUmidadeNegativa": "the combination gives negative humidity: I used dry air (W = 0)",
+   "aCombinacaoFicaAcimaDa": "the combination lies above the saturation curve (fog): I used saturated air at that temperature",
+   "aUmidadeRelativaNaoPassa": "relative humidity cannot exceed 100 %",
+   "oBulboUmidoNaoPode": "the wet bulb cannot exceed the dry bulb: I used Twb = Tdb (saturated air)",
+   "oPontoDeOrvalhoNao": "the dew point cannot exceed the dry bulb: I used Tdp = Tdb (saturated air)"
+  },
+  "psychro_chart": {
+   "bulboSecoBulboUmidoOrvalho": "Dry bulb / wet bulb / dew point",
+   "cGKgKjKg": "{{v0}} °C / {{v1}} % / {{v2}} g/kg / {{v3}} kJ/kg",
+   "calorPorKgDeAr": "Heat per kg of dry air (+ received by the air)",
+   "cartaPsicrometricaPKpa": "Psychrometric chart (P = {{v0}} kPa)",
+   "entalpiaEspecificaH": "Specific enthalpy h",
+   "entradas": "Inputs ({{v0}})",
+   "estadoDoAr": "Air state",
+   "estadoFinalTbsUrW": "Final state: Tdb / RH / W / h",
+   "kwKgH": "{{v0}} kW / {{v1}} kg/h",
+   "mKgArSecoKg": "{{v0}} m³/kg dry air / {{v1}} kg/m³",
+   "naVazaoDeMH": "At {{v0}} m³/h ({{v1}} kg/h of dry air): heat / water",
+   "pressaoAtmosfericaAltitudeM": "Atmospheric pressure (altitude {{v0}} m)",
+   "pressaoParcialDoVaporDe": "Partial / saturation vapor pressure",
+   "temperaturaDeBulboSecoC": "Dry-bulb temperature (°C)",
+   "umidadeAbsolutaWGKg": "Humidity ratio W (g/kg of dry air)",
+   "umidadeAbsolutaWNaSaturacao": "Humidity ratio W (at saturation, Ws)",
+   "umidadeRelativaGrauDeSaturacao": "Relative humidity / degree of saturation",
+   "ur": "RH = {{v0}} %",
+   "volumeEspecificoVMassaEspecifica": "Specific volume v / density of moist air"
   },
   "pulp_washer": {
    "aPolpaNaoTemFibras": "",

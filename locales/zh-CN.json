@@ -208,6 +208,7 @@
    "aguaEEfluentes": "水与废水",
    "alimentosEBebidas": "食品与饮料",
    "calorBombeamentoVaporERefrigeracao": "换热、泵送、蒸汽与制冷",
+   "cartaPsicrometricaArCondicionadoCart": "carta-psicrometrica-ar-condicionado carta-psicrometrica-secagem-altitude secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3",
    "cicloCombustivelNuclearUsinaNuclear": "ciclo-combustivel-nuclear usina-nuclear-pwr cinetica-sem-moderador cinetica-parreira-bosch-neto cinetica-triga-ufmg cinetica-scram-pwr parada-xenonio-angra2",
    "cstrPfrPidCstrCinetica": "cstr pfr pid-cstr cinetica-van-de-vusse-bequette cinetica-serie-ajuste-k cinetica-paralela-seletividade cinetica-van-de-vusse-calor gibbs-reforma nox-oxidacao embalagem-o2",
    "destilacaoEColunas": "精馏与塔",
@@ -223,7 +224,6 @@
    "outros": "其他",
    "outrosExemplos": "其他示例",
    "reatoresCineticaEControle": "反应器、动力学与控制",
-   "secadorBandejasSprayDryerLeite": "secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3",
    "secagemEEvaporacao": "干燥与蒸发",
    "secagemEvaporacaoECristalizacao": "干燥、蒸发与结晶",
    "termodinamicaCiclosEProcessosCom": "热力学：以水为工质的循环与过程"
@@ -271,6 +271,8 @@
    "anticorrosivoEPolimeroEmPpm": "",
    "antoine": "",
    "aquecimentoA105C10": "",
+   "aquecimentoResfriamentoComCondensaca": "加热、冷却（低于露点时有冷凝）、绝热加湿、蒸汽加湿以及两股气流混合；给出 m³/h 风量后，可得到 kW 和 kg/h 水量。",
+   "arA25CE": "海平面处 25 °C、50 % 的空气，已在模块中预设",
    "arEInfravermelho": "空气与红外",
    "arETemperaturas": "",
    "arQuenteA150C": "",
@@ -326,7 +328,8 @@
    "cicloDoCombustivelNuclearDa": "",
    "cineticaComModeracaoDeParreira": "",
    "cineticaEEspecificacao": "",
-   "cliqueNoIconeNoFluxograma": "",
+   "cliqueNoIconeNoFluxograma": "单击流程图中的图标（或下方按钮），打开带有滑块、性质表和过程的焓湿图。",
+   "cliqueNoIconeNoFluxograma2": "单击流程图中的图标（或下方按钮），打开包含反应表、k 滑块、常微分方程、图表和摘要的窗口。该模块没有物流：组分为 A 到 F。",
    "coefUWMK": "",
    "coeficientesU": "",
    "cogeracaoABiomassaGeradorDe": "",
@@ -433,6 +436,7 @@
    "eficienciaDe82BarraDeslizante": "",
    "eficienciaLiquidaDeReferenciaCom": "以硬煤和 15 °C 冷却水为基准的净效率：超超临界 46 %、超临界 43 %、亚临界 38.5 %；褐煤减 2.5 个百分点，冷却水每升高 1 °C 减 0.15 个百分点。",
    "emCalculoDaExpansaoIsentropica": "",
+   "emKpaOuPelaAltitude": "以 kPa 输入或按海拔（标准大气）计算；焓湿图按所选压力重新绘制。",
    "emissoes": "排放",
    "energiaInjetadaNaAlimentacaoPelo": "",
    "enfornamentoAQuenteUsaA": "",
@@ -549,6 +553,7 @@
    "escolhaEntreADoseDe": "",
    "escolhaNoBancoDeDados": "",
    "escolhaOCombustivelBiomassaCarvao": "",
+   "escolhaOParBulboSeco": "选择输入组合：干球 + RH、干球 + 湿球、干球 + 露点、干球 + W、干球 + h、h + RH 或湿球 + RH。也可以直接单击焓湿图。",
    "especificacoes": "",
    "espumaCom40DeSolidos": "",
    "espumaEReagentes": "",
@@ -713,6 +718,7 @@
    "pressaoSobreOsNiveisDe": "",
    "pressoes": "",
    "pressoesPSEP": "",
+   "processos": "过程",
    "produtoA4ERejeito": "",
    "produtoDoCoeficienteGlobalPela": "",
    "projetoDeBombeamentoComBomba": "",
@@ -957,7 +963,8 @@
   },
   "addBlock": {
    "clique": "点击",
-   "noIconeParaAbrirA": "{{v0}}图标 {{v1}} 即可打开动力学模块窗口",
+   "noIconeParaAbrirA": "{{v0}}图标 {{v1}}，打开焓湿图",
+   "noIconeParaAbrirA2": "{{v0}}图标 {{v1}} 即可打开动力学模块窗口",
    "toque": "轻触"
   },
   "afterChange": {
@@ -1207,7 +1214,6 @@
   "onchange": {
    "arquivoInvalido": "文件无效：{{v0}}",
    "arquivoSemBlocos": "文件中没有模块",
-   "processo": "工艺",
    "projetoAberto": "项目已打开",
    "select": "SELECT"
   },
@@ -1348,6 +1354,137 @@
   "phoneLike": {
    "hoverHover": "(hover: hover)",
    "pointerCoarse": "(pointer: coarse)"
+  },
+  "psyHTML": {
+   "aCartaMudaComA": "焓湿图随压力变化：在高海拔处，相同相对湿度下每 kg 干空气含水更多。修改海拔会重新计算压力（标准大气）。",
+   "altitudeBarraDeslizante": "海拔（滑块）",
+   "altitudeM": "海拔 <0>(m)</0>",
+   "arPadrao25CE": "↺ 标准空气（25 °C、50 %，海平面）",
+   "bulboSecoTbsNoEixo": "<0>干球温度 (Tdb)</0>：位于下方横轴；竖直线上 Tdb 不变。",
+   "bulboUmidoTbuSigaA": "<0>湿球温度 (Twb)</0>：沿通过该点的斜线一直到饱和线。它几乎与等焓线重合。",
+   "cartaPsicrometrica": "焓湿图",
+   "cliqueOuToqueNaCarta": "单击（或轻触）焓湿图，把状态点移到那里。",
+   "comoLerACarta": "如何读焓湿图",
+   "duasPropriedadesIndependentesFixamO": "两个独立的性质即可确定湿空气的状态。选择输入组合，拖动滑块或输入数值；也可以<0>单击焓湿图</0>。",
+   "linhasGuiaDoPonto": "状态点辅助线",
+   "parDeEntradas": "输入组合",
+   "pontoDeOrvalhoTorvSiga": "<0>露点 (Tdp)</0>：沿该点的水平线到饱和曲线。低于此温度时，水会冷凝。",
+   "pressaoAtmosfericaBarraDeslizante": "大气压力（滑块）",
+   "pressaoAtmosfericaKpa": "大气压力 <0>(kPa)</0>",
+   "processo": "工艺",
+   "processoAPartirDoEstado": "从状态 1 开始的过程",
+   "propriedadesDoAr": "空气性质",
+   "t1EstadoDoAr": "1. 空气状态",
+   "t2Processos": "2. 过程",
+   "t3PressaoEVazao": "3. 压力和风量",
+   "umidadeAbsolutaWNoEixo": "<0>含湿量 (W)</0>：位于右侧纵轴；水平线上每 kg 干空气的含水量相同。",
+   "umidadeRelativaUrAsCurvas": "<0>相对湿度 (RH)</0>：向右上升的曲线；100 % 的那条是饱和曲线。",
+   "ur": "RH (%)",
+   "vazaoDeArNoEstado": "状态 1 的空气风量，用于以 kW 和 kg/h 表示热量和水量 <0>(m³/h)</0>",
+   "volumeEspecifico": "比体积",
+   "volumeEspecificoVAsRetas": "<0>比体积 (v)</0>：倾斜很大的直线；用于把 m³/h 换算成 kg/h 干空气。"
+  },
+  "psyOpen": {
+   "cartaPsicrometricaDidatica": "{{v0}} — 教学用焓湿图"
+  },
+  "psyPlot": {
+   "cartaPsicrometrica": "焓湿图 |",
+   "cliqueParaLevarOPonto": "单击以移动状态点",
+   "essePontoFicaAcimaDa": "该点位于饱和曲线之上（雾区）：请选择曲线以下的点。",
+   "hKjKg": "h = {{v0}} kJ/kg",
+   "pKpa": "{{v0}}P = {{v1}} kPa",
+   "tbsC": "Tdb {{v0}} °C",
+   "tbsC2": "Tdb = {{v0}} °C",
+   "tbsX1fC": "Tdb = %{x:.1f} °C",
+   "tbuC": "Twb {{v0}} °C",
+   "tbuC2": "Twb = {{v0}} °C",
+   "temperaturaDeBulboSecoTbs": "干球温度 Tdb (°C)",
+   "topCenter": "top center",
+   "torvC": "Tdp {{v0}} °C",
+   "vMKg": "v = {{v0}} m³/kg",
+   "wGKg": "W = {{v0}} g/kg",
+   "wY1fGKg": "W = %{y:.1f} g/kg"
+  },
+  "psyProcHTML": {
+   "aAguaEvaporaComO": "水靠空气自身的热量蒸发：状态点沿等湿球温度线上升（近似等焓）。效率为 100 % 时，空气在 Twb 下饱和离开。这就是蒸发式冷却器和绝热干燥。",
+   "acimaDoOrvalhoSoCalor": "高于露点时，只有显热（水平向左）。低于露点时，空气沿饱和曲线变化，水分冷凝：这就是空调除湿的原理。",
+   "correnteBBulboSeco": "气流 B：干球温度",
+   "correnteBUmidadeRelativa": "气流 B：相对湿度",
+   "eficienciaDeSaturacao": "饱和效率",
+   "escolhaUmProcessoParaVer": "选择一个过程，查看空气在焓湿图上的路径、终态以及交换的热量和水量。",
+   "fracaoDoArSecoQue": "来自气流 A（状态 1）的干空气分数",
+   "naMisturaAdiabaticaWE": "绝热混合时，W 和 h 是按干空气质量加权的平均值：混合点位于 A 与 B 的连线上，更靠近流量较大的气流（杠杆规则）。",
+   "oVaporTrazAPropria": "蒸汽带入自身的焓：状态点几乎竖直上升，并略有升温。",
+   "tc": "Tc",
+   "temperaturaDeSaidaDoAr": "空气出口温度（盘管）",
+   "temperaturaDoVapor": "蒸汽温度",
+   "temperaturaFinalDoAr": "空气终温",
+   "tv": "Tv",
+   "vaporInjetado": "喷入蒸汽量",
+   "wFicaConstanteOPonto": "W 保持不变：状态点水平向右移动。尽管空气中的水量不变，相对湿度却下降。"
+  },
+  "psyRow": {
+   "barraDeslizante": "{{v0}}（滑块）"
+  },
+  "psyRun": {
+   "aguaAdicionadaAoAr": "加入空气的水量",
+   "aguaCondensada": "冷凝水量",
+   "calorEspecificoDoArUmido": "湿空气比热容",
+   "calorNaVazaoInformada": "给定风量下的热量",
+   "calorTrocadoPorKgDe": "每 kg 干空气交换的热量（+ 为吸收）",
+   "correnteBWH": "气流 B：W / h",
+   "cs1006186": "cs = 1.006 + 1.86·W",
+   "estado1PKpa": "（状态 1，P = {{v0}} kPa）",
+   "estadoFinalBulboSeco": "终态：干球温度",
+   "estadoFinalBulboUmidoOrvalho": "终态：湿球温度 / 露点",
+   "estadoFinalEntalpia": "终态：焓",
+   "estadoFinalUmidadeAbsoluta": "终态：含湿量",
+   "estadoFinalUmidadeRelativa": "终态：相对湿度",
+   "estadoValidoTbsCUr": "✔ 状态有效：Tdb = {{v0}} °C，RH = {{v1}} %，W = {{v2}} g/kg。",
+   "fatorDeCalorSensivel": "显热比",
+   "gKgKjKg": "g/kg / kJ/kg",
+   "grauDeSaturacao": "饱和度",
+   "h1006TbsW": "h = 1.006·Tdb + W·(2501 + 1.86·Tdb)",
+   "hylandEWexlerAshrae": "Hyland 和 Wexler (ASHRAE)",
+   "mAgua": "ṁ_水",
+   "mKgArSeco": "m³/kg 干空气",
+   "massaEspecificaDoArUmido": "湿空气密度",
+   "medidaComTermometroComum": "用普通温度计测量",
+   "naoHaTrocaDeCalor": "空气与外界没有换热：焓的升高来自喷入蒸汽自身的能量。",
+   "oCalorRetiradoDescontaA": "排出的热量扣除了在 Tdb₂ 下离开的冷凝水的焓（q = h₂ − h₁ + (W₁ − W₂)·4.186·Tdb₂）。空气以饱和状态离开（理想盘管）；实际出口 RH 为 85 % 到 95 %。",
+   "parcelaSensivelLatente": "显热 / 潜热部分",
+   "pressaoDeSaturacaoDoVapor": "饱和水蒸气压力",
+   "pressaoParcialDoVapor": "水蒸气分压",
+   "pvPW0621945": "pv = P·W / (0.621945 + W)",
+   "pwsTorvPv": "pws(Tdp) = pv",
+   "qsQl": "qs / ql",
+   "saturacaoAdiabaticaW25012": "绝热饱和：W = [(2501 − 2.326·Twb)·Ws(Twb) − 1.006·(Tdb − Twb)] / (2501 + 1.86·Tdb − 4.186·Twb)",
+   "tbs": "Tdb₂",
+   "tbuTorv": "Twb₂ / Tdp₂",
+   "umidadeAbsolutaNaSaturacao": "饱和含湿量",
+   "ur": "RH (φ)",
+   "ur2": "RH₂",
+   "urPvPwsTbs": "RH = pv / pws(Tdb)",
+   "v0287042Tbs273": "v = 0.287042·(Tdb + 273.15)·(1 + 1.607858·W) / P",
+   "variacaoDaUmidadeAbsoluta": "含湿量变化",
+   "variacaoDeEntalpia": "焓变",
+   "vazaoDeArSeco": "干空气流量",
+   "w0621945PvP": "W = 0.621945·pv / (P − pv)",
+   "wComPvPwsTbs": "W，取 pv = pws(Tdb)",
+   "wWs": "μ = W / Ws",
+   "wXWA1": "W₃ = x·W_A + (1 − x)·W_B，h₃ = x·h_A + (1 − x)·h_B，其中 x 为气流 A 的干空气分数。",
+   "ws": "Ws"
+  },
+  "psySummary": {
+   "abrirACartaPsicrometricaBarras": "💧 打开焓湿图（滑块、图表和过程）",
+   "tbsCUrTbuC": "Tdb = {{v0}} °C · RH = {{v1}} % · Twb = {{v2}} °C",
+   "wGKgHKj": "W = {{v0}} g/kg · h = {{v1}} kJ/kg · P = {{v2}} kPa"
+  },
+  "psyTable": {
+   "comoSeCalcula": "计算方法",
+   "propriedade": "性质",
+   "simbolo": "符号",
+   "unidade": "单位"
   },
   "reactionsHTML": {
    "adicionarReacao": "+ 添加反应",
@@ -6457,6 +6594,14 @@
   "product": {
    "nome": "产品（出口）"
   },
+  "psychro_chart": {
+   "nome": "教学用焓湿图：可用任意两个输入确定湿空气状态，带滑块和过程（加热、冷却、加湿和混合）",
+   "param": {
+    "psy": {
+     "rotulo": "空气状态、过程、压力和风量（在模块窗口中）"
+    }
+   }
+  },
   "pulp_washer": {
    "nome": "本色浆洗涤和筛选（逆流）：稀释因子、Nordén E 因子、滤液和浆渣",
    "param": {
@@ -8935,6 +9080,20 @@
    },
    "nome": "热力学：湿蒸汽节流阀"
   },
+  "carta_psicrometrica_ar_condicionado": {
+   "descricao": "32 °C、60 % 的空气经盘管冷却到 13 °C（除湿、显热和潜热）",
+   "item": {
+    "cp101ArCondicionado": "CP-101 空调"
+   },
+   "nome": "焓湿图：空调"
+  },
+  "carta_psicrometrica_secagem_altitude": {
+   "item": {
+    "cartaPsicrometricaAquecimentoDoAr": "焓湿图：干燥空气的加热",
+    "cp101ArDeSecagem": "CP-101 干燥空气（900 m）"
+   },
+   "titulo": "焓湿图：海拔 900 m 处的空气在进入干燥器前从 22 °C 加热到 60 °C（干球 + 湿球）"
+  },
   "centrifuga_leite": {
    "item": {
     "centrifugaDesnatadeiraCf201": "脱脂离心机 CF-201",
@@ -11052,6 +11211,9 @@
   "pasteurizer": {
    "reg": "再生"
   },
+  "psychro_chart": {
+   "urTbuW": "RH · Twb · W"
+  },
   "pulp_washer": {
    "agua": "水"
   },
@@ -11298,12 +11460,12 @@
    "licencaGpl30Only": "许可证：<0>GPL-3.0-only</0>，依据项目的覆盖范围声明（版本、例外和待定事项）。第三方组件遵循各自的许可证。",
    "manualPdf": "📘 手册（PDF）",
    "monteFluxogramasDeProcessosQuimicos": "直接在浏览器中免费搭建化工和生物过程流程图：McCabe-Thiele 精馏、动态 CSTR 和 PFR 反应器、换热器、萃取器、干燥器、结晶器、生物反应器、生物柴油反应器、离心机、巴氏杀菌机、高炉、水泥窑、筒仓、连续沉降器和连续硫酸盐法蒸煮器，收录 4 万多种化合物和 102 个现成示例，包括从沥青铀矿到 UO₂ 芯块的核燃料循环，以及铁矿开采、钢铁联合企业、纸浆造纸厂、水泥厂和两座硫酸厂的完整流程，还有沼气池、啤酒、卡沙夏和软饮料生产、速溶咖啡和简化炼油厂。人工智能助手可以讨论工艺、读取图片并提出改进建议。",
-   "novoNa523Energia": "<0>⚡</0> <1>5.23 版新增：</1>完整的电力板块：100 台以上风机的风电场、光伏阵列、伊泰普式水电站和欧洲燃煤电厂，并附两个示例：伊泰普，以及四种 1 000 MW 电源的比较（发电量、成本、占地和 CO₂） <2>→</2>",
    "novoNa524Datacenter": "<0>🖥️</0> <1>5.24 版新增：</1>组件面板新增 AI 数据中心：GPU 机柜芯片直接水冷、PUE 和冷却塔用水，并附得克萨斯州西部 AI 数据中心示例，连接板式换热器、无冷水机组的冷却塔和风电场 <2>→</2>",
    "novoNa525Liquefacao": "<0>❄️</0> <1>5.25 版新增：</1>氧气液化：5 级空气压缩并带冷却器和冷凝水排放、带组合曲线的冷箱多股流换热器、循环透平膨胀机（克劳德循环）和林德双塔，产出气氧和液氧 <2>→</2>",
    "novoNa526Zinco": "<0>⚡</0> <1>5.26 版新增：</1>从闪锌矿到金属锌：矿山、铅锌浮选、焙烧及硫酸厂、中性浸出和热酸浸出、铁矾法除铁、锌粉净化、电积和 SHG 锌铸锭 <2>→</2>",
    "novoNa527Metais": "<0>🦴</0> <1>5.27 版新增：</1>炭吸附重金属：铅、镉、铜、锌、镍、汞、铬和砷在骨炭、活性炭以及象草、甘蔗渣、稻壳和牛粪生物炭上的吸附，用数据拟合等温线（Langmuir、Freundlich 和 Sips）、动力学、机理和穿透曲线 <2>→</2>",
    "novoNa528Secador": "<0>🔥</0> <1>5.28 新增：</1>间歇和连续红外干燥器，适用于甘蔗渣、菠萝、草莓、污泥、咖啡和大豆：切片质量和厚度、湿基初始含水率、空气流量/温度/湿度滑块、X × t 和速率 × X 曲线，以及五个动力学模型（Page、Lewis、Henderson 和 Pabis、对数模型和 Midilli）的干燥数据拟合 <2>→</2>",
+   "novoNa529Carta": "<0>💧</0> <1>5.29 新增：</1>元件库中的教学用焓湿图：学生可任选两个输入（干球、湿球、相对湿度、露点、含湿量或焓），拖动滑块或单击图面，即可看到湿空气的全部性质及公式，并演示加热、冷却冷凝除湿、加湿、气流混合和海拔的影响 <2>→</2>",
    "pularParaOConteudo": "跳到正文",
    "simulaFacilIaVersao5": "",
    "title": "仅供学术和教学使用 · 测试阶段版本（阅读说明）",
@@ -12873,6 +13035,45 @@
   },
   "PIPE_MAT": {
    "acoComercial": "商品钢管"
+  },
+  "PSY_PAIRS": {
+   "td": "Td"
+  },
+  "PSY_PAIR_LBL": {
+   "bulboSecoBulboUmidoPsicrometro": "干球 + 湿球（干湿球温度计）",
+   "bulboSecoEntalpia": "干球 + 焓",
+   "bulboSecoPontoDeOrvalho": "干球 + 露点",
+   "bulboSecoUmidadeAbsoluta": "干球 + 含湿量",
+   "bulboSecoUmidadeRelativa": "干球 + 相对湿度",
+   "bulboUmidoUmidadeRelativa": "湿球 + 相对湿度",
+   "entalpiaUmidadeRelativa": "焓 + 相对湿度"
+  },
+  "PSY_PROC": {
+   "aquecimentoSensivel": "显热加热",
+   "misturaDeDuasCorrentesDe": "两股空气混合",
+   "nenhumSoOEstadoDo": "无（仅空气状态）",
+   "resfriamentoComCondensacaoAbaixoDo": "冷却（低于露点时冷凝）",
+   "umidificacaoAdiabaticaResfriamentoEv": "绝热加湿（蒸发冷却）",
+   "umidificacaoComVapor": "蒸汽加湿"
+  },
+  "PSY_VARS": {
+   "entalpiaEspecifica": "比焓",
+   "gKgArSeco": "g/kg 干空气",
+   "hKjKgArSeco": "(h, kJ/kg 干空气)",
+   "kjKgArSeco": "kJ/kg 干空气",
+   "tbs": "Tdb",
+   "tbsC": "(Tdb, °C)",
+   "tbu": "Twb",
+   "tbuC": "(Twb, °C)",
+   "temperaturaDeBulboSeco": "干球温度",
+   "temperaturaDeBulboUmido": "湿球温度",
+   "temperaturaDeOrvalho": "露点温度",
+   "torv": "Tdp",
+   "torvC": "(Tdp, °C)",
+   "umidadeAbsoluta": "含湿量",
+   "umidadeRelativa": "相对湿度",
+   "ur": "(RH, %)",
+   "wGKgArSeco": "(W, g/kg 干空气)"
   },
   "PV_MODS": {
    "filmeFinoCdte": "CdTe 薄膜",
@@ -17231,6 +17432,40 @@
   "psdPlot": {
    "passanteAcumulado": "累积通过率（%）",
    "tamanhoDaParticula": ""
+  },
+  "psyProcess": {
+   "aMisturaPassaDaSaturacao": "混合后超过饱和：形成雾（饱和曲线是下凹的）",
+   "noAquecimentoATemperaturaFinal": "加热时，终温应高于初温",
+   "noResfriamentoATemperaturaDe": "冷却时，出口温度应低于入口温度",
+   "vaporDemaisOArPassa": "蒸汽过多：空气超过饱和并形成雾；终态已限制在饱和曲线上"
+  },
+  "psyState": {
+   "aCombinacaoDaUmidadeNegativa": "该组合得到负的含湿量：已改用干空气 (W = 0)",
+   "aCombinacaoFicaAcimaDa": "该组合位于饱和曲线之上（雾区）：已改用该温度下的饱和空气",
+   "aUmidadeRelativaNaoPassa": "相对湿度不能超过 100 %",
+   "oBulboUmidoNaoPode": "湿球温度不能高于干球温度：已取 Twb = Tdb（饱和空气）",
+   "oPontoDeOrvalhoNao": "露点不能高于干球温度：已取 Tdp = Tdb（饱和空气）"
+  },
+  "psychro_chart": {
+   "bulboSecoBulboUmidoOrvalho": "干球 / 湿球 / 露点",
+   "cGKgKjKg": "{{v0}} °C / {{v1}} % / {{v2}} g/kg / {{v3}} kJ/kg",
+   "calorPorKgDeAr": "每 kg 干空气的热量（+ 为空气吸收）",
+   "cartaPsicrometricaPKpa": "焓湿图 (P = {{v0}} kPa)",
+   "entalpiaEspecificaH": "比焓 h",
+   "entradas": "输入（{{v0}}）",
+   "estadoDoAr": "空气状态",
+   "estadoFinalTbsUrW": "终态：Tdb / RH / W / h",
+   "kwKgH": "{{v0}} kW / {{v1}} kg/h",
+   "mKgArSecoKg": "{{v0}} m³/kg 干空气 / {{v1}} kg/m³",
+   "naVazaoDeMH": "风量 {{v0}} m³/h（{{v1}} kg/h 干空气）时：热量 / 水量",
+   "pressaoAtmosfericaAltitudeM": "大气压力（海拔 {{v0}} m）",
+   "pressaoParcialDoVaporDe": "水蒸气分压 / 饱和压力",
+   "temperaturaDeBulboSecoC": "干球温度 (°C)",
+   "umidadeAbsolutaWGKg": "含湿量 W (g/kg 干空气)",
+   "umidadeAbsolutaWNaSaturacao": "含湿量 W（饱和时为 Ws）",
+   "umidadeRelativaGrauDeSaturacao": "相对湿度 / 饱和度",
+   "ur": "RH = {{v0}} %",
+   "volumeEspecificoVMassaEspecifica": "比体积 v / 湿空气密度"
   },
   "pulp_washer": {
    "aPolpaNaoTemFibras": "",

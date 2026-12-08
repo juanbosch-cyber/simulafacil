@@ -33654,7 +33654,9 @@ def pfr_transiente(P, nome):
     try { pfd.fit(); runSimulation(true); renderProps(); } finally { SF.limiteMs = 20000; try { localStorage.removeItem('simulafacil.boot'); } catch (e) { /* */ } }
     if (travouAntes) toast('O projeto anterior travou o programa e foi guardado à parte. Abrimos um exemplo limpo; use um modelo termodinâmico mais leve (NRTL ou Peng-Robinson).', 9000);
   }));
-  (function () { let noShow = false; try { noShow = localStorage.getItem('simulafacil.noWelcome') === '1'; } catch (e) { /* */ } if (!noShow) openWelcome(); })();
+  // simulador.html?exemplo=<chave> abre o exemplo direto (link da primeira página), sem a tela de boas-vindas
+  const exUrl = (() => { try { const k = new URLSearchParams(location.search).get('exemplo'); return k && SF.examples.find(x => x.key === k); } catch (e) { return null; } })();
+  (function () { let noShow = false; try { noShow = localStorage.getItem('simulafacil.noWelcome') === '1'; } catch (e) { /* */ } if (!noShow && !exUrl) openWelcome(); })();
   /* ------------------------------------------------------------------ versão para celular (mesmo programa, outra arrumação da tela) */
   const VM_KEY = 'simulafacil.viewMode', SIDE_VIEWS = ['props', 'results', 'agent', 'thermo'];
   function phoneLike() {
@@ -33762,6 +33764,11 @@ def pfr_transiente(P, nome):
     setTimeout(() => $('#mobGo').focus(), 50);
   })();
   if (SF.agent) SF.agent.init(SF.app);
+  if (exUrl) setTimeout(() => {   // exemplo pedido na URL; a carta psicrométrica e a cinética abrem já com a janela do bloco
+    loadExample(exUrl);
+    const b = exUrl.fs.blocks.length === 1 && exUrl.fs.blocks[0];
+    if (b && (b.type === 'psychro_chart' || b.type === 'chem_kinetics')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'psychro_chart' ? psyOpen : ckOpen)(b.id); }, 600);
+  }, 0);
 })();
 
 </script>

@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.28.2';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.29.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1568,6 +1568,26 @@ body:not(.mobile) .work { min-height: 700px; }
 .ck-fitout { margin-top: 8px; }
 .ck-res tfoot td { font-size: 13px; color: var(--muted); white-space: normal; }
 @media (max-width: 1280px) { .ck { grid-template-columns: minmax(0, 1fr); } }
+/* versão 5.29: janela da carta psicrométrica (reaproveita a grade e as caixas da cinética) */
+.ps-sl { padding: 6px 0; border-bottom: 1px solid var(--panel-2); }
+.ps-sl > label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+.ps-sl-in { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 10px; align-items: center; }
+.ps-sl-in input[type=range] { width: 100%; min-width: 0; margin: 0; height: 28px; accent-color: #2563c9; cursor: pointer; padding: 0; border: 0; background: transparent; }
+.ps-sl-in input[type=number] { width: 100%; font-family: var(--mono); text-align: right; }
+.ps-layers { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 4px; }
+.ps-plot { min-height: 420px; }
+.ps-res td.num, .ps-res th.num { text-align: right; }
+.ps-res td.ps-eq { font: 12px var(--mono); color: var(--muted); white-space: normal; min-width: 220px; }
+.ps-how { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.55; }
+.ps .ck-f select { text-align: left; font-family: inherit; }
+@media (max-width: 1280px) { .ps { display: flex; flex-direction: column; gap: 0; } .ps .ck-left, .ps .ck-right { display: contents; }
+  .ps .ck-box, .ps-o1 { min-width: 0; max-width: 100%; } .ps-o1 { order: 1; } .ps-o2 { order: 2; } .ps-o3 { order: 3; } .ps-o4 { order: 4; } .ps-o5 { order: 5; } .ps .ck-right > .ck-box:first-child { margin-top: 10px; } }
+.ps .ck-f { grid-template-columns: minmax(0, 1fr) minmax(140px, 1.2fr); }
+body.mobile .ps .ck-f { grid-template-columns: minmax(0, 1fr); }
+body.mobile .ps-sl-in { grid-template-columns: minmax(0, 1fr) 96px; }
+body.mobile .ps-sl-in input[type=range] { height: var(--tap); }
+body.mobile .ps-layers .ck-chk { min-height: var(--tap); }
+body.mobile .ps-res td.ps-eq { min-width: 180px; }
 body.mobile .ck-rxh { display: none; }
 body.mobile .ck-rxt { gap: 8px; }
 body.mobile .ck-rx { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
@@ -1877,7 +1897,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.28.2</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.29.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2033,7 +2053,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.28.2</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.29.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -5682,6 +5702,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'span', label: 'Faixa do gráfico de temperatura (±)', u: 'K', def: 300 }] },
     chem_kinetics: { label: 'Cinética química: análise gráfica de reações (6 EDOs de A a F, k em barras deslizantes; contínuo ou batelada)', cat: 'Reatores', ins: [], outs: [], params: [
       { k: 'kin', label: 'Reações, constantes k, ordens r, C0, Cf, F/V e tempo final (na janela do bloco)', type: 'chemkin', get def() { return ckPreset(); } }] },
+    psychro_chart: { label: 'Carta psicrométrica didática: estado do ar úmido por qualquer par de entradas, barras deslizantes e processos (aquecimento, resfriamento, umidificação e mistura)', cat: 'Secagem e cristalização', ins: [], outs: [], params: [
+      { k: 'psy', label: 'Estado do ar, processo, pressão e vazão (na janela do bloco)', type: 'psychro', get def() { return psyPreset(); } }] },
     bioreactor_tosetto: { label: 'Biorreatores contínuos em série — fermentação alcoólica (equação de Tosetto)', cat: 'Bioprocessos', ins: ['feed', 'side'], outs: ['product', 'gas'], params: [
       { k: 'mode', label: 'Operação', type: 'select', options: ['contínuo: biorreatores em série (como no artigo)', 'batelada: um biorreator'], def: 'contínuo: biorreatores em série (como no artigo)' },
       { k: 'Nr', label: 'Número de biorreatores em série', u: '', def: 3 },
@@ -15630,6 +15652,194 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     return { out: {}, res: decBR(decK(res)), warn: decW(warn), plots: ckPlots(s), massUtil: 0 };
   };
 
+  /* ================================================================== versão 5.29: carta psicrométrica didática
+     Ar úmido pelas equações do ASHRAE Handbook – Fundamentals (2017, cap. 1): pressão de saturação de Hyland e Wexler
+     (sobre a água e sobre o gelo), W = 0,621945·pv/(P − pv), h = 1,006·T + W·(2501 + 1,86·T),
+     v = 0,287042·(T + 273,15)·(1 + 1,607858·W)/P e a temperatura de bulbo úmido termodinâmica (eqs. 33 e 35).
+     Fator de intensificação f = 1 (W fica até cerca de 1 % abaixo das tabelas da ASHRAE na faixa da carta). O estado sai de qualquer par de entradas;
+     os processos são aquecimento, resfriamento (com ou sem condensação), umidificação adiabática, injeção de vapor
+     e mistura de duas correntes. */
+  const PSY_VARS = {
+    T: { sym: 'Tbs', tag: '(Tbs, °C)', name: 'Temperatura de bulbo seco', u: '°C', min: -10, max: 55, step: 0.1 },
+    UR: { sym: 'UR', tag: '(UR, %)', name: 'Umidade relativa', u: '%', min: 0, max: 100, step: 0.5 },
+    Tbu: { sym: 'Tbu', tag: '(Tbu, °C)', name: 'Temperatura de bulbo úmido', u: '°C', min: -10, max: 45, step: 0.1 },
+    Td: { sym: 'Torv', tag: '(Torv, °C)', name: 'Temperatura de orvalho', u: '°C', min: -20, max: 45, step: 0.1 },
+    W: { sym: 'W', tag: '(W, g/kg ar seco)', name: 'Umidade absoluta', u: 'g/kg ar seco', min: 0, max: 30, step: 0.1 },
+    h: { sym: 'h', tag: '(h, kJ/kg ar seco)', name: 'Entalpia específica', u: 'kJ/kg ar seco', min: -10, max: 130, step: 0.5 }
+  };
+  const PSY_PAIRS = { tbs_ur: ['T', 'UR'], tbs_tbu: ['T', 'Tbu'], tbs_td: ['T', 'Td'], tbs_w: ['T', 'W'], tbs_h: ['T', 'h'], h_ur: ['h', 'UR'], tbu_ur: ['Tbu', 'UR'] };
+  const PSY_PAIR_LBL = { tbs_ur: 'Bulbo seco + umidade relativa', tbs_tbu: 'Bulbo seco + bulbo úmido (psicrômetro)', tbs_td: 'Bulbo seco + ponto de orvalho',
+    tbs_w: 'Bulbo seco + umidade absoluta', tbs_h: 'Bulbo seco + entalpia', h_ur: 'Entalpia + umidade relativa', tbu_ur: 'Bulbo úmido + umidade relativa' };
+  const PSY_PROC = { none: 'Nenhum (só o estado do ar)', heat: 'Aquecimento sensível', cool: 'Resfriamento (com condensação abaixo do orvalho)',
+    evap: 'Umidificação adiabática (resfriamento evaporativo)', steam: 'Umidificação com vapor', mix: 'Mistura de duas correntes de ar' };
+  function psyPws(T) {   // pressão de saturação (kPa), Hyland e Wexler
+    const K = T + 273.15;
+    const ln = T >= 0 ? -5.8002206e3 / K + 1.3914993 - 4.8640239e-2 * K + 4.1764768e-5 * K * K - 1.4452093e-8 * K * K * K + 6.5459673 * Math.log(K)
+      : -5.6745359e3 / K + 6.3925247 - 9.677843e-3 * K + 6.2215701e-7 * K * K + 2.0747825e-9 * K * K * K - 9.484024e-13 * K * K * K * K + 4.1635019 * Math.log(K);
+    return Math.exp(ln) / 1000;
+  }
+  function psyBis(f, lo, hi, n) {   // bissecção (f crescente ou decrescente)
+    let flo = f(lo);
+    for (let k = 0; k < (n || 70); k++) { const mid = 0.5 * (lo + hi), fm = f(mid); if ((fm > 0) === (flo > 0)) { lo = mid; flo = fm; } else hi = mid; }
+    return 0.5 * (lo + hi);
+  }
+  const psyWpv = (pv, P) => 0.621945 * pv / Math.max(1e-9, P - pv);
+  const psyPvW = (W, P) => P * W / (0.621945 + W);
+  const psyWs = (T, P) => psyWpv(Math.min(psyPws(T), 0.999 * P), P);
+  const psyH = (T, W) => 1.006 * T + W * (2501 + 1.86 * T);
+  const psyV = (T, W, P) => 0.287042 * (T + 273.15) * (1 + 1.607858 * W) / P;
+  const psyTsat = pv => psyBis(T => psyPws(T) - pv, -100, 200);
+  function psyWbu(T, Tbu, P) {   // W a partir de Tbs e Tbu (ASHRAE, eqs. 33 e 35)
+    const Ws = psyWs(Tbu, P);
+    return Tbu >= 0 ? ((2501 - 2.326 * Tbu) * Ws - 1.006 * (T - Tbu)) / (2501 + 1.86 * T - 4.186 * Tbu)
+      : ((2830 - 0.24 * Tbu) * Ws - 1.006 * (T - Tbu)) / (2830 + 1.86 * T - 2.1 * Tbu);
+  }
+  const psyTbu = (T, W, P) => psyBis(x => psyWbu(T, x, P) - W, -60, T);
+  const psyThW = (h, W) => (h - 2501 * W) / (1.006 + 1.86 * W);
+  // todas as propriedades a partir de (Tbs, W)
+  function psyProps(T, W, P) {
+    const pws = psyPws(T), pv = psyPvW(W, P), Ws = psyWs(T, P), v = psyV(T, W, P);
+    return { T, W, P, pv, pws, UR: 100 * pv / pws, Ws, mu: 100 * W / Ws, Td: W > 1e-7 ? psyTsat(pv) : -100, Tbu: psyTbu(T, W, P), h: psyH(T, W), v, rho: (1 + W) / v, cs: 1.006 + 1.86 * W };
+  }
+  // estado a partir de um par de entradas: devolve as propriedades e os avisos
+  function psyState(pair, a, b, P) {
+    const warn = [], vars = PSY_PAIRS[pair] || PSY_PAIRS.tbs_ur;
+    const V = { [vars[0]]: a, [vars[1]]: b };
+    let T, W;
+    if (V.UR != null) { if (V.UR > 100) { V.UR = 100; warn.push('a umidade relativa não passa de 100 %'); } if (V.UR < 0) V.UR = 0; }
+    if (pair === 'h_ur') T = psyBis(x => psyH(x, psyWpv(Math.min(V.UR / 100 * psyPws(x), 0.95 * P), P)) - V.h, -60, 95);
+    else if (pair === 'tbu_ur') T = V.UR >= 100 ? V.Tbu : psyBis(x => V.UR / 100 - psyPvW(Math.max(0, psyWbu(x, V.Tbu, P)), P) / psyPws(x), V.Tbu, V.Tbu + 120);
+    else T = V.T;
+    if (pair === 'tbs_ur' || pair === 'h_ur' || pair === 'tbu_ur') W = psyWpv(Math.min(V.UR / 100 * psyPws(T), 0.95 * P), P);
+    else if (pair === 'tbs_tbu') { let x = V.Tbu; if (x > T) { x = T; warn.push('o bulbo úmido não pode passar do bulbo seco: usei Tbu = Tbs (ar saturado)'); } W = psyWbu(T, x, P); }
+    else if (pair === 'tbs_td') { let x = V.Td; if (x > T) { x = T; warn.push('o ponto de orvalho não pode passar do bulbo seco: usei Torv = Tbs (ar saturado)'); } W = psyWpv(psyPws(x), P); }
+    else if (pair === 'tbs_w') W = V.W / 1000;
+    else if (pair === 'tbs_h') W = (V.h - 1.006 * T) / (2501 + 1.86 * T);
+    const Ws = psyWs(T, P);
+    if (!(W >= 0)) { W = 0; warn.push('a combinação dá umidade negativa: usei ar seco (W = 0)'); }
+    if (W > Ws * 1.0005) { W = Ws; warn.push('a combinação fica acima da curva de saturação (névoa): usei o ar saturado nessa temperatura'); }
+    return { s: psyProps(T, W, P), warn };
+  }
+  // valor de uma variável da carta no estado s (para os campos do par escolhido)
+  const psyGet = (s, k) => k === 'W' ? 1000 * s.W : s[k];
+  const psyPalt = z => 101.325 * Math.pow(1 - 2.25577e-5 * z, 5.2559);   // pressão (kPa) pela altitude (m), ASHRAE eq. 3
+  const psyAltP = P => (1 - Math.pow(P / 101.325, 1 / 5.2559)) / 2.25577e-5;
+  function psyPreset() {
+    return { pair: 'tbs_ur', a: 25, b: 50, P: 101.325, alt: 0, V: 1000, layers: { ur: true, tbu: true, h: false, v: true, guide: true },
+      proc: { type: 'none', T2: 40, Tc: 12, eff: 80, dW: 5, Tv: 100, TB: 35, URB: 40, x: 50 } };
+  }
+  function psyNorm(p) {
+    const d = psyPreset(), o = Object.assign({}, d, p || {});
+    o.layers = Object.assign({}, d.layers, (p && p.layers) || {}); o.proc = Object.assign({}, d.proc, (p && p.proc) || {});
+    if (!PSY_PAIRS[o.pair]) o.pair = 'tbs_ur';
+    if (!PSY_PROC[o.proc.type]) o.proc.type = 'none';
+    ['a', 'b', 'P', 'alt', 'V'].forEach(k => { o[k] = +o[k]; if (!isFinite(o[k])) o[k] = d[k]; });
+    Object.keys(d.proc).forEach(k => { if (k !== 'type') { o.proc[k] = +o.proc[k]; if (!isFinite(o.proc[k])) o.proc[k] = d.proc[k]; } });
+    o.P = Math.min(200, Math.max(30, o.P)); o.V = Math.max(0, o.V);
+    return o;
+  }
+  // processo a partir do estado 1: estado final, caminho na carta, calor e água por kg de ar seco e na vazão informada
+  function psyProcess(m, s1) {
+    const p = m.proc, P = m.P, warn = [], out = { type: p.type, warn };
+    if (p.type === 'none') return null;
+    const md = m.V / 3600 / s1.v;   // vazão de ar seco (kg/s)
+    out.md = md;
+    let s2, path, qw = 0;
+    if (p.type === 'heat') {
+      let T2 = p.T2; if (T2 < s1.T) { warn.push('no aquecimento, a temperatura final deve ser maior que a inicial'); }
+      s2 = psyProps(T2, s1.W, P); path = [[s1.T, s1.W], [T2, s1.W]];
+    } else if (p.type === 'cool') {
+      const Tc = p.Tc;
+      if (Tc > s1.T) warn.push('no resfriamento, a temperatura de saída deve ser menor que a de entrada');
+      if (Tc >= s1.Td) { s2 = psyProps(Tc, s1.W, P); path = [[s1.T, s1.W], [Tc, s1.W]]; }
+      else {   // abaixo do orvalho: o ar sai saturado na temperatura da serpentina e a água condensa (idealizado)
+        const W2 = psyWs(Tc, P); s2 = psyProps(Tc, W2, P);
+        path = [[s1.T, s1.W], [s1.Td, s1.W]]; for (let k = 1; k <= 24; k++) { const t = s1.Td + (Tc - s1.Td) * k / 24; path.push([t, psyWs(t, P)]); }
+        qw = (s1.W - W2) * 4.186 * Tc;   // entalpia do condensado que sai (kJ/kg ar seco)
+      }
+    } else if (p.type === 'evap') {
+      const eff = Math.min(100, Math.max(0, p.eff)) / 100, T2 = s1.T - eff * (s1.T - s1.Tbu);
+      s2 = psyProps(T2, Math.max(s1.W, psyWbu(T2, s1.Tbu, P)), P);
+      path = []; for (let k = 0; k <= 12; k++) { const t = s1.T + (T2 - s1.T) * k / 12; path.push([t, Math.max(s1.W, psyWbu(t, s1.Tbu, P))]); }
+    } else if (p.type === 'steam') {
+      const dW = Math.max(0, p.dW) / 1000, W2 = s1.W + dW, h2 = s1.h + dW * (2501 + 1.86 * p.Tv);
+      let T2 = psyThW(h2, W2), W2c = W2;
+      if (W2 > psyWs(T2, P)) { warn.push('vapor demais: o ar passa da saturação e forma névoa; o estado final foi limitado à curva de saturação'); T2 = psyBis(t => psyH(t, psyWs(t, P)) - h2, -40, 100); W2c = psyWs(T2, P); }
+      s2 = psyProps(T2, W2c, P); path = [[s1.T, s1.W], [T2, W2c]]; qw = -dW * (2501 + 1.86 * p.Tv);
+    } else if (p.type === 'mix') {
+      const sB = psyState('tbs_ur', p.TB, p.URB, P).s, x = Math.min(100, Math.max(0, p.x)) / 100;
+      const W3 = x * s1.W + (1 - x) * sB.W, h3 = x * s1.h + (1 - x) * sB.h;
+      let T3 = psyThW(h3, W3), W3c = W3;
+      if (W3 > psyWs(T3, P)) { warn.push('a mistura passa da saturação: forma névoa (a curva de saturação é côncava)'); T3 = psyBis(t => psyH(t, psyWs(t, P)) - h3, -40, 100); W3c = psyWs(T3, P); }
+      s2 = psyProps(T3, W3c, P); path = [[s1.T, s1.W], [sB.T, sB.W]]; out.sB = sB; out.x = x;
+    }
+    out.s2 = s2; out.path = path;
+    const dh = s2.h - s1.h, dW = s2.W - s1.W;
+    if (p.type === 'mix') { out.dh = dh; out.dW = dW; return out; }
+    out.q = dh + qw;   // calor trocado por kg de ar seco (+ recebido pelo ar, − retirado), descontada a entalpia da água que entra ou sai
+    if (p.type === 'steam') out.q = 0;
+    out.dh = dh; out.dW = dW;
+    out.qs = s1.cs * (s2.T - s1.T); out.ql = dh - out.qs;   // parcelas sensível e latente
+    out.shr = Math.abs(dh) > 1e-9 ? out.qs / dh : null;
+    return out;
+  }
+  // curvas da carta (UR, Tbu, h e v) na faixa [x0, x1] de Tbs
+  function psyChartLines(P, x0, x1, yMax) {
+    const L = { ur: [], tbu: [], h: [], v: [] }, Wmax = yMax / 1000;
+    const sat = (T) => psyWs(T, P);
+    for (let ur = 10; ur <= 100; ur += 10) {
+      const x = [], y = [];
+      for (let T = x0; T <= x1 + 1e-9; T += 0.5) { const W = psyWpv(Math.min(ur / 100 * psyPws(T), 0.95 * P), P); if (W > Wmax) { const Tl = psyBis(t => psyWpv(Math.min(ur / 100 * psyPws(t), 0.95 * P), P) - Wmax, T - 0.5, T); x.push(Tl); y.push(yMax); break; } x.push(T); y.push(1000 * W); }
+      L.ur.push({ v: ur, x, y });
+    }
+    for (let tb = Math.ceil(x0 / 5) * 5; tb <= x1; tb += 5) {
+      const Ws = sat(tb); if (1000 * Ws > yMax) break;
+      const x = [], y = []; const Tend = Math.min(x1, tb + (2501 - 2.326 * Math.max(0, tb)) * Ws / 1.006 + 2);
+      for (let k = 0; k <= 24; k++) { const T = tb + (Tend - tb) * k / 24, W = psyWbu(T, tb, P); if (W < 0) { x.push(psyBis(t => psyWbu(t, tb, P), T - (Tend - tb) / 24, T)); y.push(0); break; } x.push(T); y.push(1000 * W); }
+      L.tbu.push({ v: tb, x, y });
+    }
+    for (let h = Math.ceil(psyH(x0, 0) / 10) * 10; h <= psyH(x1, sat(x1)); h += 10) {
+      const Ti = psyBis(t => psyH(t, sat(t)) - h, -60, 120), T0 = h / 1.006, x = [], y = [];
+      if (1000 * sat(Ti) > yMax * 1.02) continue;
+      for (let k = 0; k <= 12; k++) { const T = Ti + (T0 - Ti) * k / 12; if (T > x1) { const Wx = (h - 1.006 * x1) / (2501 + 1.86 * x1); if (Wx >= 0) { x.push(x1); y.push(1000 * Wx); } break; } x.push(T); y.push(Math.max(0, 1000 * (h - 1.006 * T) / (2501 + 1.86 * T))); }
+      if (x.length > 1) L.h.push({ v: h, x, y });
+    }
+    const Wv = (T, v) => (P * v / (0.287042 * (T + 273.15)) - 1) / 1.607858;
+    for (let v = 0.74; v <= psyV(x1, sat(x1), P); v += 0.02) {
+      const T0 = P * v / 0.287042 - 273.15, Ti = psyBis(t => Wv(t, v) - sat(t), -60, T0), x = [], y = [];
+      if (Ti < x0 - 5) continue;
+      for (let k = 0; k <= 10; k++) { const T = Ti + (T0 - Ti) * k / 10; if (T > x1) break; x.push(T); y.push(Math.max(0, 1000 * Wv(T, v))); }
+      if (x.length > 1) L.v.push({ v: +v.toFixed(2), x, y });
+    }
+    return L;
+  }
+  SF.psy = { VARS: PSY_VARS, PAIRS: PSY_PAIRS, PAIR_LBL: PSY_PAIR_LBL, PROC: PSY_PROC, pws: psyPws, Ws: psyWs, Wbu: psyWbu, props: psyProps, state: psyState, get: psyGet,
+    Palt: psyPalt, altP: psyAltP, preset: psyPreset, norm: psyNorm, process: psyProcess, lines: psyChartLines, H: psyH, bis: psyBis };
+
+  IMPL.psychro_chart = function (th, b) {
+    const m = psyNorm(b.params && b.params.psy), r = psyState(m.pair, m.a, m.b, m.P), s = r.s, f = ckFmt, pr = psyProcess(m, s), warn = r.warn.slice();
+    const res = [{ k: 'Entradas (' + PSY_PAIR_LBL[m.pair] + ')', v: PSY_PAIRS[m.pair].map((k, j) => PSY_VARS[k].sym + ' = ' + f(j ? m.b : m.a) + ' ' + PSY_VARS[k].u).join('; '), u: '' },
+      { k: 'Pressão atmosférica (altitude ' + f(psyAltP(m.P)) + ' m)', v: f(m.P), u: 'kPa' },
+      { k: 'Bulbo seco / bulbo úmido / orvalho', v: f(s.T) + ' / ' + f(s.Tbu) + ' / ' + f(s.Td), u: '°C' },
+      { k: 'Umidade relativa / grau de saturação', v: f(s.UR) + ' / ' + f(s.mu), u: '%' },
+      { k: 'Umidade absoluta W (na saturação, Ws)', v: f(1000 * s.W) + ' (' + f(1000 * s.Ws) + ')', u: 'g/kg ar seco' },
+      { k: 'Entalpia específica h', v: f(s.h), u: 'kJ/kg ar seco' },
+      { k: 'Volume específico v / massa específica do ar úmido', v: f(s.v) + ' m³/kg ar seco / ' + f(s.rho) + ' kg/m³', u: '' },
+      { k: 'Pressão parcial do vapor / de saturação', v: f(s.pv) + ' / ' + f(s.pws), u: 'kPa' }];
+    if (pr) {
+      res.push({ k: 'Processo', v: PSY_PROC[pr.type], u: '' },
+        { k: 'Estado final: Tbs / UR / W / h', v: f(pr.s2.T) + ' °C / ' + f(pr.s2.UR) + ' % / ' + f(1000 * pr.s2.W) + ' g/kg / ' + f(pr.s2.h) + ' kJ/kg', u: '' });
+      if (pr.type !== 'mix') res.push({ k: 'Calor por kg de ar seco (+ recebido pelo ar)', v: f(pr.q), u: 'kJ/kg' },
+        { k: 'Na vazão de ' + f(m.V) + ' m³/h (' + f(3600 * pr.md) + ' kg/h de ar seco): calor / água', v: f(pr.q * pr.md) + ' kW / ' + f(3600 * pr.md * pr.dW) + ' kg/h', u: '' });
+      pr.warn.forEach(x => warn.push(x));
+    }
+    const L = psyChartLines(m.P, -10, 50, 30), series = L.ur.filter(c => c.v === 100 || c.v === 50).map(c => ({ name: 'UR = ' + c.v + ' %', x: c.x, y: c.y, color: '#2563c9', width: c.v === 100 ? 3 : 1.5, dash: c.v === 100 ? undefined : 'dot' }));
+    series.push({ name: 'Estado do ar', x: [s.T], y: [1000 * s.W], color: '#d1302b', width: 0, markers: true });
+    if (pr) series.push({ name: 'Processo: ' + PSY_PROC[pr.type], x: pr.type === 'mix' ? [s.T, pr.s2.T, pr.sB.T] : pr.path.map(q => q[0]), y: pr.type === 'mix' ? [1000 * s.W, 1000 * pr.s2.W, 1000 * pr.sB.W] : pr.path.map(q => 1000 * q[1]), color: '#e07b39', width: 3, markers: true });
+    const plots = [{ kind: 'curves', title: 'Carta psicrométrica (P = ' + f(m.P) + ' kPa)', data: { xLabel: 'Temperatura de bulbo seco (°C)', yLabel: 'Umidade absoluta W (g/kg de ar seco)', xRange: [-10, 50], series } }];
+    return { out: {}, res: decBR(decK(res)), warn: decW(warn), plots, massUtil: 0 };
+  };
+
   /* ================================================================== versão 5.2: fábrica de chocolate (do cacau à barra)
      Torrador de cacau, alcalinizador (processo holandês, K₂CO₃), moinho de cacau e refinadora de cinco cilindros, prensa de cacau
      (manteiga + torta), conchadeira e temperadeira com moldagem e túnel de resfriamento. Calor específico dos sólidos pelo modelo de
@@ -20387,6 +20597,20 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         note: 'O simulador lê as equações químicas digitadas, monta a matriz ν e as 6 EDOs e mostra o texto delas, como o programa MATLAB do bloco. As EDOs são integradas pelo método de Dormand-Prince (RK45 adaptativo), com Euler implícito se o sistema for rígido; o estado estacionário de cada F/V vem do método de Newton, com continuação a partir de F/V alto. Concentrações negativas, por erro numérico, são tratadas como zero nas velocidades.'
       };
     },
+    psychro_chart: () => {
+      const W = i('W'), Tb = sub(i('T'), 'bs'), Tu = sub(i('T'), 'bu'), pv = sub(i('p'), 'v'), pws = sub(i('p'), 'ws'), P = i('P'), h = i('h'), v = i('v');
+      return {
+        name: 'Carta psicrométrica: propriedades do ar úmido (ASHRAE Fundamentals, cap. 1) e processos do ar',
+        eqs: [eq('ln ' + pws + ' = ' + sub(i('C'), '8') + '/' + i('T') + ' + ' + sub(i('C'), '9') + ' + ' + sub(i('C'), '10') + i('T') + ' + ' + sub(i('C'), '11') + sup(i('T'), '2') + ' + ' + sub(i('C'), '12') + sup(i('T'), '3') + ' + ' + sub(i('C'), '13') + ' ln ' + i('T'), 'pressão de saturação de Hyland e Wexler (T em K; sobre o gelo abaixo de 0 °C)'),
+          eq(W + ' = 0,621945 ' + fr(pv, P + ' − ' + pv) + ',&nbsp; UR = ' + fr(pv, pws + '(' + Tb + ')'), 'umidade absoluta (kg de água/kg de ar seco) e umidade relativa'),
+          eq(h + ' = 1,006 ' + Tb + ' + ' + W + '(2501 + 1,86 ' + Tb + '),&nbsp; ' + v + ' = 0,287042 (' + Tb + ' + 273,15)(1 + 1,607858 ' + W + ')/' + P, 'entalpia (kJ/kg ar seco) e volume específico (m³/kg ar seco), P em kPa'),
+          eq(W + ' = ' + fr('(2501 − 2,326 ' + Tu + ')' + sub(W, 's') + '(' + Tu + ') − 1,006(' + Tb + ' − ' + Tu + ')', '2501 + 1,86 ' + Tb + ' − 4,186 ' + Tu), 'bulbo úmido termodinâmico (saturação adiabática)'),
+          eq(P + ' = 101,325 (1 − 2,25577·10⁻⁵ ' + i('Z') + ')' + sup('', '5,2559'), 'pressão pela altitude Z (m), atmosfera padrão'),
+          eq(i('q') + ' = ' + sub(h, '2') + ' − ' + sub(h, '1') + ' + (' + sub(W, '1') + ' − ' + sub(W, '2') + ')·4,186 ' + sub(Tb, '2') + ',&nbsp; ' + sub(W, '3') + ' = ' + i('x') + sub(W, 'A') + ' + (1 − ' + i('x') + ')' + sub(W, 'B'), 'resfriamento com condensação e mistura adiabática (o mesmo vale para h)')],
+        sym: [[Tb, 'temperatura de bulbo seco (°C)'], [Tu, 'temperatura de bulbo úmido (°C)'], [pv, 'pressão parcial do vapor de água (kPa)'], [pws, 'pressão de saturação do vapor (kPa)'], [W, 'umidade absoluta'], [i('x'), 'fração do ar seco que vem da corrente A']],
+        note: 'O fator de intensificação foi tomado igual a 1: W fica até cerca de 1 % abaixo das tabelas da ASHRAE na faixa da carta. No resfriamento abaixo do orvalho, o ar sai saturado na temperatura da serpentina (serpentina ideal). A umidificação adiabática segue a linha de bulbo úmido constante.'
+      };
+    },
     nuclear_reactor: () => {
       const m = s2 => sub(i('ṁ'), s2), h = s2 => sub(i('h'), s2), x = s2 => sub(i('x'), s2), FP = fr(i('F'), i('P'));
       return {
@@ -21541,6 +21765,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'A temperatura entra pela lei de Arrhenius: cada reação tem o seu k na temperatura de referência e a sua energia de ativação Ea, e a barra deslizante de T recalcula todos os k (o reator continua isotérmico). No exemplo de reações paralelas, a rota indesejada A → C tem Ea = 80 kJ/mol, o dobro da rota A → B: a 25 °C saem 80 % de B, mas a 60 °C só 42 %. É a regra prática de que a temperatura alta favorece a reação de maior energia de ativação, que o gráfico ln k × 1000/T mostra como a reta mais inclinada.',
       'Com o ΔH de cada reação, o bloco calcula o calor liberado q(t), por reação e no total, o calor acumulado e a carga da camisa. O exemplo de Klatt e Engell é o Van de Vusse a 114,2 °C, com k₁ = k₂ = 1,287·10¹² h⁻¹·exp(−9 758,3/T), k₃ = 9,043·10⁹ L/(mol·h)·exp(−8 560/T), ΔH = +4,2, −11,0 e −41,85 kJ/mol (na tabela, −83,7 kJ por mol de 2A → D), C_Af = 5,1 mol/L, F/V = 14,19 h⁻¹ e V = 10 L. O simulador reproduz o ponto de operação do artigo: C_A = 2,14 e C_B = 1,09 mol/L. As reações liberam 1,34 kW; a alimentação, entrando a 104,9 °C, absorve 1,03 kW para chegar a 114,2 °C, e a camisa retira os 0,31 kW restantes (1 110 kJ/h, contra 1 113,5 kJ/h de Klatt e Engell). Sem a camisa, a corrente esquentaria 12 K.',
       'Na aula de laboratório, o aluno cola na aba 3 a tabela medida (t, as concentrações e, se houver, a temperatura de cada ensaio), marca os k que quer estimar e clica em Ajustar. O programa minimiza a soma dos quadrados entre o calculado e o medido pelo método de Levenberg-Marquardt, mostra cada k com o intervalo de confiança de 95 %, o R² e o gráfico de paridade, e sobrepõe os pontos às curvas. Com ensaios em mais de uma temperatura, ajusta também as energias de ativação. O exemplo em série A → B → C traz dados didáticos simulados (modelo com ruído de 2 %) a 25, 35 e 45 °C: partindo de k₁ = 0,3 e k₂ = 0,1 min⁻¹, o ajuste encontra 0,500 e 0,203 min⁻¹, com Ea de 50 e 69 kJ/mol (os valores usados para gerar os dados são 0,5, 0,2, 50 e 70).'] },
+    psychro_chart: { ex: ex('carta-psicrometrica-ar-condicionado', 'Carta psicrométrica: ar-condicionado (resfriamento e desumidificação)'), p: [
+      'A carta psicrométrica reúne num só gráfico as propriedades do ar úmido: temperatura de bulbo seco, umidade absoluta, umidade relativa, bulbo úmido, ponto de orvalho, entalpia e volume específico. Como o ar úmido tem dois graus de liberdade numa pressão fixa, duas propriedades independentes marcam um ponto, e todas as outras são lidas nele.',
+      'Neste bloco, o aluno escolhe o par de entradas (bulbo seco e umidade relativa, bulbo seco e bulbo úmido, ponto de orvalho, umidade absoluta, entalpia…), move as barras deslizantes ou digita os valores, ou clica na carta. O ponto e as linhas guia até os eixos se movem na hora, e a tabela mostra cada propriedade com a fórmula usada.',
+      'Os processos mostram o caminho do ar: aquecimento sensível (horizontal), resfriamento com condensação abaixo do orvalho (a desumidificação do ar-condicionado), umidificação adiabática pela linha de bulbo úmido (resfriamento evaporativo e secagem) e mistura de duas correntes pela regra da alavanca. Com a vazão de ar, saem o calor em kW e a água em kg/h.',
+      'As equações são as do ASHRAE Handbook – Fundamentals (2017, cap. 1), com a pressão de saturação de Hyland e Wexler. A pressão pode ser mudada diretamente ou pela altitude: em São João del-Rei, a cerca de 900 m, a pressão é de uns 91 kPa, e a mesma umidade relativa tem cerca de 11 % mais água por kg de ar seco que no nível do mar.'] },
     nuclear_reactor: { ex: ex('usina-nuclear-pwr', 'Usina nuclear PWR completa (tipo Angra 2)'), p: [
       'No reator de água pressurizada (PWR), a fissão do urânio-235 libera cerca de 200 MeV por núcleo partido, quase tudo como energia cinética dos fragmentos, que vira calor dentro das pastilhas de UO₂. Cada pastilha fica em varetas de zircaloy agrupadas em elementos combustíveis; a água do circuito primário passa entre as varetas, retira o calor e desacelera os nêutrons (moderação), mantendo a reação em cadeia. A pressão de cerca de 158 bar, imposta pelo pressurizador, impede que essa água ferva, mesmo a 326 °C.',
       'O bloco faz o balanço de energia do primário pela IAPWS-IF97: a água entra pela perna fria, recebe a potência térmica e sai pela perna quente; a margem até a saturação é avisada quando fica pequena. Ele também calcula a taxa linear de calor nas varetas, a duração do ciclo e o número de elementos trocados a cada recarga pela queima de descarga, o U-235 fissionado, o urânio natural e o trabalho de separação (SWU) do enriquecimento e o calor de decaimento depois do desligamento, que explica por que o núcleo precisa de resfriamento mesmo com o reator parado.',
@@ -22255,6 +22484,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     reactor_kinetics: { w: 150, h: 110, ports: {} },
     reactor_shutdown: { w: 150, h: 110, ports: {} },
     chem_kinetics: { w: 150, h: 110, ports: {} },
+    psychro_chart: { w: 150, h: 110, ports: {} },
     cocoa_roaster: { w: 150, h: 100, ports: { feed: P(22, 0, 'u', 'in'), vapor: P(124, 0, 'u', 'out'), product: P(150, 74, 'r', 'out'), q_in: P(75, 100, 'd', 'ein') } },
     cocoa_alkalizer: { w: 120, h: 110, ports: { feed: P(0, 46, 'l', 'in'), alkali: P(34, 0, 'u', 'in'), vapor: P(86, 0, 'u', 'out'), product: P(120, 96, 'r', 'out'), q_in: P(60, 110, 'd', 'ein') } },
     cocoa_mill: { w: 120, h: 110, ports: { feed: P(0, 86, 'l', 'in'), product: P(120, 22, 'r', 'out'), q_in: P(60, 110, 'd', 'ein') } },
@@ -23257,7 +23487,13 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       L([[14, 16], [26, 30], [40, 42], [58, 52], [84, 59], [112, 62], [136, 63]], 'cold'),
       L([[14, 69], [24, 46], [36, 34], [50, 32], [68, 38], [92, 48], [136, 58]], 'hot'),
       L([[14, 70], [36, 66], [62, 54], [90, 40], [136, 26]], 'lnd'),
-      T(75, 87, 'A + 2B → C'), L([[26, 98], [132, 98]], 'cold'), C(96, 98, 4.5, 'bodyb'), T(15, 102, 'k')]
+      T(75, 87, 'A + 2B → C'), L([[26, 98], [132, 98]], 'cold'), C(96, 98, 4.5, 'bodyb'), T(15, 102, 'k')],
+    psychro_chart: () => [ // carta psicrométrica: curvas de UR saindo do canto, a de saturação forte, retas de bulbo úmido e o ponto do ar
+      R(4, 4, 142, 102, 8, 'bodyw'), L([[14, 88], [136, 88]]), L([[136, 88], [136, 10]]),
+      L([[14, 86], [40, 80], [62, 70], [80, 56], [96, 38], [108, 18]], 'cold'),
+      L([[14, 87], [50, 83], [80, 76], [106, 64], [130, 48]], 'lnd'), L([[14, 87], [60, 85], [100, 80], [134, 72]], 'lnd'),
+      L([[48, 78], [80, 88]], 'ln'), L([[72, 60], [108, 88]], 'ln'), L([[92, 42], [122, 70]], 'ln'),
+      C(92, 66, 5, 'enb'), L([[92, 71], [92, 88]], 'hot'), L([[92, 66], [136, 66]], 'hot'), T(75, 101, 'UR · Tbu · W')]
   };
   function prims(t) { return PRIMS[t] ? PRIMS[t]() : [R(0, 0, G[t] ? G[t].w : 60, G[t] ? G[t].h : 60, 6)]; }
 
@@ -29261,6 +29497,15 @@ def pfr_transiente(P, nome):
       name: 'Cinética química: Van de Vusse com calor (Klatt e Engell)', components: ['water'], model: 'IDEAL', fixedLayout: true,
       blocks: [{ id: 'RQ-101', x: 80, y: 80, type: 'chem_kinetics', name: 'RQ-101 Van de Vusse a 114,2 °C (Klatt e Engell)', params: { kin: SF.chemKin.example('klatt') } }],
       streams: [] } },
+    // carta psicrométrica didática (versão 5.29)
+    { key: 'carta-psicrometrica-ar-condicionado', title: 'Carta psicrométrica: ar-condicionado — ar a 32 °C e 60 % resfriado na serpentina até 13 °C (desumidificação, calor sensível e latente)', fs: {
+      name: 'Carta psicrométrica: ar-condicionado', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [{ id: 'CP-101', x: 80, y: 80, type: 'psychro_chart', name: 'CP-101 Ar-condicionado', params: { psy: Object.assign(SF.psy.preset(), { a: 32, b: 60, V: 2000, proc: Object.assign(SF.psy.preset().proc, { type: 'cool', Tc: 13 }) }) } }],
+      streams: [] } },
+    { key: 'carta-psicrometrica-secagem-altitude', title: 'Carta psicrométrica: ar a 900 m de altitude aquecido de 22 °C para 60 °C antes do secador (bulbo seco + bulbo úmido)', fs: {
+      name: 'Carta psicrométrica: aquecimento do ar de secagem', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [{ id: 'CP-101', x: 80, y: 80, type: 'psychro_chart', name: 'CP-101 Ar de secagem (900 m)', params: { psy: Object.assign(SF.psy.preset(), { pair: 'tbs_tbu', a: 22, b: 16, P: 90.97, V: 1500, proc: Object.assign(SF.psy.preset().proc, { type: 'heat', T2: 60 }) }) } }],
+      streams: [] } },
     { key: 'flash', title: 'Flash com reciclo (benzeno/tolueno)', fs: {
       name: 'Flash com reciclo', components: ['benzene', 'toluene'], model: 'IDEAL',
       blocks: [
@@ -30850,7 +31095,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { feed: 'F', product: 'P', hm_char: 'CA', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
+  const PREFIX = { psychro_chart: 'CP', feed: 'F', product: 'P', hm_char: 'CA', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -30931,8 +31176,8 @@ def pfr_transiente(P, nome):
     onChange: kind => { if (kind === 'move') { persist(); return; } afterChange(false); }, onBeforeMove: pushUndo,
     onConnect: (a, ap, b, bp) => { pushUndo(); connect(a, ap, b, bp); afterChange(true); },
     onInvalid: msg => toast(msg),
-    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
-    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); },   // cinética química: clicar no ícone abre a janela do bloco
+    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
+    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
     onDropType: (t, x, y) => addBlock(t, x, y)
   });
 
@@ -30955,6 +31200,7 @@ def pfr_transiente(P, nome):
     state.blocks.push({ id, type, name: id, x: Math.round(x / 10) * 10, y: Math.round(y / 10) * 10, params: defaultParams(type) });
     afterChange(true); pfd.select({ kind: 'block', id });
     if (type === 'chem_kinetics') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a janela do bloco cinético', 4200);
+    if (type === 'psychro_chart') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a carta psicrométrica', 4200);
     return id;
   }
   function connect(from, fromPort, to, toPort, name) {
@@ -31126,6 +31372,7 @@ def pfr_transiente(P, nome):
     el.querySelectorAll('[data-open-example]').forEach(btn => { btn.onclick = () => { const exm = SF.examples.find(x => x.key === btn.dataset.openExample); if (!exm) return; loadFlowsheet(exm.fs); runSimulation(true); chocOpen(exm); toast('Exemplo carregado: ' + exm.title); if (SF.mobile) setMView('flow'); }; });
     bindFields(b);
     el.querySelectorAll('[data-ckopen]').forEach(bt => { bt.onclick = () => ckOpen(b.id); });
+    el.querySelectorAll('[data-psopen]').forEach(bt => { bt.onclick = () => psyOpen(b.id); });
   }
   function blockName(id) { const b = state.blocks.find(x => x.id === id); return b ? b.name : id; }
   function blockType(id) { const b = state.blocks.find(x => x.id === id); return b ? b.type : null; }
@@ -31155,7 +31402,8 @@ def pfr_transiente(P, nome):
         state.components.map(id => '<tr><td>' + esc(TH.COMP[id].name) + '</td><td><input type="number" step="any" data-ck="' + f.k + '" data-cval="1" data-comp="' + id + '" value="' + (obj[id] != null && obj[id] !== '' ? obj[id] : '') + '" placeholder="calcular" aria-label="' + esc(TH.COMP[id].name) + '"></td></tr>').join('') +
         '</tbody></table>';
     }
-    if (f.type === 'chemkin') return chemKinSummary(b);   // cinética química: resumo e botão da janela do bloco
+    if (f.type === 'chemkin') return chemKinSummary(b);
+    if (f.type === 'psychro') return psySummary(b);   // carta psicrométrica: resumo e botão da janela   // cinética química: resumo e botão da janela do bloco
     if (f.type === 'reactions') return reactionsHTML(b);
     const hint = typeof f.hint === 'function' ? f.hint(b.params || {}) : f.hint;
     let ph = '', fa = '';
@@ -31681,6 +31929,11 @@ def pfr_transiente(P, nome):
       ['Temperatura e calor', 'Ea (kJ/mol) e ΔH (kJ/mol de reação) em cada linha; barra deslizante de T (reator isotérmico) e T de referência; V, ρ, cp e Tf para o calor liberado, a carga da camisa e a elevação adiabática.'],
       ['Dados e ajuste', 'aba 3: cole t, CA, CB… (e T, se houver vários ensaios); marque os k e clique em Ajustar. Sai o k com IC de 95 %, R², paridade e Ea quando há várias temperaturas.'],
       ['Regime', '<b>contínuo</b> (CSTR, F/V = 4/7 min⁻¹ e C_Af = 10 mol/L) ou <b>batelada</b> (F/V = 0); tempo final de 10 min; produto desejado B para o máximo da curva de Bequette.']] },
+    psychro_chart: { ex: 'Ar a 25 °C e 50 % no nível do mar, pré-setado no bloco', items: [
+      ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir a carta com as barras deslizantes, a tabela de propriedades e os processos.'],
+      ['Entradas', 'escolha o par: bulbo seco + UR, bulbo seco + bulbo úmido, bulbo seco + orvalho, bulbo seco + W, bulbo seco + h, h + UR ou bulbo úmido + UR. Também dá para clicar na carta.'],
+      ['Processos', 'aquecimento, resfriamento (com condensação abaixo do orvalho), umidificação adiabática, injeção de vapor e mistura de duas correntes; com a vazão em m³/h, saem kW e kg/h de água.'],
+      ['Pressão', 'em kPa ou pela altitude (atmosfera padrão); a carta é redesenhada para a pressão escolhida.']] },
     reactor_kinetics: { ex: 'Cinética com moderação de Parreira e Bosch Neto (2022)', items: [
       ['Modelo', 'Duderstadt e Hamilton (clássico) ou Parreira e Bosch Neto (2022), como no programa Octave (reproduz as figuras da dissertação) ou como nas equações 12 a 14 do texto.'],
       ['Nêutrons atrasados', 'Bennet e Thomson (1989), como nos Anexos da dissertação (β = 0,007), a Tabela 8 da dissertação ou Keepin (U-235 térmico, β = 0,0065).'],
@@ -32394,6 +32647,7 @@ def pfr_transiente(P, nome):
   let modalOpener = null;
   function openModal(title, bodyHTML, actions) {
     if (ckWin) ckClose();
+    if (psyWin) psyClose();
     $('#modalTitle').textContent = title; $('#modalBody').innerHTML = bodyHTML; const a = $('#modalActions'); a.innerHTML = '';
     (actions || []).forEach(x => { const b = document.createElement('button'); b.textContent = x.label; if (x.primary) b.className = 'primary'; b.onclick = x.fn; a.appendChild(b); });
     if ($('#modal').hidden) modalOpener = document.activeElement;
@@ -32403,6 +32657,7 @@ def pfr_transiente(P, nome):
   function closeModal() {
     if ($('#modal').hidden) return;
     if (ckWin) ckClose();
+    if (psyWin) psyClose();
     $('#modal').hidden = true;
     if (modalOpener && document.contains(modalOpener) && modalOpener.focus) modalOpener.focus({ preventScroll: true });
     modalOpener = null;
@@ -32676,6 +32931,276 @@ def pfr_transiente(P, nome):
       '<p class="small muted">' + (m.FV > 0 ? 'Contínuo (CSTR): F/V = ' + CK.fmt(m.FV) + ' min⁻¹' : 'Batelada (F/V = 0)') + ' · tempo final ' + CK.fmt(m.tf) + ' min' + (CK.hasEa(m) ? ' · T = ' + CK.fmt(m.T) + ' °C' : '') + (m.data.trim() ? ' · com dados experimentais' : '') + '</p>';
   }
 
+  /* ------------------------------------------------------------------ versão 5.29: janela da carta psicrométrica didática
+     Abre ao clicar no ícone. À esquerda: abas com o estado do ar (o aluno escolhe o par de entradas, com barras deslizantes
+     e campos numéricos), os processos e a pressão (ou altitude) e a vazão; a tabela com todas as propriedades e as fórmulas.
+     À direita: a carta desenhada para a pressão escolhida, com o ponto, as linhas guia até os eixos e as linhas de Tbu, h, v
+     e UR que passam por ele; clicar na carta muda o estado. Tudo é recalculado ao mover uma barra. */
+  const PS = SF.psy;
+  let psyWin = null;   // { id, m, dirty, undo, raf }
+  const psyN = v => String(+(+v).toPrecision(6));
+  const psyF = (v, d) => isFinite(v) ? (+v).toFixed(d == null ? 2 : d).replace('.', sfSepDec()) : '—';   // separador decimal do idioma
+  function psyRow(id, k, v, lab) {
+    const V = PS.VARS[k], mn = Math.min(V.min, Math.floor(v)), mx = Math.max(V.max, Math.ceil(v));
+    return '<div class="ps-sl" data-psvar="' + k + '"><label for="' + id + 'n"><span>' + lab + '</span> <span class="ck-sub">' + V.tag + '</span></label>' +
+      '<div class="ps-sl-in"><input id="' + id + 's" type="range" min="' + mn + '" max="' + mx + '" step="' + V.step + '" value="' + psyN(v) + '" aria-label="' + V.name + ' (barra deslizante)">' +
+      '<input id="' + id + 'n" type="number" step="any" inputmode="decimal" value="' + psyN(v) + '"></div></div>';
+  }
+  function psyProcHTML(p) {
+    const f = (id, k, lab, u, v, mn, mx, st) => '<div class="ps-sl"><label for="' + id + 'n">' + lab + ' <span class="ck-sub">(' + u + ')</span></label>' +
+      '<div class="ps-sl-in"><input id="' + id + 's" data-psp="' + k + '" type="range" min="' + Math.min(mn, Math.floor(v)) + '" max="' + Math.max(mx, Math.ceil(v)) + '" step="' + st + '" value="' + psyN(v) + '" aria-label="' + lab + ' (barra deslizante)">' +
+      '<input id="' + id + 'n" data-psp="' + k + '" type="number" step="any" inputmode="decimal" value="' + psyN(v) + '"></div></div>';
+    const t = p.type;
+    if (t === 'heat') return f('psT2', 'T2', 'Temperatura final do ar', '°C', p.T2, -10, 100, 0.5) + '<p class="ck-hint">W fica constante: o ponto anda na horizontal, para a direita. A umidade relativa cai, embora a água no ar seja a mesma.</p>';
+    if (t === 'cool') return f('psTc', 'Tc', 'Temperatura de saída do ar (serpentina)', '°C', p.Tc, -10, 50, 0.5) + '<p class="ck-hint">Acima do orvalho, só calor sensível (horizontal, para a esquerda). Abaixo do orvalho, o ar segue a curva de saturação e a água condensa: é como o ar-condicionado desumidifica.</p>';
+    if (t === 'evap') return f('psEff', 'eff', 'Eficiência de saturação', '%', p.eff, 0, 100, 1) + '<p class="ck-hint">A água evapora com o calor do próprio ar: o ponto sobe pela linha de bulbo úmido constante (quase entalpia constante). Com 100 %, o ar sai saturado na Tbu. É o climatizador evaporativo e a secagem adiabática.</p>';
+    if (t === 'steam') return f('psDW', 'dW', 'Vapor injetado', 'g/kg ar seco', p.dW, 0, 20, 0.1) + f('psTv', 'Tv', 'Temperatura do vapor', '°C', p.Tv, 100, 180, 1) + '<p class="ck-hint">O vapor traz a própria entalpia: o ponto sobe quase na vertical, com um leve aquecimento.</p>';
+    if (t === 'mix') return f('psTB', 'TB', 'Corrente B: bulbo seco', '°C', p.TB, -10, 55, 0.5) + f('psURB', 'URB', 'Corrente B: umidade relativa', '%', p.URB, 0, 100, 1) +
+      f('psX', 'x', 'Fração do ar seco que vem da corrente A (estado 1)', '%', p.x, 0, 100, 1) + '<p class="ck-hint">Na mistura adiabática, W e h são médias ponderadas pelas massas de ar seco: o ponto da mistura fica na reta entre A e B, mais perto da corrente maior (regra da alavanca).</p>';
+    return '<p class="ck-hint">Escolha um processo para ver o caminho do ar na carta, o estado final, o calor e a água trocados.</p>';
+  }
+  function psyHTML(m) {
+    const pv = PS.PAIRS[m.pair], L = m.layers, chk = (k, lab) => '<label class="ck-chk"><input type="checkbox" data-pslayer="' + k + '"' + (L[k] ? ' checked' : '') + '> ' + lab + '</label>';
+    return '<div class="ck ps">' +
+      '<div class="ck-left">' +
+        '<div class="ps-o1"><div class="ck-tabs" role="tablist">' +
+          '<button type="button" role="tab" data-pstab="st" aria-selected="true">1. Estado do ar</button>' +
+          '<button type="button" role="tab" data-pstab="pr" aria-selected="false" tabindex="-1">2. Processos</button>' +
+          '<button type="button" role="tab" data-pstab="pa" aria-selected="false" tabindex="-1">3. Pressão e vazão</button></div>' +
+        '<div id="psPanest">' +
+          '<p class="ck-hint">Duas propriedades independentes fixam o estado do ar úmido. Escolha o par, mova as barras ou digite os valores; também dá para <b>clicar na carta</b>.</p>' +
+          '<div class="ck-f"><label for="psPair">Par de entradas</label><select id="psPair">' + Object.keys(PS.PAIRS).map(k => '<option value="' + k + '"' + (k === m.pair ? ' selected' : '') + '>' + PS.PAIR_LBL[k] + '</option>').join('') + '</select></div>' +
+          '<div id="psIn">' + psyRow('psA', pv[0], m.a, PS.VARS[pv[0]].name) + psyRow('psB', pv[1], m.b, PS.VARS[pv[1]].name) + '</div>' +
+          '<p class="ck-st" id="psStatus" role="status"></p>' +
+          '<div class="ck-btns"><button type="button" id="psReset">↺ Ar padrão (25 °C e 50 %, nível do mar)</button></div>' +
+        '</div>' +
+        '<div id="psPanepr" hidden>' +
+          '<div class="ck-f"><label for="psProc">Processo a partir do estado 1</label><select id="psProc">' + Object.keys(PS.PROC).map(k => '<option value="' + k + '"' + (k === m.proc.type ? ' selected' : '') + '>' + PS.PROC[k] + '</option>').join('') + '</select></div>' +
+          '<div id="psProcIn">' + psyProcHTML(m.proc) + '</div>' +
+        '</div>' +
+        '<div id="psPanepa" hidden>' +
+          '<p class="ck-hint">A carta muda com a pressão: na altitude, a mesma umidade relativa tem mais água por kg de ar seco. Mudar a altitude recalcula a pressão (atmosfera padrão).</p>' +
+          '<div class="ps-sl"><label for="psPn">Pressão atmosférica <span class="ck-sub">(kPa)</span></label><div class="ps-sl-in"><input id="psPs" type="range" min="50" max="110" step="0.1" value="' + psyN(m.P) + '" aria-label="Pressão atmosférica (barra deslizante)"><input id="psPn" type="number" step="any" inputmode="decimal" value="' + psyN(m.P) + '"></div></div>' +
+          '<div class="ps-sl"><label for="psZn">Altitude <span class="ck-sub">(m)</span></label><div class="ps-sl-in"><input id="psZs" type="range" min="0" max="5000" step="10" value="' + psyN(Math.max(0, Math.round(PS.altP(m.P)))) + '" aria-label="Altitude (barra deslizante)"><input id="psZn" type="number" step="any" inputmode="decimal" value="' + psyN(Math.round(PS.altP(m.P))) + '"></div></div>' +
+          '<div class="ck-f"><label for="psV">Vazão de ar no estado 1, para calor e água em kW e kg/h <span class="ck-sub">(m³/h)</span></label><input id="psV" type="number" step="any" inputmode="decimal" min="0" value="' + psyN(m.V) + '"></div>' +
+        '</div></div>' +
+        '<div class="ck-box ps-o4"><h3>Propriedades do ar <span class="ck-sub" id="psPropSub"></span></h3><div class="ck-tw"><table class="grid ps-res" id="psRes"></table></div></div>' +
+        '<div class="ck-box ps-o3" id="psProcBox" hidden><h3>Processo <span class="ck-sub" id="psProcSub"></span></h3><div class="ck-tw"><table class="grid ps-res" id="psProcRes"></table></div><p class="ck-note" id="psProcNote"></p></div>' +
+      '</div>' +
+      '<div class="ck-right">' +
+        '<div class="ck-box ps-o2"><h3>Carta psicrométrica <span class="ck-sub" id="psChartSub"></span></h3>' +
+          '<div class="ps-layers">' + chk('ur', 'UR (%)') + chk('tbu', 'Bulbo úmido') + chk('h', 'Entalpia') + chk('v', 'Volume específico') + chk('guide', 'Linhas guia do ponto') + '</div>' +
+          '<div id="psPlot" class="ck-plot ps-plot"></div><p class="ck-note">Clique (ou toque) na carta para levar o ponto até lá.</p></div>' +
+        '<div class="ck-box ps-o5"><h3>Como ler a carta</h3><ul class="ps-how">' +
+          '<li><b>Bulbo seco (Tbs)</b>: no eixo de baixo; as linhas verticais têm Tbs constante.</li>' +
+          '<li><b>Umidade absoluta (W)</b>: no eixo da direita; as linhas horizontais têm a mesma água por kg de ar seco.</li>' +
+          '<li><b>Ponto de orvalho (Torv)</b>: siga a horizontal do ponto até a curva de saturação. Abaixo dessa temperatura, a água condensa.</li>' +
+          '<li><b>Bulbo úmido (Tbu)</b>: siga a reta inclinada que passa pelo ponto até a saturação. Ela quase coincide com a entalpia constante.</li>' +
+          '<li><b>Umidade relativa (UR)</b>: as curvas que sobem para a direita; a de 100 % é a curva de saturação.</li>' +
+          '<li><b>Volume específico (v)</b>: as retas bem inclinadas; servem para passar de m³/h para kg/h de ar seco.</li></ul></div>' +
+      '</div></div>';
+  }
+  function psyOpen(id) {
+    const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'psychro_chart' || !PS) return;
+    const m = PS.norm(b.params.psy);
+    openModal(b.name + ' — Carta psicrométrica didática', psyHTML(m), []);
+    $('#modal .modal-card').classList.add('ck-card');
+    psyWin = { id, m, dirty: false, undo: false, raf: 0 };
+    psyBind(); psyRun();
+  }
+  function psyCommit() {
+    const w = psyWin, b = w && state.blocks.find(x => x.id === w.id); if (!b) return;
+    if (!w.undo) { pushUndo(); w.undo = true; }
+    b.params.psy = JSON.parse(JSON.stringify(w.m)); w.dirty = true; persist();
+  }
+  function psyClose() {
+    const w = psyWin; psyWin = null; if (!w) return;
+    cancelAnimationFrame(w.raf);
+    const d = document.getElementById('psPlot'); if (d && window.Plotly) Plotly.purge(d);
+    $('#modal .modal-card').classList.remove('ck-card');
+    if (w.dirty) { afterChange(false); renderProps(); setTimeout(() => runSimulation(true), 0); }
+  }
+  const psyLater = () => { const w = psyWin; if (!w) return; cancelAnimationFrame(w.raf); w.raf = requestAnimationFrame(psyRun); };
+  const psyNum = v => { const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : null; };
+  // liga uma barra e o campo numérico dela a um valor do modelo
+  function psyPairBind(sid, nid, set) {
+    const s = $('#' + sid), n = $('#' + nid); if (!s || !n) return;
+    s.oninput = () => { n.value = s.value; set(+s.value); psyLater(); };
+    s.onchange = () => psyCommit();
+    n.onchange = () => { const v = psyNum(n.value); if (v == null) { n.value = s.value; return; } if (v < +s.min) s.min = Math.floor(v); if (v > +s.max) s.max = Math.ceil(v); s.value = v; set(v); psyCommit(); psyRun(); };
+  }
+  function psySetIn(a, b) {   // escreve os valores do par nos campos (depois de clicar na carta ou trocar o par)
+    const m = psyWin.m; m.a = +(+a).toFixed(2); m.b = +(+b).toFixed(2);
+    [['psA', m.a], ['psB', m.b]].forEach(([id, v]) => { const s = $('#' + id + 's'), n = $('#' + id + 'n'); if (!s) return; if (v < +s.min) s.min = Math.floor(v); if (v > +s.max) s.max = Math.ceil(v); s.value = v; n.value = psyN(v); });
+  }
+  function psyBindIn() {
+    psyPairBind('psAs', 'psAn', v => { psyWin.m.a = v; });
+    psyPairBind('psBs', 'psBn', v => { psyWin.m.b = v; });
+  }
+  function psyBindProc() {
+    const body = $('#psProcIn');
+    body.querySelectorAll('input[type=range][data-psp]').forEach(s => { const n = $('#' + s.id.slice(0, -1) + 'n'); psyPairBind(s.id, n.id, v => { psyWin.m.proc[s.dataset.psp] = v; }); });
+  }
+  function psyBind() {
+    const body = $('#modalBody'), w = () => psyWin;
+    body.querySelectorAll('[data-pstab]').forEach(bt => { bt.onclick = () => {
+      const t = bt.dataset.pstab;
+      body.querySelectorAll('[data-pstab]').forEach(o => { const on = o.dataset.pstab === t; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; });
+      ['st', 'pr', 'pa'].forEach(k => { $('#psPane' + k).hidden = k !== t; });
+    }; bt.onkeydown = e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault();
+      const all = [...body.querySelectorAll('[data-pstab]')], k = all.indexOf(bt), o = all[(k + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; o.click(); o.focus(); }; });
+    $('#psPair').onchange = () => {   // troca o par mantendo o mesmo estado do ar
+      const m = w().m, s = PS.state(m.pair, m.a, m.b, m.P).s, pv = PS.PAIRS[$('#psPair').value];
+      m.pair = $('#psPair').value;
+      $('#psIn').innerHTML = psyRow('psA', pv[0], PS.get(s, pv[0]), PS.VARS[pv[0]].name) + psyRow('psB', pv[1], PS.get(s, pv[1]), PS.VARS[pv[1]].name);
+      m.a = +(+PS.get(s, pv[0])).toFixed(2); m.b = +(+PS.get(s, pv[1])).toFixed(2); psySetIn(m.a, m.b);
+      psyBindIn(); psyCommit(); psyRun();
+    };
+    psyBindIn();
+    $('#psReset').onclick = () => {
+      const d = PS.preset(), m = w().m; m.pair = 'tbs_ur'; m.P = d.P; $('#psPair').value = 'tbs_ur';
+      $('#psIn').innerHTML = psyRow('psA', 'T', d.a, PS.VARS.T.name) + psyRow('psB', 'UR', d.b, PS.VARS.UR.name); psySetIn(d.a, d.b); psyBindIn();
+      $('#psPs').value = d.P; $('#psPn').value = psyN(d.P); $('#psZs').value = 0; $('#psZn').value = 0;
+      psyCommit(); psyRun();
+    };
+    $('#psProc').onchange = () => { const m = w().m; m.proc.type = $('#psProc').value; $('#psProcIn').innerHTML = psyProcHTML(m.proc); psyBindProc(); psyCommit(); psyRun(); };
+    psyBindProc();
+    const setZ = z => { $('#psZn').value = psyN(Math.round(z)); const zs = $('#psZs'); zs.value = Math.max(0, Math.min(+zs.max, Math.round(z))); };
+    psyPairBind('psPs', 'psPn', v => { w().m.P = Math.min(200, Math.max(30, v)); setZ(PS.altP(w().m.P)); });
+    psyPairBind('psZs', 'psZn', v => { const P = PS.Palt(Math.min(8000, v)); w().m.P = +P.toFixed(3); $('#psPn').value = psyN(w().m.P); const ps = $('#psPs'); if (P < +ps.min) ps.min = Math.floor(P); ps.value = P; });
+    $('#psV').onchange = () => { const v = psyNum($('#psV').value); w().m.V = v == null ? 0 : Math.max(0, v); psyCommit(); psyRun(); };
+    body.querySelectorAll('[data-pslayer]').forEach(cb => { cb.onchange = () => { w().m.layers[cb.dataset.pslayer] = cb.checked; psyCommit(); psyRun(); }; });
+  }
+  function psyTable(el, rows) {
+    el.innerHTML = '<thead><tr><th>Propriedade</th><th>Símbolo</th><th class="num">Valor</th><th>Unidade</th><th>Como se calcula</th></tr></thead><tbody>' +
+      rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td class="num"><b>' + r[2] + '</b></td><td>' + r[3] + '</td><td class="ps-eq">' + (r[4] || '') + '</td></tr>').join('') + '</tbody>';
+  }
+  function psyRun() {
+    const w = psyWin; if (!w || !$('#psRes')) return;
+    const m = w.m, r = PS.state(m.pair, m.a, m.b, m.P), s = r.s, pr = PS.process(m, s), st = $('#psStatus');
+    const warn = r.warn.concat(pr ? pr.warn : []);
+    st.className = 'ck-st ' + (warn.length ? 'warn' : 'ok');
+    if (warn.length) st.innerHTML = '⚠ ' + warn.map(x => '<span>' + esc(x) + '</span>').join('; ') + '.';   // cada aviso num nó, para a tradução achar
+    else st.textContent = '✔ Estado válido: Tbs = ' + psyF(s.T, 1) + ' °C, UR = ' + psyF(s.UR, 1) + ' %, W = ' + psyF(1000 * s.W, 2) + ' g/kg.';
+    $('#psPropSub').textContent = '(estado 1, P = ' + psyF(m.P, 3) + ' kPa)';
+    psyTable($('#psRes'), [
+      ['Temperatura de bulbo seco', 'Tbs', psyF(s.T, 2), '°C', 'medida com termômetro comum'],
+      ['Temperatura de bulbo úmido', 'Tbu', psyF(s.Tbu, 2), '°C', 'saturação adiabática: W = [(2501 − 2,326·Tbu)·Ws(Tbu) − 1,006·(Tbs − Tbu)] / (2501 + 1,86·Tbs − 4,186·Tbu)'],
+      ['Temperatura de orvalho', 'Torv', psyF(s.Td, 2), '°C', 'pws(Torv) = pv'],
+      ['Umidade relativa', 'UR (φ)', psyF(s.UR, 2), '%', 'UR = pv / pws(Tbs)'],
+      ['Umidade absoluta', 'W', psyF(1000 * s.W, 3), 'g/kg ar seco', 'W = 0,621945·pv / (P − pv)'],
+      ['Umidade absoluta na saturação', 'Ws', psyF(1000 * s.Ws, 3), 'g/kg ar seco', 'W com pv = pws(Tbs)'],
+      ['Grau de saturação', 'μ', psyF(s.mu, 2), '%', 'μ = W / Ws'],
+      ['Entalpia específica', 'h', psyF(s.h, 2), 'kJ/kg ar seco', 'h = 1,006·Tbs + W·(2501 + 1,86·Tbs)'],
+      ['Volume específico', 'v', psyF(s.v, 4), 'm³/kg ar seco', 'v = 0,287042·(Tbs + 273,15)·(1 + 1,607858·W) / P'],
+      ['Massa específica do ar úmido', 'ρ', psyF(s.rho, 4), 'kg/m³', 'ρ = (1 + W) / v'],
+      ['Pressão parcial do vapor', 'pv', psyF(s.pv, 4), 'kPa', 'pv = P·W / (0,621945 + W)'],
+      ['Pressão de saturação do vapor', 'pws', psyF(s.pws, 4), 'kPa', 'Hyland e Wexler (ASHRAE)'],
+      ['Calor específico do ar úmido', 'cs', psyF(s.cs, 4), 'kJ/(kg·K)', 'cs = 1,006 + 1,86·W']]);
+    const box = $('#psProcBox'); box.hidden = !pr;
+    if (pr) {
+      const s2 = pr.s2, md = pr.md, rows = [['Estado final: bulbo seco', 'Tbs₂', psyF(s2.T, 2), '°C'], ['Estado final: umidade relativa', 'UR₂', psyF(s2.UR, 1), '%'],
+        ['Estado final: umidade absoluta', 'W₂', psyF(1000 * s2.W, 3), 'g/kg ar seco'], ['Estado final: entalpia', 'h₂', psyF(s2.h, 2), 'kJ/kg ar seco'],
+        ['Estado final: bulbo úmido / orvalho', 'Tbu₂ / Torv₂', psyF(s2.Tbu, 1) + ' / ' + psyF(s2.Td, 1), '°C'],
+        ['Variação de entalpia', 'Δh', psyF(pr.dh, 2), 'kJ/kg ar seco'], ['Variação da umidade absoluta', 'ΔW', psyF(1000 * pr.dW, 3), 'g/kg ar seco']];
+      if (pr.type === 'mix') rows.unshift(['Corrente B: W / h', 'W_B / h_B', psyF(1000 * pr.sB.W, 2) + ' / ' + psyF(pr.sB.h, 2), 'g/kg / kJ/kg']);
+      else {
+        rows.push(['Calor trocado por kg de ar seco (+ recebido)', 'q', psyF(pr.q, 2), 'kJ/kg ar seco'], ['Parcela sensível / latente', 'qs / ql', psyF(pr.qs, 2) + ' / ' + psyF(pr.ql, 2), 'kJ/kg ar seco']);
+        if (pr.shr != null && pr.type === 'cool') rows.push(['Fator de calor sensível', 'FCS', psyF(pr.shr, 3), '—']);
+        rows.push(['Vazão de ar seco', 'ṁ', psyF(3600 * md, 1), 'kg/h'], ['Calor na vazão informada', 'Q', psyF(pr.q * md, 3), 'kW'],
+          [pr.dW < 0 ? 'Água condensada' : 'Água adicionada ao ar', 'ṁ_água', psyF(3600 * md * Math.abs(pr.dW), 3), 'kg/h']);
+      }
+      $('#psProcSub').textContent = '(' + PS.PROC[pr.type] + ')';
+      psyTable($('#psProcRes'), rows);
+      $('#psProcNote').textContent = pr.type === 'cool' && pr.dW < 0 ? 'O calor retirado desconta a entalpia da água condensada que sai a Tbs₂ (q = h₂ − h₁ + (W₁ − W₂)·4,186·Tbs₂). O ar sai saturado (serpentina ideal); na prática sai com UR de 85 a 95 %.'
+        : pr.type === 'steam' ? 'Não há troca de calor com o ar: a entalpia sobe pela energia do próprio vapor injetado.'
+          : pr.type === 'mix' ? 'W₃ = x·W_A + (1 − x)·W_B e h₃ = x·h_A + (1 − x)·h_B, com x a fração do ar seco da corrente A.' : '';
+    }
+    psyPlot(m, s, pr);
+  }
+  function psyPlot(m, s, pr) {
+    const el = $('#psPlot'); if (!el) return;
+    if (!window.Plotly) { el.innerHTML = '<p class="chart-empty">Biblioteca de gráficos não carregou.</p>'; return; }
+    const cs = getComputedStyle(document.documentElement), cv = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
+    const dark = document.documentElement.dataset.theme === 'dark', ink = cv('--ink', dark ? '#e8edf3' : '#1b2330'), muted = cv('--muted', '#6b7686'), grid = dark ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.08)';
+    const blue = dark ? '#6aa1ff' : '#2563c9', green = dark ? '#4fc28a' : '#1f8a5b', violet = dark ? '#b79cff' : '#7a4fd0', amber = dark ? '#f0a85a' : '#c46a00', red = dark ? '#ff6b6b' : '#d1302b';
+    const Ts = [s.T]; if (pr) { Ts.push(pr.s2.T); if (pr.sB) Ts.push(pr.sB.T); pr.path.forEach(q => Ts.push(q[0])); }
+    const Ws = [1000 * s.W]; if (pr) { Ws.push(1000 * pr.s2.W); if (pr.sB) Ws.push(1000 * pr.sB.W); }
+    const x0 = Math.min(-10, Math.floor((Math.min(...Ts) - 3) / 5) * 5), x1 = Math.max(50, Math.ceil((Math.max(...Ts) + 3) / 5) * 5);
+    const yMax = Math.max(30, Math.ceil((Math.max(...Ws) + 3) / 5) * 5);
+    const L = PS.lines(m.P, x0, x1, yMax), tr = [], ann = [], ly = m.layers, f1 = v => psyF(v, 1);
+    const line = (x, y, color, width, dash, name, hover) => tr.push({ type: 'scatter', mode: 'lines', x, y, line: { color, width, dash }, name: name || '', showlegend: false, hoverinfo: hover ? 'text' : 'skip', text: hover });
+    if (ly.v) L.v.forEach(c => { line(c.x, c.y, violet, 0.9, 'dot', '', 'v = ' + psyF(c.v, 2) + ' m³/kg'); const k = c.x.length - 1; ann.push({ x: c.x[k], y: c.y[k], text: psyF(c.v, 2), showarrow: false, font: { size: 10, color: violet }, yshift: 8, xshift: -6 }); });
+    if (ly.h) L.h.forEach(c => { line(c.x, c.y, amber, 0.9, 'dash', '', 'h = ' + c.v + ' kJ/kg'); ann.push({ x: c.x[0], y: c.y[0], text: String(c.v), showarrow: false, font: { size: 10, color: amber }, xshift: -10, yshift: 6 }); });
+    if (ly.tbu) L.tbu.forEach(c => { line(c.x, c.y, green, 1, 'dashdot', '', 'Tbu = ' + c.v + ' °C'); ann.push({ x: c.x[0], y: c.y[0], text: c.v + ' °C', showarrow: false, font: { size: 10, color: green }, xshift: -14, yshift: 4 }); });
+    L.ur.forEach(c => { if (c.v !== 100 && !ly.ur) return; line(c.x, c.y, blue, c.v === 100 ? 2.6 : 1, 'solid', '', 'UR = ' + c.v + ' %'); const k = c.x.length - 1;
+      if (c.v === 100) return;
+      const xa = x1 - 18, xb = x1 - 1, yl = t => yMax * (0.97 - 0.82 * (t - xa) / (xb - xa)), d = j => c.y[j] - yl(c.x[j]);
+      for (let j = 1; j < c.x.length; j++) if (c.x[j] >= xa && d(j - 1) * d(j) <= 0 && d(j - 1) !== d(j)) {
+        const u = d(j - 1) / (d(j - 1) - d(j)), xl = c.x[j - 1] + u * (c.x[j] - c.x[j - 1]), yv = c.y[j - 1] + u * (c.y[j] - c.y[j - 1]);
+        ann.push({ x: xl, y: yv, text: c.v + '%', showarrow: false, font: { size: 10, color: blue }, bgcolor: dark ? 'rgba(20,28,36,.75)' : 'rgba(255,255,255,.75)', borderpad: 1 }); break;
+      } });
+    // linhas guia do ponto: Tbs, W, orvalho, bulbo úmido, UR e v que passam por ele
+    const P = m.P, Wp = 1000 * s.W;
+    if (ly.guide) {
+      line([s.T, s.T], [0, Wp], red, 1.6, 'dash'); line([s.Td, x1], [Wp, Wp], red, 1.6, 'dash');
+      const tx = [], ty = []; for (let k = 0; k <= 16; k++) { const t = s.Tbu + (s.T - s.Tbu) * k / 16; tx.push(t); ty.push(1000 * Math.max(0, PS.Wbu(t, s.Tbu, P))); }
+      line(tx, ty, green, 2.2, 'solid');
+      const ux = [], uy = []; for (let t = x0; t <= x1; t += 0.5) { const W = 1000 * 0.621945 * Math.min(s.UR / 100 * PS.pws(t), 0.95 * P) / (P - Math.min(s.UR / 100 * PS.pws(t), 0.95 * P)); if (W > yMax) break; ux.push(t); uy.push(W); }
+      line(ux, uy, blue, 2, 'dash');
+      tr.push({ type: 'scatter', mode: 'markers', x: [s.Td, s.Tbu], y: [Wp, 1000 * PS.Ws(s.Tbu, P)], marker: { size: 9, color: [red, green], symbol: ['circle-open', 'circle-open'], line: { width: 2.5 } }, hoverinfo: 'skip', showlegend: false, cliponaxis: false });
+      ann.push({ x: s.Td, y: Wp, text: 'Torv ' + f1(s.Td) + ' °C', showarrow: false, xanchor: 'right', xshift: -8, font: { size: 12, color: red } },
+        { x: s.Tbu, y: 1000 * PS.Ws(s.Tbu, P), text: 'Tbu ' + f1(s.Tbu) + ' °C', showarrow: false, xanchor: 'right', xshift: -6, yshift: 10, font: { size: 12, color: green } });
+      ann.push({ x: s.T, y: 0, text: 'Tbs ' + f1(s.T) + ' °C', showarrow: false, yshift: 12, xshift: 4, xanchor: 'left', font: { size: 12, color: red } });
+      ann.push({ x: x1, y: Wp, text: 'W ' + psyF(Wp, 2), showarrow: false, yshift: 9, xanchor: 'right', font: { size: 12, color: red } });
+    }
+    // processo
+    if (pr) {
+      const pc = dark ? '#ffb020' : '#e07b00';
+      if (pr.type === 'mix') {
+        line([s.T, pr.sB.T], [Wp, 1000 * pr.sB.W], pc, 3, 'solid');
+        tr.push({ type: 'scatter', mode: 'markers+text', x: [pr.sB.T, pr.s2.T], y: [1000 * pr.sB.W, 1000 * pr.s2.W], marker: { size: 12, color: pc, line: { color: '#fff', width: 1.5 } }, text: ['B', '3'], textposition: 'top center', textfont: { size: 14, color: pc }, hoverinfo: 'skip', showlegend: false });
+      } else {
+        line(pr.path.map(q => q[0]), pr.path.map(q => 1000 * q[1]), pc, 3.4, 'solid');
+        const n = pr.path.length, a = pr.path[n - 2], b = pr.path[n - 1];
+        ann.push({ x: b[0], y: 1000 * b[1], ax: a[0], ay: 1000 * a[1], axref: 'x', ayref: 'y', showarrow: true, arrowhead: 3, arrowsize: 1.4, arrowwidth: 2.6, arrowcolor: pc, text: '' });
+        tr.push({ type: 'scatter', mode: 'markers+text', x: [pr.s2.T], y: [1000 * pr.s2.W], marker: { size: 12, color: pc, line: { color: '#fff', width: 1.5 } }, text: ['2'], textposition: 'top center', textfont: { size: 14, color: pc }, hoverinfo: 'skip', showlegend: false });
+      }
+    }
+    tr.push({ type: 'scatter', mode: 'markers+text', x: [s.T], y: [Wp], marker: { size: 14, color: red, line: { color: '#fff', width: 2 } }, text: ['1'], textposition: 'top right', textfont: { size: 14, color: red },
+      hovertemplate: 'Tbs = ' + f1(s.T) + ' °C<br>UR = ' + f1(s.UR) + ' %<br>W = ' + psyF(Wp, 2) + ' g/kg<br>h = ' + f1(s.h) + ' kJ/kg<extra></extra>', showlegend: false });
+    // grade invisível para clicar na carta
+    const gx = [], gy = [], z = []; for (let y = 0; y <= yMax; y += 0.5) gy.push(y); for (let x = x0; x <= x1; x += 0.5) gx.push(x);
+    gy.forEach(y => z.push(gx.map(x => (y / 1000 <= PS.Ws(x, P) ? 0 : null))));
+    tr.unshift({ type: 'heatmap', x: gx, y: gy, z, opacity: 0, showscale: false, hovertemplate: 'Tbs = %{x:.1f} °C<br>W = %{y:.1f} g/kg<extra>clique para levar o ponto</extra>', colorscale: [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0)']] });
+    const mob = SF.mobile, H = mob ? 430 : 560;
+    const layout = { height: H, margin: { l: mob ? 30 : 44, r: mob ? 46 : 62, t: 34, b: 50 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { color: ink, size: mob ? 11 : 13 },
+      title: { text: (mob ? '' : 'Carta psicrométrica | ') + 'P = ' + psyF(P, 3) + ' kPa', font: { size: mob ? 13 : 16 }, x: 0.02 }, showlegend: false, annotations: ann, hovermode: 'closest', dragmode: false,
+      xaxis: { title: { text: 'Temperatura de bulbo seco Tbs (°C)' }, range: [x0, x1], dtick: 5, gridcolor: grid, zeroline: false, linecolor: muted, fixedrange: true },
+      yaxis: { title: { text: 'Umidade absoluta W (g/kg de ar seco)' }, range: [0, yMax], side: 'right', dtick: yMax > 40 ? 5 : 2, gridcolor: grid, zeroline: false, linecolor: muted, fixedrange: true },
+      uirevision: 'psy' };
+    el.style.height = H + 'px';
+    const cfg = mob ? { responsive: true, displaylogo: false, displayModeBar: false, scrollZoom: false, doubleClick: false }
+      : { responsive: true, displaylogo: false, modeBarButtonsToRemove: ['select2d', 'lasso2d', 'autoScale2d', 'zoom2d', 'pan2d', 'zoomIn2d', 'zoomOut2d', 'resetScale2d'], toImageButtonOptions: { format: 'png', width: 1400, height: 900, filename: 'carta_psicrometrica' } };
+    Plotly.react(el, tr, layout, cfg).then(() => {
+      if (el._psyClick) return; el._psyClick = true;
+      el.on('plotly_click', ev => {
+        const w = psyWin, p = ev && ev.points && ev.points[0]; if (!w || !p) return;
+        const T = +p.x, W = +p.y / 1000, Wsat = PS.Ws(T, w.m.P);
+        if (W > Wsat) { toast('Esse ponto fica acima da curva de saturação (névoa): escolha um ponto abaixo dela.', 3500); return; }
+        const s2 = PS.props(T, W, w.m.P), pv = PS.PAIRS[w.m.pair];
+        psySetIn(PS.get(s2, pv[0]), PS.get(s2, pv[1])); psyCommit(); psyRun();
+      });
+    });
+  }
+  function psySummary(b) {
+    if (!PS) return '';
+    const m = PS.norm(b.params.psy), s = PS.state(m.pair, m.a, m.b, m.P).s;
+    return '<button type="button" class="primary ck-open" data-psopen="1">💧 Abrir a carta psicrométrica (barras, gráfico e processos)</button>' +
+      '<ul class="ck-sum"><li>Tbs = ' + psyF(s.T, 1) + ' °C · UR = ' + psyF(s.UR, 1) + ' % · Tbu = ' + psyF(s.Tbu, 1) + ' °C</li><li>W = ' + psyF(1000 * s.W, 2) + ' g/kg · h = ' + psyF(s.h, 1) + ' kJ/kg · P = ' + psyF(m.P, 2) + ' kPa</li></ul>' +
+      '<p class="small muted">Processo: ' + PS.PROC[m.proc.type] + '</p>';
+  }
+
   function reportHTML(svg) {
     const blocks = state.blocks.filter(b => results.blocks[b.id] && (results.blocks[b.id].res || []).length && b.type !== 'feed');
     const t = totals();
@@ -32806,7 +33331,7 @@ def pfr_transiente(P, nome):
     { id: 'reat', chip: 'Reatores', name: 'Reatores, cinética e controle', keys: 'cstr pfr pid-cstr cinetica-van-de-vusse-bequette cinetica-serie-ajuste-k cinetica-paralela-seletividade cinetica-van-de-vusse-calor gibbs-reforma nox-oxidacao embalagem-o2' },
     { id: 'bio', chip: 'Bioprocessos', name: 'Bioprocessos', keys: 'biorreatores-tosetto biorreator-tosetto-um biorreatores-dois-serie biorreator-monod biorreator-verhulst biodiesel-transesterificacao biodigestor-rural biodigestor-granja-suinos' },
     { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate' },
-    { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
+    { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'carta-psicrometrica-ar-condicionado carta-psicrometrica-secagem-altitude secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
     { id: 'termo', chip: 'Termodinâmica', name: 'Termodinâmica: ciclos e processos com água', keys: 'ciclo-rankine-simples calorimetro-estrangulamento' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica refrig cag-shopping-torre r407c-evaporador' },
     { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'metais-carvoes-pb eta-convencional ete-refrigerantes-daf-fosforo' },

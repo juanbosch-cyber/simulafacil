@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.30.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.31.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1598,6 +1598,24 @@ body.mobile .ps-res td.ps-eq { min-width: 180px; }
 @media (max-width: 1280px) { .ps-o2b { order: 2; } .ps-o2c { order: 2; } }
 body.mobile .lad-chk { min-height: var(--tap); }
 body.mobile .lad-fic td { min-width: 110px; }
+/* versão 5.31: janela da rota hidrometalúrgica do ouro (reaproveita as classes da metalurgia da panela) */
+.au-flow svg { display: block; width: 100%; max-width: 600px; height: auto; margin: 0 auto; }
+@media (max-width: 1280px) { .au .ck-box { width: 100%; box-sizing: border-box; } }
+.au-flow { overflow-x: auto; }
+.au .lad-out:not(:empty)::before { content: '→ '; }
+body.mobile .au-flow svg { min-width: 380px; }
+.au-b rect { fill: var(--panel); stroke: var(--equip-line); stroke-width: 1.2; }
+.au-b text { fill: var(--ink); font: 11.5px var(--font); text-anchor: middle; }
+.au-b text.au-t, .au-flow text.au-t { font: 700 12.5px var(--font); fill: var(--ink); text-anchor: middle; }
+.au-b.au-cil rect { fill: var(--accent-weak); stroke: var(--accent); }
+.au-b.au-loss rect { fill: var(--err-bg); stroke: var(--err); }
+.au-b.au-dore rect { fill: rgba(212, 160, 23, .20); stroke: #b8860b; stroke-width: 2; }
+.au-a { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.au-a.au-rec { stroke-dasharray: 4 3; }
+.au-m { fill: var(--muted); }
+.au-l { fill: var(--muted); font: italic 10px var(--font); }
+text.au-rec-t { fill: #8a6100; }
+:root[data-theme="dark"] text.au-rec-t { fill: #f0c75e; }
 body.mobile .ck-rxh { display: none; }
 body.mobile .ck-rxt { gap: 8px; }
 body.mobile .ck-rx { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
@@ -1907,7 +1925,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.30.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.31.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2063,7 +2081,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.30.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.31.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -5716,6 +5734,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'psy', label: 'Estado do ar, processo, pressão e vazão (na janela do bloco)', type: 'psychro', get def() { return psyPreset(); } }] },
     ladle_met: { label: 'Metalurgia da panela: ferroligas adicionadas ao aço líquido (Mn, Si, Cr, Mo, Ni, Nb, V, Ti, Al, Ca, B, Cu, S), rendimento e efeito sobre resistência mecânica, temperabilidade, tenacidade e soldabilidade', cat: 'Siderurgia', ins: [], outs: [], params: [
       { k: 'lad', label: 'Aço-base, ferroligas, processo e propriedades (na janela do bloco)', type: 'ladle', get def() { return ladPreset(); } }] },
+    gold_cil: { label: 'Rota hidrometalúrgica do ouro: moagem, cianetação com carvão em polpa (CIL), eluição, eletrorrecuperação, fundição do doré e destruição do cianeto, com o balanço do ouro em cada etapa', cat: 'Mineração', ins: [], outs: [], params: [
+      { k: 'au', label: 'Minério, moagem, lixiviação, carvão, eluição e doré (na janela do bloco)', type: 'gold', get def() { return auPreset(); } }] },
     bioreactor_tosetto: { label: 'Biorreatores contínuos em série — fermentação alcoólica (equação de Tosetto)', cat: 'Bioprocessos', ins: ['feed', 'side'], outs: ['product', 'gas'], params: [
       { k: 'mode', label: 'Operação', type: 'select', options: ['contínuo: biorreatores em série (como no artigo)', 'batelada: um biorreator'], def: 'contínuo: biorreatores em série (como no artigo)' },
       { k: 'Nr', label: 'Número de biorreatores em série', u: '', def: 3 },
@@ -16057,6 +16077,148 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     return { out: {}, res: decBR(decK(res)), warn: decW(warn), plots, massUtil: 0 };
   };
 
+  /* ================================================================== versão 5.31: rota hidrometalúrgica do ouro (didática)
+     Cianetação com carvão em polpa (CIL), a rota industrial mais comum para minério de ouro de lixiviação direta.
+     Britagem e moagem (energia de Bond), espessador, lixiviação com NaCN e cal em N tanques agitados em série (CSTR) com
+     carvão ativado na própria polpa, eluição do carvão carregado (AARL ou Zadra), eletrorrecuperação, fundição em barras
+     de doré, regeneração térmica do carvão e destruição do cianeto do rejeito (SO₂/ar, processo INCO).
+     Dissolução (Elsner): 4 Au + 8 CN⁻ + O₂ + 2 H₂O → 4 Au(CN)₂⁻ + 4 OH⁻. A velocidade é controlada pela difusão do
+     CN⁻ e do O₂ até a partícula (Habashi): a razão molar ótima [CN⁻]/[O₂] fica perto de 6, e com ar o oxigênio costuma
+     limitar. Cinética de 1ª ordem por tanque, adsorção no carvão com força motriz até o equilíbrio (q = K·s) e o carvão
+     andando em contracorrente com a polpa. São ESTIMATIVAS DE ENSINO (ordem de grandeza), não um projeto de usina. */
+  const AU_OZ = 31.1035;   // g por onça troy
+  const AU_ELU = { aarl: ['AARL (Anglo American Research Laboratories): lavagem ácida, eluição a 110–120 °C, cerca de 9 h', 9, 97], zadra: ['Zadra pressurizada: solução de NaOH e NaCN a 130–140 °C, cerca de 16 h', 16, 96], zadraA: ['Zadra atmosférica: 95 °C, cerca de 48 h', 48, 94] };
+  const AU_ORES = {
+    oxidado: { nome: 'Minério oxidado (saprolito), lixiviação fácil', p: { Au: 1.8, Ag: 2, Cu: 30, ref: 2, Wi: 10, P80: 106 } },
+    fresco: { nome: 'Minério fresco de quartzo com ouro livre', p: { Au: 3.5, Ag: 3, Cu: 60, ref: 4, Wi: 15, P80: 75 } },
+    cobre: { nome: 'Minério com cobre solúvel (cianicida)', p: { Au: 2.5, Ag: 6, Cu: 600, ref: 5, Wi: 14, P80: 75 } },
+    refrat: { nome: 'Minério sulfetado parcialmente refratário (ouro na pirita e na arsenopirita)', p: { Au: 4.5, Ag: 5, Cu: 80, ref: 35, Wi: 16, P80: 53 } }
+  };
+  function auBase() {
+    return { ore: 'fresco', Q: 150, disp: 92, Au: 3.5, Ag: 3, Cu: 60, ref: 4, Wi: 15, F80: 10, P80: 75,
+      sol: 45, pH: 10.5, CN: 250, OD: 15, tau: 24, N: 6, Cc: 15, Ct: 4, fin: 0.3,
+      elu: 'aarl', el: 97, batch: 4, ew: 98, fund: 99.8, so2: 4 };
+  }
+  function auNorm(p) {
+    const d = auBase(), o = Object.assign({}, d, p || {});
+    if (o.ore && !AU_ORES[o.ore]) o.ore = ''; if (!AU_ELU[o.elu]) o.elu = 'aarl';
+    ['Q', 'disp', 'Au', 'Ag', 'Cu', 'ref', 'Wi', 'F80', 'P80', 'sol', 'pH', 'CN', 'OD', 'tau', 'N', 'Cc', 'Ct', 'fin', 'el', 'batch', 'ew', 'fund', 'so2'].forEach(k => { o[k] = +o[k]; if (!isFinite(o[k])) o[k] = d[k]; });
+    const cl = (k, a, b) => { o[k] = Math.min(b, Math.max(a, o[k])); };
+    cl('Q', 1, 5000); cl('disp', 50, 100); cl('Au', 0.05, 100); cl('Ag', 0, 500); cl('Cu', 0, 5000); cl('ref', 0, 95); cl('Wi', 4, 30); cl('F80', 1, 50); cl('P80', 20, 500);
+    cl('sol', 20, 60); cl('pH', 8, 12.5); cl('CN', 20, 2000); cl('OD', 0.5, 40); cl('tau', 2, 72); cl('Cc', 1, 40); cl('Ct', 0.2, 50); cl('fin', 0, 10);
+    cl('el', 50, 99.9); cl('batch', 0.5, 20); cl('ew', 50, 99.9); cl('fund', 90, 100); cl('so2', 0, 10);
+    o.N = Math.round(Math.min(12, Math.max(1, o.N)));
+    return o;
+  }
+  const auClamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  // fração do ouro exposta pela moagem (liberação) e máximo lixiviável (o encapsulado em sulfetos não dissolve)
+  const auRinf = (m, P80) => (1 - m.ref / 100) * (1 - 0.04 * Math.pow(P80 / 75, 1.5));
+  const auBond = (m, P80) => 10 * m.Wi * (1 / Math.sqrt(P80) - 1 / Math.sqrt(1000 * m.F80));   // kWh/t
+  // química da solução: HCN perdido pelo pH e concentração efetiva (difusão de CN⁻ e O₂; razão ótima [CN⁻]/[O₂] ≈ 6)
+  function auChem(m, CN, OD) {
+    const fHCN = 1 / (1 + Math.pow(10, m.pH - 9.21));
+    const a = CN / 49.01 * (1 - fHCN) / 6, b = OD / 32;   // mmol/L: CN⁻ livre dividido por 6 e O₂
+    const Ceff = a * b / (a + b);
+    const fSol = 1 - 0.02 * Math.max(0, m.sol - 45);   // polpa grossa: pior transferência de O₂
+    const fPH = m.pH > 11 ? Math.max(0.5, 1 - 0.25 * (m.pH - 11)) : 1;   // cal demais: CaO₂ e Ca(OH)₂ na superfície do ouro freiam a dissolução
+    const k = 0.2 * (Ceff / 0.2) * Math.sqrt(75 / m.P80) * Math.max(0.3, fSol) * fPH;   // 1/h
+    return { fHCN, a, b, Ceff, k, lim: a < b ? 'CN' : 'O2', ratio: (CN / 49.01 * (1 - fHCN)) / Math.max(1e-9, b) };
+  }
+  // simulação dos N tanques de CIL em série: lixiviação de 1ª ordem e adsorção no carvão (contracorrente)
+  function auCIL(m, o) {
+    o = o || {};
+    const P80 = o.P80 || m.P80, CN = o.CN || m.CN, OD = o.OD || m.OD;
+    const ch = auChem(Object.assign({}, m, { P80 }), CN, OD), N = m.N, ti = m.tau / N, Rinf = auRinf(m, P80);
+    const W = (100 - m.sol) / m.sol;                    // m³ de solução por t de minério
+    const Td = m.Q * 24 * m.disp / 100;                 // t/d de minério
+    const c0 = m.Au / W;                                // mg/L se todo o ouro dissolvesse
+    const K = 8000, kad = 0.25 * m.Cc;                 // equilíbrio q (g/t) = K·s (mg/L); adsorção (1/h)
+    let qL = 3000, qB = 0, tank = [];
+    for (let it = 0; it < 60; it++) {
+      tank = []; let s = 0, Xp = 0;
+      for (let i = 1; i <= N; i++) {
+        const Xi = Rinf * (1 - Math.pow(1 + ch.k * ti, -i));        // fração dissolvida acumulada
+        const qi = N === 1 ? qB : qL + (qB - qL) * (i - 1) / (N - 1);  // carvão: carregado no tanque 1, regenerado no último
+        const se = qi / K;
+        s = (s + (Xi - Xp) * c0 + kad * ti * se) / (1 + kad * ti);
+        tank.push({ i, X: Xi, s, q: qi, t: i * ti }); Xp = Xi;
+      }
+      const Xn = tank[N - 1].X, sN = tank[N - 1].s;
+      const ads = Td * (Xn * m.Au - sN * W);             // g/d adsorvidos
+      const qL2 = Math.max(0, ads / (m.Ct * m.el / 100)), qB2 = qL2 * (1 - m.el / 100);
+      if (Math.abs(qL2 - qL) < 1e-6 * (1 + qL)) { qL = qL2; qB = qB2; break; }
+      qL = 0.5 * qL + 0.5 * qL2; qB = qL * (1 - m.el / 100);
+    }
+    const last = tank[N - 1];
+    return { ch, Rinf, W, Td, c0, tank, X: last.X, sN: last.s, qL, qB, ti, K, kad };
+  }
+  function auRun(m) {
+    const C = auCIL(m), Td = C.Td, W = C.W, F = Td * m.Au;   // g/d de ouro na alimentação
+    const und = F * (1 - C.X), sol = Td * C.sN * W, ads = F - und - sol;
+    const fines = ads * m.fin / 100, net = ads - fines, slag = net * (1 - m.fund / 100), dore = net - slag;
+    const rec = dore / F;
+    // prata: dissolve menos e adsorve pior (didático: 60 % da recuperação do ouro)
+    const agR = 0.6 * rec, agD = Td * m.Ag * agR;
+    const doreKg = (dore + agD) / 1000 / 0.97;          // 3 % de metais-base na barra
+    const pur = dore / 1000 / doreKg;
+    // moagem
+    const E = Math.max(0, auBond(m, m.P80)), MW = E * m.Q / 1000;
+    // reagentes (kg/t de minério)
+    const ch = C.ch, cuSol = m.Cu * 0.9;                 // g/t de Cu que se dissolve
+    const nacn = { sol: m.CN * W / 1000, cu: cuSol * 3 * 49.01 / 63.55 / 1000, base: 0.10, hcn: m.CN * W / 1000 * ch.fHCN * m.tau / 12 };
+    nacn.tot = nacn.sol + nacn.cu + nacn.base + nacn.hcn;
+    const cao = 0.4 + 0.3 * Math.pow(10, 0.6 * (m.pH - 10));
+    // destruição do cianeto (INCO SO₂/ar): CN WAD = CN⁻ livre + CN do complexo de cobre
+    const cuL = cuSol / W, wadIn = m.CN * 26.02 / 49.01 + cuL * 3 * 26.02 / 63.55;   // mg/L
+    const eta = 0.998 * (1 - Math.exp(-1.2 * m.so2)), wadOut = wadIn * (1 - eta);
+    const so2 = m.so2 * wadIn * W / 1000, caoInco = 0.875 * so2;   // kg/t
+    // eluição e eletrorrecuperação
+    const tEl = AU_ELU[m.elu][1], ciclos = m.Ct / m.batch, hEl = ciclos * tEl;
+    const eluted = net, ewRec = eluted * (1 - m.ew / 100) / (m.ew / 100);   // g/d que voltam no eluato pobre
+    return { C, F, und, sol, ads, fines, net, slag, dore, rec, agR, agD, doreKg, pur, E, MW, nacn, cao, cuL, wadIn, eta, wadOut, so2, caoInco, tEl, ciclos, hEl, ewRec,
+      ozd: dore / AU_OZ, oza: dore / AU_OZ * 365, Td };
+  }
+  // avisos de ensino
+  function auWarn(m, r) {
+    const w = [], f = ckFmt, ch = r.C.ch;
+    if (m.pH < 10) w.push('pH ' + f(m.pH) + ': abaixo de 10, ' + f(100 * ch.fHCN) + ' % do cianeto vira HCN, gás tóxico que escapa dos tanques. Adicione cal (pH 10,5 a 11).');
+    else if (m.pH > 11.5) w.push('pH ' + f(m.pH) + ': cal demais; a dissolução fica mais lenta e o carbonato de cálcio incrusta o carvão.');
+    if (ch.ratio > 15) w.push('O oxigênio limita a dissolução: a razão [CN⁻]/[O₂] é ' + f(ch.ratio) + ' (ótima perto de 6). Mais cianeto quase não ajuda; injete O₂ ou peróxido.');
+    else if (ch.ratio < 3) w.push('O cianeto limita a dissolução: a razão [CN⁻]/[O₂] é ' + f(ch.ratio) + ' (ótima perto de 6). Aumente o NaCN.');
+    if (m.ref > 15) w.push('Ouro encapsulado de ' + f(m.ref) + ' %: minério refratário. Só a cianetação não recupera esse ouro; é preciso pré-tratamento (ustulação, oxidação sob pressão ou biolixiviação).');
+    if (m.Cu > 300) w.push('Cobre solúvel de ' + f(m.Cu) + ' g/t: o cobre consome cianeto (' + f(r.nacn.cu) + ' kg de NaCN por t) e aumenta o cianeto WAD no rejeito.');
+    if (m.P80 > 106) w.push('Moagem grossa (P80 = ' + f(m.P80) + ' µm): parte do ouro fica presa nas partículas e não dissolve.');
+    else if (m.P80 < 45) w.push('Moagem muito fina (P80 = ' + f(m.P80) + ' µm): a energia cresce muito para pouco ganho de recuperação.');
+    if (m.sol > 50) w.push('Polpa com ' + f(m.sol) + ' % de sólidos: viscosa demais, piora a transferência de oxigênio e a mistura com o carvão.');
+    if (r.C.qL > 6000) w.push('Carvão carregado com ' + f(r.C.qL) + ' g/t: perto da saturação; a perda de ouro solúvel cresce. Transfira mais carvão por dia.');
+    else if (r.C.qL < 800) w.push('Carvão carregado com só ' + f(r.C.qL) + ' g/t: muitas eluições para pouco ouro. Transfira menos carvão por dia.');
+    if (r.sol / r.Td > 0.03) w.push('Perda de ouro solúvel de ' + f(r.sol / r.Td) + ' g/t no rejeito: aumente o carvão nos tanques, o número de tanques ou a eficiência da eluição.');
+    if (r.hEl > 24) w.push('A eluição pede ' + f(r.hEl) + ' h por dia: uma coluna não dá conta; use mais colunas ou bateladas maiores.');
+    if (r.wadOut > 50) w.push('Cianeto WAD de ' + f(r.wadOut) + ' mg/L na barragem: acima de 50 mg/L (Código Internacional do Cianeto), perigoso para aves e animais. Aumente a dose de SO₂.');
+    return w;
+  }
+  SF.gold = { ORES: AU_ORES, ELU: AU_ELU, OZ: AU_OZ, base: auBase, norm: auNorm, run: auRun, cil: auCIL, rinf: auRinf, bond: auBond, chem: auChem, warn: auWarn,
+    preset: (ore, extra) => auNorm(Object.assign({}, auBase(), ore && AU_ORES[ore] ? AU_ORES[ore].p : {}, { ore: ore || '' }, extra || {})) };
+  function auPreset() { return SF.gold.preset('fresco'); }
+
+  IMPL.gold_cil = function (th, b) {
+    const m = auNorm(b.params && b.params.au), r = auRun(m), f = ckFmt, warn = auWarn(m, r), C = r.C;
+    const res = [{ k: 'Minério tratado / teor de ouro', v: f(r.Td) + ' t/d · ' + f(m.Au) + ' g/t', u: '' },
+      { k: 'Moagem: P80 / energia de Bond / potência', v: f(m.P80) + ' µm · ' + f(r.E) + ' kWh/t · ' + f(r.MW) + ' MW', u: '' },
+      { k: 'Ouro dissolvido / máximo lixiviável', v: f(100 * C.X) + ' / ' + f(100 * C.Rinf), u: '%' },
+      { k: 'Razão [CN⁻]/[O₂] e constante de dissolução', v: f(C.ch.ratio) + ' · ' + f(C.ch.k) + ' 1/h', u: '' },
+      { k: 'Carvão carregado / regenerado', v: f(C.qL) + ' / ' + f(C.qB), u: 'g/t' },
+      { k: 'Ouro solúvel no rejeito', v: f(1000 * C.sN) + ' µg/L · ' + f(r.sol / r.Td) + ' g/t', u: '' },
+      { k: 'Recuperação global de ouro', v: f(100 * r.rec), u: '%' },
+      { k: 'Ouro no doré', v: f(r.dore / 1000) + ' kg/d · ' + f(r.ozd) + ' oz/d · ' + f(r.oza) + ' oz/ano', u: '' },
+      { k: 'Barras de doré (Au + Ag) / pureza em ouro', v: f(r.doreKg) + ' kg/d · ' + f(100 * r.pur) + ' %', u: '' },
+      { k: 'Consumo de NaCN / cal (CaO)', v: f(r.nacn.tot) + ' / ' + f(r.cao + r.caoInco), u: 'kg/t' },
+      { k: 'Cianeto WAD antes / depois da destruição (INCO)', v: f(r.wadIn) + ' / ' + f(r.wadOut), u: 'mg/L' }];
+    const plots = [{ kind: 'bars', title: 'Para onde vai o ouro (g/d)', data: { categories: ['Não dissolvido', 'Solúvel no rejeito', 'Finos de carvão', 'Escória da fundição', 'Doré'], xLabel: '', yLabel: 'g/d',
+      series: [{ name: 'g/d', y: [r.und, r.sol, r.fines, r.slag, r.dore].map(x => +x.toFixed(1)), color: '#c99a06' }] } }];
+    return { out: {}, res: decBR(decK(res)), warn: decW(warn), plots, massUtil: 0 };
+  };
+
   /* ================================================================== versão 5.2: fábrica de chocolate (do cacau à barra)
      Torrador de cacau, alcalinizador (processo holandês, K₂CO₃), moinho de cacau e refinadora de cinco cilindros, prensa de cacau
      (manteiga + torta), conchadeira e temperadeira com moldagem e túnel de resfriamento. Calor específico dos sólidos pelo modelo de
@@ -20847,6 +21009,23 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         note: 'São estimativas de ensino, boas para comparar o efeito de cada elemento, e não substituem ensaios. A equação de Pickering vale para aço laminado ferrita-perlita com até cerca de 0,25 % C; nos temperáveis, olhe a temperabilidade (DI). O efeito dos microligantes supõe laminação controlada. A queda de temperatura usa o calor de dissolução de cada ferroliga e não inclui aluminotermia com sopro de oxigênio.'
       };
     },
+    gold_cil: () => {
+      return {
+        name: 'Rota hidrometalúrgica do ouro: cianetação com carvão em polpa (CIL), eluição, eletrorrecuperação e destruição do cianeto (modelo de ensino)',
+        eqs: [eq(i('W') + ' = 10·' + sub(i('W'), 'i') + '·(1/√' + sub(i('P'), '80') + ' − 1/√' + sub(i('F'), '80') + ')', 'energia de moagem pela lei de Bond (kWh/t, tamanhos em µm)'),
+          eq('4 Au + 8 CN⁻ + O₂ + 2 H₂O → 4 Au(CN)₂⁻ + 4 OH⁻', 'equação de Elsner: o ouro só dissolve com cianeto e oxigênio juntos'),
+          eq(sub(i('f'), 'HCN') + ' = 1/(1 + ' + sup('10', 'pH − 9,21') + ')', 'fração do cianeto como HCN, gás tóxico: por isso a cal mantém o pH entre 10,5 e 11'),
+          eq(sub(i('C'), 'ef') + ' = ' + i('a') + i('b') + '/(' + i('a') + ' + ' + i('b') + '),&nbsp; ' + i('a') + ' = [CN⁻]/6,&nbsp; ' + i('b') + ' = [O₂]', 'a dissolução é controlada pela difusão do cianeto e do oxigênio até o ouro; a razão molar ótima [CN⁻]/[O₂] fica perto de 6 (Habashi)'),
+          eq(sub(i('X'), 'N') + ' = ' + sub(i('R'), '∞') + '·[1 − ' + sup('(1 + ' + i('k') + i('τ') + '/' + i('N') + ')', '−' + i('N')) + ']', 'ouro dissolvido depois de N tanques agitados em série com cinética de 1ª ordem; R∞ = ouro liberado e não encapsulado'),
+          eq(sub(i('s'), 'i') + ' = (' + sub(i('s'), 'i−1') + ' + Δ' + sub(i('X'), 'i') + sub(i('c'), '0') + ' + ' + sub(i('k'), 'ad') + sub(i('τ'), 'i') + sub(i('q'), 'i') + '/' + i('K') + ')/(1 + ' + sub(i('k'), 'ad') + sub(i('τ'), 'i') + ')', 'ouro na solução de cada tanque: o carvão adsorve até o equilíbrio q = K·s, andando em contracorrente com a polpa'),
+          eq(sub(i('q'), 'carregado') + ' = ' + sub(i('m'), 'Au,ads') + '/(' + sub(i('m'), 'carvão') + '·' + sub(i('η'), 'el') + ')', 'carga do carvão que vai para a eluição; o carvão regenerado volta com q·(1 − η_el)'),
+          eq('Au(CN)₂⁻ + e⁻ → Au + 2 CN⁻', 'eletrorrecuperação do eluato rico em catodos de lã de aço'),
+          eq('CN⁻ + SO₂ + O₂ + H₂O → CNO⁻ + H₂SO₄', 'destruição do cianeto pelo processo INCO (SO₂/ar, catalisado por Cu²⁺): 2,46 g de SO₂ por g de CN')],
+        sym: [[sub(i('W'), 'i'), 'índice de trabalho de Bond (kWh/t)'], [sub(i('P'), '80'), 'abertura que deixa passar 80 % do produto (µm)'], [i('k'), 'constante de dissolução (1/h)'], [i('τ'), 'tempo de residência total (h)'],
+          [i('s'), 'ouro na solução (mg/L)'], [i('q'), 'ouro no carvão (g/t)'], [i('K'), 'constante de equilíbrio da adsorção ((g/t)/(mg/L))'], [sub(i('η'), 'el'), 'eficiência da eluição']],
+        note: 'São estimativas de ensino, boas para comparar o efeito de cada variável (moagem, cianeto, oxigênio, pH, tanques, carvão). Os parâmetros cinéticos e de equilíbrio foram escolhidos para dar números típicos de usinas de CIL; um projeto real pede ensaios com o próprio minério.'
+      };
+    },
     nuclear_reactor: () => {
       const m = s2 => sub(i('ṁ'), s2), h = s2 => sub(i('h'), s2), x = s2 => sub(i('x'), s2), FP = fr(i('F'), i('P'));
       return {
@@ -22011,6 +22190,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'No bloco, o aluno escolhe um aço de referência (SAE 1020, 4140, 9260, 22MnB5, ARBL X70, Corten, 3,5 % Ni ou de corte fácil) e a receita de ferroligas sai pronta, em kg por tonelada, ou monta a sua com barras deslizantes. Para cada elemento, a janela mostra o teor final e o rendimento: parte do Al, do Ti, do B e do Ca reage com o oxigênio dissolvido e se perde, e a ordem de adição muda esse rendimento.',
       'A resistência mecânica sai de equações empíricas de ensino: solução sólida (Mn, Si), tamanho de grão de Hall–Petch refinado por Nb, V, Ti e Al, perlita e endurecimento por precipitação (V, Nb, Ti). A temperabilidade vem do diâmetro crítico ideal de Grossmann (fatores da ASTM A255, com o efeito do boro), a soldabilidade do carbono equivalente do IIW e do Pcm, e a tenacidade da temperatura de transição dúctil-frágil.',
       'O bloco também estima a queda de temperatura pela dissolução das ferroligas, o aquecimento necessário no forno-panela, a potência de agitação do argônio e o tempo de mistura. Os resultados são estimativas para a disciplina de Resistência dos Materiais e servem para comparar o efeito de cada elemento, não para dimensionar uma peça.'] },
+    gold_cil: { ex: ex('ouro-cil-quartzo', 'Ouro: cianetação e CIL de minério de quartzo'), p: [
+      'A rota hidrometalúrgica mais usada para o ouro é a cianetação com carvão em polpa (CIL). O minério é britado e moído até liberar as partículas de ouro, a polpa é adensada e passa por tanques agitados com cianeto de sódio, cal e oxigênio, onde o ouro se dissolve como Au(CN)₂⁻ e é adsorvido, na mesma hora, por carvão ativado de casca de coco.',
+      'O carvão anda em contracorrente com a polpa: sai carregado do primeiro tanque, é lavado com ácido, eluído com solução quente de soda e cianeto (AARL ou Zadra) e regenerado num forno antes de voltar ao último tanque. O eluato rico vai às células de eletrorrecuperação, e o depósito dos catodos é fundido em barras de doré (ouro e prata).',
+      'Antes de ir para a barragem, o rejeito passa pela destruição do cianeto (SO₂ e ar, processo INCO), que oxida o cianeto a cianato. No bloco, o aluno move barras deslizantes e vê, na hora, o balanço do ouro em cada etapa, o fluxograma com os números da corrida, o perfil dos tanques e a troca entre moer mais fino e recuperar mais ouro.',
+      'O modelo é didático: energia de Bond, liberação pela moagem, dissolução de 1ª ordem controlada pela difusão do cianeto e do oxigênio (equação de Elsner), adsorção com equilíbrio linear e consumo de reagentes por balanço. Serve para comparar o efeito das variáveis, não para projetar uma usina.']},
     nuclear_reactor: { ex: ex('usina-nuclear-pwr', 'Usina nuclear PWR completa (tipo Angra 2)'), p: [
       'No reator de água pressurizada (PWR), a fissão do urânio-235 libera cerca de 200 MeV por núcleo partido, quase tudo como energia cinética dos fragmentos, que vira calor dentro das pastilhas de UO₂. Cada pastilha fica em varetas de zircaloy agrupadas em elementos combustíveis; a água do circuito primário passa entre as varetas, retira o calor e desacelera os nêutrons (moderação), mantendo a reação em cadeia. A pressão de cerca de 158 bar, imposta pelo pressurizador, impede que essa água ferva, mesmo a 326 °C.',
       'O bloco faz o balanço de energia do primário pela IAPWS-IF97: a água entra pela perna fria, recebe a potência térmica e sai pela perna quente; a margem até a saturação é avisada quando fica pequena. Ele também calcula a taxa linear de calor nas varetas, a duração do ciclo e o número de elementos trocados a cada recarga pela queima de descarga, o U-235 fissionado, o urânio natural e o trabalho de separação (SWU) do enriquecimento e o calor de decaimento depois do desligamento, que explica por que o núcleo precisa de resfriamento mesmo com o reator parado.',
@@ -22727,6 +22911,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     chem_kinetics: { w: 150, h: 110, ports: {} },
     psychro_chart: { w: 150, h: 110, ports: {} },
     ladle_met: { w: 150, h: 110, ports: {} },
+    gold_cil: { w: 150, h: 110, ports: {} },
     cocoa_roaster: { w: 150, h: 100, ports: { feed: P(22, 0, 'u', 'in'), vapor: P(124, 0, 'u', 'out'), product: P(150, 74, 'r', 'out'), q_in: P(75, 100, 'd', 'ein') } },
     cocoa_alkalizer: { w: 120, h: 110, ports: { feed: P(0, 46, 'l', 'in'), alkali: P(34, 0, 'u', 'in'), vapor: P(86, 0, 'u', 'out'), product: P(120, 96, 'r', 'out'), q_in: P(60, 110, 'd', 'ein') } },
     cocoa_mill: { w: 120, h: 110, ports: { feed: P(0, 86, 'l', 'in'), product: P(120, 22, 'r', 'out'), q_in: P(60, 110, 'd', 'ein') } },
@@ -23739,7 +23924,13 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     ladle_met: () => [ // panela: vaso com aço líquido e escória, plugue de argônio com bolhas, ferroligas caindo da calha e barras de resistência
       L([[0, 12], [30, 12], [46, 28]], 'lnd'), C(46, 20, 3.4, 'bodyb'), C(55, 27, 2.8, 'bodyb'), Pg([[18, 34], [112, 34], [102, 90], [28, 90]], 'bodyw'),
       L([[19, 42], [111, 42]], 'hot'), L([[21, 37], [109, 37]], 'lnd'), C(65, 82, 2.4, 'enb'), C(60, 70, 3, 'enb'), C(69, 58, 3.4, 'enb'), C(63, 48, 2.4, 'enb'),
-      R(118, 68, 8, 24, 1, 'bodyw'), R(129, 52, 8, 40, 1, 'bodyw'), R(140, 34, 8, 58, 1, 'bodyw'), L([[118, 92], [148, 92]]), T(75, 106, 'Fe + ferroligas')]
+      R(118, 68, 8, 24, 1, 'bodyw'), R(129, 52, 8, 40, 1, 'bodyw'), R(140, 34, 8, 58, 1, 'bodyw'), L([[118, 92], [148, 92]]), T(75, 106, 'Fe + ferroligas')],
+    gold_cil: () => [ // rota do ouro: tanques de CIL com agitadores e carvão, seta para a barra de doré
+      R(2, 30, 30, 46, 3, 'bodyw'), R(38, 30, 30, 46, 3, 'bodyw'), R(74, 30, 30, 46, 3, 'bodyw'),
+      L([[17, 22], [17, 64]], 'lnd'), L([[53, 22], [53, 64]], 'lnd'), L([[89, 22], [89, 64]], 'lnd'), L([[10, 64], [24, 64]], 'lnd'), L([[46, 64], [60, 64]], 'lnd'), L([[82, 64], [96, 64]], 'lnd'),
+      C(10, 48, 2.2, 'bodyb'), C(25, 56, 2.2, 'bodyb'), C(46, 44, 2.2, 'bodyb'), C(61, 54, 2.2, 'bodyb'), C(82, 50, 2.2, 'bodyb'), C(97, 42, 2.2, 'bodyb'),
+      L([[32, 40], [38, 40]], 'hot'), L([[68, 40], [74, 40]], 'hot'), L([[106, 53], [118, 53]], 'hot'),
+      Pg([[116, 62], [148, 62], [142, 76], [122, 76]], 'enb'), L([[120, 66], [138, 66]], 'lnd'), T(75, 98, 'Au + CN⁻ → doré')]
   };
   function prims(t) { return PRIMS[t] ? PRIMS[t]() : [R(0, 0, G[t] ? G[t].w : 60, G[t] ? G[t].h : 60, 6)]; }
 
@@ -29752,6 +29943,19 @@ def pfr_transiente(P, nome):
       name: 'Carta psicrométrica: aquecimento do ar de secagem', components: ['water'], model: 'IDEAL', fixedLayout: true,
       blocks: [{ id: 'CP-101', x: 80, y: 80, type: 'psychro_chart', name: 'CP-101 Ar de secagem (900 m)', params: { psy: Object.assign(SF.psy.preset(), { pair: 'tbs_tbu', a: 22, b: 16, P: 90.97, V: 1500, proc: Object.assign(SF.psy.preset().proc, { type: 'heat', T2: 60 }) }) } }],
       streams: [] } },
+    // rota hidrometalúrgica do ouro (versão 5.31)
+    { key: 'ouro-cil-quartzo', title: 'Ouro: rota hidrometalúrgica completa — moagem, cianetação com carvão em polpa (CIL), eluição AARL, eletrorrecuperação, doré e destruição do cianeto (minério de quartzo, 3,5 g/t)', fs: {
+      name: 'Rota do ouro: minério de quartzo com ouro livre', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [{ id: 'AU-101', x: 80, y: 80, type: 'gold_cil', name: 'AU-101 Usina de CIL de 3 300 t/d', params: { au: SF.gold.preset('fresco') } }],
+      streams: [] } },
+    { key: 'ouro-cil-so-ar', title: 'Ouro: a mesma usina de CIL só com ar, sem injeção de oxigênio — o O₂ limita a dissolução e a recuperação cai (compare com o exemplo anterior)', fs: {
+      name: 'Rota do ouro: CIL só com ar', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [{ id: 'AU-101', x: 80, y: 80, type: 'gold_cil', name: 'AU-101 Usina de CIL só com ar', params: { au: SF.gold.preset('fresco', { OD: 7, CN: 400 }) } }],
+      streams: [] } },
+    { key: 'ouro-cil-cobre', title: 'Ouro: minério com cobre solúvel — o cobre consome cianeto, aumenta o cianeto WAD do rejeito e pede mais SO₂ na destruição', fs: {
+      name: 'Rota do ouro: minério com cobre solúvel', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [{ id: 'AU-101', x: 80, y: 80, type: 'gold_cil', name: 'AU-101 Usina de CIL (minério com cobre)', params: { au: SF.gold.preset('cobre', { CN: 400, OD: 18, so2: 2.5 }) } }],
+      streams: [] } },
     // metalurgia da panela (versão 5.30)
     { key: 'metalurgia-panela-sae4140', title: 'Metalurgia da panela: aço SAE 4140 (Cr-Mo) — ferroligas em kg/t na ordem certa, rendimento, temperabilidade e queda de temperatura', fs: {
       name: 'Metalurgia da panela: SAE 4140', components: ['water'], model: 'IDEAL', fixedLayout: true,
@@ -31354,7 +31558,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { psychro_chart: 'CP', ladle_met: 'MP', feed: 'F', product: 'P', hm_char: 'CA', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
+  const PREFIX = { psychro_chart: 'CP', ladle_met: 'MP', gold_cil: 'AU', feed: 'F', product: 'P', hm_char: 'CA', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -31435,8 +31639,8 @@ def pfr_transiente(P, nome):
     onChange: kind => { if (kind === 'move') { persist(); return; } afterChange(false); }, onBeforeMove: pushUndo,
     onConnect: (a, ap, b, bp) => { pushUndo(); connect(a, ap, b, bp); afterChange(true); },
     onInvalid: msg => toast(msg),
-    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
-    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
+    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } if (blockType(id) === 'gold_cil') { if (!auWin) auOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
+    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); if (blockType(id) === 'gold_cil' && !auWin) auOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
     onDropType: (t, x, y) => addBlock(t, x, y)
   });
 
@@ -31461,6 +31665,7 @@ def pfr_transiente(P, nome):
     if (type === 'chem_kinetics') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a janela do bloco cinético', 4200);
     if (type === 'psychro_chart') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a carta psicrométrica', 4200);
     if (type === 'ladle_met') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a metalurgia da panela', 4200);
+    if (type === 'gold_cil') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a rota do ouro', 4200);
     return id;
   }
   function connect(from, fromPort, to, toPort, name) {
@@ -31634,6 +31839,7 @@ def pfr_transiente(P, nome):
     el.querySelectorAll('[data-ckopen]').forEach(bt => { bt.onclick = () => ckOpen(b.id); });
     el.querySelectorAll('[data-psopen]').forEach(bt => { bt.onclick = () => psyOpen(b.id); });
     el.querySelectorAll('[data-ladopen]').forEach(bt => { bt.onclick = () => ladOpen(b.id); });
+    el.querySelectorAll('[data-auopen]').forEach(bt => { bt.onclick = () => auOpen(b.id); });
   }
   function blockName(id) { const b = state.blocks.find(x => x.id === id); return b ? b.name : id; }
   function blockType(id) { const b = state.blocks.find(x => x.id === id); return b ? b.type : null; }
@@ -31665,6 +31871,7 @@ def pfr_transiente(P, nome):
     }
     if (f.type === 'chemkin') return chemKinSummary(b);
     if (f.type === 'ladle') return ladSummary(b);
+    if (f.type === 'gold') return auSummary(b);
     if (f.type === 'psychro') return psySummary(b);   // carta psicrométrica: resumo e botão da janela   // cinética química: resumo e botão da janela do bloco
     if (f.type === 'reactions') return reactionsHTML(b);
     const hint = typeof f.hint === 'function' ? f.hint(b.params || {}) : f.hint;
@@ -32202,6 +32409,12 @@ def pfr_transiente(P, nome):
       ['Ferroligas e rendimento', 'cada barra é a ferroliga em kg/t. Al, Ti, B e Ca reagem com o oxigênio dissolvido e perdem rendimento; Mn e Si entram primeiro para poupar os outros. Com a ordem errada, o Ti e o B quase não ficam no aço.'],
       ['Propriedades', 'limite de escoamento e de resistência (Pickering), grão, transição dúctil-frágil, CE e Pcm (soldabilidade), DI de Grossmann (temperabilidade), índice de corrosão atmosférica e limpeza (oxigênio total).'],
       ['Temperatura', 'a dissolução das ferroligas esfria o banho; o bloco mostra a temperatura ao fim, o liquidus e o aquecimento necessário no forno-panela. O argônio dá a potência de agitação e o tempo de mistura.']] },
+    gold_cil: { ex: 'Minério de quartzo com ouro livre (3,5 g/t), usina de CIL com injeção de oxigênio', items: [
+      ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir a janela com as barras deslizantes, o balanço do ouro, o fluxograma da rota e os gráficos.'],
+      ['Minério e moagem', 'tipo de minério, vazão, teor de ouro e de prata, cobre solúvel, ouro encapsulado em sulfetos, índice de Bond e P80. Moer mais fino libera mais ouro, mas gasta mais energia.'],
+      ['Lixiviação e CIL', 'sólidos na polpa, pH, NaCN, oxigênio dissolvido, tempo de residência, número de tanques e carvão nos tanques. Com ar, o oxigênio costuma limitar a dissolução; abaixo de pH 10, o cianeto escapa como HCN.'],
+      ['Carvão e doré', 'carvão transferido por dia, finos de carvão, tipo e eficiência da eluição, eletrorrecuperação, fundição e dose de SO₂ na destruição do cianeto.'],
+      ['Resultados', 'recuperação global, onças por dia, barras de doré, consumo de NaCN e de cal, carga do carvão, ouro solúvel no rejeito e cianeto WAD antes e depois da destruição.']] },
     reactor_kinetics: { ex: 'Cinética com moderação de Parreira e Bosch Neto (2022)', items: [
       ['Modelo', 'Duderstadt e Hamilton (clássico) ou Parreira e Bosch Neto (2022), como no programa Octave (reproduz as figuras da dissertação) ou como nas equações 12 a 14 do texto.'],
       ['Nêutrons atrasados', 'Bennet e Thomson (1989), como nos Anexos da dissertação (β = 0,007), a Tabela 8 da dissertação ou Keepin (U-235 térmico, β = 0,0065).'],
@@ -32917,6 +33130,7 @@ def pfr_transiente(P, nome):
     if (ckWin) ckClose();
     if (psyWin) psyClose();
     if (ladWin) ladClose();
+    if (auWin) auClose();
     $('#modalTitle').textContent = title; $('#modalBody').innerHTML = bodyHTML; const a = $('#modalActions'); a.innerHTML = '';
     (actions || []).forEach(x => { const b = document.createElement('button'); b.textContent = x.label; if (x.primary) b.className = 'primary'; b.onclick = x.fn; a.appendChild(b); });
     if ($('#modal').hidden) modalOpener = document.activeElement;
@@ -32928,6 +33142,7 @@ def pfr_transiente(P, nome):
     if (ckWin) ckClose();
     if (psyWin) psyClose();
     if (ladWin) ladClose();
+    if (auWin) auClose();
     $('#modal').hidden = true;
     if (modalOpener && document.contains(modalOpener) && modalOpener.focus) modalOpener.focus({ preventScroll: true });
     modalOpener = null;
@@ -33703,6 +33918,266 @@ def pfr_transiente(P, nome):
       '<p class="small muted">' + LD.ORDEM_LBL[m.ordem] + ' · ' + f(m.M, 0) + ' t</p>';
   }
 
+  /* ------------------------------------------------------------------ versão 5.31: janela da rota hidrometalúrgica do ouro
+     Abre ao clicar no ícone. À esquerda, abas: 1) minério e moagem, 2) lixiviação e CIL, 3) carvão, eluição, eletrorrecuperação e
+     destruição do cianeto e 4) fichas das etapas com as reações. Embaixo, o balanço do ouro por etapa e a tabela de resultados.
+     À direita, o fluxograma de blocos com os números da corrida e três gráficos que se atualizam ao mover uma barra: para onde vai
+     o ouro, o perfil dos tanques de CIL e a troca entre moagem fina e recuperação. */
+  const AUG = SF.gold;
+  let auWin = null;   // { id, m, dirty, undo, raf }
+  const auF = (v, d) => isFinite(v) ? (+v).toFixed(d == null ? 2 : d).replace('.', sfSepDec()) : '—';
+  const auG = (v, d) => isFinite(v) ? (+v).toLocaleString(sfLocale(), { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }) : '—';
+  // fichas das etapas: etapa, o que faz, condições típicas, reação ou equação
+  const AU_FICHA = [
+    ['Britagem e moagem', 'Reduz o minério até liberar o ouro: britadores de mandíbulas e cônico, depois moinho SAG ou de bolas em circuito fechado com ciclones.', 'P80 de 53 a 106 µm; energia pela lei de Bond.', 'W = 10·Wi·(1/√P80 − 1/√F80)'],
+    ['Espessador', 'Adensa a polpa antes da lixiviação e devolve água ao processo.', '40 a 50 % de sólidos; floculante.', '—'],
+    ['Lixiviação com cianeto', 'O ouro metálico se dissolve como complexo de cianeto; a cal mantém o pH alto para o cianeto não virar HCN.', 'NaCN de 150 a 500 mg/L, pH 10,5 a 11, O₂ dissolvido de 8 a 20 mg/L, 24 a 36 h.', '4 Au + 8 CN⁻ + O₂ + 2 H₂O → 4 Au(CN)₂⁻ + 4 OH⁻ (Elsner)'],
+    ['Adsorção em carvão (CIL ou CIP)', 'O carvão ativado de casca de coco, na própria polpa, adsorve o Au(CN)₂⁻; o carvão anda em contracorrente com a polpa e sai carregado do primeiro tanque.', '10 a 25 g/L de carvão, 6 a 8 tanques, carvão carregado com 2 000 a 5 000 g/t.', 'q = K·s no equilíbrio; carvão retido por peneiras entre os tanques'],
+    ['Eluição', 'Tira o ouro do carvão com solução quente de NaOH e NaCN (depois de uma lavagem ácida, no AARL).', 'AARL a 110–120 °C (cerca de 9 h) ou Zadra (16 a 48 h).', 'Au(CN)₂⁻ adsorvido → eluato rico (100 a 500 mg/L de Au)'],
+    ['Eletrorrecuperação', 'Deposita o ouro do eluato rico em catodos de lã de aço; o eluato pobre volta à eluição.', 'Células com catodo de lã de aço, 2 a 4 V.', 'Au(CN)₂⁻ + e⁻ → Au + 2 CN⁻'],
+    ['Fundição', 'Funde o depósito dos catodos com fundentes (bórax, sílica, nitrato) e vaza as barras de doré.', '1 100 a 1 200 °C; a escória volta ao processo.', 'Doré: ouro + prata + pouco cobre; o refino final (99,99 %) é feito fora da mina'],
+    ['Regeneração do carvão', 'O carvão eluído é reativado num forno rotativo e volta ao último tanque de CIL.', '650 a 750 °C em vapor; repõe-se o carvão perdido em finos.', 'tira orgânicos e carbonato que bloqueiam os poros'],
+    ['Destruição do cianeto', 'O rejeito passa pelo processo INCO antes da barragem: o SO₂ e o ar oxidam o cianeto a cianato, com cobre como catalisador.', 'pH 8 a 9, 3 a 5 g de SO₂ por g de CN WAD, Cu²⁺ de 50 a 100 mg/L.', 'CN⁻ + SO₂ + O₂ + H₂O → CNO⁻ + H₂SO₄']];
+  function auRow(id, k, lab, u, v, mn, mx, st) {
+    return '<div class="ps-sl"><label class="lad-lb" for="' + id + 'n"><span>' + lab + (u ? ' <span class="ck-sub">(' + u + ')</span>' : '') + '</span><span class="lad-out" id="' + id + 'o"></span></label>' +
+      '<div class="ps-sl-in"><input id="' + id + 's" data-apath="' + k + '" type="range" min="' + Math.min(mn, v) + '" max="' + Math.max(mx, v) + '" step="' + st + '" value="' + ladN(v) + '" aria-label="' + lab + ' (barra deslizante)">' +
+      '<input id="' + id + 'n" data-apath="' + k + '" type="number" step="any" inputmode="decimal" value="' + ladN(v) + '"></div></div>';
+  }
+  const auSel = (id, key, lab, opts, cur) => '<div class="ck-f"><label for="' + id + '">' + lab + '</label><select id="' + id + '" data-asel="' + key + '">' + opts.map(o => '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select></div>';
+  function auPane1(m) {
+    return '<p class="ck-hint">Escolha um tipo de minério para carregar o teor, o cobre solúvel, o ouro encapsulado, a dureza e a moagem típicos, ou ajuste cada barra.</p>' +
+      auSel('auOre', 'ore', 'Tipo de minério', [['', 'Personalizado']].concat(Object.keys(AUG.ORES).map(k => [k, AUG.ORES[k].nome])), m.ore) +
+      auRow('aQ', 'Q', 'Alimentação da moagem', 't/h', m.Q, 10, 1000, 5) + auRow('aDisp', 'disp', 'Disponibilidade da usina', '%', m.disp, 70, 100, 1) +
+      auRow('aAu', 'Au', 'Teor de ouro', 'g/t', m.Au, 0.3, 15, 0.1) + auRow('aAg', 'Ag', 'Teor de prata', 'g/t', m.Ag, 0, 50, 0.5) +
+      auRow('aCu', 'Cu', 'Cobre solúvel em cianeto', 'g/t', m.Cu, 0, 1500, 10) + auRow('aRef', 'ref', 'Ouro encapsulado em sulfetos (não lixivia)', '%', m.ref, 0, 60, 1) +
+      auRow('aWi', 'Wi', 'Índice de trabalho de Bond', 'kWh/t', m.Wi, 6, 25, 0.5) + auRow('aF80', 'F80', 'Britado que entra no moinho (F80)', 'mm', m.F80, 2, 25, 0.5) +
+      auRow('aP80', 'P80', 'Moagem (P80 do overflow dos ciclones)', 'µm', m.P80, 38, 212, 1);
+  }
+  function auPane2(m) {
+    return '<p class="ck-hint">A dissolução depende do cianeto e do oxigênio juntos: com ar, o oxigênio costuma limitar. A cal segura o pH para o cianeto não sair como HCN.</p>' +
+      auRow('aSol', 'sol', 'Sólidos na polpa', '%', m.sol, 30, 55, 1) + auRow('aPH', 'pH', 'pH da polpa (cal)', '', m.pH, 9, 12, 0.1) +
+      auRow('aCN', 'CN', 'NaCN na solução', 'mg/L', m.CN, 50, 1000, 10) + auRow('aOD', 'OD', 'Oxigênio dissolvido', 'mg/L', m.OD, 2, 25, 0.5) +
+      auRow('aTau', 'tau', 'Tempo de residência total', 'h', m.tau, 6, 48, 1) + auRow('aN', 'N', 'Número de tanques de CIL', '', m.N, 1, 10, 1) +
+      auRow('aCc', 'Cc', 'Carvão ativado nos tanques', 'g/L', m.Cc, 2, 30, 0.5);
+  }
+  function auPane3(m) {
+    return '<p class="ck-hint">O carvão carregado sai do primeiro tanque, é eluído, regenerado e volta ao último. O eluato rico vai à eletrorrecuperação e o depósito dos catodos é fundido em barras de doré.</p>' +
+      auRow('aCt', 'Ct', 'Carvão transferido para a eluição', 't/d', m.Ct, 0.5, 15, 0.1) + auRow('aFin', 'fin', 'Ouro perdido nos finos de carvão', '%', m.fin, 0, 3, 0.05) +
+      auSel('auElu', 'elu', 'Tipo de eluição', Object.keys(AUG.ELU).map(k => [k, AUG.ELU[k][0]]), m.elu) +
+      auRow('aEl', 'el', 'Eficiência da eluição (ouro tirado do carvão)', '%', m.el, 85, 99.5, 0.1) + auRow('aBatch', 'batch', 'Carvão por batelada de eluição', 't', m.batch, 1, 12, 0.5) +
+      auRow('aEw', 'ew', 'Eletrorrecuperação por passe', '%', m.ew, 80, 99.9, 0.1) + auRow('aFund', 'fund', 'Recuperação na fundição', '%', m.fund, 98, 100, 0.05) +
+      auRow('aSo2', 'so2', 'Dose de SO₂ na destruição do cianeto', 'g SO₂/g CN WAD', m.so2, 0, 8, 0.1);
+  }
+  function auFichaHTML() {
+    return '<p class="ck-hint">Rota hidrometalúrgica mais usada para o ouro: cianetação com carvão em polpa (CIL), eluição, eletrorrecuperação e fundição. O cianeto do rejeito é destruído antes da barragem.</p>' +
+      '<div class="ck-tw"><table class="grid lad-fic"><thead><tr><th>Etapa</th><th>O que faz</th><th>Condições típicas</th><th>Reação ou equação</th></tr></thead><tbody>' +
+      AU_FICHA.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>').join('') + '</tbody></table></div>';
+  }
+  function auHTML() {
+    return '<div class="ck ps lad au">' +
+      '<div class="ck-left">' +
+        '<div class="ps-o1"><div class="ck-tabs" role="tablist">' +
+          '<button type="button" role="tab" data-autab="1" aria-selected="true">1. Minério e moagem</button>' +
+          '<button type="button" role="tab" data-autab="2" aria-selected="false" tabindex="-1">2. Lixiviação e CIL</button>' +
+          '<button type="button" role="tab" data-autab="3" aria-selected="false" tabindex="-1">3. Carvão e doré</button>' +
+          '<button type="button" role="tab" data-autab="4" aria-selected="false" tabindex="-1">4. Etapas</button></div>' +
+        '<div id="auPane1"></div><div id="auPane2" hidden></div><div id="auPane3" hidden></div><div id="auPane4" hidden>' + auFichaHTML() + '</div>' +
+        '<p class="ck-st" id="auStatus" role="status"></p></div>' +
+        '<div class="ck-box ps-o3"><h3>Balanço do ouro por etapa <span class="ck-sub" id="auBalSub"></span></h3><div class="ck-tw"><table class="grid ps-res" id="auBal"></table></div></div>' +
+        '<div class="ck-box ps-o4"><h3>Resultados da usina <span class="ck-sub">(modelo didático)</span></h3><div class="ck-tw"><table class="grid ps-res" id="auRes"></table></div>' +
+          '<p class="ck-note">Estimativas de ensino: dão a ordem de grandeza e mostram o efeito de cada variável. Um projeto real pede ensaios de lixiviação em garrafa, de adsorção e de moabilidade com o próprio minério.</p></div>' +
+      '</div>' +
+      '<div class="ck-right">' +
+        '<div class="ck-box ps-o2"><h3>Fluxograma da rota <span class="ck-sub">(números desta corrida)</span></h3><div id="auFlow" class="au-flow"></div></div>' +
+        '<div class="ck-box ps-o2b"><h3>Para onde vai o ouro <span class="ck-sub" id="auWfSub"></span></h3><div id="auPlotWf" class="ck-plot lad-plot"></div></div>' +
+        '<div class="ck-box ps-o2c"><h3>Tanque a tanque no CIL</h3><div id="auPlotTk" class="ck-plot lad-plot"></div><p class="ck-note">O ouro se dissolve ao longo dos tanques e passa para o carvão; o carvão anda ao contrário da polpa, por isso o último tanque recebe o carvão regenerado e deixa a solução mais pobre.</p></div>' +
+        '<div class="ck-box ps-o2c"><h3>Moer mais fino compensa?</h3><div id="auPlotP80" class="ck-plot lad-plot"></div></div>' +
+      '</div></div>';
+  }
+  function auOpen(id) {
+    const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'gold_cil' || !AUG) return;
+    const m = AUG.norm(b.params.au);
+    openModal(b.name + ' — Rota hidrometalúrgica do ouro', auHTML(), []);
+    $('#modal .modal-card').classList.add('ck-card');
+    auWin = { id, m, dirty: false, undo: false, raf: 0 };
+    auFill(); auBindTabs(); auRun();
+  }
+  function auCommit() {
+    const w = auWin, b = w && state.blocks.find(x => x.id === w.id); if (!b) return;
+    if (!w.undo) { pushUndo(); w.undo = true; }
+    b.params.au = JSON.parse(JSON.stringify(w.m)); w.dirty = true; persist();
+  }
+  function auClose() {
+    const w = auWin; auWin = null; if (!w) return;
+    cancelAnimationFrame(w.raf);
+    ['auPlotWf', 'auPlotTk', 'auPlotP80'].forEach(k => { const d = document.getElementById(k); if (d && window.Plotly) Plotly.purge(d); });
+    $('#modal .modal-card').classList.remove('ck-card');
+    if (w.dirty) { afterChange(false); renderProps(); setTimeout(() => runSimulation(true), 0); }
+  }
+  const auLater = () => { const w = auWin; if (!w) return; cancelAnimationFrame(w.raf); w.raf = requestAnimationFrame(auRun); };
+  const AU_ORE_K = ['Au', 'Ag', 'Cu', 'ref', 'Wi', 'P80'];
+  function auCustom(k) { const m = auWin.m; if (m.ore && AU_ORE_K.indexOf(k) >= 0) { m.ore = ''; const s = $('#auOre'); if (s) s.value = ''; } }
+  function auPairBind(sid, nid, set) {
+    const s = $('#' + sid), n = $('#' + nid); if (!s || !n) return;
+    s.oninput = () => { n.value = s.value; set(+s.value); auLater(); };
+    s.onchange = () => auCommit();
+    n.onchange = () => { const v = ladNum(n.value); if (v == null) { n.value = s.value; return; } if (v < +s.min) s.min = v; if (v > +s.max) s.max = v; s.value = v; set(v); auCommit(); auRun(); };
+  }
+  function auFill() {   // desenha as três abas de entradas com os valores do modelo e liga as barras
+    const m = auWin.m;
+    $('#auPane1').innerHTML = auPane1(m); $('#auPane2').innerHTML = auPane2(m); $('#auPane3').innerHTML = auPane3(m);
+    const body = $('#modalBody');
+    body.querySelectorAll('input[type=range][data-apath]').forEach(s => {
+      const k = s.dataset.apath;
+      auPairBind(s.id, s.id.slice(0, -1) + 'n', v => { auWin.m[k] = k === 'N' ? Math.round(v) : v; auCustom(k); });
+    });
+    body.querySelectorAll('select[data-asel]').forEach(sel => { sel.onchange = () => {
+      const m2 = auWin.m, k = sel.dataset.asel;
+      if (k === 'ore') { if (sel.value) { Object.assign(m2, AUG.ORES[sel.value].p, { ore: sel.value }); auFill(); } else m2.ore = ''; }
+      else if (k === 'elu') { m2.elu = sel.value; m2.el = AUG.ELU[sel.value][2]; auFill(); }
+      else m2[k] = sel.value;
+      auCommit(); auRun();
+    }; });
+  }
+  function auBindTabs() {
+    const body = $('#modalBody');
+    body.querySelectorAll('[data-autab]').forEach(bt => {
+      bt.onclick = () => {
+        const t = bt.dataset.autab;
+        body.querySelectorAll('[data-autab]').forEach(o => { const on = o.dataset.autab === t; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; });
+        ['1', '2', '3', '4'].forEach(k => { $('#auPane' + k).hidden = k !== t; });
+      };
+      bt.onkeydown = e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault();
+        const all = [...body.querySelectorAll('[data-autab]')], k = all.indexOf(bt), o = all[(k + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; o.click(); o.focus(); };
+    });
+  }
+  // fluxograma de blocos em SVG (coluna da polpa à esquerda, do carvão à direita)
+  function auFlowSVG(m, r) {
+    const C = r.C, f = auF, g = auG;
+    const box = (x, y, h, t, l2, l3, cls) => '<g class="au-b' + (cls ? ' ' + cls : '') + '"><rect x="' + x + '" y="' + y + '" width="158" height="' + h + '" rx="7"/>' +
+      '<text x="' + (x + 79) + '" y="' + (y + 17) + '" class="au-t">' + t + '</text>' + (l2 ? '<text x="' + (x + 79) + '" y="' + (y + 33) + '">' + l2 + '</text>' : '') +
+      (l3 ? '<text x="' + (x + 79) + '" y="' + (y + 48) + '">' + l3 + '</text>' : '') + '</g>';
+    const ar = (pts, cls) => '<polyline class="au-a' + (cls ? ' ' + cls : '') + '" points="' + pts.map(p => p.join(',')).join(' ') + '" marker-end="url(#auArr)"/>';
+    const lb = (x, y, t, a) => '<text x="' + x + '" y="' + y + '" class="au-l"' + (a ? ' text-anchor="' + a + '"' : '') + '>' + t + '</text>';
+    const L = 6, R = 236;
+    return '<svg viewBox="0 0 400 486" role="img" aria-label="Fluxograma da rota hidrometalúrgica do ouro">' +
+      '<defs><marker id="auArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="au-m"/></marker></defs>' +
+      box(L, 4, 40, 'Mina e britagem', g(r.Td) + ' t/d · ' + f(m.Au) + ' g/t de Au') +
+      ar([[L + 79, 44], [L + 79, 62]]) +
+      box(L, 62, 40, 'Moagem e ciclones', 'P80 ' + g(m.P80) + ' µm · ' + f(r.MW, 1) + ' MW') +
+      ar([[L + 79, 102], [L + 79, 120]]) +
+      box(L, 120, 40, 'Espessador', g(m.sol) + ' % de sólidos') +
+      ar([[L + 79, 160], [L + 79, 178]]) +
+      box(L, 178, 56, m.N + ' tanques de CIL, ' + g(m.tau) + ' h', 'NaCN ' + g(m.CN) + ' mg/L · pH ' + f(m.pH, 1), 'Au dissolvido ' + f(100 * C.X, 1) + ' %', 'au-cil') +
+      ar([[L + 79, 234], [L + 79, 270]]) + lb(L + 85, 256, 'rejeito com cianeto') +
+      box(L, 270, 56, 'Destruição do cianeto', 'SO₂/ar (INCO)', 'WAD ' + g(r.wadIn) + ' → ' + f(r.wadOut, 1) + ' mg/L') +
+      ar([[L + 79, 326], [L + 79, 344]]) +
+      box(L, 344, 56, 'Barragem de rejeitos', 'perde ' + f((r.und + r.sol) / r.Td, 3) + ' g/t', 'de Au (' + f(100 * (r.und + r.sol) / r.F, 1) + ' %)', 'au-loss') +
+      // coluna do carvão
+      box(R, 120, 40, 'Regeneração do carvão', 'forno a 700 °C · ' + g(C.qB) + ' g/t') +
+      ar([[R, 140], [200, 140], [200, 196], [L + 158, 196]]) + lb(200, 112, 'carvão regenerado', 'middle') +
+      ar([[L + 158, 220], [R, 220]]) + lb(200, 249, 'carvão carregado', 'middle') +
+      box(R, 196, 40, 'Eluição (' + (m.elu === 'aarl' ? 'AARL' : 'Zadra') + ')', g(C.qL) + ' g/t · ' + f(m.el, 1) + ' %') +
+      ar([[R + 79, 196], [R + 79, 160]]) +
+      ar([[R + 30, 236], [R + 30, 270]]) + ar([[R + 128, 270], [R + 128, 236]], 'au-rec') + lb(R + 79, 257, 'eluato pobre', 'middle') +
+      box(R, 270, 40, 'Eletrorrecuperação', f(m.ew, 1) + ' % por passe') +
+      ar([[R + 79, 310], [R + 79, 344]]) +
+      box(R, 344, 40, 'Fundição', 'escória volta · ' + f(m.fund, 1) + ' %') +
+      ar([[R + 79, 384], [R + 79, 410]]) +
+      box(R, 410, 72, 'Barras de doré', g(r.doreKg, 1) + ' kg/d · ' + f(100 * r.pur, 0) + ' % de Au', g(r.ozd) + ' oz/d de ouro', 'au-dore') +
+      '<text x="' + (R + 79) + '" y="' + 474 + '" class="au-t au-rec-t">recuperação ' + f(100 * r.rec, 1) + ' %</text>' +
+      '</svg>';
+  }
+  function auRun() {
+    const w = auWin; if (!w || !$('#auRes')) return;
+    const m = w.m, r = AUG.run(m), C = r.C, warn = AUG.warn(m, r), st = $('#auStatus'), f = auF, g = auG;
+    st.className = 'ck-st ' + (warn.length ? 'warn' : 'ok');
+    if (warn.length) st.innerHTML = '⚠ ' + warn.map(x => '<span>' + esc(x) + '</span>').join(' ');
+    else st.textContent = '✔ Usina coerente: recuperação de ' + f(100 * r.rec, 1) + ' %, ' + g(r.ozd) + ' oz de ouro por dia, ' + f(r.nacn.tot, 2) + ' kg de NaCN por t.';
+    const out = { aRef: f(100 * C.Rinf, 1) + ' % lixiviável', aP80: f(r.E, 1) + ' kWh/t', aCN: '[CN⁻]/[O₂] = ' + f(C.ch.ratio, 1), aOD: C.ch.ratio > 6 ? (m.OD > 9 ? 'o O₂ limita (com injeção de O₂)' : 'o O₂ limita (só ar)') : (m.OD > 9 ? 'o CN⁻ limita (com injeção de O₂)' : 'o CN⁻ limita (só ar)'),
+      aTau: f(C.ti, 1) + ' h por tanque', aCt: g(C.qL) + ' g/t no carvão', aSo2: f(r.wadOut, 1) + ' mg/L de WAD', aPH: f(100 * C.ch.fHCN, 1) + ' % como HCN', aCu: f(r.nacn.cu, 2) + ' kg NaCN/t' };
+    Object.keys(out).forEach(k => { const o = $('#' + k + 'o'); if (o) o.textContent = out[k]; });   // a seta vem do CSS, para o texto casar com o catálogo
+    $('#auBalSub').textContent = '(' + g(r.F) + ' g de ouro por dia na alimentação)';
+    const pc = x => f(100 * x / r.F, 2);
+    const bal = [['Ouro na alimentação', g(r.F), f(100, 2), 'vazão × disponibilidade × teor'],
+      ['Não dissolvido (fica no sólido do rejeito)', g(r.und), pc(r.und), 'encapsulado em sulfetos, preso em partículas grossas ou sem tempo para dissolver'],
+      ['Solúvel no rejeito (sai na solução)', g(r.sol, 1), pc(r.sol), 'Au(CN)₂⁻ que o carvão do último tanque não pegou'],
+      ['Adsorvido no carvão', g(r.ads), pc(r.ads), 'vai para a eluição'],
+      ['Perdido nos finos de carvão', g(r.fines, 1), pc(r.fines), 'carvão que se quebra e passa pelas peneiras'],
+      ['Eluído e eletrorrecuperado', g(r.net), pc(r.net), 'no regime permanente, o eluato pobre e o carvão regenerado voltam ao circuito'],
+      ['Perdido na escória da fundição', g(r.slag, 1), pc(r.slag), 'na usina real a escória é moída e volta ao processo'],
+      ['Ouro nas barras de doré', g(r.dore), pc(r.dore), 'recuperação global']];
+    const hb = ['Etapa', 'Ouro (g/d)', '% do alimentado', 'Observação']; hb.num = [1, 2]; hb.eq = true;
+    ladTable($('#auBal'), hb, bal);
+    const rr = [
+      ['Minério tratado', 'T', g(r.Td), 't/d', 'vazão · 24 h · disponibilidade'],
+      ['Energia de moagem (Bond)', 'W', f(r.E, 1), 'kWh/t', '10·Wi·(1/√P80 − 1/√F80), P80 e F80 em µm; potência = W·vazão = ' + f(r.MW, 2) + ' MW'],
+      ['Ouro lixiviável (liberação)', 'R∞', f(100 * C.Rinf, 1), '%', '(1 − encapsulado) · (1 − 0,04·(P80/75)^1,5)'],
+      ['Cianeto como HCN (perdido)', 'f_HCN', f(100 * C.ch.fHCN, 2), '%', '1 / (1 + 10^(pH − 9,21)), pKa do HCN = 9,21'],
+      ['Razão molar [CN⁻]/[O₂]', 'CN/O₂', f(C.ch.ratio, 1), '—', 'ótima perto de 6 (Habashi): acima, o O₂ limita; abaixo, o cianeto'],
+      ['Constante de dissolução', 'k', f(C.ch.k, 3), '1/h', 'k = 0,2·(C_ef/0,2)·√(75/P80), C_ef = a·b/(a + b), a = [CN⁻]/6, b = [O₂] (mmol/L)'],
+      ['Ouro dissolvido no fim do CIL', 'X_N', f(100 * C.X, 2), '%', 'X_N = R∞·[1 − (1 + k·τ/N)^−N] (N tanques agitados em série)'],
+      ['Ouro na solução do último tanque', 's_N', f(1000 * C.sN, 1), 'µg/L', 's_i = (s_i−1 + ΔX_i·c₀ + k_ad·τ_i·q_i/K) / (1 + k_ad·τ_i), k_ad = 0,25·carvão (1/h), K = 8 000 (g/t)/(mg/L)'],
+      ['Carvão carregado / regenerado', 'q', g(C.qL) + ' / ' + g(C.qB), 'g/t', 'q = ouro adsorvido por dia / (carvão transferido · eficiência da eluição)'],
+      ['Recuperação global de ouro', 'R', f(100 * r.rec, 2), '%', 'ouro no doré / ouro na alimentação'],
+      ['Ouro produzido', 'Au', f(r.dore / 1000, 2) + ' kg/d · ' + g(r.ozd) + ' oz/d', '', '1 onça troy = 31,1035 g; ' + g(r.oza) + ' oz por ano'],
+      ['Barras de doré e pureza', 'doré', f(r.doreKg, 2) + ' kg/d · ' + f(100 * r.pur, 1) + ' %', '', 'Au + Ag (a prata recupera cerca de 60 % do que o ouro recupera) + 3 % de metais-base'],
+      ['Consumo de NaCN', 'NaCN', f(r.nacn.tot, 2), 'kg/t', 'na solução do rejeito ' + f(r.nacn.sol, 2) + ' + cobre ' + f(r.nacn.cu, 2) + ' + oxidação ' + f(r.nacn.base, 2) + ' + HCN ' + f(r.nacn.hcn, 2) + '; ' + f(r.nacn.tot * r.Td / 1000, 2) + ' t/d'],
+      ['Consumo de cal (CaO)', 'CaO', f(r.cao + r.caoInco, 2), 'kg/t', 'pH da lixiviação ' + f(r.cao, 2) + ' + neutralização do H₂SO₄ da destruição do cianeto ' + f(r.caoInco, 2)],
+      ['Cianeto WAD no rejeito', 'WAD', g(r.wadIn) + ' → ' + f(r.wadOut, 1), 'mg/L', 'CN⁻ livre + CN do complexo de cobre; INCO: η = 0,998·(1 − e^(−1,2·dose)) = ' + f(100 * r.eta, 1) + ' %'],
+      ['SO₂ na destruição do cianeto', 'SO₂', f(r.so2, 2), 'kg/t', 'dose · WAD · volume de solução (estequiometria: 2,46 g SO₂ por g de CN)'],
+      ['Horas de eluição por dia', 't_el', f(r.hEl, 1), 'h/d', g(r.ciclos, 1) + ' bateladas · ' + g(r.tEl) + ' h cada (' + (m.elu === 'aarl' ? 'AARL' : 'Zadra') + ')'],
+      ['Ouro que volta no eluato pobre', '—', g(r.ewRec, 1), 'g/d', 'eluído · (1 − η_EW)/η_EW: não se perde, circula de novo']];
+    const h2 = ['Grandeza', 'Símbolo', 'Valor', 'Unidade', 'Como se calcula']; h2.num = [2]; h2.eq = true;
+    ladTable($('#auRes'), h2, rr);
+    $('#auFlow').innerHTML = auFlowSVG(m, r);
+    auPlot(m, r);
+  }
+  function auPlot(m, r) {
+    if (!$('#auPlotWf')) return;
+    if (!window.Plotly) { ['auPlotWf', 'auPlotTk', 'auPlotP80'].forEach(k => { $('#' + k).innerHTML = '<p class="chart-empty">Biblioteca de gráficos não carregou.</p>'; }); return; }
+    const cs = getComputedStyle(document.documentElement), cv = (k, d) => (cs.getPropertyValue(k) || '').trim() || d;
+    const dark = document.documentElement.dataset.theme === 'dark', ink = cv('--ink', dark ? '#e8edf3' : '#1b2330'), muted = cv('--muted', '#6b7686'), grid = dark ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.08)';
+    const blue = dark ? '#6aa1ff' : '#2563c9', gold = dark ? '#e3b53b' : '#b8860b', red = dark ? '#ff6b6b' : '#d1302b', gray = dark ? '#8a94a3' : '#7a8594';
+    const mob = SF.mobile, H = mob ? 300 : 340, C = r.C;
+    const base = { paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { color: ink, size: mob ? 11 : 13 }, height: H, showlegend: false, dragmode: false, uirevision: 'au' };
+    const cfg = mob ? { responsive: true, displaylogo: false, displayModeBar: false, scrollZoom: false, doubleClick: false }
+      : { responsive: true, displaylogo: false, modeBarButtonsToRemove: ['select2d', 'lasso2d', 'autoScale2d', 'zoom2d', 'pan2d', 'zoomIn2d', 'zoomOut2d', 'resetScale2d'] };
+    const P = x => 100 * x / r.F;
+    const nm = ['Alimentação', 'Não dissolvido', 'Solúvel no rejeito', 'Finos de carvão', 'Escória', 'Doré'].map(ladTx);
+    const vals = [100, -P(r.und), -P(r.sol), -P(r.fines), -P(r.slag), 0];
+    Plotly.react('auPlotWf', [{ type: 'waterfall', x: nm, y: vals.map(v => +v.toFixed(3)), measure: ['absolute', 'relative', 'relative', 'relative', 'relative', 'total'],
+      increasing: { marker: { color: blue } }, decreasing: { marker: { color: red } }, totals: { marker: { color: gold } }, connector: { line: { color: muted, width: 1 } },
+      textposition: 'outside', text: vals.slice(0, 5).map(v => auF(Math.abs(v), Math.abs(v) < 1 ? 2 : 1)).concat([auF(100 * r.rec, 1)]), hovertemplate: '%{x}: %{y:.2f} %<extra></extra>' }],
+      Object.assign({}, base, { margin: { l: 48, r: 12, t: 16, b: mob ? 90 : 96 }, xaxis: { tickangle: -30, automargin: true, fixedrange: true, gridcolor: grid, tickfont: { size: mob ? 10 : 11 } }, yaxis: { title: { text: ladTx('% do ouro alimentado') }, range: [0, 112], gridcolor: grid, zeroline: false, fixedrange: true } }), cfg);
+    $('#auWfSub').textContent = '(recuperação de ' + auF(100 * r.rec, 1) + ' %)';
+    const tx = [0].concat(C.tank.map(t => t.t)), tl = [ladTx('entrada')].concat(C.tank.map(t => ladTx('tanque') + ' ' + t.i));
+    Plotly.react('auPlotTk', [
+      { type: 'bar', x: C.tank.map(t => t.t), y: C.tank.map(t => +t.q.toFixed(0)), yaxis: 'y3', name: ladTx('Carvão (g/t)'), marker: { color: gray, opacity: 0.35 }, width: 0.5 * C.ti, customdata: tl.slice(1), hovertemplate: '%{customdata}: %{y:.0f} g/t<extra></extra>' },
+      { type: 'scatter', mode: 'lines+markers', x: tx, y: [0].concat(C.tank.map(t => +(100 * t.X).toFixed(2))), name: ladTx('Ouro dissolvido (% do alimentado)'), line: { color: gold, width: 2.6 }, customdata: tl, hovertemplate: '%{customdata}: %{y:.1f} %<extra></extra>' },
+      { type: 'scatter', mode: 'lines+markers', x: tx, y: [0].concat(C.tank.map(t => +(1000 * t.s).toFixed(1))), yaxis: 'y2', name: ladTx('Ouro na solução (µg/L)'), line: { color: blue, width: 2.2, dash: 'dot' }, customdata: tl, hovertemplate: '%{customdata}: %{y:.0f} µg/L<extra></extra>' }],
+      Object.assign({}, base, { showlegend: true, legend: { orientation: 'h', y: -0.3, yanchor: 'top', x: 0.5, xanchor: 'center' }, margin: { l: 48, r: 52, t: 16, b: 110 },
+        xaxis: { title: { text: ladTx('tempo na polpa (h)') }, fixedrange: true, gridcolor: grid, zeroline: false }, yaxis: { title: { text: '%' }, range: [0, 100], gridcolor: grid, zeroline: false, fixedrange: true },
+        yaxis2: { title: { text: 'µg/L' }, overlaying: 'y', side: 'right', rangemode: 'tozero', showgrid: false, fixedrange: true }, yaxis3: { overlaying: 'y', side: 'right', visible: false, rangemode: 'tozero', fixedrange: true } }), cfg);
+    const ps = [], rc = [], en = [];
+    for (let p = 38; p <= 212; p += 4) { const m2 = Object.assign({}, m, { P80: p }), r2 = AUG.run(m2); ps.push(p); rc.push(+(100 * r2.rec).toFixed(2)); en.push(+r2.E.toFixed(2)); }
+    Plotly.react('auPlotP80', [
+      { type: 'scatter', mode: 'lines', x: ps, y: rc, name: ladTx('Recuperação de ouro (%)'), line: { color: gold, width: 2.6 }, hovertemplate: 'P80 %{x} µm: %{y:.1f} %<extra></extra>' },
+      { type: 'scatter', mode: 'lines', x: ps, y: en, yaxis: 'y2', name: ladTx('Energia de moagem (kWh/t)'), line: { color: blue, width: 2.2, dash: 'dot' }, hovertemplate: 'P80 %{x} µm: %{y:.1f} kWh/t<extra></extra>' },
+      { type: 'scatter', mode: 'markers', x: [m.P80], y: [+(100 * r.rec).toFixed(2)], name: ladTx('Esta corrida'), marker: { color: red, size: 11, symbol: 'diamond' }, hovertemplate: 'P80 %{x} µm: %{y:.1f} %<extra></extra>' }],
+      Object.assign({}, base, { showlegend: true, legend: { orientation: 'h', y: -0.3, yanchor: 'top', x: 0.5, xanchor: 'center' }, margin: { l: 48, r: 52, t: 16, b: 110 },
+        xaxis: { title: { text: ladTx('P80 da moagem (µm)') }, autorange: 'reversed', fixedrange: true, gridcolor: grid, zeroline: false }, yaxis: { title: { text: '%' }, gridcolor: grid, zeroline: false, fixedrange: true },
+        yaxis2: { title: { text: 'kWh/t' }, overlaying: 'y', side: 'right', rangemode: 'tozero', showgrid: false, fixedrange: true } }), cfg);
+  }
+  function auSummary(b) {
+    if (!AUG) return '';
+    const m = AUG.norm(b.params.au), r = AUG.run(m), f = auF, g = auG;
+    return '<button type="button" class="primary ck-open" data-auopen="1">🪙 Abrir a rota do ouro (barras, balanço, fluxograma e gráficos)</button>' +
+      '<ul class="ck-sum"><li>' + g(r.Td) + ' t/d de minério com ' + f(m.Au) + ' g/t · P80 ' + g(m.P80) + ' µm · NaCN ' + g(m.CN) + ' mg/L</li>' +
+      '<li>Recuperação ' + f(100 * r.rec, 1) + ' % · ' + g(r.ozd) + ' oz/d de ouro · ' + f(r.doreKg, 1) + ' kg/d de doré</li></ul>' +
+      '<p class="small muted">' + (m.ore ? AUG.ORES[m.ore].nome : 'Minério personalizado') + ' · ' + m.N + ' tanques de CIL</p>';
+  }
+
   function reportHTML(svg) {
     const blocks = state.blocks.filter(b => results.blocks[b.id] && (results.blocks[b.id].res || []).length && b.type !== 'feed');
     const t = totals();
@@ -33837,7 +34312,7 @@ def pfr_transiente(P, nome):
     { id: 'termo', chip: 'Termodinâmica', name: 'Termodinâmica: ciclos e processos com água', keys: 'ciclo-rankine-simples calorimetro-estrangulamento' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica refrig cag-shopping-torre r407c-evaporador' },
     { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'metais-carvoes-pb eta-convencional ete-refrigerantes-daf-fosforo' },
-    { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'metalurgia-panela-sae4140 metalurgia-panela-arbl-x70 metalurgia-panela-boro-ordem zinco-blenda-metal aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada oxigenio-liquido-siderurgia alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
+    { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'ouro-cil-quartzo ouro-cil-so-ar ouro-cil-cobre metalurgia-panela-sae4140 metalurgia-panela-arbl-x70 metalurgia-panela-boro-ordem zinco-blenda-metal aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada oxigenio-liquido-siderurgia alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
     { id: 'ind', chip: 'Indústria química', name: 'Ácidos, cimento, papel, petróleo e cosméticos', keys: 'acido-sulfurico-enxofre acido-sulfurico-gas-metalurgico acido-nitrico-diluicao cimento-fabrica-completa forno-cimento papel-celulose-fabrica-integrada digestor-kraft-eucalipto refinaria-petroleo shampoo-capilar' },
     { id: 'nuc', chip: 'Nuclear', name: 'Nuclear', keys: 'ciclo-combustivel-nuclear usina-nuclear-pwr cinetica-sem-moderador cinetica-parreira-bosch-neto cinetica-triga-ufmg cinetica-scram-pwr parada-xenonio-angra2' },
     { id: 'outros', chip: 'Outros', name: 'Outros exemplos', keys: '' }
@@ -34269,7 +34744,7 @@ def pfr_transiente(P, nome):
   if (exUrl) setTimeout(() => {   // exemplo pedido na URL; a carta psicrométrica e a cinética abrem já com a janela do bloco
     loadExample(exUrl);
     const b = exUrl.fs.blocks.length === 1 && exUrl.fs.blocks[0];
-    if (b && (b.type === 'psychro_chart' || b.type === 'chem_kinetics' || b.type === 'ladle_met')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'psychro_chart' ? psyOpen : b.type === 'ladle_met' ? ladOpen : ckOpen)(b.id); }, 600);
+    if (b && (b.type === 'psychro_chart' || b.type === 'chem_kinetics' || b.type === 'ladle_met' || b.type === 'gold_cil')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'psychro_chart' ? psyOpen : b.type === 'ladle_met' ? ladOpen : b.type === 'gold_cil' ? auOpen : ckOpen)(b.id); }, 600);
   }, 0);
 })();
 

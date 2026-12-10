@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.32.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.32.1';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1925,7 +1925,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.32.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.32.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2081,7 +2081,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.32.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.32.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -16058,14 +16058,20 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const kWh = m.M * 1000 * cps * dTlf / 3600 / 0.6, minLF = m.vLF > 0 ? dTlf / m.vLF : 0;
     // agitação com argônio (Mazumdar e Guthrie): potência específica e tempo de mistura
     const eps = 14.23 * m.Q * 1873 / m.M * Math.log10(1 + m.Hh / 1.48), tmix = eps > 0 ? 800 * Math.pow(eps, -0.4) : Infinity;
-    return { K, c, d, pe, rd, dpt, parts, ys, uts, itt, CE, Pcm, G, f, DI, D50, hrc, H, Icorr, pren, CaAl, MnS, Tliq, dTalloy, Tfin, Talvo, dTlf, kWh, minLF, eps, tmix, Alsol };
+    const hb = uts / 3.45;   // dureza Brinell aproximada do aço laminado (HB ≈ σu/3,45, conversão empírica)
+    return { K, c, d, pe, rd, dpt, parts, ys, uts, hb, itt, CE, Pcm, G, f, DI, D50, hrc, H, Icorr, pren, CaAl, MnS, Tliq, dTalloy, Tfin, Talvo, dTlf, kWh, minLF, eps, tmix, Alsol };
   }
   // notas de avaliação (0 a 100) para o gráfico de radar
   function ladScores(r) {
     const k = x => Math.round(ladClamp(x, 0, 100));
-    return [k(100 * (r.ys - 150) / 650), k(100 * r.DI / 150), k(100 * (60 - r.itt) / 140), k(100 * (0.70 - r.CE) / 0.45), k(r.c.Cr > 10.5 ? 100 : 100 * r.Icorr / 10), k(100 * (1 - r.K.Otot / 60))];
+    return [k(100 * (r.ys - 150) / 650), k(100 * (r.uts - 300) / 800), k(100 * (r.hb - 90) / 230), k(100 * r.DI / 150), k(100 * (60 - r.itt) / 140), k(100 * (0.70 - r.CE) / 0.45), k(r.c.Cr > 10.5 ? 100 : 100 * r.Icorr / 10), k(100 * (1 - r.K.Otot / 60))];
   }
-  const LAD_EIXOS = ['Resistência', 'Temperabilidade', 'Tenacidade', 'Soldabilidade', 'Corrosão', 'Limpeza (O)'];
+  // valores reais por trás de cada eixo do radar (aparecem ao passar o mouse)
+  function ladScoreVals(r) {
+    const f = ckFmt;
+    return [f(r.ys, 0) + ' MPa', f(r.uts, 0) + ' MPa', f(r.hb, 0) + ' HB', 'DI ' + f(r.DI, 0) + ' mm', 'TTDF ' + f(r.itt, 0) + ' °C', 'CE ' + f(r.CE, 2), r.c.Cr > 10.5 ? 'PREN ' + f(r.pren, 1) : 'I ' + f(r.Icorr, 1), 'O ' + f(r.K.Otot, 0) + ' ppm'];
+  }
+  const LAD_EIXOS = ['Escoamento', 'Resistência à tração', 'Dureza (HB)', 'Temperabilidade', 'Tenacidade', 'Soldabilidade', 'Corrosão', 'Limpeza (O)'];
   // receita (kg/t) que leva o aço-base à composição alvo; itera porque o rendimento depende do oxigênio e da ordem
   function ladRecipe(key, m0) {
     const st = LAD_STEELS[key], m = ladNorm(Object.assign({}, m0, { add: {} }));
@@ -16102,7 +16108,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     if (r.CE > 0.45 && c.Cr <= 10.5) w.push('CE = ' + f(r.CE) + ': acima de 0,45, a soldagem pede pré-aquecimento.');
     return w;
   }
-  SF.ladle = { EL: LAD_EL, ALLOY: LAD_ALLOY, ORDEM_LBL: LAD_ORDEM_LBL, BANHO: LAD_BANHO, STEELS: LAD_STEELS, EIXOS: LAD_EIXOS, alloy: ladAl, base: ladBase, preset: ladPreset, norm: ladNorm, comp: ladComp, props: ladProps, scores: ladScores, recipe: ladRecipe, fromSteel: ladFromSteel, warn: ladWarn, CE: ladCE, Pcm: ladPcm };
+  SF.ladle = { EL: LAD_EL, ALLOY: LAD_ALLOY, ORDEM_LBL: LAD_ORDEM_LBL, BANHO: LAD_BANHO, STEELS: LAD_STEELS, EIXOS: LAD_EIXOS, scoreVals: ladScoreVals, alloy: ladAl, base: ladBase, preset: ladPreset, norm: ladNorm, comp: ladComp, props: ladProps, scores: ladScores, recipe: ladRecipe, fromSteel: ladFromSteel, warn: ladWarn, CE: ladCE, Pcm: ladPcm };
 
   IMPL.ladle_met = function (th, b) {
     const m = ladNorm(b.params && b.params.lad), r = ladProps(m), c = r.c, K = r.K, f = ckFmt, warn = ladWarn(m, r);
@@ -16113,6 +16119,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'Boro útil / adicionado', v: f(1e4 * K.Beff) + ' / ' + f(1e4 * c.B), u: 'ppm' },
       { k: 'Rendimento: Mn / Si / Al / Ti / B', v: ['Mn', 'Si', 'Al', 'Ti', 'B'].map(e => (m.add[e] > 0 ? f(100 * K.y[e]) : '—')).join(' / '), u: '%' },
       { k: 'Limite de escoamento / de resistência (laminado)', v: f(r.ys) + ' / ' + f(r.uts), u: 'MPa' },
+      { k: 'Dureza Brinell (laminado) / da martensita', v: f(r.hb) + ' HB / ' + f(r.hrc) + ' HRC', u: '' },
       { k: 'Grão da ferrita / perlita', v: f(r.d) + ' µm / ' + f(r.pe) + ' %', u: '' },
       { k: 'Temperatura de transição dúctil-frágil', v: f(r.itt), u: '°C' },
       { k: 'Carbono equivalente CE / Pcm', v: f(r.CE) + ' / ' + f(r.Pcm), u: '' },
@@ -34334,6 +34341,7 @@ def pfr_transiente(P, nome):
     const rr = [
       ['Limite de escoamento (aço laminado)', 'σe', f(r.ys, 0), 'MPa', '53,9 + 32,3·Mn + 83,2·Si + 38·Cu + 354·√N_livre + 17,4·d^−½ + 2,5·perlita + Δσp'],
       ['Limite de resistência (aço laminado)', 'σu', f(r.uts, 0), 'MPa', '294 + 27,7·Mn + 83,2·Si + 3,85·perlita + 7,7·d^−½ + 0,6·Δσp'],
+      ['Dureza Brinell (aço laminado)', 'HB', f(r.hb, 0), 'HB', 'HB ≈ σu / 3,45 (conversão empírica para aços)'],
       ['Grão da ferrita', 'd', f(r.d, 1), 'µm', 'd = d₀ / (1 + 45·Nb + 12·V + 20·Ti + 4·Al); com 40 % do efeito sem laminação controlada'],
       ['Perlita', '%P', f(r.pe, 1), '%', 'regra da alavanca: 100·C / 0,77'],
       ['Endurecimento por precipitação', 'Δσp', f(ppt, 0), 'MPa', '1000·V + 600·Nb + 500·Ti livre (só com laminação controlada)'],
@@ -34372,10 +34380,11 @@ def pfr_transiente(P, nome):
       increasing: { marker: { color: blue } }, totals: { marker: { color: green } }, connector: { line: { color: muted, width: 1 } }, textposition: 'outside', text: r.parts.map(p => ladF(p[1], 0)).concat([ladF(r.ys, 0)]), hovertemplate: '%{x}: %{y:.1f} MPa<extra></extra>' }],
       Object.assign({}, base, { margin: { l: 48, r: 12, t: 16, b: mob ? 96 : 104 }, xaxis: { tickangle: -35, automargin: true, fixedrange: true, gridcolor: grid, tickfont: { size: mob ? 10 : 11 } }, yaxis: { title: { text: 'MPa' }, range: [0, Math.max(100, 1.16 * r.ys)], gridcolor: grid, zeroline: false, fixedrange: true } }), cfg);
     $('#ladYSsub').textContent = '(σe = ' + ladF(r.ys, 0) + ' MPa)';
-    const m0 = LD.norm(Object.assign({}, m, { add: {} })), r0 = LD.props(m0), s1 = LD.scores(r), s0 = LD.scores(r0), ax = LD.EIXOS.map(ladTx);
-    const tr = (nm, s, col, fill) => ({ type: 'scatterpolar', r: s.concat([s[0]]), theta: ax.concat([ax[0]]), name: nm, fill: 'toself', fillcolor: fill, line: { color: col, width: 2.4 }, hovertemplate: '%{theta}: %{r}<extra>' + nm + '</extra>' });
-    Plotly.react('ladPlotRadar', [tr(ladTx('Aço-base, sem ferroligas'), s0, gray, dark ? 'rgba(138,148,163,.18)' : 'rgba(122,133,148,.18)'), tr(ladTx('Com as ferroligas'), s1, blue, dark ? 'rgba(106,161,255,.28)' : 'rgba(37,99,201,.22)')],
-      Object.assign({}, base, { showlegend: true, legend: { orientation: 'h', y: -0.08, x: 0.5, xanchor: 'center' }, margin: { l: 44, r: 44, t: 18, b: 34 }, polar: { bgcolor: 'rgba(0,0,0,0)', radialaxis: { range: [0, 100], gridcolor: grid, linecolor: muted, tickfont: { size: 10 } }, angularaxis: { gridcolor: grid, linecolor: muted } } }), cfg);
+    const m0 = LD.norm(Object.assign({}, m, { add: {} })), r0 = LD.props(m0), s1 = LD.scores(r), s0 = LD.scores(r0), narrow = ($('#ladPlotRadar').clientWidth || 600) < 520,
+      ax = LD.EIXOS.map(ladTx).map(t => { if (!narrow || t.length < 12) return t; const i = t.indexOf(' ', Math.floor(t.length / 2) - 4); return i > 0 ? t.slice(0, i) + '<br>' + t.slice(i + 1) : t; }), v1 = LD.scoreVals(r), v0 = LD.scoreVals(r0);
+    const tr = (nm, s, col, fill, v) => ({ type: 'scatterpolar', r: s.concat([s[0]]), theta: ax.concat([ax[0]]), customdata: v.concat([v[0]]), name: nm, fill: 'toself', fillcolor: fill, line: { color: col, width: 2.4 }, hovertemplate: '%{theta}: %{r} (%{customdata})<extra>' + nm + '</extra>' });
+    Plotly.react('ladPlotRadar', [tr(ladTx('Aço-base, sem ferroligas'), s0, gray, dark ? 'rgba(138,148,163,.18)' : 'rgba(122,133,148,.18)', v0), tr(ladTx('Com as ferroligas'), s1, blue, dark ? 'rgba(106,161,255,.28)' : 'rgba(37,99,201,.22)', v1)],
+      Object.assign({}, base, { showlegend: true, legend: { orientation: 'h', y: -0.08, x: 0.5, xanchor: 'center' }, margin: narrow ? { l: 64, r: 64, t: 40, b: 34 } : { l: 70, r: 70, t: 36, b: 34 }, polar: { bgcolor: 'rgba(0,0,0,0)', radialaxis: { range: [0, 100], angle: 112.5, gridcolor: grid, linecolor: muted, tickfont: { size: 9 } }, angularaxis: { rotation: 112.5, gridcolor: grid, linecolor: muted, tickfont: { size: narrow ? 10 : 12 } } } }), cfg);
     const els = LD.EL.filter(el => m.add[el] > 0 && el !== 'C');
     const yb = els.map(el => 100 * LD.alloy(el, m).y), ya = els.map(el => 100 * K.y[el]);
     Plotly.react('ladPlotYield', [{ type: 'bar', x: els, y: yb, name: ladTx('Rendimento básico (sem reação com o oxigênio)'), marker: { color: gray }, hovertemplate: '%{x}: %{y:.0f} %<extra>' + ladTx('sem oxidação') + '</extra>' },

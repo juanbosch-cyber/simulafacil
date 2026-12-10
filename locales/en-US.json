@@ -258,7 +258,7 @@
    "mineracaoEMetalurgia": "Mining and metallurgy",
    "mineracaoMetalurgiaESolidos": "Mining, metallurgy and solids",
    "nuclear": "Nuclear",
-   "ouroCilQuartzoOuroCil": "ouro-cil-quartzo ouro-cil-so-ar ouro-cil-cobre metalurgia-panela-sae4140 metalurgia-panela-arbl-x70 metalurgia-panela-boro-ordem zinco-blenda-metal aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada oxigenio-liquido-siderurgia alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre",
+   "ouroCilQuartzoOuroCil": "ouro-cil-quartzo ouro-cil-so-ar ouro-cil-cobre ouro-cil-fluxograma ouro-cil-arsenio-ete metalurgia-panela-sae4140 metalurgia-panela-arbl-x70 metalurgia-panela-boro-ordem zinco-blenda-metal aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada oxigenio-liquido-siderurgia alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre",
    "outros": "Other",
    "outrosExemplos": "Other examples",
    "reatoresCineticaEControle": "Reactors, kinetics and control",
@@ -320,6 +320,7 @@
    "areiaCom80DeSolidos": "",
    "areiaEPiscina": "",
    "arranjo": "Layout",
+   "arsenatoDeSodioSulfatoFerrico": "Sodium arsenate, Ferric sulfate, Calcium oxide, Ferrihydrite, Ferric arsenate, Gypsum, Sodium hydroxide and water.",
    "asTemperaturasDeSaidaSao": "",
    "asVazoesDasCorrentesKg": "",
    "ate3QuentesEntradasQuente": "",
@@ -553,6 +554,7 @@
    "entradaPernaFriaESaida": "",
    "entradaPoDeUoSaidas": "",
    "entradaRejeitoComCianetoSaida": "inlet <0>tailings with cyanide</0>; outlet <1>tailings to the dam</1>.",
+   "entradaRejeitoSemCianetoDepois": "inlet <0>cyanide-free tailings</0> (after cyanide destruction); outlets <1>treated effluent</1> and <2>arsenical sludge</2> (to the dam).",
    "entradaShampooAGranelSaidas": "",
    "entradaSolucaoPurificadaSaidasZinco": "",
    "entradaUfEnriquecidoSaidasPo": "",
@@ -745,6 +747,7 @@
    "osMesmosQuatroLocaisE": "the same four sites and models as the single wind turbine (or Custom); 100 wind turbines of 2 MW.",
    "osMesmosQuatroLocaisIrradiacao": "the same four sites (horizontal irradiation and temperature of each month) or Custom, with the mean irradiation and temperature.",
    "osRendimentosDaPlanilha36": "",
+   "ouroComArsenopiritaRotaCompleta": "Gold with arsenopyrite: complete route with the arsenic effluent treatment plant",
    "ouroDoMinerioAoDore": "Gold: from ore to doré (flowsheet)",
    "ouroPrataCianetoDeSodio": "Gold, Silver, Sodium cyanide, Sodium dicyanoaurate and dicyanoargentate, Activated carbon, Adsorbed gold and silver, Sodium hydroxide, Sodium cyanate, Oxygen, Calcium oxide and water.",
    "oxidoDeZincoFerritaDe": "",
@@ -802,6 +805,7 @@
    "radiacaoEPerdas": "",
    "rastreadorOcupacaoDe035": "tracker: 0.35 ground coverage; fixed: tilt at the latitude (at least 10°) and shade-free spacing from 9 h to 15 h at the winter solstice; plus 15 % for roads, inverters and substation.",
    "razaoEntreOTrabalhoIdeal": "",
+   "razaoMolarFeAsDe": "Fe/As molar ratio of 4 and final pH of 7.5 (sliders); sludge with 60 % solids; limit of 0.5 mg/L As (CONAMA 430/2011, Brazil).",
    "reacao": "",
    "reacaoDeVanDeVusse": "",
    "reagentes": "",
@@ -2307,6 +2311,9 @@
   "apatite": {
    "nome": "Apatite (phosphate ore)"
   },
+  "arsenopyrite": {
+   "nome": "Arsenopyrite (iron arsenic sulfide in gold ore)"
+  },
   "as5_ion": {
    "nome": "Arsenic As(V) (arsenate; solute, as As, M=74.92)"
   },
@@ -2475,6 +2482,12 @@
   "feo": {
    "nome": "Wüstite: iron(II) oxide (steelmaking slag)"
   },
+  "ferric_arsenate": {
+   "nome": "Ferric arsenate coprecipitated with ferrihydrite (arsenical sludge)"
+  },
+  "ferrihydrite": {
+   "nome": "Ferrihydrite: precipitated ferric hydroxide (treatment-plant sludge)"
+  },
   "floc_al": {
    "nome": "Flocs: agglomerated aluminum hydroxide"
   },
@@ -2618,6 +2631,9 @@
   },
   "na2so4": {
    "nome": "Sodium sulfate (non-volatile solute)"
+  },
+  "na3aso4": {
+   "nome": "Dissolved sodium arsenate (non-volatile solute)"
   },
   "naag_cn2": {
    "nome": "Dissolved sodium dicyanoargentate (NaAg(CN)₂, the silver in solution)"
@@ -3170,6 +3186,23 @@
     }
    }
   },
+  "au_arsenic": {
+   "nome": "Arsenic treatment plant: arsenate coprecipitation with ferric sulfate and lime, clarifier, treated effluent and arsenical sludge to the dam",
+   "param": {
+    "R": {
+     "rotulo": "Fe/As molar ratio (ferric sulfate dosed per mole of arsenic)"
+    },
+    "lim": {
+     "rotulo": "Arsenic limit in the effluent (CONAMA 430/2011: 0.5)"
+    },
+    "pH": {
+     "rotulo": "Final pH of lime neutralization (optimum: 5 to 8)"
+    },
+    "wU": {
+     "rotulo": "Solids in the clarifier sludge"
+    }
+   }
+  },
   "au_cil": {
    "nome": "Cyanide leaching and carbon in leach (CIL): agitated tanks in series with lime, NaCN and oxygen; the carbon moves countercurrent and leaves loaded with gold",
    "param": {
@@ -3196,6 +3229,9 @@
     },
     "fAg": {
      "rotulo": "Silver dissolved relative to gold"
+    },
+    "fAs": {
+     "rotulo": "Arsenopyrite oxidized in the pulp, carrying arsenic into solution (only if the ore contains arsenopyrite)"
     },
     "fin": {
      "rotulo": "Carbon lost as fines (leaves with the tailings)",
@@ -10436,6 +10472,17 @@
    },
    "titulo": "NOx: oxidation 2 NO + O₂ → 2 NO₂ and dimerization 2 NO₂ ⇌ N₂O₄ (Gibbs reactor, nitric acid plant)"
   },
+  "ouro_cil_arsenio_ete": {
+   "descricao": "the CIL carries arsenic into the water; cyanide destruction and coprecipitation with ferric sulfate and lime close the circuit before the river",
+   "item": {
+    "efluenteTratadoRioOuReuso": "Treated effluent (river or reuse)",
+    "ete01RemocaoDeArsenio": "ETP-01 Arsenic removal (Fe³⁺ and lime)",
+    "lodoArsenicalERejeitoPara": "Arsenical sludge and tailings to the dam",
+    "minaMinerioDeOuroCom": "Mine: gold ore with arsenopyrite (3.5 g/t; 1 % FeAsS)",
+    "ouroComArsenopiritaMinerioDore": "Gold with arsenopyrite: ore → doré, with arsenic treatment plant (150 t/h of ore)"
+   },
+   "nome": "Gold with arsenopyrite: complete route from ore to doré and arsenic treatment plant"
+  },
   "ouro_cil_cobre": {
    "descricao": "copper consumes cyanide, raises the WAD cyanide in the tailings and calls for more SO₂ in destruction",
    "item": {
@@ -11093,6 +11140,7 @@
    "clinquerFrio": "Cold clinker",
    "clinquerQuente": "Hot clinker",
    "coagulada": "Coagulated",
+   "comAs": "With As",
    "combustivelUsado": "Spent fuel",
    "concRougher": "Rougher conc.",
    "concentrado45": "Concentrate (45 %)",
@@ -11198,6 +11246,7 @@
    "liohHO": "LiOH·H₂O",
    "liquido17Bar": "Liquid 17 bar",
    "liquor": "Liquor",
+   "lodoArsenical": "Arsenical sludge",
    "lodoBiologico": "Biological sludge",
    "lodoMisto": "Mixed sludge",
    "macaUmida": "Wet apple",
@@ -11549,6 +11598,7 @@
    "liquorDeCacau": "cocoa liquor",
    "liquorOuChocolateRefinado": "liquor or refined chocolate",
    "lodoAdensado": "thickened sludge",
+   "lodoArsenicalParaABarragem": "arsenical sludge to the dam",
    "lodoDaRecuperacaoDeAgua": "sludge from water recovery",
    "lodoDosDecantadores": "sludge from the settling tanks",
    "lodoExcedente": "waste sludge",
@@ -11615,6 +11665,7 @@
    "rejeitoParaABarragem": "tailings to the dam",
    "rejeitoParaADestruicaoDo": "tailings (to cyanide destruction)",
    "rejeitoRetrolavagensESalmoura": "reject (backwashes and brine)",
+   "rejeitoSemCianetoComArsenio": "cyanide-free tailings (with arsenic)",
    "rejeitosNosEPalitos": "rejects (knots and shives)",
    "resfriamentoDoCreme": "cream cooling",
    "residuoDeChumboEPrata": "lead-silver residue",
@@ -11829,6 +11880,9 @@
  "icones": {
   "ai_datacenter": {
    "datacenterIa": "AI DATA CENTER"
+  },
+  "au_arsenic": {
+   "fe": "Fe³⁺"
   },
   "au_smelt": {
    "dore": "doré"
@@ -12158,7 +12212,8 @@
    "novoNa529Carta": "",
    "novoNa530Metalurgia": "<0>🔩</0> <1>New in 5.30:</1> ladle metallurgy for Strength of Materials: students pick a steel (SAE 1020, 4140, HSLA X70, Corten, 22MnB5…) or build the ferroalloy recipe (Mn, Si, Cr, Mo, Ni, Nb, V, Ti, Al, Ca, B, Cu, S) with sliders and see the recovery of each element, the mechanical strength, hardenability, toughness, weldability, steel cleanliness and the temperature drop in the ladle <2>→</2>",
    "novoNa531Janela": "<0>🥇</0> <1>New in 5.31:</1> gold hydrometallurgy route window: students move sliders (grade, P80, cyanide, oxygen, pH, tanks, carbon) and see the gold balance at each stage, the ounces per day and the reagent use <2>→</2>",
-   "novoNa532O": "<0>New in 5.32:</0> gold from ore to doré as a flowsheet, like zinc: six new units in the palette (CIL tanks, elution column, electrowinning cells, smelting furnace, carbon regeneration kiln and cyanide destruction) connected by streams to crushing, the mill, the cyclones and the thickener, with the carbon and barren solution recycles <1>→</1>",
+   "novoNa532O": "<0>⛏️</0> <1>New in 5.32:</1> gold from ore to doré as a flowsheet, like zinc: six new units in the palette (CIL tanks, elution column, electrowinning cells, smelting furnace, carbon regeneration kiln and cyanide destruction) connected by streams to crushing, the mill, the cyclones and the thickener, with the carbon and barren solution recycles <2>→</2>",
+   "novoNa533A": "<0>New in 5.33:</0> the gold route closes at the arsenic treatment plant: with arsenopyrite in the ore, the CIL carries arsenic into the water; after cyanide destruction, ferric sulfate and lime coprecipitate the arsenate on ferrihydrite, and the student moves the Fe/As ratio and the pH and compares the effluent with the 0.5 mg/L limit of CONAMA 430 <1>→</1>",
    "pularParaOConteudo": "Skip to content",
    "simulaFacilIaVersao5": "",
    "title": "For academic and teaching use · version in testing (read the notice)",
@@ -14195,10 +14250,40 @@
    "phCalDemaisADissolucao": "pH {{v0}}: too much lime; dissolution slows down and calcium carbonate scales the carbon.",
    "polpaComDeSolidosViscosa": "Slurry at {{v0}} % solids: too viscous, it hampers oxygen transfer and mixing with the carbon."
   },
+  "au_arsenic": {
+   "aAguaNaoTrazArsenio": "the water carries no arsenic: add arsenopyrite to the ore and to the component list (the CIL oxidizes part of it)",
+   "arsenioDissolvidoMgL": "Dissolved arsenic (mg/L)",
+   "arsenioNaAguaEntradaEfluente": "ARSENIC IN THE WATER: inlet → treated effluent",
+   "arsenioNoEfluenteRazaoFe": "Arsenic in the effluent × Fe/As ratio (pH {{v0}})",
+   "arsenioRemovidoFixadoNoLodo": "Arsenic removed / fixed in the sludge",
+   "asDissolvidoMgL": "Dissolved As (mg/L)",
+   "asNoEfluente": "As in the effluent",
+   "conecteORejeitoSemCianeto": "connect the cyanide-free tailings",
+   "efluenteTratadoAguaNoLodo": "Treated effluent / water in the sludge",
+   "estabilidadeDoResiduoArsenicalFe": "Stability of the arsenical residue (Fe/As in the sludge)",
+   "estavelFeAs3": "(stable: Fe/As ≥ 3)",
+   "instavelFeAsAbaixoDe": "(unstable: Fe/As below 3)",
+   "kgDDeAs": "{{v0}} % / {{v1}} kg/d of As",
+   "limiteMgL": "Limit ({{v0}} mg/L)",
+   "lodoSolidosRejeitoFerridritaArsenato": "Sludge (solids): tailings, ferrihydrite, ferric arsenate and gypsum",
+   "molMol": "{{v0}} mol/mol / {{v1}}",
+   "oEfluenteSaiComMg": "the effluent leaves with {{v0}} mg/L of arsenic, above the {{v1}} mg/L limit: raise the Fe/As ratio or set the pH to 5 to 8",
+   "phAcidoDemaisAFerridrita": "pH {{v0}}: too acidic; ferrihydrite does not precipitate well and the effluent cannot be discharged (CONAMA 430: pH 5 to 9)",
+   "phAcimaDe85": "pH {{v0}}: above 8.5 arsenate desorbs from ferrihydrite and the arsenic returns to the water",
+   "pontoDeOperacao": "Operating point",
+   "razaoFeAsDeAbaixo": "Fe/As ratio of {{v0}}: below 3 the arsenical sludge is unstable and releases arsenic at the dam (plants use Fe/As of 3 to 8)",
+   "razaoFeAsPhFinal": "Fe/As ratio / final pH",
+   "razaoMolarFeAs": "Fe/As molar ratio",
+   "remocaoDeArsenio": "arsenic removal",
+   "sulfatoFerricoFeSoCal": "Ferric sulfate Fe₂(SO₄)₃ / lime (CaO)",
+   "tDComDeSolidos": "{{v0}} t/d at {{v1}} % solids",
+   "tDKgTDe": "{{v0}} / {{v1}} t/d = {{v2}} / {{v3}} kg/t of ore"
+  },
   "au_cil": {
    "aPolpaNaoTemMinerio": "the pulp has no ore",
    "adsorvidoNoCarvao": "Adsorbed on carbon",
    "aindaNaoChegaCarvaoO": "no carbon arrives yet: the dissolved gold leaves in the tailings solution. Connect the regenerated carbon to the \"carbon\" inlet",
+   "arsenopiritaNoMinerioOxidadaNa": "Arsenopyrite in the ore / oxidized in the pulp / arsenic in the tailings solution",
    "calCaoOxigenioConsumido": "Lime (CaO) / oxygen consumed",
    "cargaDeOuroNoCarvao": "Gold loading on carbon: loaded (1st tank) / regenerated (last)",
    "carvaoCarregadoComGT": "carbon loaded to {{v0}} g/t: near saturation, gold escapes in the solution. Increase the carbon transferred (regeneration)",
@@ -14213,6 +14298,7 @@
    "kgDDoOuroQue": "{{v0}} kg/d = {{v1}} % of the incoming gold",
    "kgPorTDeMinerio": "{{v0}} / {{v1}} kg per t of ore",
    "lixiviacaoECil": "leaching and CIL",
+   "mgL": "{{v0}} % / {{v1}} % / {{v2}} mg/L",
    "mgLMgL": "{{v0}} mg/L / {{v1}} mg/L",
    "minerioSolidosSecos": "Ore (dry solids)",
    "naSolucaoDoRejeito": "In the tailings solution",
@@ -14221,7 +14307,8 @@
    "oCianeto": "the cyanide",
    "oOxigenio": "the oxygen",
    "oOxigenioLimitaRazaoCn": "oxygen is limiting ([CN⁻]/[O₂] ratio = {{v0}}): inject oxygen or peroxide instead of air; raising the cyanide does not help",
-   "oRejeitoLevaMgL": "the tailings carry {{v0}} mg/L of gold in solution: not enough carbon or adsorption time",
+   "oRejeitoLevaMgL": "the tailings carry {{v0}} mg/L of dissolved arsenic (As), above 0.5 mg/L (CONAMA 430/2011): treat the water in the arsenic treatment plant (ferric sulfate and lime) before discharge or reuse",
+   "oRejeitoLevaMgL2": "the tailings carry {{v0}} mg/L of gold in solution: not enough carbon or adsorption time",
    "otimo6": "{{v0}} % / {{v1}} (optimum ≈ 6) / {{v2}}",
    "ouroAdsorvidoNoCarvao": "GOLD ADSORBED ON CARBON",
    "ouroDissolvido": "Gold dissolved (%)",

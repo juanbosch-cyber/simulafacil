@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.33.1';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.34.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1925,7 +1925,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.33.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.34.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2081,7 +2081,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.33.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.34.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -3833,6 +3833,10 @@ window.SIMULAFACIL_CONFIG = {
     { id: 'food-maca', nome: 'Maçã', tipo: 'fruta', g: [85.56, 0.26, 0.17, 11.41, 2.40, 0.19] },
     { id: 'food-mamao', nome: 'Mamão', tipo: 'fruta', g: [88.06, 0.47, 0.26, 9.12, 1.70, 0.39] },
     { id: 'food-goiaba', nome: 'Goiaba', tipo: 'fruta', g: [80.80, 2.55, 0.95, 8.92, 5.40, 1.39] },
+    // versão 5.34: polpa de banana (purê da fruta sem casca; composição da banana crua, USDA) e palmito de pupunha in natura
+    // (toletes descascados; médias da literatura brasileira, umidade ≈ 90 %, próximas do USDA para o palmito em conserva sem a salmoura)
+    { id: 'food-polpa-banana', nome: 'Polpa de banana (purê, para pasteurizar, envasar, concentrar ou secar)', tipo: 'líquido', g: [74.91, 1.09, 0.33, 20.24, 2.60, 0.82], tags: 'banana polpa purê pasteurização conserva' },
+    { id: 'food-palmito', nome: 'Palmito de pupunha (toletes, para conserva em vidro ou lata)', tipo: 'hortaliça', g: [90.50, 2.50, 0.50, 3.60, 2.00, 0.90], tags: 'palmito pupunha juçara açaí hortaliça conserva autoclave esterilização botulinum acidificado' },
     { id: 'food-tomate', nome: 'Tomate (polpa ou suco, para extrato ou tomate seco)', tipo: 'líquido', g: [94.52, 0.88, 0.20, 2.69, 1.20, 0.50] },
     { id: 'food-laranja', nome: 'Suco de laranja', tipo: 'líquido', g: [88.30, 0.70, 0.20, 10.20, 0.20, 0.40] },
     { id: 'food-leite', nome: 'Leite integral', tipo: 'líquido', g: [88.13, 3.15, 3.25, 4.80, 0, 0.67] },
@@ -3860,7 +3864,7 @@ window.SIMULAFACIL_CONFIG = {
     const pS = choiOkos(dry, 25), lodo = fd.tipo === 'lodo', dej = fd.tipo === 'dejeto';
     const rot = lodo ? 'matéria seca do lodo' : dej ? 'matéria seca' : fd.tipo === 'fruta' ? 'sólidos secos (alimento)' : 'sólidos (alimento)';
     COMPONENTS.push(Object.assign({ id: fd.id, name: fd.nome + ': ' + rot, formula: lodo ? 'MS-lodo' : dej ? 'MS-dejeto' : 'MS', mw: 100, rho: Math.round(pS.rho),
-      cpl: +(pS.cp * 100).toFixed(2), food: fd, tags: lodo ? 'lodo celulose papel ete efluente secagem solar' : dej ? 'dejeto esterco estrume biodigestor biogás biofertilizante resíduo orgânico' : 'alimento ' + (fd.tipo === 'fruta' ? 'fruta fruit secagem' : 'líquido concentrado evaporador spray') },
+      cpl: +(pS.cp * 100).toFixed(2), food: fd, tags: lodo ? 'lodo celulose papel ete efluente secagem solar' : dej ? 'dejeto esterco estrume biodigestor biogás biofertilizante resíduo orgânico' : 'alimento ' + (fd.tipo === 'fruta' ? 'fruta fruit secagem' : fd.tipo === 'hortaliça' ? 'hortaliça vegetal legume' : 'líquido concentrado evaporador spray') + (fd.tags ? ' ' + fd.tags : '') },
       fd.tipo === 'líquido' ? { nv: true } : { solid: true }));
   });
   // componentes para separar a gordura do leite (centrífuga, batedeira) e o óleo de soja da lecitina (degomagem): composição para Choi–Okos
@@ -3929,15 +3933,18 @@ window.SIMULAFACIL_CONFIG = {
     const comp = { w: xw }; FOOD_KEYS.forEach(q => { comp[q] = (1 - xw) * fd.dryComp[q]; });
     return Object.assign(choiOkos(comp, Tc), { dry: choiOkos(fd.dryComp, Tc), comp });
   }
+  // solutos de salmouras e conservas, só quando pedido (autoclave): o sal entra como cinzas e o ácido cítrico como carboidrato (Choi e Okos)
+  const FOOD_SOLUTOS = { nacl: { p: 0, f: 0, c: 0, fi: 0, a: 1 }, 'citric-acid': { p: 0, f: 0, c: 1, fi: 0, a: 0 } };
   // mistura de água + matérias secas de alimentos/lodos (massas em kg): null se houver outro componente relevante
-  function foodMix(ids, kg, Tc) {
+  function foodMix(ids, kg, Tc, salmoura) {
     const tot = kg.reduce((a, v) => a + v, 0); if (!(tot > 0)) return null;
     const comp = { w: 0, p: 0, f: 0, c: 0, fi: 0, a: 0 }; let anyFood = false;
     for (let i = 0; i < ids.length; i++) {
       const x = kg[i] / tot; if (x < 1e-9) continue;
       if (ids[i] === 'water') { comp.w += x; continue; }
-      const c = COMP[ids[i]]; if (!c || !c.food) { if (x > 1e-4) return null; continue; }
-      anyFood = true; FOOD_KEYS.forEach(q => { comp[q] += x * c.food.dryComp[q]; });
+      const c = COMP[ids[i]], dc = c && c.food ? c.food.dryComp : salmoura ? FOOD_SOLUTOS[ids[i]] : null;
+      if (!dc) { if (x > 1e-4) return null; continue; }
+      if (c && c.food) anyFood = true; FOOD_KEYS.forEach(q => { comp[q] += x * dc[q]; });
     }
     return anyFood ? Object.assign(choiOkos(comp, Tc), { comp }) : null;
   }
@@ -5118,6 +5125,9 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   const SD_CONT = 'contínuo (alimentação → pó)', SD_BAT = 'batelada: um lote de alimentação seco de uma vez', isSdBat = q => /^batelada/.test(q.mode || '');
   const BD_CONT = 'contínuo: CSTR com cinética global de 2ª ordem', BD_BAT = 'batelada: 3 etapas reversíveis (Noureddini & Zhu)';
   const SEMC = ' (só sem corrente conectada; com corrente, vem dela)';
+  // autoclave (versão 5.34): vidro de conserva (palmito) e microrganismo de referência dos produtos acidificados
+  const RETORT_VIDRO = 'Vidro de conserva 600 mL (palmito: 72 × 148 mm)';
+  const RETORT_ACIDO = 'Clostridium pasteurianum (D₁₀₀ = 0,5 min, z = 8 °C): produto acidificado (pH ≤ 4,5, como o palmito), deterioração, 5 reduções';
   // versão 4.5: mineração, siderurgia integrada e papel e celulose
   const SEMG = ' (só se a corrente não trouxer a granulometria de um equipamento anterior)';
   const BR_JAW = 'britador de mandíbulas (primário)', BR_GYR = 'britador giratório (primário)', BR_CONE = 'britador cônico (secundário ou terciário)';
@@ -5674,19 +5684,19 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     retort: { label: 'Autoclave para alimentos (esterilização de conservas): aquecimento do ponto frio da lata, valor F₀ e letalidade de C. botulinum', cat: 'Trocadores de calor', ins: ['feed'], outs: ['out'], eins: ['q_in'], eouts: ['q_out'], params: [
       { k: 'mF', label: 'Vazão de produto (só sem corrente na entrada)', u: 'kg/h', def: 1000 },
       { k: 'T0', label: 'Temperatura inicial do produto na lata (só sem corrente na entrada)', u: '°C', def: 40 },
-      { k: 'lata', label: 'Embalagem (lata cilíndrica: designação americana, diâmetro × altura)', type: 'select', options: ['211 × 400 (68 × 102 mm)', '300 × 407 (76 × 113 mm)', '307 × 409 (87 × 116 mm)', '401 × 411 (103 × 119 mm)', '603 × 700 (157 × 178 mm)', 'Personalizada (diâmetro e altura dos campos)'], def: '300 × 407 (76 × 113 mm)' },
+      { k: 'lata', label: 'Embalagem (lata cilíndrica: designação americana, diâmetro × altura; ou vidro de conserva)', type: 'select', options: ['211 × 400 (68 × 102 mm)', '300 × 407 (76 × 113 mm)', '307 × 409 (87 × 116 mm)', '401 × 411 (103 × 119 mm)', '603 × 700 (157 × 178 mm)', RETORT_VIDRO, 'Personalizada (diâmetro e altura dos campos)'], def: '300 × 407 (76 × 113 mm)' },
       { k: 'Dl', label: 'Diâmetro da lata (só Personalizada)', u: 'mm', def: 76 },
       { k: 'Hl', label: 'Altura da lata (só Personalizada)', u: 'mm', def: 113 },
       { k: 'fill', label: 'Fração do volume da lata ocupada pelo produto', u: '0–1', def: 0.92 },
       { k: 'mec', label: 'Mecanismo de aquecimento do produto', type: 'select', options: ['Condução (produto sólido ou pastoso: patê, milho cremoso, carne, abóbora)', 'Convecção (líquido: caldo, sopa rala, suco, vegetais em salmoura)'], def: 'Condução (produto sólido ou pastoso: patê, milho cremoso, carne, abóbora)' },
       { k: 'Uconv', label: 'Convecção: coeficiente global U entre o vapor e o produto', u: 'W/(m²·K)', def: 250 },
-      { k: 'Tr', label: 'Temperatura da autoclave (vapor saturado)', u: '°C', type: 'range', min: 110, max: 135, step: 0.5, def: 121 },
+      { k: 'Tr', label: 'Temperatura da autoclave (vapor saturado; 100 °C para produtos acidificados)', u: '°C', type: 'range', min: 100, max: 135, step: 0.5, def: 121 },
       { k: 'tcu', label: 'Tempo de subida (come-up) até a temperatura da autoclave', u: 'min', def: 10 },
       { k: 'tp', label: 'Tempo de processo (patamar na temperatura da autoclave)', u: 'min', type: 'range', min: 0, max: 240, step: 1, def: 75 },
       { k: 'tc', label: 'Tempo de resfriamento com água', u: 'min', def: 25 },
       { k: 'Tw', label: 'Água de resfriamento: temperatura de entrada', u: '°C', def: 25 },
       { k: 'dTw', label: 'Água de resfriamento: aumento de temperatura', u: '°C', def: 10 },
-      { k: 'micro', label: 'Microrganismo de referência', type: 'select', options: ['Clostridium botulinum (D₁₂₁ = 0,21 min, z = 10 °C): segurança, 12 reduções', 'Clostridium sporogenes PA 3679 (D₁₂₁ = 1,0 min, z = 10 °C): deterioração, 5 reduções', 'Geobacillus stearothermophilus (D₁₂₁ = 4,0 min, z = 10 °C): termófilo, 5 reduções', 'Personalizado (D₁₂₁, z e reduções dos campos)'], def: 'Clostridium botulinum (D₁₂₁ = 0,21 min, z = 10 °C): segurança, 12 reduções' },
+      { k: 'micro', label: 'Microrganismo de referência', type: 'select', options: ['Clostridium botulinum (D₁₂₁ = 0,21 min, z = 10 °C): segurança, 12 reduções', 'Clostridium sporogenes PA 3679 (D₁₂₁ = 1,0 min, z = 10 °C): deterioração, 5 reduções', 'Geobacillus stearothermophilus (D₁₂₁ = 4,0 min, z = 10 °C): termófilo, 5 reduções', RETORT_ACIDO, 'Personalizado (D₁₂₁, z e reduções dos campos)'], def: 'Clostridium botulinum (D₁₂₁ = 0,21 min, z = 10 °C): segurança, 12 reduções' },
       { k: 'D121', label: 'D a 121,1 °C (só Personalizado)', u: 'min', def: 0.21 },
       { k: 'z', label: 'Valor z (só Personalizado)', u: '°C', def: 10 },
       { k: 'nlog', label: 'Reduções decimais exigidas (só Personalizado)', u: 'log', def: 12 },
@@ -10415,8 +10425,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
      princípio de Duhamel: T(t) = T₀ + Σ ΔT_aut,k·[1 − θ(t − t_k)]. Letalidade pelo método geral (Bigelow): F = ∫10^((T − 121,1)/z) dt;
      reduções decimais n = F/D₁₂₁. Energia: produto e lata do início ao fim do patamar, mais as perdas; vapor pelo calor latente à temperatura da autoclave. */
   const RETORT_LATAS = { '211 × 400 (68 × 102 mm)': [68.3, 101.6], '300 × 407 (76 × 113 mm)': [76.2, 112.7], '307 × 409 (87 × 116 mm)': [87.3, 115.9],
-    '401 × 411 (103 × 119 mm)': [103.2, 119.1], '603 × 700 (157 × 178 mm)': [157.2, 177.8] };
-  const RETORT_MICRO = [[/botulinum/, 0.21, 10, 12, 'C. botulinum'], [/sporogenes/, 1.0, 10, 5, 'C. sporogenes PA 3679'], [/stearothermophilus/, 4.0, 10, 5, 'G. stearothermophilus']];
+    '401 × 411 (103 × 119 mm)': [103.2, 119.1], '603 × 700 (157 × 178 mm)': [157.2, 177.8], [RETORT_VIDRO]: [72, 148] };
+  // produto acidificado (pH ≤ 4,5, como o palmito em conserva): o C. botulinum não germina; o alvo são os anaeróbios butíricos
+  // (C. pasteurianum: D₁₀₀ de 0,1 a 0,5 min e z de 7 a 9 °C, Stumbo, 1973); D₁₂₁ = 0,5·10^((100 − 121,1)/8)
+  const RETORT_MICRO = [[/botulinum/, 0.21, 10, 12, 'C. botulinum'], [/sporogenes/, 1.0, 10, 5, 'C. sporogenes PA 3679'], [/stearothermophilus/, 4.0, 10, 5, 'G. stearothermophilus'],
+    [/pasteurianum/, +(0.5 * Math.pow(10, -21.1 / 8)).toPrecision(3), 8, 5, 'C. pasteurianum (produto acidificado)']];
   // raízes de J₀ (λₙ) e J₁(λₙ); acima da 8ª, a aproximação assintótica de McMahon
   const BESSEL0 = (function () {
     const lam = [2.404826, 5.520078, 8.653728, 11.791534, 14.930918, 18.071064, 21.211637, 24.352472], j1 = [0.519147, -0.340265, 0.271452, -0.232461, 0.206547, -0.187729, 0.173266, -0.161702];
@@ -10436,7 +10449,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const T0 = conn ? K2C(s.T) : num(p.T0, 40), M = conn ? s.mass * 3600 : num(p.mF, 1000);   // kg/h
     const Tr = num(p.Tr, 121), tcu = Math.max(0, num(p.tcu, 10)), tp = num(p.tp, 75), tc = Math.max(1, num(p.tc, 25)), Tw = num(p.Tw, 25), dTw = Math.max(0.5, num(p.dTw, 10));
     if (!(M > 0)) throw new Error('informe a vazão de produto (ou ligue a corrente de produto na entrada)');
-    if (!(Tr > 100 && Tr <= 150)) throw new Error('a temperatura da autoclave deve ficar entre 100 e 150 °C (vapor saturado sob pressão)');
+    if (!(Tr >= 100 && Tr <= 150)) throw new Error('a temperatura da autoclave deve ficar entre 100 e 150 °C (vapor saturado; 100 °C só para produtos acidificados)');
     if (!(T0 < Tr)) throw new Error('o produto (' + T0.toFixed(1) + ' °C) precisa entrar mais frio que a autoclave (' + br(Tr) + ' °C)');
     if (!(tp >= 0)) throw new Error('o tempo de processo não pode ser negativo');
     if (!(Tw < T0 + 60 && Tw < Tr)) throw new Error('a água de resfriamento (' + br(Tw) + ' °C) precisa estar bem abaixo da temperatura da autoclave');
@@ -10444,11 +10457,13 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const lata = RETORT_LATAS[p.lata] ? p.lata : (/Personalizada/.test(p.lata || '') ? null : '300 × 407 (76 × 113 mm)'), dim = lata ? RETORT_LATAS[lata] : [num(p.Dl, 76), num(p.Hl, 113)];
     if (!(dim[0] >= 20 && dim[0] <= 400 && dim[1] >= 20 && dim[1] <= 400)) throw new Error('as medidas da lata devem ficar entre 20 e 400 mm');
     const R = dim[0] / 2000, Hc = dim[1] / 1000, fill = clamp(num(p.fill, 0.92), 0.3, 1), Vl = Math.PI * R * R * Hc, Alata = 2 * Math.PI * R * R + 2 * Math.PI * R * Hc;
+    const vidro = lata === RETORT_VIDRO;
     // propriedades: alimento do banco (Choi e Okos) na temperatura média do processo; senão, os campos
-    const Tm = (T0 + Tr) / 2, fp = conn && TH.foodMix ? TH.foodMix(th.ids, kgOf(th, s), Tm) : null;
+    const Tm = (T0 + Tr) / 2, fp = conn && TH.foodMix ? TH.foodMix(th.ids, kgOf(th, s), Tm, true) : null;   // com a salmoura (sal e ácido cítrico)
     const cp = fp ? fp.cp : num(p.cp, 3.6), kp = fp ? fp.k : num(p.kp, 0.5), rho = fp ? fp.rho : num(p.rho, 1050), alpha = kp / (rho * cp * 1000);
     if (!(cp > 0.5 && kp > 0.01 && rho > 200)) throw new Error('confira c_p, condutividade e massa específica do produto');
-    const mL = rho * Vl * fill, mMet = Alata * 0.22e-3 * 7850, cMet = 0.46;   // kg de produto e de folha de flandres (0,22 mm) por lata; aço 0,46 kJ/(kg·K)
+    // kg de produto e de embalagem por lata: folha de flandres de 0,22 mm (aço, 0,46 kJ/(kg·K)) ou vidro de cerca de 0,5 kg por litro (0,84 kJ/(kg·K))
+    const mL = rho * Vl * fill, mMet = vidro ? 0.5 * Vl * 1000 : Alata * 0.22e-3 * 7850, cMet = vidro ? 0.84 : 0.46;
     const cond = !/Convec/.test(p.mec || ''), U = Math.max(5, num(p.Uconv, 250)), tau = mL * cp * 1000 / (U * Alata);   // s
     const Hh = Hc * fill / 2;   // meia altura do produto (o espaço livre no topo quase não troca calor)
     // microrganismo
@@ -10457,9 +10472,9 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     // simulação: passo de 0,25 min; a resposta ao degrau é tabelada uma vez (centro e média)
     const dt = 0.25, st = retortStep(cond, R, Hh, alpha, tau), NMAX = Math.ceil((tcu + 600 + tc) / dt) + 2, thC = [], thM = [];
     for (let k = 0; k <= NMAX; k++) { thC.push(st.c(k * dt * 60)); thM.push(st.m(k * dt * 60)); }
-    const run = (tpx, keep) => {
-      const n = Math.ceil((tcu + tpx + tc) / dt), tEnd = tcu + tpx, Tret = [], Tc = [], Tav = [], tt = [], Fz = [], F0 = [];
-      for (let i = 0; i <= n; i++) { const t = i * dt; tt.push(t); Tret.push(t < tEnd ? (tcu > 0 ? Math.min(Tr, T0 + (Tr - T0) * t / tcu) : Tr) : Tw); }
+    const run = (tpx, keep, TrX) => {   // TrX: outra temperatura da autoclave (comparação do produto acidificado com o de baixa acidez)
+      const Ta = TrX || Tr, n = Math.ceil((tcu + tpx + tc) / dt), tEnd = tcu + tpx, Tret = [], Tc = [], Tav = [], tt = [], Fz = [], F0 = [];
+      for (let i = 0; i <= n; i++) { const t = i * dt; tt.push(t); Tret.push(t < tEnd ? (tcu > 0 ? Math.min(Ta, T0 + (Ta - T0) * t / tcu) : Ta) : Tw); }
       const dB = Tret.map((v, i) => v - (i ? Tret[i - 1] : T0)), nz = dB.map((v, i) => (v ? i : -1)).filter(i => i >= 0);   // só os degraus da subida e do resfriamento
       let fz = 0, f0 = 0, Tmax = T0, iEnd = Math.round(tEnd / dt), TavEnd = T0;
       for (let i = 0; i <= n; i++) {
@@ -10489,22 +10504,36 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       warn.push(tMin != null ? 'aumente o patamar para pelo menos ' + Math.ceil(tMin) + ' min ou a temperatura da autoclave' : 'nem 600 min de patamar bastam: aumente a temperatura da autoclave ou use uma lata menor'); }
     if (r.F0 < 3 && mi === RETORT_MICRO[0]) warn.push('F₀ = ' + r.F0.toFixed(2) + ' min, abaixo de 3 min, o mínimo usual para alimentos de baixa acidez (pH > 4,6)');
     if (cond && dim[0] > 120) warn.push('lata grande com produto que aquece por condução: o centro demora muito e a camada junto à parede cozinha demais; prefira latas menores ou autoclave rotativa');
+    if (vidro && Tr > 100) warn.push('vidro acima de 100 °C: a autoclave precisa de sobrepressão de ar (ou de água quente sob pressão) para as tampas não se soltarem');
+    if (vidro && Tr - Tw > 50) warn.push('vidro: resfrie aos poucos (água a ' + br(Tw) + ' °C contra ' + br(Tr) + ' °C): uma diferença acima de cerca de 50 °C pode trincar o vidro por choque térmico');
+    // produto acidificado: o C. botulinum não germina em pH ≤ 4,5; comparação com o mesmo produto sem acidificar (12D de C. botulinum)
+    let acid = null;
+    if (mi && /pasteurianum/.test(mi[4])) {
+      const nB = r.F0 / 0.21, okB = q => run(q.t, false, q.T).F0 / 0.21 >= 12, tB = T => {
+        if (okB({ t: 0, T })) return 0; if (!okB({ t: 600, T })) return null;
+        let lo = 0, hi = 600; for (let k = 0; k < 30; k++) { const m = 0.5 * (lo + hi); if (okB({ t: m, T })) hi = m; else lo = m; } return hi; };
+      acid = { nB, tTr: tB(Tr), t121: T0 < 121 ? tB(121) : null };
+      warn.push('processo para produto ACIDIFICADO: só vale se o pH de equilíbrio (salmoura e centro dos pedaços) for ≤ 4,5 em todos os lotes; meça o pH de cada lote');
+      if (nB < 12) warn.push('sem acidificar (pH > 4,6), este mesmo processo daria só ' + nB.toFixed(2) + ' reduções de C. botulinum (exigidas: 12): risco de botulismo');
+    }
     const f1 = v => (+v).toFixed(1), f2 = v => (+v).toFixed(2);
     const res = [{ k: 'Resultado da esterilização (' + mName + ')', v: (ok ? 'APROVADO: ' : 'INSUFICIENTE: ') + f1(r.n) + ' reduções decimais no ponto frio (exigidas: ' + br(nlog) + ')', u: '' },
       { k: 'F₀ no ponto frio (z = 10 °C, referência 121,1 °C)', v: +r.F0.toFixed(2), u: 'min' },
       { k: 'F do microrganismo (z = ' + br(zm) + ' °C) / D₁₂₁', v: f2(r.Fz) + ' min / ' + br(D121) + ' min', u: '' },
       { k: 'Menor tempo de patamar para as ' + br(nlog) + ' reduções (método geral)', v: tMin == null ? 'não alcança em 600 min' : Math.ceil(tMin) + ' min (usado: ' + br(tp) + ' min)', u: '' },
-      { k: 'Lata: diâmetro × altura / volume / produto por lata', v: f1(dim[0]) + ' × ' + f1(dim[1]) + ' mm / ' + (Vl * 1e6).toFixed(0) + ' mL / ' + (mL * 1000).toFixed(0) + ' g', u: '' },
+      { k: vidro ? 'Vidro: diâmetro × altura / volume / produto por vidro' : 'Lata: diâmetro × altura / volume / produto por lata', v: f1(dim[0]) + ' × ' + f1(dim[1]) + ' mm / ' + (Vl * 1e6).toFixed(0) + ' mL / ' + (mL * 1000).toFixed(0) + ' g', u: '' },
       { k: 'Propriedades do produto: c_p / k / ρ / difusividade α' + (fp ? ' (Choi e Okos, pela composição)' : ' (campos)'), v: f2(cp) + ' kJ/(kg·K) / ' + kp.toFixed(3) + ' W/(m·K) / ' + rho.toFixed(0) + ' kg/m³ / ' + (alpha * 1e7).toFixed(3) + '×10⁻⁷ m²/s', u: '' },
       { k: 'Aquecimento do ponto frio: ' + (cond ? 'condução (centro geométrico)' : 'convecção (U = ' + br(U) + ' W/(m²·K))'), v: 'fₕ = ' + f1(fh) + ' min; j = ' + f2(jh), u: '' },
       { k: 'Ciclo: subida / patamar a ' + br(Tr) + ' °C / resfriamento com água a ' + br(Tw) + ' °C', v: br(tcu) + ' / ' + br(tp) + ' / ' + br(tc) + ' min', u: '' },
       { k: 'Ponto frio: temperatura máxima', v: +r.Tmax.toFixed(1), u: '°C' },
       { k: 'Ponto frio: tempo para chegar a ' + br(Tr - 1) + ' °C', v: tReach == null ? 'não chega' : +tReach.toFixed(1), u: tReach == null ? '' : 'min' },
       { k: 'Temperatura média do produto: fim do patamar / saída', v: f1(r.TavEnd) + ' / ' + f1(r.Tfin) + ' °C', u: '' },
-      { k: 'Produção: produto / latas por hora', v: M.toFixed(0) + ' kg/h / ' + latasH.toFixed(0) + ' latas/h', u: '' },
-      { k: 'Autoclaves: ciclo total / cargas por hora / autoclaves necessárias (' + Ncar.toFixed(0) + ' latas por carga)', v: ciclo.toFixed(0) + ' min / ' + f2(cargasH) + ' / ' + nAut, u: '' },
-      { k: 'Vapor saturado a ' + br(Tr) + ' °C (' + br((STEAM.psat(TK) / 1e5).toFixed(2)) + ' bar abs; calor latente ' + lat.toFixed(0) + ' kJ/kg)', v: (mVap * 1000).toFixed(0) + ' g por lata; ' + (mVap * latasH).toFixed(0) + ' kg/h (' + f1(Qv) + ' kW, com ' + (100 * perdas).toFixed(0) + ' % de perdas)', u: '' },
+      { k: vidro ? 'Produção: produto / vidros por hora' : 'Produção: produto / latas por hora', v: vidro ? M.toFixed(0) + ' kg/h / ' + latasH.toFixed(0) + ' vidros/h' : M.toFixed(0) + ' kg/h / ' + latasH.toFixed(0) + ' latas/h', u: '' },
+      { k: vidro ? 'Autoclaves: ciclo total / cargas por hora / autoclaves necessárias (' + Ncar.toFixed(0) + ' vidros por carga)' : 'Autoclaves: ciclo total / cargas por hora / autoclaves necessárias (' + Ncar.toFixed(0) + ' latas por carga)', v: ciclo.toFixed(0) + ' min / ' + f2(cargasH) + ' / ' + nAut, u: '' },
+      { k: 'Vapor saturado a ' + br(Tr) + ' °C (' + br((STEAM.psat(TK) / 1e5).toFixed(2)) + ' bar abs; calor latente ' + lat.toFixed(0) + ' kJ/kg)', v: vidro ? (mVap * 1000).toFixed(0) + ' g por vidro; ' + (mVap * latasH).toFixed(0) + ' kg/h (' + f1(Qv) + ' kW, com ' + (100 * perdas).toFixed(0) + ' % de perdas)' : (mVap * 1000).toFixed(0) + ' g por lata; ' + (mVap * latasH).toFixed(0) + ' kg/h (' + f1(Qv) + ' kW, com ' + (100 * perdas).toFixed(0) + ' % de perdas)', u: '' },
       { k: 'Água de resfriamento (' + br(Tw) + ' → ' + br(Tw + dTw) + ' °C)', v: f2(mAgua) + ' m³/h (' + f1(Qc) + ' kW)', u: '' }];
+    if (acid) res.splice(1, 0, { k: 'Comparação: o mesmo produto SEM acidificar (pH > 4,6), com 12 reduções de C. botulinum', v: acid.nB.toFixed(2) + ' reduções com este processo (' + (acid.nB >= 12 ? 'SEGURO' : 'INSEGURO') + '); patamar mínimo a ' + br(Tr) + ' °C: ' + (acid.tTr == null ? 'não alcança em 600 min' : Math.ceil(acid.tTr) + ' min'), u: '' },
+      { k: 'Comparação: patamar mínimo a 121 °C para as 12 reduções de C. botulinum (produto sem acidificar)', v: acid.t121 == null ? 'não alcança em 600 min' : Math.ceil(acid.t121), u: acid.t121 == null ? '' : 'min' });
     const ip = kk.iEnd, sub = (a, k) => a.filter((_, i) => i % 2 === 0 || i === k);
     const plots = [{ kind: 'curves', title: 'Temperaturas na autoclave: vapor, ponto frio e média da lata', data: { xLabel: 'Tempo (min)', yLabel: 'Temperatura (°C)', series: [
       { name: 'Autoclave (vapor e depois água)', x: sub(kk.tt, ip), y: sub(kk.Tret, ip), color: '#d1302b', width: 2.5, dash: 'dash' },
@@ -10512,7 +10541,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { name: 'Média do produto', x: sub(kk.tt, ip), y: sub(kk.Tav, ip), color: '#2563c9', width: 3 }] } },
       { kind: 'curves', title: 'Letalidade acumulada no ponto frio: F₀ = ' + br(r.F0.toFixed(2)) + ' min', data: { xLabel: 'Tempo (min)', yLabel: 'F acumulado (min)', series: [
         { name: 'F₀ (z = 10 °C)', x: sub(kk.tt, ip), y: sub(kk.F0, ip), color: '#7a3db8', width: 3.5 },
-        { name: 'F exigido para ' + mName + ' (' + br(nlog) + ' × D₁₂₁ = ' + br((nlog * D121).toFixed(2)) + ' min)', x: [0, kk.tt[kk.tt.length - 1]], y: [nlog * D121, nlog * D121], color: '#2e9e6b', width: 2, dash: 'dash' },
+        { name: 'F exigido para ' + mName + ' (' + br(nlog) + ' × D₁₂₁ = ' + br(nlog * D121 < 0.1 ? (nlog * D121).toPrecision(2) : (nlog * D121).toFixed(2)) + ' min)', x: [0, kk.tt[kk.tt.length - 1]], y: [nlog * D121, nlog * D121], color: '#2e9e6b', width: 2, dash: 'dash' },
         { name: 'F do microrganismo (z = ' + br(zm) + ' °C)', x: sub(kk.tt, ip), y: sub(kk.Fz, ip), color: '#e0a100', width: 2.5, dash: 'dot' }] } }];
     const tx = [], ny = [], top = Math.max(2 * tp, (tMin || 0) * 1.6, 30); for (let k = 0; k <= 40; k++) { const t = top * k / 40; tx.push(t); ny.push(run(t).n); }
     plots.push({ kind: 'curves', title: 'Reduções decimais de ' + mName + ' × tempo de patamar', data: { xLabel: 'Tempo de patamar a ' + br(Tr) + ' °C (min)', yLabel: 'Reduções decimais no ponto frio (log)', series: [
@@ -22174,7 +22203,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'Toda simulação começa pela especificação das correntes de entrada. Pela regra das fases de Gibbs, uma corrente de composição conhecida fica totalmente definida por duas variáveis intensivas: temperatura e pressão, ou pressão e fração vaporizada. Com isso o simulador resolve um flash na condição informada e calcula a fase, as composições do líquido e do vapor e a entalpia, que serão usadas por todos os equipamentos a jusante.',
       'A escolha do par de especificações tem consequência física. Informar a fração vaporizada igual a 0 significa líquido saturado (no ponto de bolha); igual a 1, vapor saturado (no ponto de orvalho). Na destilação, essa condição térmica define o parâmetro q da reta de alimentação: q = 1 para líquido saturado e q = 0 para vapor saturado. A vazão pode ser dada em base molar, mássica, volumétrica ou como concentrações, conforme o problema.',
       'No exemplo "Destilação etanol/água — McCabe-Thiele", a alimentação F tem 100 kmol/h com 10 % de etanol, a 1 atm e fração vaporizada 0. O simulador calcula a temperatura de bolha (cerca de 86 °C) e a coluna recebe a carga como líquido saturado, o que deixa a reta q vertical no diagrama de McCabe-Thiele. Experimente mudar a fração vaporizada para 0,5 e observe como a reta q se inclina e o número de estágios muda.',
-      'Para alimentos, lodos e dejetos, use o campo “Alimento, lodo ou dejeto”: ele inclui a água e a matéria seca do material na lista de componentes (frutas como abacaxi, morango, uva, banana, manga, maçã, mamão e goiaba; suco de tomate e de laranja; leite integral e desnatado; extrato de café; e os lodos primário, biológico e misto de fábrica de celulose) e preenche a composição mássica in natura. Depois de simular, o detalhe da corrente mostra c_p, ρ, k e a difusividade térmica calculados pela composição (Choi e Okos, 1986).',
+      'Para alimentos, lodos e dejetos, use o campo “Alimento, lodo ou dejeto”: ele inclui a água e a matéria seca do material na lista de componentes (frutas como abacaxi, morango, uva, banana, manga, maçã, mamão e goiaba; polpa de banana; palmito de pupunha; suco de tomate e de laranja; leite integral e desnatado; extrato de café; e os lodos primário, biológico e misto de fábrica de celulose) e preenche a composição mássica in natura. Depois de simular, o detalhe da corrente mostra c_p, ρ, k e a difusividade térmica calculados pela composição (Choi e Okos, 1986).',
       'Para bebidas, use o campo “Bebida”: cerveja pilsen e sem álcool, mosto cervejeiro de 12 °P, refrigerantes de cola e de guaraná, bebida energética, cachaça, vinho de cana fermentado, vinho tinto e xarope de açúcar a 60 °Brix. A composição mássica sai dos dados por litro (teor alcoólico em % v/v, açúcares, extrato, CO₂, cafeína, ácido fosfórico ou cítrico e taurina) e da massa específica, que pode ser estimada pela tabela da OIML para água e etanol. A opção “outra bebida” deixa digitar esses dados para qualquer produto. Os gases dissolvidos (CO₂, O₂, N₂, CH₄, H₂S) seguem a lei de Henry em água: a 4 °C, o refrigerante precisa de cerca de 3 bar para guardar 6,7 g/L de CO₂, e aberto a 25 °C fica com só 1,3 g/kg. O detalhe das correntes com água e etanol mostra o teor alcoólico em % v/v a 20 °C (°GL).'] },
     product: { ex: ex('etoh-mccabe', 'Destilação etanol/água — McCabe-Thiele'), p: [
       'O produto é o ponto em que uma corrente deixa o fluxograma. Ele não tem equações próprias, mas é nele que se conferem os balanços globais do processo: a soma das massas que saem deve ser igual à soma das que entram, e cada componente deve ser conservado quando não há reação química.',
@@ -22253,10 +22282,10 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'Com tanta potência num rack, o ar não basta. As placas frias, encostadas nos chips, levam cerca de 85 % do calor para a água; o resto sai no ar e é retirado por serpentinas na porta traseira do rack, ligadas à mesma água. A água chega a 30 a 35 °C e sai cerca de 10 °C mais quente. Um trocador de placas (a CDU, unidade de distribuição de líquido) passa o calor para a água da torre de resfriamento, que o joga no ar por evaporação, sem chillers.',
       'O bloco calcula a potência de TI, a vazão e a temperatura da água, as bombas, as perdas elétricas, o PUE (potência total ÷ potência de TI), a energia do ano, a água evaporada (WUE) e o custo e o CO₂ da energia da rede. Com um aerogerador ou parque eólico ligado na entrada de energia, confronta hora a hora o consumo com o vento: quanto é usado direto, quanto vem da rede e quanto sobra. Os valores em dólar são para o caso americano; as fontes de energia continuam em reais.',
       'No exemplo "Datacenter de IA no oeste do Texas", 80 racks de 125 kW (10 MW de TI, 5 760 GPUs) com 85 % de carga consomem 9,35 MW em média, com PUE de 1,10. O parque de 6 aerogeradores de 4,2 MW no oeste do Texas (fator de capacidade de 46 %) gera 23 % a mais do que o datacenter consome no ano, mas o vento não sopra na hora certa: só 67 % do consumo é atendido direto, 26,8 GWh por ano vêm da rede e 45,5 GWh sobram e são vendidos. Mesmo assim, a conta de energia cai de US$ 5,7 para 3,5 milhões por ano e o CO₂ cai de 30 mil para 10 mil toneladas.'] },
-    retort: { p: [
+    retort: { ex: ex('palmito-conserva', 'Palmito em conserva: branqueamento, salmoura ácida, vidro e autoclave a 100 °C'), p: [
       'A autoclave esteriliza alimentos já fechados em latas, vidros ou embalagens flexíveis com vapor saturado sob pressão (121 °C a cerca de 2 bar absolutos). Nos alimentos de baixa acidez (pH acima de 4,6: carnes, milho, ervilha, palmito, pescado), o alvo é o Clostridium botulinum, cujos esporos resistem ao cozimento e, dentro da lata sem ar, produzem a toxina botulínica. O processo deve garantir 12 reduções decimais dos esporos (conceito 12D): de cada 10¹² esporos, sobra em média um.',
-      'O calor entra pela parede e chega por último ao ponto frio. Em produtos pastosos ou sólidos (condução), o centro demora: numa lata 300 × 407, fₕ ≈ 60 min, e o centro ainda está longe da temperatura da autoclave quando o vapor é cortado. Em líquidos (convecção), o produto se mistura e aquece em poucos minutos. O simulador calcula a temperatura do ponto frio durante a subida, o patamar e o resfriamento (solução exata do cilindro finito ou modelo concentrado, com o princípio de Duhamel) e integra a letalidade pelo método geral: F = ∫10^((T − 121,1)/z) dt. Com z = 10 °C, esse valor é o F₀, e as reduções decimais são F/D₁₂₁.',
-      'Para testar, arraste a Autoclave da paleta (Trocadores de calor) e simule com os valores pré-setados: patê em lata 300 × 407 entrando a 40 °C, 10 min de subida e 75 min a 121 °C. O ponto frio chega a cerca de 115 °C, F₀ ≈ 4,8 min e 23 reduções decimais de C. botulinum: aprovado. Mude o patamar para 20 min, a lata para 603 × 700 ou o mecanismo para convecção e veja o F₀, o tempo mínimo de patamar e o vapor mudarem. Ligue uma corrente com um alimento do banco para usar as propriedades de Choi e Okos.'] },
+      'O calor entra pela parede e chega por último ao ponto frio. Em produtos pastosos ou sólidos (condução), o centro demora: numa lata 300 × 407, fₕ ≈ 60 min, e o centro ainda está longe da temperatura da autoclave quando o vapor é cortado. Em líquidos (convecção), o produto se mistura e aquece em poucos minutos. O simulador calcula a temperatura do ponto frio durante a subida, o patamar e o resfriamento (solução exata do cilindro finito ou modelo concentrado, com o princípio de Duhamel) e integra a letalidade pelo método geral: F = ∫10^((T − 121,1)/z) dt. Com z = 10 °C, esse valor é o F₀, e as reduções decimais são F/D₁₂₁. Palmito em conserva: o palmito tem pH natural perto de 6 (baixa acidez). Por isso a indústria o acidifica com salmoura de ácido cítrico até pH ≤ 4,5; nesse pH o C. botulinum não germina, e basta um tratamento a 100 °C contra os anaeróbios butíricos que estragam a conserva (escolha o microrganismo Clostridium pasteurianum, D₁₀₀ = 0,5 min, z = 8 °C). Com esse microrganismo, o bloco também mostra a comparação com o mesmo palmito SEM acidificar: quantas reduções de C. botulinum o processo daria e o patamar que seria preciso a 100 °C e a 121 °C para os 12D. A embalagem “Vidro de conserva 600 mL” usa a massa e o calor específico do vidro; acima de 100 °C, o vidro precisa de sobrepressão na autoclave, e o resfriamento deve ser gradual.',
+      'Para testar, arraste a Autoclave da paleta (Trocadores de calor) e simule com os valores pré-setados: patê em lata 300 × 407 entrando a 40 °C, 10 min de subida e 75 min a 121 °C. O ponto frio chega a cerca de 115 °C, F₀ ≈ 4,8 min e 23 reduções decimais de C. botulinum: aprovado. Mude o patamar para 20 min, a lata para 603 × 700 ou o mecanismo para convecção e veja o F₀, o tempo mínimo de patamar e o vapor mudarem. Ligue uma corrente com um alimento do banco para usar as propriedades de Choi e Okos. No exemplo palmito-conserva, 550 kg/h de toletes de pupunha são branqueados a 90 °C, resfriados a 40 °C e envasados com 450 kg/h de salmoura a 95 °C (3 % de NaCl e 0,6 % de ácido cítrico): os vidros entram na autoclave a cerca de 66 °C. A 100 °C por 45 min, o ponto frio passa de 95 °C e recebe cerca de 8 reduções de C. pasteurianum (mínimo: 40 min). Sem acidificar, o mesmo processo daria só 0,2 redução de C. botulinum: seriam precisos mais de 6 h a 100 °C, ou cerca de 46 min a 121 °C, para os 12D. As propriedades vêm da composição (palmito, água, sal como cinzas e ácido cítrico como carboidrato, por Choi e Okos). O modelo de condução trata o vidro como sólido: é conservador, porque a salmoura acelera o aquecimento; meça a penetração de calor no vidro real antes de fixar o processo.'] },
     pasteurizer: { ex: ex('laticinio-completo', 'Laticínio completo'), p: [
       'O pasteurizador HTST (alta temperatura, tempo curto) aquece o leite a 72–75 °C, mantém essa temperatura por 15 a 20 s num tubo de retenção e o resfria. É um trocador de placas com três seções: na regeneração, o leite frio que entra é aquecido pelo leite já pasteurizado, que sai resfriado (o mesmo calor é usado duas vezes); na seção de aquecimento, água quente leva o leite à temperatura de pasteurização; na de resfriamento, água gelada o leva a 4 °C. Uma válvula de desvio devolve o leite ao tanque se a temperatura cair abaixo do mínimo.',
       'Com vazões iguais, o leite frio sai da regeneração a T₁ = T_e + ε(T_p − T_e) e o pasteurizado a T₂ = T_p − ε(T_p − T_e). Com ε = 0,9, só 10 % do calor vem da água quente. A letalidade usa a Coxiella burnetii, o patógeno mais resistente ao calor do leite: D₇₂ = 1,88 s e z = 4,34 °C (Cerf e Condron, 2006); 72 °C por 15 s dão cerca de 8 reduções decimais, acima das 5 do Codex. O tubo de retenção é dimensionado pela partícula mais rápida: no escoamento turbulento ela anda cerca de 1,22 vez a velocidade média.',
@@ -30320,6 +30349,26 @@ def pfr_transiente(P, nome):
         { id: 'EV', type: 'evap_double', name: 'EV-301', params: { xP: 0.28, Ps: 143.3, PN: 10, U: '2000; 1100', b1: 1, b2: 2, cp0: 4.18, cp1: 2.48 } },
         { id: 'P', type: 'product', name: 'Extrato de tomate (28 %)' }, { id: 'VC', type: 'product', name: 'Vapor ao condensador' }, { id: 'C', type: 'product', name: 'Condensado' }],
       streams: [S('1', 'F', 'out', 'EV', 'feed', '1'), S('E1', 'ES', 'eo', 'EV', 'q_in', 'E1'), S('2', 'EV', 'product', 'P', 'in', '2'), S('3', 'EV', 'vapor', 'VC', 'in', '3'), S('4', 'EV', 'condensate', 'C', 'in', '4')] } },
+    // versão 5.34: palmito em conserva (acidificado, em vidro) na autoclave a 100 °C, com a comparação automática com o palmito sem acidificar (12D de C. botulinum)
+    { key: 'palmito-conserva', title: 'Palmito em conserva: toletes de pupunha → branqueamento e resfriamento → salmoura ácida quente → envase em vidro → autoclave a 100 °C (pH ≤ 4,5), comparada com os 12D de C. botulinum que o palmito sem acidificar exigiria', fs: {
+      name: 'Palmito de pupunha em conserva (vidros de 600 mL)', components: ['water', 'food-palmito', 'nacl', 'citric-acid'], model: 'IDEAL',
+      blocks: [
+        { id: 'F1', type: 'feed', name: 'Toletes de palmito pupunha', params: { T: 25, P: 1.01325, vf: '', flow: 550, flowUnit: 'kg/h', basis: 'mássica', material: 'Palmito de pupunha (toletes, para conserva em vidro ou lata)', composition: { water: 0.905, 'food-palmito': 0.095 } } },
+        { id: 'BR', type: 'heater', name: 'Branqueador BR-101', params: { mode: 'Temperatura de saída', T: 90, dP: 0 } },
+        { id: 'EB', type: 'energy', name: 'Vapor do branqueador', params: { Q: '' } },
+        { id: 'RT', type: 'cooler', name: 'Resfriador RT-101', params: { mode: 'Temperatura de saída', T: 40, dP: 0 } },
+        { id: 'ER', type: 'energy', name: 'Água dos toletes', params: { Q: '' } },
+        { id: 'F2', type: 'feed', name: 'Salmoura ácida (95 °C)', params: { T: 95, P: 1.01325, vf: '', flow: 450, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 0.964, nacl: 0.03, 'citric-acid': 0.006 } } },
+        { id: 'ENV', type: 'mixer', name: 'Envase a quente', params: { P: '' } },
+        { id: 'AUT', type: 'retort', name: 'Autoclave AUT-101', params: { lata: 'Vidro de conserva 600 mL (palmito: 72 × 148 mm)', fill: 0.92, mec: 'Condução (produto sólido ou pastoso: patê, milho cremoso, carne, abóbora)', Uconv: 250,
+          Tr: 100, tcu: 10, tp: 45, tc: 30, Tw: 50, dTw: 10, micro: 'Clostridium pasteurianum (D₁₀₀ = 0,5 min, z = 8 °C): produto acidificado (pH ≤ 4,5, como o palmito), deterioração, 5 reduções', D121: 0.21, z: 10, nlog: 12, cp: 3.9, kp: 0.55, rho: 1030, Ncar: 1000, tcd: 15, perdas: 20 } },
+        { id: 'EV', type: 'energy', name: 'Vapor da autoclave', params: { Q: '' } },
+        { id: 'EA', type: 'energy', name: 'Água de resfriamento', params: { Q: '' } },
+        { id: 'P', type: 'product', name: 'Palmito em conserva' }],
+      streams: [S('1', 'F1', 'out', 'BR', 'in', 'Toletes'), S('E1', 'EB', 'eo', 'BR', 'q_in', 'Vapor'), S('2', 'BR', 'out', 'RT', 'in', 'Toletes branqueados'),
+        S('E4', 'RT', 'q_out', 'ER', 'ei', 'Água'), S('6', 'RT', 'out', 'ENV', 'in1', 'Toletes a 40 °C'),
+        S('3', 'F2', 'out', 'ENV', 'in2', 'Salmoura ácida'), S('4', 'ENV', 'out', 'AUT', 'feed', 'Vidros fechados'), S('E2', 'EV', 'eo', 'AUT', 'q_in', 'Vapor'),
+        S('E3', 'AUT', 'q_out', 'EA', 'ei', 'Água'), S('5', 'AUT', 'out', 'P', 'in', 'Conserva')] } },
     { key: 'laticinio-completo', title: 'Laticínio completo: leite cru → refrigerador → pasteurizador HTST → centrífuga → creme → batedeira (manteiga) e leite desnatado → evaporador de triplo efeito → spray dryer (leite em pó)', fs: {
       name: 'Laticínio: manteiga e leite em pó desnatado', alunoVideo: 'https://youtu.be/hBh3ZsHiZ30', components: ['water', 'milk-fat', 'milk-snf', 'cs-air'], model: 'IDEAL',
       blocks: [
@@ -32816,10 +32865,10 @@ def pfr_transiente(P, nome):
       ['Economia', 'R$ 13 000/kW, R$ 300/(kW·ano) e R$ 30/MWh de O&amp;M, 40 anos a 8 % ao ano, fator de capacidade de 60 %, CO₂ a € 75/t, câmbio de R$ 6,20/€ e venda a R$ 550/MWh.']] },
     retort: { items: [
       ['Correntes', 'entrada <b>feed</b> opcional (produto envasado; sem ela, vale a vazão e a temperatura dos campos e o produto sai como Água); saída <b>out</b> com o produto esterilizado e resfriado; portas de energia <b>q_in</b> (vapor) e <b>q_out</b> (água de resfriamento).'],
-      ['Lata', 'designação americana (300 × 407 = 3 0/16 × 4 7/16 polegadas, 76 × 113 mm) ou diâmetro e altura em mm; 92 % do volume com produto.'],
+      ['Embalagem', 'lata com a designação americana (300 × 407 = 3 0/16 × 4 7/16 polegadas, 76 × 113 mm), vidro de conserva de 600 mL (72 × 148 mm, cerca de 300 g de vidro) ou diâmetro e altura em mm; 92 % do volume com produto.'],
       ['Mecanismo', 'condução para produtos pastosos ou sólidos (ponto frio no centro, fₕ grande); convecção para líquidos, com o coeficiente U (250 W/(m²·K)).'],
-      ['Ciclo', 'subida de 10 min, patamar de 75 min a 121 °C (barra deslizante), resfriamento de 25 min com água a 25 °C.'],
-      ['Microrganismo', 'C. botulinum (D₁₂₁ = 0,21 min, z = 10 °C, 12 reduções) para segurança; C. sporogenes PA 3679 e G. stearothermophilus para deterioração; ou D, z e reduções dos campos.'],
+      ['Ciclo', 'subida de 10 min, patamar de 75 min a 121 °C (barra deslizante, de 100 a 135 °C; 100 °C só para produtos acidificados), resfriamento de 25 min com água a 25 °C.'],
+      ['Microrganismo', 'C. botulinum (D₁₂₁ = 0,21 min, z = 10 °C, 12 reduções) para segurança; C. sporogenes PA 3679 e G. stearothermophilus para deterioração; C. pasteurianum (D₁₀₀ = 0,5 min, z = 8 °C, 5 reduções) para produtos acidificados como o palmito, com a comparação com o mesmo produto sem acidificar; ou D, z e reduções dos campos.'],
       ['Resultados', 'F₀ e reduções decimais no ponto frio, menor tempo de patamar que atende ao exigido, fₕ e j, latas por hora, autoclaves necessárias, vapor e água de resfriamento.']] },
     pasteurizer: { ex: 'Laticínio completo', items: [
       ['Temperatura e tempo', '75 °C (barra deslizante) por 15 s no tubo de retenção; a legislação pede de 72 a 75 °C por 15 a 20 s.'],
@@ -34939,7 +34988,7 @@ def pfr_transiente(P, nome):
     { id: 'sep', chip: 'Separação', name: 'Flash, extração, absorção e adsorção', keys: 'flash lle ell-ternario leach gas adsorcao-mn co2-liquido-ionico metanol-agua-pcsaft metanol-agua-softsaft r410a-liquido-ionico-softsaft' },
     { id: 'reat', chip: 'Reatores', name: 'Reatores, cinética e controle', keys: 'cstr pfr pid-cstr cinetica-van-de-vusse-bequette cinetica-serie-ajuste-k cinetica-paralela-seletividade cinetica-van-de-vusse-calor gibbs-reforma nox-oxidacao embalagem-o2' },
     { id: 'bio', chip: 'Bioprocessos', name: 'Bioprocessos', keys: 'biorreatores-tosetto biorreator-tosetto-um biorreatores-dois-serie biorreator-monod biorreator-verhulst biodiesel-transesterificacao biodigestor-rural biodigestor-granja-suinos' },
-    { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate' },
+    { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate palmito-conserva' },
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'carta-psicrometrica-ar-condicionado carta-psicrometrica-secagem-altitude secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
     { id: 'termo', chip: 'Termodinâmica', name: 'Termodinâmica: ciclos e processos com água', keys: 'ciclo-rankine-simples calorimetro-estrangulamento' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica refrig cag-shopping-torre r407c-evaporador' },

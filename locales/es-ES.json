@@ -470,6 +470,7 @@
    "diametroDe005M": "",
    "dieletricasECamada": "",
    "diferencaMinimaNoEvaporadorC": "",
+   "difusividadeEEa": "Difusividad y Ea",
    "digestorContinuoKraftDeEucalipto": "",
    "dimensionamento": "",
    "doProgramaOriginalCom50": "",
@@ -1012,6 +1013,7 @@
    "uBprECP": "",
    "uaDaCamisaWK": "",
    "umBiorreatorContinuoComA": "",
+   "umaColunaDeMrOu": "una columna de MR (o X) por temperatura, con la temperatura en °C en el encabezado (t 50 60 70); geometría (placa, cilindro o esfera), espesor o diámetro y caras expuestas. Barras: Deff a la temperatura media y Ea.",
    "umaLinhaPorPesagemTempo": "una línea por pesada: tiempo (min) y masa del alimento (g o kg), o tiempo y X. La masa de sólido seco sale de la primera pesada y de la humedad inicial de la muestra en base húmeda.",
    "umidadesEBandejas": "",
    "umidadesETaxa": "",
@@ -1059,14 +1061,20 @@
    "vazaoDeArNaEntrada": "Caudal de aire de entrada",
    "velocidadeDoArSobreO": "Velocidad del aire sobre el producto"
   },
+  "FW_FICK_EQ": {
+   "mr4NExpN": "MR = Σ (4/βn²)·exp(−βn²·Deff·t/R²), βn = raíces de J0 (2,405; 5,520; …)",
+   "mr61NExp": "MR = (6/π²)·Σ 1/n²·exp(−n²·π²·Deff·t/R²)",
+   "mr812n1": "MR = (8/π²)·Σ 1/(2n+1)²·exp[−(2n+1)²·π²·Deff·t/(4·l²)]"
+  },
   "FW_KIND": {
    "ajusteDeModelosDeAdsorcao": "Ajuste de modelos de adsorción: isotermas, cinética y curva de ruptura",
    "determinacaoDeParametrosCineticosDe": "Determinación de parámetros cinéticos de secado",
    "t1CineticaDeSecagemCamada": "1. Cinética de secado (capa fina)",
    "t1IsotermasEquilibrioEmBatelada": "1. Isotermas (equilibrio por lotes)",
    "t2CineticaEmBatelada": "2. Cinética por lotes",
-   "t2SecadorBateladaOuContinuo": "2. Secador: por lotes o continuo",
-   "t3CurvaDeRupturaColuna": "3. Curva de ruptura (columna continua)"
+   "t2DifusividadeEEnergiaDe": "2. Difusividad y energía de activación",
+   "t3ColunaContinuaCurvaDe": "3. Columna continua: curva de ruptura (breakthrough)",
+   "t3SecadorBateladaOuContinuo": "3. Secador: discontinuo o continuo"
   },
   "FW_TAB": {
    "alturaDoLeitoZCm": "Altura del lecho Z (cm)",
@@ -1178,6 +1186,10 @@
   },
   "applyView": {
    "versaoCompletaParaNotebook": "💻 Versión completa para portátil"
+  },
+  "arr": {
+   "kjMolR": "kJ/mol · R² = {{v0}}{{v1}}",
+   "t2Pontos": "(2 puntos)"
   },
   "auFichaHTML": {
    "condicoesTipicas": "Condiciones típicas",
@@ -1550,8 +1562,30 @@
    "t10MSMateriaSeca": "α = {{v0}}·10⁻⁷ m²/s; materia seca: c_p = {{v1}} kJ/(kg·K), ρ = {{v2}} kg/m³, k = {{v3}} W/(m·K)",
    "umidadeTipica": "(humedad típica)"
   },
+  "fwDifPane": {
+   "arrheniusEBarrasDeslizantesTempo": "Arrhenius y barras deslizantes <0>(tiempo real; el ajuste global en <1>rojo</1>)</0>",
+   "barrasNaRetaDeArrhenius": "Barras en la recta de Arrhenius (2 etapas)",
+   "barrasNoAjusteGlobalVermelho": "↺ Barras en el ajuste global (rojo)",
+   "curvasDeSecagemEmVarias": "Curvas de secado a varias temperaturas, con el mismo espesor y la misma velocidad del aire. Pegue <0>t</0> (min) en la primera columna y una columna de <1>MR</1> (o de <2>X</2>, base seca) por temperatura, con la temperatura en °C en el encabezado: <3>t 50 60 70</3>. En cada temperatura, la difusividad efectiva sale de la 2.ª ley de Fick (serie completa y pendiente de ln MR × t); la energía de activación sale de la ecuación de Arrhenius. Las barras mueven D<4>ref</4> y E<5>a</5> de todas las curvas a la vez; el ajuste global aparece en <6>rojo</6>.",
+   "dadosEmVariasTemperaturasCole": "Datos a varias temperaturas <0>(pegue desde Excel; las líneas con # son comentarios)</0>",
+   "diametroDMm": "Diámetro d (mm)",
+   "difusividadeEmCadaTemperaturaDeff": "Difusividad a cada temperatura <0>(Deff en 10⁻¹⁰ m²/s)</0>",
+   "duasFacesLL2": "Dos caras (l = L/2)",
+   "facesExpostasAoAr": "Caras expuestas al aire",
+   "geometriaDoProduto": "Geometría del producto",
+   "razaoDeUmidadeMr": "Razón de humedad MR",
+   "serieAjusteNaoLinearDa": "Serie: ajuste no lineal de la serie completa de Fick. Pendiente: recta de ln MR × t con MR ≤ 0,7 (primer término de la serie). Barras: Deff = Dref·exp[−Ea/R·(1/T − 1/Tref)]. Page: k y n de MR = exp(−k·tⁿ) a cada temperatura.",
+   "umaFaceFundoFechadoL": "Una cara, fondo cerrado (l = L)",
+   "umidadeEmBaseSecaX": "Humedad en base seca X (kg agua/kg ss)",
+   "valoresNasColunas": "Valores en las columnas"
+  },
+  "fwDifRight": {
+   "energiaDeAtivacaoEDifusividade": "Energía de activación y difusividad",
+   "lnMrTempoMetodoDa": "ln MR × tiempo (método de la pendiente)",
+   "razaoDeUmidadeEmCada": "Razón de humedad a cada temperatura (Fick)"
+  },
   "fwDryDerived": {
-   "difusividadeEfetivaFickPlacaCom": "Difusividad efectiva (Fick, placa con 2 caras, por la k de Henderson y Pabis)",
+   "difusividadeEfetivaEstimadaPeloK": "Difusividad efectiva estimada por la k de Henderson y Pabis (placa, 2 caras; la pestaña 2 usa la serie completa y varias temperaturas)",
    "kgAguaKgMsFim": "kg agua/kg ss (fin de la velocidad constante)",
    "kgAguaKgMsSem": "kg agua/kg ss (sin velocidad constante clara)",
    "kgAguaMH": "kg agua/(m²·h)",
@@ -1621,6 +1655,43 @@
    "todosOsModelos": "Todos los modelos",
    "usar": "Usar"
   },
+  "fwRunDif": {
+   "aEaDeKSo": "la Ea de k solo vale con n parecido",
+   "ajusteGlobal": "Ajuste global",
+   "ajusteGlobalR": "· ajuste global: R² = {{v0}}",
+   "arrhenius": "Arrhenius",
+   "barrasEaKjMol": "Barras (Ea = {{v0}} kJ/mol)",
+   "cBarrasDeff10": "{{v0}} °C (barras, Deff = {{v1}}·10⁻¹⁰)",
+   "cDados": "{{v0}} °C (datos)",
+   "cRetaDeff10": "{{v0}} °C (recta, Deff = {{v1}}·10⁻¹⁰)",
+   "cSerieAjustada": "{{v0}} °C (serie ajustada)",
+   "comAsBarrasEaKj": "Con las barras: Ea = {{v0}} kJ/mol, R² = {{v1}} y RMSE = {{v2}} (todas las curvas){{v3}}.",
+   "d0DrefExpEaR": "D0 = Dref·exp(Ea/(R·Tref))",
+   "d0PelaRetaSerieDe": "D0 por la recta (serie de Fick)",
+   "deffBarras": "Deff barras",
+   "deffDaInclinacao": "Deff de la pendiente",
+   "deffDrefExpEaR": "{{v0}} Deff = Dref·exp[−Ea/R·(1/T − 1/Tref)]{{v1}} Dref (10⁻¹⁰ m²/s) · Ea (kJ/mol)",
+   "deffInclinacao": "Deff pendiente",
+   "deffSerie": "Deff serie",
+   "drefDeffAC": "Dref (Deff a {{v0}} °C)",
+   "ea": "Ea",
+   "eaPelaConstanteKDe": "Ea por la constante k de Page (ln k × 1/T)",
+   "eaPelaRetaLnDeff": "Ea por la recta ln Deff × 1/T (Deff de la pendiente)",
+   "eaPelaRetaLnDeff2": "Ea por la recta ln Deff × 1/T (Deff de la serie de Fick)",
+   "kDePage": "k de Page",
+   "lL2DuasFaces": "l = L/2, dos caras",
+   "lLUmaFace": "l = L, una cara",
+   "lnMr": "ln MR",
+   "lnMrT": "ln MR × t",
+   "mrTEmCadaTemperatura": "MR × t a cada temperatura",
+   "nDePage": "n de Page",
+   "nDePageNasTemperaturas": "n de Page en las temperaturas",
+   "rDaReta": "R² de la recta",
+   "rTodasAsCurvas": "R² (todas las curvas)",
+   "retaDeArrheniusSerieEa": "Recta de Arrhenius (serie, Ea = {{v0}})",
+   "temperaturasPontosComprimentoCaracte": "{{v0}} temperaturas ({{v1}}), {{v2}} puntos · longitud característica {{v3}} mm ({{v4}}).",
+   "trefCMedia": ", Tref = {{v0}} °C (media)"
+  },
   "fwRunDryer": {
    "aguaAEvaporar": "Agua a evaporar",
    "aquecedorDeArDeA": "Calentador de aire (de {{v0}} a {{v1}} °C)",
@@ -1664,6 +1735,8 @@
    "abrirAJanelaDeAjuste": "🧲 Abrir la ventana de ajuste de adsorción (barras, modelos y gráficos)",
    "abrirAJanelaDeCinetica": "🌡️ Abrir la ventana de cinética de secado (barras, modelos y gráficos)",
    "camadaFina": "Capa fina: {{v0}}{{v1}}",
+   "difusividadeEEa": "Difusividad y Ea: {{v0}}{{v1}}{{v2}}",
+   "eaKjMolBarras": ", Ea = {{v0}} kJ/mol (barras)",
    "semDados": "(sin datos)"
   },
   "geral": {
@@ -1842,6 +1915,7 @@
    "a10Mpa": "α a 1,0 MPa",
    "a10MpaRazao": "a 1,0 MPa (relación de las solubilidades)",
    "aEquacaoDeLennardJones": "La ecuación de Lennard-Jones de Johnson y otros vale para T* de 0,5 a 6 y ρ* hasta unos 1,15; fuera de eso el resultado es extrapolación.",
+   "aRetaDeArrheniusPede": "La recta de Arrhenius requiere curvas en al menos dos temperaturas",
    "aTabelaS1": "A, tabla S1",
    "adicionado": "{{v0}} añadido{{v1}}",
    "aguaENaListaDe": "Agua y {{v0}} en la lista de componentes",
@@ -1850,6 +1924,8 @@
    "associados": "{{v0}} ({{v1}} % asociados)",
    "azeotropoDeEmXA": "Azeótropo de {{v0}} en x({{v1}}) = {{v2}} a {{v3}} °C. La destilación simple no supera ese punto.",
    "bTabelaS1": "B, tabla S1",
+   "barrasNaRetaDeArrhenius": "Barras en la recta de Arrhenius: Ea = {{v0}} kJ/mol",
+   "barrasNoAjusteGlobalEa": "Barras en el ajuste global: Ea = {{v0}} kJ/mol",
    "barrasNoMelhorAjusteDe": "Barras en el mejor ajuste de {{v0}}",
    "cadaCurvaReuneAsComposicoes": "Cada curva reúne las composiciones del líquido en equilibrio con el vapor a la presión indicada, como en la fig. 7 del artículo (a 300 K, con [C2mim][Tf2N]). El líquido iónico no se evapora, así que el vapor tiene solo R-32 y R-125. La línea azul discontinua marca dónde la presión de burbuja deja de subir con la fracción de gas: a partir de ahí, soft-SAFT predice dos fases líquidas (el artículo muestra esa región por encima de 1,4 MPa y calcula la línea de tres fases, que aquí no se calcula).",
    "calculandoASeletividadeDoR": "Calculando la selectividad del R-410A…",
@@ -5375,10 +5451,10 @@
    }
   },
   "dry_fit": {
-   "nome": "Determinación de parámetros cinéticos de secado: Page, Midilli, Henderson y Pabis y otros modelos de capa fina, velocidad de secado y secador por lotes o continuo, con barras deslizantes",
+   "nome": "Determinación de parámetros cinéticos de secado: Page, Midilli, Henderson y Pabis y otros modelos de capa fina, velocidad de secado, difusividad efectiva (Fick), energía de activación (Arrhenius) y secador discontinuo o continuo, con barras deslizantes",
    "param": {
     "dry": {
-     "rotulo": "Datos, modelos de capa fina y secador (en la ventana del bloque)"
+     "rotulo": "Datos, modelos de capa fina, difusividad, energía de activación y secador (en la ventana del bloque)"
     }
    }
   },
@@ -12520,7 +12596,7 @@
    "novoNa533A": "<0>☣️</0> <1>Nuevo en la 5.33:</1> la ruta del oro se cierra en la PTAR de arsénico: con arsenopirita en el mineral, el CIL lleva arsénico al agua; después de la destrucción del cianuro, el sulfato férrico y la cal coprecipitan el arseniato en la ferrihidrita, y el alumno mueve la razón Fe/As y el pH y compara el efluente con el límite de 0,5 mg/L de la CONAMA 430 <2>→</2>",
    "novoNa534Palmito": "<0>Nuevo en la 5.34:</0> palmito y pulpa de plátano en el banco de alimentos, y el ejemplo del palmito en conserva: escaldado, salmuera ácida, envasado en vidrio y autoclave a 100 °C, con la comparación automática con el palmito sin acidificar, que exigiría 12 reducciones de C. botulinum <1>→</1>",
    "novoNa536Ajuste": "<0>🧲</0> <1>Nuevo en la 5.36:</1> ajuste de modelos de adsorción en la paleta, como la cinética química: el alumno pega los datos, mueve las barras deslizantes y compara con el mejor ajuste en rojo; ocho isotermas (Langmuir, Freundlich, Sips, Toth…), cinética por lotes (pseudoprimer y pseudosegundo orden, Elovich, Weber-Morris) y curva de ruptura en columna (Thomas, Yoon-Nelson, Bohart-Adams, Yan y Clark), con R², AICc y capacidad de la columna <2>→</2>",
-   "novoNa536Determinacao": "<0>🌡️</0> <1>Nuevo en la 5.36:</1> determinación de parámetros cinéticos de secado para cualquier secador: masa o humedad × tiempo, humedad en base seca, velocidad de secado, humedad crítica, nueve modelos de capa fina (Page, Page modificado, Midilli, Henderson y Pabis…) en barras deslizantes y el secador por lotes o continuo (tiempo, área, aire de salida y energía) <2>→</2>",
+   "novoNa537Determinacao": "<0>🌡️</0> <1>Nuevo en la 5.37:</1> determinación de parámetros cinéticos de secado para cualquier secador: masa o humedad × tiempo, humedad en base seca, velocidad de secado, humedad crítica, nueve modelos de capa fina (Page, Page modificado, Midilli, Henderson y Pabis…) con barras deslizantes, difusividad efectiva por la ley de Fick (placa, cilindro o esfera) y energía de activación por Arrhenius con curvas a varias temperaturas, y el secador discontinuo o continuo (tiempo, área, aire de salida y energía) <2>→</2>",
    "pularParaOConteudo": "Saltar al contenido",
    "simulaFacilIaVersao5": "",
    "title": "Uso académico y docente · versión en fase de pruebas (leer el aviso)",
@@ -13904,6 +13980,18 @@
    "alerta": "",
    "diagnostico": "Diagnóstico: {{v0}}",
    "ok": ""
+  },
+  "DRY_FICK": {
+   "fick": "Fick"
+  },
+  "DRY_GEO": {
+   "cilindroLongo": "Cilindro largo",
+   "esfera": "Esfera",
+   "placaPlanaFatia": "Placa plana (rodaja)"
+  },
+  "DRY_GLOB": {
+   "fickArrheniusTodasAsTemperaturas": "Fick + Arrhenius (todas las temperaturas)",
+   "mrCnExpNDeff": "MR = Σ Cn·exp(−βn²·Deff·t/l²), Deff = Dref·exp[−Ea/R·(1/T − 1/Tref)]"
   },
   "DRY_MODELS": {
    "aproximacaoDaDifusao": "Aproximación de la difusión",
@@ -16679,6 +16767,13 @@
    "t50GCmEp": "ρ50 = {{v0}} g/cm³, Ep = {{v1}}",
    "tHCada": "{{v0}} ({{v1}} t/h cada uno)"
   },
+  "dryDif": {
+   "haUmaSoTemperaturaA": "hay una sola temperatura: la energía de activación requiere curvas en al menos dos temperaturas",
+   "umaSoTemperatura": "una sola temperatura"
+  },
+  "dryDifSeries": {
+   "semColunasDeTemperaturaA": "sin columnas de temperatura: la primera línea debe tener t y las temperaturas en °C, por ejemplo «t 50 60 70»"
+  },
   "dryDryer": {
    "aUmidadeFinalPedidaFica": "la humedad final pedida queda por debajo de la de equilibrio Xe: el secador no llega",
    "aVelocidadeMassicaDoAr": "la velocidad másica del aire G = {{v0}} kg/(m²·h) queda fuera del rango de la correlación h = 0,0204·G^0,8 (2 450 a 29 300)",
@@ -16692,12 +16787,20 @@
   },
   "dry_fit": {
    "arDeSaidaTUr": "Aire de salida: T / HR",
+   "arrheniusLnDeff1000T": "Arrhenius: ln Deff × 1000/T",
+   "deffDaSerieDeFick": "Deff de la serie de Fick",
+   "difusividadeEfetivaACSerie": "Difusividad efectiva a {{v0}} °C (serie de Fick)",
+   "eaPelaRetaLnDeff": "Ea por la recta ln Deff × 1/T (R² = {{v0}})",
+   "energiaDeAtivacaoEaAjuste": "Energía de activación Ea (ajuste global Fick + Arrhenius)",
+   "fatorPreExponencialD0": "Factor preexponencial D0",
    "kgAguaKgMs": "kg agua/kg ss",
+   "lnDeffDeffEmM": "ln Deff (Deff en m²/s)",
    "maiorTaxaDeSecagemMedida": "Mayor velocidad de secado medida",
    "modeloAjustadoEspessuraCorrigida": "Modelo ajustado (espesor corregido)",
    "mrXXeX0Xe": "MR = (X − Xe)/(X0 − Xe)",
    "potenciaDoAquecedorDeAr": "Potencia del calentador de aire / eficiencia térmica",
    "razaoDeUmidade": "Razón de humedad",
+   "retaDeArrheniusEaKj": "Recta de Arrhenius (Ea = {{v0}} kJ/mol)",
    "secadorTaxaConstanteNc": "Secador ({{v0}}): velocidad constante Nc",
    "secadorUmidadeEmBaseSeca": "Secador: humedad en base seca × tiempo",
    "taxaConstanteEDecrescente": "Velocidad constante y decreciente",

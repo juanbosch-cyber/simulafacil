@@ -470,6 +470,7 @@
    "diametroDe005M": "",
    "dieletricasECamada": "",
    "diferencaMinimaNoEvaporadorC": "",
+   "difusividadeEEa": "扩散系数与 Ea",
    "digestorContinuoKraftDeEucalipto": "",
    "dimensionamento": "",
    "doProgramaOriginalCom50": "",
@@ -1012,6 +1013,7 @@
    "uBprECP": "",
    "uaDaCamisaWK": "",
    "umBiorreatorContinuoComA": "",
+   "umaColunaDeMrOu": "每个温度一列 MR（或 X），表头写温度（°C）（t 50 60 70）；几何形状（平板、圆柱或球体）、厚度或直径以及暴露面数。滑动条：平均温度下的 Deff 和 Ea。",
    "umaLinhaPorPesagemTempo": "每次称重一行：时间（min）和食品质量（g 或 kg），或时间和 X。干固体质量由第一次称重和样品的初始含水率（湿基）得出。",
    "umidadesEBandejas": "",
    "umidadesETaxa": "",
@@ -1059,14 +1061,20 @@
    "vazaoDeArNaEntrada": "进口空气流量",
    "velocidadeDoArSobreO": "物料表面风速"
   },
+  "FW_FICK_EQ": {
+   "mr4NExpN": "MR = Σ (4/βn²)·exp(−βn²·Deff·t/R²)，βn = J0 的零点（2.405；5.520；…）",
+   "mr61NExp": "MR = (6/π²)·Σ 1/n²·exp(−n²·π²·Deff·t/R²)",
+   "mr812n1": "MR = (8/π²)·Σ 1/(2n+1)²·exp[−(2n+1)²·π²·Deff·t/(4·l²)]"
+  },
   "FW_KIND": {
    "ajusteDeModelosDeAdsorcao": "吸附模型拟合：等温线、动力学和穿透曲线",
    "determinacaoDeParametrosCineticosDe": "干燥动力学参数的测定",
    "t1CineticaDeSecagemCamada": "1. 干燥动力学（薄层）",
    "t1IsotermasEquilibrioEmBatelada": "1. 等温线（间歇平衡）",
    "t2CineticaEmBatelada": "2. 间歇动力学",
-   "t2SecadorBateladaOuContinuo": "2. 干燥器：间歇或连续",
-   "t3CurvaDeRupturaColuna": "3. 穿透曲线（连续柱）"
+   "t2DifusividadeEEnergiaDe": "2. 扩散系数与活化能",
+   "t3ColunaContinuaCurvaDe": "3. 连续柱：穿透曲线（breakthrough）",
+   "t3SecadorBateladaOuContinuo": "3. 干燥器：间歇或连续"
   },
   "FW_TAB": {
    "alturaDoLeitoZCm": "床层高度 Z (cm)",
@@ -1178,6 +1186,10 @@
   },
   "applyView": {
    "versaoCompletaParaNotebook": "💻 完整电脑版"
+  },
+  "arr": {
+   "kjMolR": "kJ/mol · R² = {{v0}}{{v1}}",
+   "t2Pontos": "（2 个点）"
   },
   "auFichaHTML": {
    "condicoesTipicas": "典型条件",
@@ -1550,8 +1562,30 @@
    "t10MSMateriaSeca": "α = {{v0}}·10⁻⁷ m²/s；干物质：c_p = {{v1}} kJ/(kg·K)，ρ = {{v2}} kg/m³，k = {{v3}} W/(m·K)",
    "umidadeTipica": "（典型含水率）"
   },
+  "fwDifPane": {
+   "arrheniusEBarrasDeslizantesTempo": "Arrhenius 与滑动条 <0>（实时；全局拟合以<1>红色</1>显示）</0>",
+   "barrasNaRetaDeArrhenius": "滑动条设为 Arrhenius 直线（两步法）",
+   "barrasNoAjusteGlobalVermelho": "↺ 滑动条设为全局拟合（红色）",
+   "curvasDeSecagemEmVarias": "多个温度下的干燥曲线，厚度和风速相同。第一列粘贴 <0>t</0>（min），每个温度一列 <1>MR</1>（或干基 <2>X</2>），表头写温度（°C）：<3>t 50 60 70</3>。每个温度的有效扩散系数由菲克第二定律求得（完整级数和 ln MR × t 斜率）；活化能由 Arrhenius 方程求得。滑动条同时调节所有曲线的 D<4>ref</4> 和 E<5>a</5>；全局拟合以<6>红色</6>显示。",
+   "dadosEmVariasTemperaturasCole": "多个温度的数据 <0>（从 Excel 粘贴；以 # 开头的行为注释）</0>",
+   "diametroDMm": "直径 d（mm）",
+   "difusividadeEmCadaTemperaturaDeff": "各温度下的扩散系数 <0>（Deff 单位 10⁻¹⁰ m²/s）</0>",
+   "duasFacesLL2": "两面（l = L/2）",
+   "facesExpostasAoAr": "暴露于空气的面",
+   "geometriaDoProduto": "产品几何形状",
+   "razaoDeUmidadeMr": "水分比 MR",
+   "serieAjusteNaoLinearDa": "级数：菲克完整级数的非线性拟合。斜率：MR ≤ 0.7 时 ln MR × t 的直线（级数第一项）。滑动条：Deff = Dref·exp[−Ea/R·(1/T − 1/Tref)]。Page：各温度下 MR = exp(−k·tⁿ) 的 k 和 n。",
+   "umaFaceFundoFechadoL": "一面，底部封闭（l = L）",
+   "umidadeEmBaseSecaX": "干基含水率 X（kg 水/kg 干物质）",
+   "valoresNasColunas": "各列数值"
+  },
+  "fwDifRight": {
+   "energiaDeAtivacaoEDifusividade": "活化能与扩散系数",
+   "lnMrTempoMetodoDa": "ln MR × 时间（斜率法）",
+   "razaoDeUmidadeEmCada": "各温度下的水分比（菲克）"
+  },
   "fwDryDerived": {
-   "difusividadeEfetivaFickPlacaCom": "有效扩散系数（Fick，双面平板，由 Henderson-Pabis 的 k 计算）",
+   "difusividadeEfetivaEstimadaPeloK": "由 Henderson-Pabis 的 k 估算的有效扩散系数（平板，两面；第 2 页使用完整级数和多个温度）",
    "kgAguaKgMsFim": "kg 水/kg 干物质（恒速段结束）",
    "kgAguaKgMsSem": "kg 水/kg 干物质（无明显恒速段）",
    "kgAguaMH": "kg 水/(m²·h)",
@@ -1621,6 +1655,43 @@
    "todosOsModelos": "所有模型",
    "usar": "使用"
   },
+  "fwRunDif": {
+   "aEaDeKSo": "只有 n 相近时由 k 得到的 Ea 才有效",
+   "ajusteGlobal": "全局拟合",
+   "ajusteGlobalR": "· 全局拟合：R² = {{v0}}",
+   "arrhenius": "Arrhenius",
+   "barrasEaKjMol": "滑动条（Ea = {{v0}} kJ/mol）",
+   "cBarrasDeff10": "{{v0}} °C（滑动条，Deff = {{v1}}·10⁻¹⁰）",
+   "cDados": "{{v0}} °C（数据）",
+   "cRetaDeff10": "{{v0}} °C（直线，Deff = {{v1}}·10⁻¹⁰）",
+   "cSerieAjustada": "{{v0}} °C（拟合级数）",
+   "comAsBarrasEaKj": "滑动条：Ea = {{v0}} kJ/mol，R² = {{v1}}，RMSE = {{v2}}（全部曲线）{{v3}}。",
+   "d0DrefExpEaR": "D0 = Dref·exp(Ea/(R·Tref))",
+   "d0PelaRetaSerieDe": "由直线求得的 D0（菲克级数）",
+   "deffBarras": "Deff 滑动条",
+   "deffDaInclinacao": "斜率法 Deff",
+   "deffDrefExpEaR": "{{v0}} Deff = Dref·exp[−Ea/R·(1/T − 1/Tref)]{{v1}} Dref（10⁻¹⁰ m²/s）· Ea（kJ/mol）",
+   "deffInclinacao": "Deff 斜率法",
+   "deffSerie": "Deff 级数",
+   "drefDeffAC": "Dref（{{v0}} °C 时的 Deff）",
+   "ea": "Ea",
+   "eaPelaConstanteKDe": "由 Page 常数 k 求得的 Ea（ln k × 1/T）",
+   "eaPelaRetaLnDeff": "由 ln Deff × 1/T 直线求得的 Ea（斜率法 Deff）",
+   "eaPelaRetaLnDeff2": "由 ln Deff × 1/T 直线求得的 Ea（菲克级数 Deff）",
+   "kDePage": "Page 的 k",
+   "lL2DuasFaces": "l = L/2，两面",
+   "lLUmaFace": "l = L，一面",
+   "lnMr": "ln MR",
+   "lnMrT": "ln MR × t",
+   "mrTEmCadaTemperatura": "各温度下的 MR × t",
+   "nDePage": "Page 的 n",
+   "nDePageNasTemperaturas": "各温度下 Page 的 n",
+   "rDaReta": "直线 R²",
+   "rTodasAsCurvas": "R²（全部曲线）",
+   "retaDeArrheniusSerieEa": "Arrhenius 直线（级数，Ea = {{v0}}）",
+   "temperaturasPontosComprimentoCaracte": "{{v0}} 个温度（{{v1}}），{{v2}} 个点 · 特征长度 {{v3}} mm（{{v4}}）。",
+   "trefCMedia": "，Tref = {{v0}} °C（平均）"
+  },
   "fwRunDryer": {
    "aguaAEvaporar": "需蒸发的水",
    "aquecedorDeArDeA": "空气加热器（从 {{v0}} 到 {{v1}} °C）",
@@ -1664,6 +1735,8 @@
    "abrirAJanelaDeAjuste": "🧲 打开吸附拟合窗口（滑动条、模型和图表）",
    "abrirAJanelaDeCinetica": "🌡️ 打开干燥动力学窗口（滑动条、模型和图表）",
    "camadaFina": "薄层：{{v0}}{{v1}}",
+   "difusividadeEEa": "扩散系数与 Ea：{{v0}}{{v1}}{{v2}}",
+   "eaKjMolBarras": "，Ea = {{v0}} kJ/mol（滑动条）",
    "semDados": "（无数据）"
   },
   "geral": {
@@ -1842,6 +1915,7 @@
    "a10Mpa": "1.0 MPa 下的 α",
    "a10MpaRazao": "1.0 MPa 下（溶解度之比）",
    "aEquacaoDeLennardJones": "Johnson 等的 Lennard-Jones 方程适用于 T* 为 0.5 至 6、ρ* 约 1.15 以下；超出此范围的结果为外推。",
+   "aRetaDeArrheniusPede": "Arrhenius 直线至少需要两个温度的曲线",
    "aTabelaS1": "A，表 S1",
    "adicionado": "已添加 {{v0}}{{v1}}",
    "aguaENaListaDe": "水和 {{v0}} 已加入组分列表",
@@ -1850,6 +1924,8 @@
    "associados": "{{v0}}（{{v1}} % 缔合）",
    "azeotropoDeEmXA": "{{v0}} 共沸点位于 x({{v1}}) = {{v2}}，{{v3}} °C。简单精馏无法越过该点。",
    "bTabelaS1": "B，表 S1",
+   "barrasNaRetaDeArrhenius": "滑动条设为 Arrhenius 直线：Ea = {{v0}} kJ/mol",
+   "barrasNoAjusteGlobalEa": "滑动条设为全局拟合：Ea = {{v0}} kJ/mol",
    "barrasNoMelhorAjusteDe": "滑动条回到 {{v0}} 的最佳拟合",
    "cadaCurvaReuneAsComposicoes": "每条曲线汇集了在所示压力下与气相平衡的液相组成，与论文图 7 相同（300 K，[C2mim][Tf2N]）。离子液体不挥发，因此气相中只有 R-32 和 R-125。蓝色虚线标出泡点压力不再随气体分数升高的位置：从那里起，soft-SAFT 预测出现两个液相（论文显示该区域在 1.4 MPa 以上，并计算了三相线，此处不计算）。",
    "calculandoASeletividadeDoR": "正在计算 R-410A 的选择性…",
@@ -5375,10 +5451,10 @@
    }
   },
   "dry_fit": {
-   "nome": "干燥动力学参数测定：Page、Midilli、Henderson-Pabis 等薄层模型，干燥速率以及间歇或连续干燥器，带滑动条",
+   "nome": "干燥动力学参数测定：Page、Midilli、Henderson-Pabis 等薄层模型，干燥速率，有效扩散系数（菲克），活化能（Arrhenius）以及间歇或连续干燥器，带滑动条",
    "param": {
     "dry": {
-     "rotulo": "数据、薄层模型和干燥器（在模块窗口中）"
+     "rotulo": "数据、薄层模型、扩散系数、活化能和干燥器（在模块窗口中）"
     }
    }
   },
@@ -12520,7 +12596,7 @@
    "novoNa533A": "<0>☣️</0> <1>5.33 新增：</1>黄金流程在除砷污水处理站闭合：矿石含毒砂时，CIL 会把砷带入水中；氰化物破坏之后，硫酸铁和石灰使砷酸盐与水铁矿共沉淀，学生可调节 Fe/As 比和 pH，并把出水与 CONAMA 430 的 0.5 mg/L 限值比较 <2>→</2>",
    "novoNa534Palmito": "<0>5.34 新增：</0>食品库加入棕榈心和香蕉浆，并新增棕榈心罐头示例：热烫、酸性盐水、玻璃瓶灌装和 100 °C 杀菌釜，并自动与未酸化的棕榈心比较（后者需要 C. botulinum 12 个对数减少） <1>→</1>",
    "novoNa536Ajuste": "<0>🧲</0> <1>5.36 新增：</1>组件面板新增吸附模型拟合，用法与化学动力学相同：学生粘贴数据、移动滑动条，并与红色的最佳拟合比较；八种等温线（Langmuir、Freundlich、Sips、Toth…）、间歇动力学（准一级和准二级、Elovich、Weber-Morris）和吸附柱穿透曲线（Thomas、Yoon-Nelson、Bohart-Adams、Yan 和 Clark），给出 R²、AICc 和柱容量 <2>→</2>",
-   "novoNa536Determinacao": "<0>🌡️</0> <1>5.36 新增：</1>适用于任何干燥器的干燥动力学参数测定：质量或含水率 × 时间、干基含水率、干燥速率、临界含水率，九种薄层模型（Page、修正 Page、Midilli、Henderson-Pabis…）用滑动条调节，以及间歇或连续干燥器（时间、面积、出口空气和能耗） <2>→</2>",
+   "novoNa537Determinacao": "<0>🌡️</0> <1>5.37 新增：</1>适用于任何干燥器的干燥动力学参数测定：质量或含水率 × 时间、干基含水率、干燥速率、临界含水率、九种薄层模型（Page、修正 Page、Midilli、Henderson-Pabis…）滑动条调节，菲克定律有效扩散系数（平板、圆柱或球体）及多温度曲线的 Arrhenius 活化能，以及间歇或连续干燥器（时间、面积、出口空气和能耗） <2>→</2>",
    "pularParaOConteudo": "跳到正文",
    "simulaFacilIaVersao5": "",
    "title": "仅供学术和教学使用 · 测试阶段版本（阅读说明）",
@@ -13902,6 +13978,18 @@
    "alerta": "",
    "diagnostico": "诊断：{{v0}}",
    "ok": ""
+  },
+  "DRY_FICK": {
+   "fick": "菲克"
+  },
+  "DRY_GEO": {
+   "cilindroLongo": "长圆柱",
+   "esfera": "球体",
+   "placaPlanaFatia": "平板（切片）"
+  },
+  "DRY_GLOB": {
+   "fickArrheniusTodasAsTemperaturas": "菲克 + Arrhenius（全部温度）",
+   "mrCnExpNDeff": "MR = Σ Cn·exp(−βn²·Deff·t/l²)，Deff = Dref·exp[−Ea/R·(1/T − 1/Tref)]"
   },
   "DRY_MODELS": {
    "aproximacaoDaDifusao": "扩散近似",
@@ -16677,6 +16765,13 @@
    "t50GCmEp": "ρ50 = {{v0}} g/cm³，Ep = {{v1}}",
    "tHCada": "{{v0}}（每台 {{v1}} t/h）"
   },
+  "dryDif": {
+   "haUmaSoTemperaturaA": "只有一个温度：活化能至少需要两个温度的曲线",
+   "umaSoTemperatura": "只有一个温度"
+  },
+  "dryDifSeries": {
+   "semColunasDeTemperaturaA": "没有温度列：第一行应为 t 和各温度（°C），例如「t 50 60 70」"
+  },
   "dryDryer": {
    "aUmidadeFinalPedidaFica": "要求的最终含水率低于平衡含水率 Xe：干燥器达不到",
    "aVelocidadeMassicaDoAr": "空气质量流速 G = {{v0}} kg/(m²·h) 超出关联式 h = 0.0204·G^0.8 的适用范围（2 450 到 29 300）",
@@ -16690,12 +16785,20 @@
   },
   "dry_fit": {
    "arDeSaidaTUr": "出口空气：T / RH",
+   "arrheniusLnDeff1000T": "Arrhenius：ln Deff × 1000/T",
+   "deffDaSerieDeFick": "菲克级数 Deff",
+   "difusividadeEfetivaACSerie": "{{v0}} °C 时的有效扩散系数（菲克级数）",
+   "eaPelaRetaLnDeff": "由 ln Deff × 1/T 直线求得的 Ea（R² = {{v0}}）",
+   "energiaDeAtivacaoEaAjuste": "活化能 Ea（菲克 + Arrhenius 全局拟合）",
+   "fatorPreExponencialD0": "指前因子 D0",
    "kgAguaKgMs": "kg 水/kg 干物质",
+   "lnDeffDeffEmM": "ln Deff（Deff 单位 m²/s）",
    "maiorTaxaDeSecagemMedida": "测得的最大干燥速率",
    "modeloAjustadoEspessuraCorrigida": "拟合模型（已修正厚度）",
    "mrXXeX0Xe": "MR = (X − Xe)/(X0 − Xe)",
    "potenciaDoAquecedorDeAr": "空气加热器功率 / 热效率",
    "razaoDeUmidade": "水分比",
+   "retaDeArrheniusEaKj": "Arrhenius 直线（Ea = {{v0}} kJ/mol）",
    "secadorTaxaConstanteNc": "干燥器（{{v0}}）：恒速干燥速率 Nc",
    "secadorUmidadeEmBaseSeca": "干燥器：干基含水率 × 时间",
    "taxaConstanteEDecrescente": "恒速和降速",

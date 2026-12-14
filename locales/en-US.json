@@ -470,6 +470,7 @@
    "diametroDe005M": "",
    "dieletricasECamada": "",
    "diferencaMinimaNoEvaporadorC": "",
+   "difusividadeEEa": "Diffusivity and Ea",
    "digestorContinuoKraftDeEucalipto": "",
    "dimensionamento": "",
    "doProgramaOriginalCom50": "",
@@ -1012,6 +1013,7 @@
    "uBprECP": "",
    "uaDaCamisaWK": "",
    "umBiorreatorContinuoComA": "",
+   "umaColunaDeMrOu": "one MR (or X) column per temperature, with the temperature in °C in the header (t 50 60 70); geometry (slab, cylinder or sphere), thickness or diameter and exposed faces. Sliders: Deff at the mean temperature and Ea.",
    "umaLinhaPorPesagemTempo": "one line per weighing: time (min) and food mass (g or kg), or time and X. The dry solid mass comes from the first weighing and the initial moisture of the sample on a wet basis.",
    "umidadesEBandejas": "",
    "umidadesETaxa": "",
@@ -1059,14 +1061,20 @@
    "vazaoDeArNaEntrada": "Inlet air flow rate",
    "velocidadeDoArSobreO": "Air velocity over the product"
   },
+  "FW_FICK_EQ": {
+   "mr4NExpN": "MR = Σ (4/βn²)·exp(−βn²·Deff·t/R²), βn = roots of J0 (2.405; 5.520; …)",
+   "mr61NExp": "MR = (6/π²)·Σ 1/n²·exp(−n²·π²·Deff·t/R²)",
+   "mr812n1": "MR = (8/π²)·Σ 1/(2n+1)²·exp[−(2n+1)²·π²·Deff·t/(4·l²)]"
+  },
   "FW_KIND": {
    "ajusteDeModelosDeAdsorcao": "Adsorption model fitting: isotherms, kinetics and breakthrough curve",
    "determinacaoDeParametrosCineticosDe": "Determination of drying kinetic parameters",
    "t1CineticaDeSecagemCamada": "1. Drying kinetics (thin layer)",
    "t1IsotermasEquilibrioEmBatelada": "1. Isotherms (batch equilibrium)",
    "t2CineticaEmBatelada": "2. Batch kinetics",
-   "t2SecadorBateladaOuContinuo": "2. Dryer: batch or continuous",
-   "t3CurvaDeRupturaColuna": "3. Breakthrough curve (continuous column)"
+   "t2DifusividadeEEnergiaDe": "2. Diffusivity and activation energy",
+   "t3ColunaContinuaCurvaDe": "3. Continuous column: breakthrough curve",
+   "t3SecadorBateladaOuContinuo": "3. Dryer: batch or continuous"
   },
   "FW_TAB": {
    "alturaDoLeitoZCm": "Bed height Z (cm)",
@@ -1178,6 +1186,10 @@
   },
   "applyView": {
    "versaoCompletaParaNotebook": "💻 Full laptop version"
+  },
+  "arr": {
+   "kjMolR": "kJ/mol · R² = {{v0}}{{v1}}",
+   "t2Pontos": "(2 points)"
   },
   "auFichaHTML": {
    "condicoesTipicas": "Typical conditions",
@@ -1550,8 +1562,30 @@
    "t10MSMateriaSeca": "α = {{v0}}·10⁻⁷ m²/s; dry matter: c_p = {{v1}} kJ/(kg·K), ρ = {{v2}} kg/m³, k = {{v3}} W/(m·K)",
    "umidadeTipica": "(typical moisture)"
   },
+  "fwDifPane": {
+   "arrheniusEBarrasDeslizantesTempo": "Arrhenius and sliders <0>(real time; the global fit in <1>red</1>)</0>",
+   "barrasNaRetaDeArrhenius": "Sliders on the Arrhenius line (2 steps)",
+   "barrasNoAjusteGlobalVermelho": "↺ Sliders on the global fit (red)",
+   "curvasDeSecagemEmVarias": "Drying curves at several temperatures, with the same thickness and air velocity. Paste <0>t</0> (min) in the first column and one <1>MR</1> column (or <2>X</2>, dry basis) per temperature, with the temperature in °C in the header: <3>t 50 60 70</3>. At each temperature, the effective diffusivity comes from Fick's 2nd law (full series and slope of ln MR × t); the activation energy comes from the Arrhenius equation. The sliders move D<4>ref</4> and E<5>a</5> of all curves at once; the global fit is shown in <6>red</6>.",
+   "dadosEmVariasTemperaturasCole": "Data at several temperatures <0>(paste from Excel; lines with # are comments)</0>",
+   "diametroDMm": "Diameter d (mm)",
+   "difusividadeEmCadaTemperaturaDeff": "Diffusivity at each temperature <0>(Deff in 10⁻¹⁰ m²/s)</0>",
+   "duasFacesLL2": "Two faces (l = L/2)",
+   "facesExpostasAoAr": "Faces exposed to air",
+   "geometriaDoProduto": "Product geometry",
+   "razaoDeUmidadeMr": "Moisture ratio MR",
+   "serieAjusteNaoLinearDa": "Series: nonlinear fit of Fick's full series. Slope: line of ln MR × t with MR ≤ 0.7 (first term of the series). Sliders: Deff = Dref·exp[−Ea/R·(1/T − 1/Tref)]. Page: k and n of MR = exp(−k·tⁿ) at each temperature.",
+   "umaFaceFundoFechadoL": "One face, closed bottom (l = L)",
+   "umidadeEmBaseSecaX": "Dry-basis moisture X (kg water/kg dry solid)",
+   "valoresNasColunas": "Values in the columns"
+  },
+  "fwDifRight": {
+   "energiaDeAtivacaoEDifusividade": "Activation energy and diffusivity",
+   "lnMrTempoMetodoDa": "ln MR × time (slope method)",
+   "razaoDeUmidadeEmCada": "Moisture ratio at each temperature (Fick)"
+  },
   "fwDryDerived": {
-   "difusividadeEfetivaFickPlacaCom": "Effective diffusivity (Fick, slab with 2 faces, from the Henderson and Pabis k)",
+   "difusividadeEfetivaEstimadaPeloK": "Effective diffusivity estimated from the Henderson and Pabis k (slab, 2 faces; tab 2 uses the full series and several temperatures)",
    "kgAguaKgMsFim": "kg water/kg dry solid (end of constant rate)",
    "kgAguaKgMsSem": "kg water/kg dry solid (no clear constant rate)",
    "kgAguaMH": "kg water/(m²·h)",
@@ -1621,6 +1655,43 @@
    "todosOsModelos": "All models",
    "usar": "Use"
   },
+  "fwRunDif": {
+   "aEaDeKSo": "the Ea from k only holds with similar n",
+   "ajusteGlobal": "Global fit",
+   "ajusteGlobalR": "· global fit: R² = {{v0}}",
+   "arrhenius": "Arrhenius",
+   "barrasEaKjMol": "Sliders (Ea = {{v0}} kJ/mol)",
+   "cBarrasDeff10": "{{v0}} °C (sliders, Deff = {{v1}}·10⁻¹⁰)",
+   "cDados": "{{v0}} °C (data)",
+   "cRetaDeff10": "{{v0}} °C (line, Deff = {{v1}}·10⁻¹⁰)",
+   "cSerieAjustada": "{{v0}} °C (fitted series)",
+   "comAsBarrasEaKj": "With the sliders: Ea = {{v0}} kJ/mol, R² = {{v1}} and RMSE = {{v2}} (all curves){{v3}}.",
+   "d0DrefExpEaR": "D0 = Dref·exp(Ea/(R·Tref))",
+   "d0PelaRetaSerieDe": "D0 from the line (Fick series)",
+   "deffBarras": "Deff sliders",
+   "deffDaInclinacao": "Deff from the slope",
+   "deffDrefExpEaR": "{{v0}} Deff = Dref·exp[−Ea/R·(1/T − 1/Tref)]{{v1}} Dref (10⁻¹⁰ m²/s) · Ea (kJ/mol)",
+   "deffInclinacao": "Deff slope",
+   "deffSerie": "Deff series",
+   "drefDeffAC": "Dref (Deff at {{v0}} °C)",
+   "ea": "Ea",
+   "eaPelaConstanteKDe": "Ea from the Page constant k (ln k × 1/T)",
+   "eaPelaRetaLnDeff": "Ea from the ln Deff × 1/T line (Deff from the slope)",
+   "eaPelaRetaLnDeff2": "Ea from the ln Deff × 1/T line (Deff from the Fick series)",
+   "kDePage": "Page k",
+   "lL2DuasFaces": "l = L/2, two faces",
+   "lLUmaFace": "l = L, one face",
+   "lnMr": "ln MR",
+   "lnMrT": "ln MR × t",
+   "mrTEmCadaTemperatura": "MR × t at each temperature",
+   "nDePage": "Page n",
+   "nDePageNasTemperaturas": "Page n across the temperatures",
+   "rDaReta": "R² of the line",
+   "rTodasAsCurvas": "R² (all curves)",
+   "retaDeArrheniusSerieEa": "Arrhenius line (series, Ea = {{v0}})",
+   "temperaturasPontosComprimentoCaracte": "{{v0}} temperatures ({{v1}}), {{v2}} points · characteristic length {{v3}} mm ({{v4}}).",
+   "trefCMedia": ", Tref = {{v0}} °C (mean)"
+  },
   "fwRunDryer": {
    "aguaAEvaporar": "Water to evaporate",
    "aquecedorDeArDeA": "Air heater (from {{v0}} to {{v1}} °C)",
@@ -1664,6 +1735,8 @@
    "abrirAJanelaDeAjuste": "🧲 Open the adsorption fitting window (sliders, models and charts)",
    "abrirAJanelaDeCinetica": "🌡️ Open the drying kinetics window (sliders, models and charts)",
    "camadaFina": "Thin layer: {{v0}}{{v1}}",
+   "difusividadeEEa": "Diffusivity and Ea: {{v0}}{{v1}}{{v2}}",
+   "eaKjMolBarras": ", Ea = {{v0}} kJ/mol (sliders)",
    "semDados": "(no data)"
   },
   "geral": {
@@ -1842,6 +1915,7 @@
    "a10Mpa": "α at 1.0 MPa",
    "a10MpaRazao": "at 1.0 MPa (ratio of the solubilities)",
    "aEquacaoDeLennardJones": "The Lennard-Jones equation of Johnson et al. is valid for T* from 0.5 to 6 and ρ* up to about 1.15; outside that, the result is an extrapolation.",
+   "aRetaDeArrheniusPede": "The Arrhenius line needs curves at two temperatures at least",
    "aTabelaS1": "A, table S1",
    "adicionado": "{{v0}} added{{v1}}",
    "aguaENaListaDe": "Water and {{v0}} in the component list",
@@ -1850,6 +1924,8 @@
    "associados": "{{v0}} ({{v1}} % associated)",
    "azeotropoDeEmXA": "{{v0}} azeotrope at x({{v1}}) = {{v2}} at {{v3}} °C. Simple distillation cannot get past that point.",
    "bTabelaS1": "B, table S1",
+   "barrasNaRetaDeArrhenius": "Sliders on the Arrhenius line: Ea = {{v0}} kJ/mol",
+   "barrasNoAjusteGlobalEa": "Sliders on the global fit: Ea = {{v0}} kJ/mol",
    "barrasNoMelhorAjusteDe": "Sliders at the best fit of {{v0}}",
    "cadaCurvaReuneAsComposicoes": "Each curve gathers the liquid compositions in equilibrium with the vapor at the given pressure, as in fig. 7 of the paper (at 300 K, with [C2mim][Tf2N]). The ionic liquid does not evaporate, so the vapor has only R-32 and R-125. The dashed blue line marks where the bubble pressure stops rising with the gas fraction: from there on, soft-SAFT predicts two liquid phases (the paper shows this region above 1.4 MPa and calculates the three-phase line, which is not calculated here).",
    "calculandoASeletividadeDoR": "Calculating the R-410A selectivity…",
@@ -5375,10 +5451,10 @@
    }
   },
   "dry_fit": {
-   "nome": "Determination of drying kinetic parameters: Page, Midilli, Henderson and Pabis and other thin-layer models, drying rate and batch or continuous dryer, with sliders",
+   "nome": "Drying kinetic parameters: Page, Midilli, Henderson and Pabis and other thin-layer models, drying rate, effective diffusivity (Fick), activation energy (Arrhenius) and batch or continuous dryer, with sliders",
    "param": {
     "dry": {
-     "rotulo": "Data, thin-layer models and dryer (in the block window)"
+     "rotulo": "Data, thin-layer models, diffusivity, activation energy and dryer (in the block window)"
     }
    }
   },
@@ -12520,7 +12596,7 @@
    "novoNa533A": "<0>☣️</0> <1>New in 5.33:</1> the gold route closes at the arsenic treatment plant: with arsenopyrite in the ore, the CIL carries arsenic into the water; after cyanide destruction, ferric sulfate and lime coprecipitate the arsenate on ferrihydrite, and the student moves the Fe/As ratio and the pH and compares the effluent with the 0.5 mg/L limit of CONAMA 430 <2>→</2>",
    "novoNa534Palmito": "<0>New in 5.34:</0> hearts of palm and banana pulp in the food database, and the canned hearts of palm example: blanching, acid brine, glass-jar filling and retort at 100 °C, with the automatic comparison with non-acidified hearts of palm, which would require 12 reductions of C. botulinum <1>→</1>",
    "novoNa536Ajuste": "<0>🧲</0> <1>New in 5.36:</1> adsorption model fitting in the palette, like chemical kinetics: the student pastes the data, moves the sliders and compares with the best fit in red; eight isotherms (Langmuir, Freundlich, Sips, Toth…), batch kinetics (pseudo-first and pseudo-second order, Elovich, Weber-Morris) and column breakthrough curve (Thomas, Yoon-Nelson, Bohart-Adams, Yan and Clark), with R², AICc and column capacity <2>→</2>",
-   "novoNa536Determinacao": "<0>🌡️</0> <1>New in 5.36:</1> determination of drying kinetic parameters for any dryer: mass or moisture × time, dry-basis moisture, drying rate, critical moisture, nine thin-layer models (Page, modified Page, Midilli, Henderson and Pabis…) on sliders and the dryer in batch or continuous mode (time, area, outlet air and energy) <2>→</2>",
+   "novoNa537Determinacao": "<0>🌡️</0> <1>New in 5.37:</1> drying kinetic parameters for any dryer: mass or moisture × time, dry-basis moisture, drying rate, critical moisture, nine thin-layer models (Page, modified Page, Midilli, Henderson and Pabis…) on sliders, effective diffusivity by Fick's law (slab, cylinder or sphere) and activation energy by Arrhenius with curves at several temperatures, and the batch or continuous dryer (time, area, outlet air and energy) <2>→</2>",
    "pularParaOConteudo": "Skip to content",
    "simulaFacilIaVersao5": "",
    "title": "For academic and teaching use · version in testing (read the notice)",
@@ -13904,6 +13980,18 @@
    "alerta": "",
    "diagnostico": "Diagnosis: {{v0}}",
    "ok": ""
+  },
+  "DRY_FICK": {
+   "fick": "Fick"
+  },
+  "DRY_GEO": {
+   "cilindroLongo": "Long cylinder",
+   "esfera": "Sphere",
+   "placaPlanaFatia": "Flat slab (slice)"
+  },
+  "DRY_GLOB": {
+   "fickArrheniusTodasAsTemperaturas": "Fick + Arrhenius (all temperatures)",
+   "mrCnExpNDeff": "MR = Σ Cn·exp(−βn²·Deff·t/l²), Deff = Dref·exp[−Ea/R·(1/T − 1/Tref)]"
   },
   "DRY_MODELS": {
    "aproximacaoDaDifusao": "Diffusion approximation",
@@ -16679,6 +16767,13 @@
    "t50GCmEp": "ρ50 = {{v0}} g/cm³, Ep = {{v1}}",
    "tHCada": "{{v0}} ({{v1}} t/h each)"
   },
+  "dryDif": {
+   "haUmaSoTemperaturaA": "there is a single temperature: the activation energy needs curves at two temperatures at least",
+   "umaSoTemperatura": "a single temperature"
+  },
+  "dryDifSeries": {
+   "semColunasDeTemperaturaA": "no temperature columns: the first line must have t and the temperatures in °C, e.g. «t 50 60 70»"
+  },
   "dryDryer": {
    "aUmidadeFinalPedidaFica": "the requested final moisture is below the equilibrium moisture Xe: the dryer cannot reach it",
    "aVelocidadeMassicaDoAr": "the air mass velocity G = {{v0}} kg/(m²·h) is outside the range of the correlation h = 0.0204·G^0.8 (2,450 to 29,300)",
@@ -16692,12 +16787,20 @@
   },
   "dry_fit": {
    "arDeSaidaTUr": "Outlet air: T / RH",
+   "arrheniusLnDeff1000T": "Arrhenius: ln Deff × 1000/T",
+   "deffDaSerieDeFick": "Deff from the Fick series",
+   "difusividadeEfetivaACSerie": "Effective diffusivity at {{v0}} °C (Fick series)",
+   "eaPelaRetaLnDeff": "Ea from the ln Deff × 1/T line (R² = {{v0}})",
+   "energiaDeAtivacaoEaAjuste": "Activation energy Ea (global Fick + Arrhenius fit)",
+   "fatorPreExponencialD0": "Pre-exponential factor D0",
    "kgAguaKgMs": "kg water/kg dry solid",
+   "lnDeffDeffEmM": "ln Deff (Deff in m²/s)",
    "maiorTaxaDeSecagemMedida": "Highest measured drying rate",
    "modeloAjustadoEspessuraCorrigida": "Fitted model (thickness corrected)",
    "mrXXeX0Xe": "MR = (X − Xe)/(X0 − Xe)",
    "potenciaDoAquecedorDeAr": "Air heater power / thermal efficiency",
    "razaoDeUmidade": "Moisture ratio",
+   "retaDeArrheniusEaKj": "Arrhenius line (Ea = {{v0}} kJ/mol)",
    "secadorTaxaConstanteNc": "Dryer ({{v0}}): constant rate Nc",
    "secadorUmidadeEmBaseSeca": "Dryer: dry-basis moisture × time",
    "taxaConstanteEDecrescente": "Constant and falling rate",

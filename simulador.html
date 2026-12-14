@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.35.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.36.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1588,6 +1588,29 @@ body.mobile .ps-sl-in { grid-template-columns: minmax(0, 1fr) 96px; }
 body.mobile .ps-sl-in input[type=range] { height: var(--tap); }
 body.mobile .ps-layers .ck-chk { min-height: var(--tap); }
 body.mobile .ps-res td.ps-eq { min-width: 180px; }
+/* versão 5.36: janelas de ajuste de adsorção e de cinética de secagem (reaproveitam a grade e as caixas da cinética) */
+.fw-sl { display: grid; grid-template-columns: 52px minmax(0, 1fr) 104px minmax(56px, auto) 104px; gap: 8px; align-items: center; min-height: 36px; border-bottom: 1px solid var(--panel-2); }
+.fw-sl label { font: 700 13px var(--mono); overflow-wrap: anywhere; }
+.fw-sl input[type=range] { width: 100%; min-width: 0; margin: 0; height: 26px; accent-color: #2563c9; cursor: pointer; padding: 0; border: 0; background: transparent; }
+.fw-sl input[type=number] { width: 100%; min-width: 0; font: 13px var(--mono); text-align: right; padding: 4px 6px; }
+.fw-u { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.fw .ck-f { grid-template-columns: minmax(0, 1fr) minmax(120px, 160px); }
+.fw .ck-f select { text-align: left; font-family: inherit; }
+.fw-cmp tr.fw-best th { color: var(--ok); }
+.fw-cmp tr.fw-on { background: var(--accent-weak); }
+.fw-use { min-height: 30px; padding: 2px 10px; font-size: 12px; }
+.fw-der th, .fw-der td { white-space: normal !important; font-weight: 400; }
+.fw-dres th { white-space: normal !important; font-weight: 400; }
+@media (max-width: 1280px) { .fw { display: flex; flex-direction: column; align-items: stretch; gap: 0; } .fw .ck-wide { flex: 0 0 auto; } .fw .ck-left, .fw .ck-right, .fw .fw-left { display: contents; }
+  .fw .ck-box, .fw .ck-tabs, .fw .ck-hint { min-width: 0; max-width: 100%; } .fw-o0 { order: 0; } .fw .ck-hint { order: 1; } .fw-o1 { order: 2; } .fw-o2 { order: 3; } .fw-o3 { order: 4; } .fw-o5 { order: 5; } .fw-o4 { order: 6; } .fw-o6 { order: 7; } .fw-o7 { order: 8; } }
+body.mobile .fw .ck-f { grid-template-columns: minmax(0, 1fr); }
+body.mobile .fw-sl { grid-template-columns: 52px minmax(0, 1fr) 104px; row-gap: 2px; padding: 4px 0; }
+body.mobile .fw-sl input[type=range] { grid-column: 1 / -1; grid-row: 2; height: var(--tap); }
+body.mobile .fw-sl input[type=number] { font-size: 16px; min-height: var(--tap); }
+body.mobile .fw-sl .ck-ref { grid-column: 1 / -1; justify-self: end; min-height: var(--tap); }
+body.mobile .fw-use { min-height: var(--tap); }
+body.mobile .fw .ps-sl-in input[type=range] { height: var(--tap); }
+body.mobile .fw .ps-sl-in input[type=number] { font-size: 16px; }
 /* versão 5.30: janela da metalurgia da panela (reaproveita as classes da carta psicrométrica) */
 .ps-sl > label.lad-lb { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; }
 .lad-out { font: 600 12px var(--mono); color: var(--accent); white-space: nowrap; }
@@ -1925,7 +1948,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.35.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.36.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2081,7 +2104,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.35.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.36.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -5766,6 +5789,10 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'kin', label: 'Reações, constantes k, ordens r, C0, Cf, F/V e tempo final (na janela do bloco)', type: 'chemkin', get def() { return ckPreset(); } }] },
     psychro_chart: { label: 'Carta psicrométrica didática: estado do ar úmido por qualquer par de entradas, barras deslizantes e processos (aquecimento, resfriamento, umidificação e mistura)', cat: 'Secagem e cristalização', ins: [], outs: [], params: [
       { k: 'psy', label: 'Estado do ar, processo, pressão e vazão (na janela do bloco)', type: 'psychro', get def() { return psyPreset(); } }] },
+    ads_fit: { label: 'Ajuste de modelos de adsorção: isotermas (Langmuir, Freundlich, Sips…), cinética em batelada e curva de ruptura em coluna (Thomas, Yoon-Nelson…), com barras deslizantes', cat: 'Adsorção e difusão', ins: [], outs: [], params: [
+      { k: 'ads', label: 'Dados, modelos e constantes de adsorção (na janela do bloco)', type: 'adsfit', get def() { return adsPreset(); } }] },
+    dry_fit: { label: 'Determinação de parâmetros cinéticos de secagem: Page, Midilli, Henderson e Pabis e outros modelos de camada fina, taxa de secagem e secador em batelada ou contínuo, com barras deslizantes', cat: 'Secagem e cristalização', ins: [], outs: [], params: [
+      { k: 'dry', label: 'Dados, modelos de camada fina e secador (na janela do bloco)', type: 'dryfit', get def() { return dryPreset(); } }] },
     ladle_met: { label: 'Metalurgia da panela: ferroligas adicionadas ao aço líquido (Mn, Si, Cr, Mo, Ni, Nb, V, Ti, Al, Ca, B, Cu, S), rendimento e efeito sobre resistência mecânica, temperabilidade, tenacidade e soldabilidade', cat: 'Siderurgia', ins: [], outs: [], params: [
       { k: 'lad', label: 'Aço-base, ferroligas, processo e propriedades (na janela do bloco)', type: 'ladle', get def() { return ladPreset(); } }] },
     gold_cil: { label: 'Rota hidrometalúrgica do ouro: moagem, cianetação com carvão em polpa (CIL), eluição, eletrorrecuperação, fundição do doré e destruição do cianeto, com o balanço do ouro em cada etapa', cat: 'Mineração', ins: [], outs: [], params: [
@@ -16198,6 +16225,461 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     return { out: {}, res: decBR(decK(res)), warn: decW(warn), plots, massUtil: 0 };
   };
 
+  /* ================================================================== versão 5.36: ajuste de modelos de adsorção e de cinética de secagem
+     Dois blocos com janela própria, como a cinética química: o aluno cola os dados, escolhe o modelo e move as barras deslizantes
+     dos parâmetros; o programa ajusta todos os modelos por mínimos quadrados não lineares (Levenberg-Marquardt, com os parâmetros
+     positivos em ln) e mostra o melhor ajuste de cada um em vermelho, com R², R² ajustado, RMSE, χ², AICc e o IC de 95 %.
+     - Adsorção: isotermas (Langmuir, Freundlich, Temkin, Sips, Redlich-Peterson, Toth, Dubinin-Radushkevich e BET em solução),
+       cinética em batelada (pseudoprimeira e pseudossegunda ordem, Elovich, Weber-Morris e Avrami) e curva de ruptura em coluna
+       (Thomas, Yoon-Nelson, Bohart-Adams, Yan e Clark), com tempo de ruptura e de saturação, capacidade da coluna e zona de transferência de massa.
+     - Secagem: modelos de camada fina (Newton, Page, Page modificado, Henderson e Pabis, logarítmico, dois termos, Midilli,
+       Wang e Singh e aproximação da difusão) sobre a razão de umidade MR, umidade em base seca, taxa de secagem e umidade crítica;
+       e os balanços do secador em batelada e contínuo (taxa constante pelo coeficiente de convecção, período decrescente,
+       tempo de secagem, área, ar de saída pela carta psicrométrica e energia). */
+  const FW_R = 8.314;
+  const fwMax = a => Math.max.apply(null, a), fwMin = a => Math.min.apply(null, a);
+  const fwMed = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : 0; };
+  function fwLin(X, Y) {   // reta y = a + b·x por mínimos quadrados
+    const n = X.length; if (n < 2) return { a: Y[0] || 0, b: 0 };
+    const mx = X.reduce((s, v) => s + v, 0) / n, my = Y.reduce((s, v) => s + v, 0) / n;
+    let sxy = 0, sxx = 0; X.forEach((x, i) => { sxy += (x - mx) * (Y[i] - my); sxx += (x - mx) * (x - mx); });
+    const b = sxx > 0 ? sxy / sxx : 0; return { a: my - b * mx, b };
+  }
+  // x onde a curva (X crescente) cruza o nível y0, por interpolação linear
+  function fwCross(X, Y, y0) {
+    for (let i = 1; i < X.length; i++) if ((Y[i - 1] - y0) * (Y[i] - y0) <= 0 && Y[i] !== Y[i - 1]) return X[i - 1] + (y0 - Y[i - 1]) / (Y[i] - Y[i - 1]) * (X[i] - X[i - 1]);
+    return NaN;
+  }
+  // lê a tabela colada: cabeçalho opcional, colunas separadas por tabulação, ponto e vírgula ou espaço; vírgula decimal aceita
+  function fwParse(text, defCols) {
+    const rows = [], out = { cols: defCols.slice(), rows, err: '' };
+    let header = null;
+    String(text || '').split(/\r?\n/).forEach(line => {
+      const t = line.replace(/#.*/, '').trim(); if (!t) return;
+      const tok = t.split(/[\t;]+|\s+/).filter(Boolean);
+      const num = tok.map(s => (s === '-' ? NaN : parseFloat(s.replace(',', '.'))));
+      if (!rows.length && !header && num.some((v, i) => !isFinite(v) && tok[i] !== '-')) { header = tok.map(s => s.toLowerCase()); return; }
+      if (num.length < 2 || !isFinite(num[0])) return;
+      rows.push(num);
+    });
+    if (header) out.cols = header;
+    if (!rows.length) out.err = 'sem dados: cole a tabela (uma linha por medida)';
+    return out;
+  }
+  const fwCol = (p, re) => p.cols.findIndex(c => re.test(c));
+  // estatísticas do ajuste
+  function fwStats(Y, Yc, np) {
+    const n = Y.length, my = Y.reduce((s, v) => s + v, 0) / n;
+    let sse = 0, sst = 0, are = 0, nare = 0;
+    Y.forEach((y, i) => { const e = Yc[i] - y; sse += e * e; sst += (y - my) * (y - my); if (Math.abs(y) > 1e-9) { are += Math.abs(e / y); nare++; } });
+    const R2 = sst > 0 ? 1 - sse / sst : NaN, dof = n - np;
+    return { n, np, sse, R2, R2a: dof > 0 && isFinite(R2) ? 1 - (1 - R2) * (n - 1) / dof : NaN, rmse: Math.sqrt(sse / n), chi2: dof > 0 ? sse / dof : NaN,
+      aic: n * Math.log(Math.max(sse, 1e-300) / n) + 2 * np + (n - np - 1 > 0 ? 2 * np * (np + 1) / (n - np - 1) : 0), P: nare ? 100 * are / nare : NaN };
+  }
+  // Levenberg-Marquardt de um modelo { p: [{ k, pos }], f(p, x, ctx) } a partir de p0
+  function fwLM(model, p0, X, Y, ctx) {
+    const defs = model.p, pos = defs.map(d => d.pos !== false), sc = fwMax(Y.map(Math.abs)) || 1;
+    const enc = p => p.map((v, a) => (pos[a] ? Math.log(Math.max(Math.abs(v), 1e-12)) : v)), dec = u => u.map((v, a) => (pos[a] ? Math.exp(v) : v));
+    const resid = u => { const p = dec(u); return X.map((x, i) => { const v = model.f(p, x, ctx) - Y[i]; return isFinite(v) ? v : 1e3 * sc; }); };
+    const SS = r => r.reduce((s, v) => s + v * v, 0);
+    let u = enc(p0), r = resid(u), S = SS(r), lam = 1e-3;
+    const jac = (u0, r0) => { const J = r0.map(() => new Array(u0.length).fill(0)); u0.forEach((v, a) => { const h = 1e-6 * Math.max(1, Math.abs(v)), uu = u0.slice(); uu[a] += h; const rp = resid(uu); rp.forEach((x, b) => { J[b][a] = (x - r0[b]) / h; }); }); return J; };
+    const JtJ = J => u.map((_, a) => u.map((__, b) => J.reduce((s, row) => s + row[a] * row[b], 0)));
+    for (let it = 0; it < 200; it++) {
+      const J = jac(u, r), A = JtJ(J), g = u.map((_, a) => J.reduce((s, row, b) => s + row[a] * r[b], 0));
+      let ok = false;
+      for (let tries = 0; tries < 14; tries++) {
+        const Ad = A.map((row, a) => row.map((v, b) => (a === b ? v * (1 + lam) + 1e-12 : v)));
+        let d; try { d = N.solveLinear(Ad, g.map(v => -v)); } catch (e) { lam *= 10; continue; }
+        if (!d.every(isFinite)) { lam *= 10; continue; }
+        const un = u.map((v, a) => v + Math.max(-8, Math.min(8, d[a]))), rn = resid(un), Sn = SS(rn);
+        if (isFinite(Sn) && Sn < S) { const rel = (S - Sn) / Math.max(S, 1e-300); u = un; r = rn; S = Sn; lam = Math.max(lam / 5, 1e-12); ok = rel > 1e-12; break; }
+        lam *= 8;
+      }
+      if (!ok) break;
+    }
+    // intervalo de confiança de 95 % (matriz de covariância com t de Student), na escala de cada parâmetro
+    const J = jac(u, r), A = JtJ(J), n = X.length, np = u.length, dof = n - np, s2 = dof > 0 ? S / dof : NaN, tq = ckT975(dof);
+    let cov = null; try { cov = u.map((_, a) => N.solveLinear(A, u.map((__, b) => (a === b ? 1 : 0)))); } catch (e) { cov = null; }
+    const p = dec(u), ci = p.map((v, a) => {
+      const sd = cov && isFinite(s2) ? Math.sqrt(Math.max(0, cov[a][a] * s2)) : NaN;
+      if (!isFinite(sd)) return [NaN, NaN];
+      return pos[a] ? [v * Math.exp(-tq * sd), v * Math.exp(tq * sd)] : [v - tq * sd, v + tq * sd];
+    });
+    return { p, S, ci };
+  }
+  // ajusta um modelo com vários pontos de partida (o chute do modelo e variações) e devolve o melhor
+  function fwFitModel(model, X, Y, ctx) {
+    const np = model.p.length;
+    if (X.length <= np) return { ok: false, msg: 'há ' + X.length + ' pontos para ' + np + ' parâmetros' };
+    let g; try { g = model.guess(X, Y, ctx); } catch (e) { g = model.p.map(() => 1); }
+    g = g.map((v, a) => (isFinite(v) && (model.p[a].pos === false || v > 0) ? v : (model.p[a].pos === false ? 0 : 1)));
+    const starts = [g];
+    model.p.forEach((d, a) => { if (d.pos !== false) [0.3, 3].forEach(f => { const s = g.slice(); s[a] *= f; starts.push(s); }); });
+    let best = null;
+    starts.forEach(s => { const r = fwLM(model, s, X, Y, ctx); if (isFinite(r.S) && (!best || r.S < best.S)) best = r; });
+    if (!best) return { ok: false, msg: 'o ajuste não convergiu' };
+    const Yc = X.map(x => model.f(best.p, x, ctx)), st = fwStats(Y, Yc, np);
+    return { ok: true, p: best.p, ci: best.ci, st };
+  }
+  function fwFitAll(models, X, Y, ctx) {
+    const fits = {};
+    models.forEach(m => { fits[m.id] = fwFitModel(m, X, Y, ctx); });
+    const ok = models.filter(m => fits[m.id].ok && isFinite(fits[m.id].st.aic));
+    const best = ok.length ? ok.reduce((a, m) => (fits[m.id].st.aic < fits[a.id].st.aic ? m : a), ok[0]).id : null;
+    return { fits, best };
+  }
+
+  /* ---------------------------------------------------------------- adsorção */
+  const fwGuessLang = (X, Y) => { const qm = 1.2 * fwMax(Y), Ce = fwMed(X.filter(x => x > 0)) || 1; return [qm, 1 / Ce]; };
+  const fwGuessFreu = (X, Y) => { const P = X.map((x, i) => [x, Y[i]]).filter(q => q[0] > 0 && q[1] > 0), l = fwLin(P.map(q => Math.log(q[0])), P.map(q => Math.log(q[1]))); return [Math.exp(l.a), l.b > 0 ? 1 / l.b : 2]; };
+  const fwDRe = (Ce, c) => { const Cm = Math.max(Ce, 1e-12) / (1000 * c.M); return 8.314e-3 * (c.T + 273.15) * Math.log(1 + 1 / Cm); };   // potencial de Polanyi (kJ/mol), Ce em mol/L
+  const ADS_ISO = [
+    { id: 'lang', name: 'Langmuir', eq: 'qe = qm·KL·Ce / (1 + KL·Ce)', p: [{ k: 'qm', u: 'mg/g' }, { k: 'KL', u: 'L/mg' }],
+      f: (p, x) => p[0] * p[1] * x / (1 + p[1] * x), guess: fwGuessLang },
+    { id: 'freu', name: 'Freundlich', eq: 'qe = KF·Ce^(1/n)', p: [{ k: 'KF', u: '(mg/g)·(L/mg)^(1/n)' }, { k: 'n', u: '—' }],
+      f: (p, x) => p[0] * Math.pow(Math.max(x, 0), 1 / p[1]), guess: fwGuessFreu },
+    { id: 'temk', name: 'Temkin', eq: 'qe = (R·T/bT)·ln(AT·Ce)', p: [{ k: 'AT', u: 'L/mg' }, { k: 'bT', u: 'J/mol' }],
+      f: (p, x, c) => FW_R * (c.T + 273.15) / p[1] * Math.log(p[0] * Math.max(x, 1e-12)),
+      guess: (X, Y, c) => { const P = X.map((x, i) => [x, Y[i]]).filter(q => q[0] > 0), l = fwLin(P.map(q => Math.log(q[0])), P.map(q => q[1])), B = l.b > 0 ? l.b : fwMax(Y) / 3; return [Math.exp(l.a / B), FW_R * (c.T + 273.15) / B]; } },
+    { id: 'sips', name: 'Sips', eq: 'qe = qm·(Ks·Ce)^ns / (1 + (Ks·Ce)^ns)', p: [{ k: 'qm', u: 'mg/g' }, { k: 'Ks', u: 'L/mg' }, { k: 'ns', u: '—' }],
+      f: (p, x) => { const a = Math.pow(p[1] * Math.max(x, 0), p[2]); return p[0] * a / (1 + a); }, guess: (X, Y) => fwGuessLang(X, Y).concat([1]) },
+    { id: 'rp', name: 'Redlich-Peterson', eq: 'qe = KR·Ce / (1 + aR·Ce^β)', p: [{ k: 'KR', u: 'L/g' }, { k: 'aR', u: '(L/mg)^β' }, { k: 'β', u: '—' }],
+      f: (p, x) => p[0] * x / (1 + p[1] * Math.pow(Math.max(x, 0), p[2])), guess: (X, Y) => { const g = fwGuessLang(X, Y); return [g[0] * g[1], g[1], 1]; } },
+    { id: 'toth', name: 'Toth', eq: 'qe = qm·KT·Ce / (1 + (KT·Ce)^t)^(1/t)', p: [{ k: 'qm', u: 'mg/g' }, { k: 'KT', u: 'L/mg' }, { k: 't', u: '—' }],
+      f: (p, x) => p[0] * p[1] * x / Math.pow(1 + Math.pow(p[1] * Math.max(x, 0), p[2]), 1 / p[2]), guess: (X, Y) => fwGuessLang(X, Y).concat([1]) },
+    { id: 'dr', name: 'Dubinin-Radushkevich', eq: 'qe = qm·exp(−βDR·ε²),  ε = R·T·ln(1 + 1/Ce)', p: [{ k: 'qm', u: 'mg/g' }, { k: 'βDR', u: 'mol²/kJ²' }],
+      f: (p, x, c) => { const e = fwDRe(x, c); return p[0] * Math.exp(-p[1] * e * e); },
+      guess: (X, Y, c) => { const P = X.map((x, i) => [x, Y[i]]).filter(q => q[0] > 0 && q[1] > 0), l = fwLin(P.map(q => Math.pow(fwDRe(q[0], c), 2)), P.map(q => Math.log(q[1]))); return [Math.exp(l.a), l.b < 0 ? -l.b : 1e-3]; } },
+    { id: 'bet', name: 'BET (em solução)', eq: 'qe = qm·CBET·Ce / [(Cs − Ce)·(1 + (CBET − 1)·Ce/Cs)]', p: [{ k: 'qm', u: 'mg/g' }, { k: 'CBET', u: '—' }],
+      f: (p, x, c) => (x >= c.Cs ? NaN : p[0] * p[1] * x / ((c.Cs - x) * (1 + (p[1] - 1) * x / c.Cs))), guess: (X, Y) => [0.8 * fwMax(Y), 20] }
+  ];
+  const ADS_KIN = [
+    { id: 'pfo', name: 'Pseudoprimeira ordem (Lagergren)', eq: 'qt = qe·(1 − e^(−k1·t))', p: [{ k: 'qe', u: 'mg/g' }, { k: 'k1', u: '1/min' }],
+      f: (p, t) => p[0] * (1 - Math.exp(-p[1] * t)), guess: (X, Y) => { const qe = fwMax(Y), t63 = fwCross(X, Y, 0.63 * qe); return [qe, isFinite(t63) && t63 > 0 ? 1 / t63 : 3 / fwMax(X)]; } },
+    { id: 'pso', name: 'Pseudossegunda ordem (Ho e McKay)', eq: 'qt = k2·qe²·t / (1 + k2·qe·t)', p: [{ k: 'qe', u: 'mg/g' }, { k: 'k2', u: 'g/(mg·min)' }],
+      f: (p, t) => p[1] * p[0] * p[0] * t / (1 + p[1] * p[0] * t), guess: (X, Y) => { const qe = 1.05 * fwMax(Y), t50 = fwCross(X, Y, 0.5 * qe); return [qe, 1 / (qe * (isFinite(t50) && t50 > 0 ? t50 : fwMax(X) / 5))]; } },
+    { id: 'elov', name: 'Elovich', eq: 'qt = (1/β)·ln(1 + α·β·t)', p: [{ k: 'α', u: 'mg/(g·min)' }, { k: 'β', u: 'g/mg' }],
+      f: (p, t) => Math.log(1 + p[0] * p[1] * t) / p[1],
+      guess: (X, Y) => { const P = X.map((x, i) => [x, Y[i]]).filter(q => q[0] > 0), l = fwLin(P.map(q => Math.log(q[0])), P.map(q => q[1])), b = l.b > 0 ? 1 / l.b : 0.1; return [Math.exp(l.a * b) / b, b]; } },
+    { id: 'wm', name: 'Difusão intrapartícula (Weber-Morris)', eq: 'qt = kid·t^0,5 + C', p: [{ k: 'kid', u: 'mg/(g·min^0,5)' }, { k: 'C', u: 'mg/g', pos: false }],
+      f: (p, t) => p[0] * Math.sqrt(Math.max(t, 0)) + p[1], guess: (X, Y) => { const l = fwLin(X.map(x => Math.sqrt(Math.max(x, 0))), Y); return [l.b > 0 ? l.b : 1, l.a]; } },
+    { id: 'avr', name: 'Avrami', eq: 'qt = qe·(1 − e^(−(kAV·t)^nAV))', p: [{ k: 'qe', u: 'mg/g' }, { k: 'kAV', u: '1/min' }, { k: 'nAV', u: '—' }],
+      f: (p, t) => p[0] * (1 - Math.exp(-Math.pow(p[1] * Math.max(t, 0), p[2]))), guess: (X, Y) => { const qe = fwMax(Y), t63 = fwCross(X, Y, 0.63 * qe); return [qe, isFinite(t63) && t63 > 0 ? 1 / t63 : 3 / fwMax(X), 1]; } }
+  ];
+  // ruptura: kYN e t50 tirados dos dados (ponto de 50 % e largura de 10 a 90 %)
+  function fwBtGuess(X, Y) {
+    let t50 = fwCross(X, Y, 0.5); if (!isFinite(t50)) t50 = fwMax(Y) < 0.5 ? 1.5 * fwMax(X) : fwMin(X.filter(x => x > 0)) || 1;
+    const t10 = fwCross(X, Y, 0.1), t90 = fwCross(X, Y, 0.9), w = isFinite(t10) && isFinite(t90) && t90 > t10 ? t90 - t10 : t50 / 2;
+    return { t50, kYN: 4.394 / w };
+  }
+  const fwU0 = c => c.Q / (Math.PI * c.D * c.D / 4);   // velocidade superficial (cm/min), Q em mL/min e D em cm
+  const fwLogi = z => (z > 700 ? 0 : z < -700 ? 1 : 1 / (1 + Math.exp(z)));
+  const ADS_BT = [
+    { id: 'thomas', name: 'Thomas', eq: 'C/C0 = 1 / (1 + exp(kTh·qTh·m/Q − kTh·C0·t))', p: [{ k: 'kTh', u: 'mL/(mg·min)' }, { k: 'qTh', u: 'mg/g' }],
+      f: (p, t, c) => fwLogi(p[0] * p[1] * c.m / c.Q - p[0] * c.C0 / 1000 * t), guess: (X, Y, c) => { const g = fwBtGuess(X, Y); return [g.kYN * 1000 / c.C0, c.C0 * c.Q * g.t50 / (1000 * c.m)]; } },
+    { id: 'yn', name: 'Yoon-Nelson', eq: 'C/C0 = 1 / (1 + exp(kYN·(τ − t)))', p: [{ k: 'kYN', u: '1/min' }, { k: 'τ', u: 'min' }],
+      f: (p, t) => fwLogi(p[0] * (p[1] - t)), guess: (X, Y) => { const g = fwBtGuess(X, Y); return [g.kYN, g.t50]; } },
+    { id: 'ba', name: 'Bohart-Adams', eq: 'C/C0 = 1 / (1 + exp(kBA·N0·Z/U0 − kBA·C0·t))', p: [{ k: 'kBA', u: 'L/(mg·min)' }, { k: 'N0', u: 'mg/L de leito' }],
+      f: (p, t, c) => fwLogi(p[0] * p[1] * c.Z / fwU0(c) - p[0] * c.C0 * t), guess: (X, Y, c) => { const g = fwBtGuess(X, Y); return [g.kYN / c.C0, c.C0 * fwU0(c) * g.t50 / c.Z]; } },
+    { id: 'yan', name: 'Yan (dose-resposta)', eq: 'C/C0 = 1 − 1 / (1 + (C0·Q·t / (qY·m))^a)', p: [{ k: 'a', u: '—' }, { k: 'qY', u: 'mg/g' }],
+      f: (p, t, c) => 1 - 1 / (1 + Math.pow(Math.max(c.C0 * c.Q * t / (1000 * p[1] * c.m), 0), p[0])), guess: (X, Y, c) => { const g = fwBtGuess(X, Y); return [Math.max(1, g.kYN * g.t50), c.C0 * c.Q * g.t50 / (1000 * c.m)]; } },
+    { id: 'clark', name: 'Clark', eq: 'C/C0 = [1 / (1 + A·e^(−r·t))]^(1/(n − 1)),  n de Freundlich', p: [{ k: 'A', u: '—' }, { k: 'r', u: '1/min' }],
+      f: (p, t, c) => Math.pow(1 + p[0] * Math.exp(-p[1] * t), -1 / (Math.max(c.nF, 1.01) - 1)),
+      guess: (X, Y, c) => { const n = Math.max(c.nF, 1.01), P = X.map((x, i) => [x, Y[i]]).filter(q => q[1] > 0.02 && q[1] < 0.98), l = fwLin(P.map(q => q[0]), P.map(q => Math.log(Math.pow(q[1], 1 - n) - 1)));
+        return l.b < 0 ? [Math.exp(l.a), -l.b] : (g => [Math.exp(g.kYN * g.t50), g.kYN])(fwBtGuess(X, Y)); } }
+  ];
+  // preparo dos dados de cada aba (com as conversões: C0 e Ce → qe; Ct → qt; C → C/C0)
+  const ADS_TABS = {
+    iso: { models: ADS_ISO, cols: ['ce', 'qe'], xLab: 'Ce (mg/L)', yLab: 'qe (mg/g)',
+      prep(m) {
+        const d = fwParse(m.data, this.cols), i = m.inp, X = [], Y = [];
+        const iC0 = fwCol(d, /^c0/), iCe = fwCol(d, /^ce/), iQe = fwCol(d, /^q/);
+        let how = '';
+        if (iC0 >= 0 && iCe >= 0 && iQe < 0) { d.rows.forEach(r => { if (isFinite(r[iC0]) && isFinite(r[iCe])) { X.push(r[iCe]); Y.push((r[iC0] - r[iCe]) * i.V / i.m); } }); how = 'qe = (C0 − Ce)·V/m, com V = ' + ckFmt(i.V) + ' L e m = ' + ckFmt(i.m) + ' g'; }
+        else { const a = iCe >= 0 ? iCe : 0, b = iQe >= 0 ? iQe : 1; d.rows.forEach(r => { if (isFinite(r[a]) && isFinite(r[b])) { X.push(r[a]); Y.push(r[b]); } }); how = 'Ce e qe lidos da tabela'; }
+        return { X, Y, err: d.err, how, ctx: { T: i.T, M: i.M, Cs: i.Cs } };
+      } },
+    kin: { models: ADS_KIN, cols: ['t', 'qt'], xLab: 't (min)', yLab: 'qt (mg/g)',
+      prep(m) {
+        const d = fwParse(m.data, this.cols), i = m.inp, X = [], Y = [];
+        const it = fwCol(d, /^t/), iC = fwCol(d, /^c/), iQ = fwCol(d, /^q/);
+        let how = '';
+        if (iC >= 0 && iQ < 0) { d.rows.forEach(r => { if (isFinite(r[iC])) { X.push(r[it >= 0 ? it : 0]); Y.push((i.C0 - r[iC]) * i.V / i.m); } }); how = 'qt = (C0 − Ct)·V/m, com C0 = ' + ckFmt(i.C0) + ' mg/L, V = ' + ckFmt(i.V) + ' L e m = ' + ckFmt(i.m) + ' g'; }
+        else { const b = iQ >= 0 ? iQ : 1; d.rows.forEach(r => { if (isFinite(r[b])) { X.push(r[it >= 0 ? it : 0]); Y.push(r[b]); } }); how = 't e qt lidos da tabela'; }
+        return { X, Y, err: d.err, how, ctx: {} };
+      } },
+    bt: { models: ADS_BT, cols: ['t', 'c'], xLab: 't (min)', yLab: 'C/C0',
+      prep(m) {
+        const d = fwParse(m.data, this.cols), i = m.inp, X = [], Y = [];
+        const it = fwCol(d, /^t/), iR = fwCol(d, /\//), iC = fwCol(d, /^c/);
+        let how = '';
+        if (iR >= 0) { d.rows.forEach(r => { if (isFinite(r[iR])) { X.push(r[it >= 0 ? it : 0]); Y.push(r[iR]); } }); how = 't e C/C0 lidos da tabela'; }
+        else { const b = iC >= 0 ? iC : 1; d.rows.forEach(r => { if (isFinite(r[b])) { X.push(r[it >= 0 ? it : 0]); Y.push(r[b] / i.C0); } }); how = 'C/C0 com C0 = ' + ckFmt(i.C0) + ' mg/L'; }
+        return { X, Y, err: d.err, how, ctx: { C0: i.C0, Q: i.Q, m: i.m, Z: i.Z, D: i.D, nF: i.nF } };
+      } }
+  };
+  function adsPreset() {
+    return { tab: 'iso',
+      iso: { sel: 'lang', p: {}, inp: { V: 0.05, m: 0.05, T: 25, M: 319.85, Cs: 40000 },
+        data: '# Azul de metileno em carvão ativado a 25 °C (dados ilustrativos para a aula)\nCe\tqe\n0,8\t35,8\n2,1\t69,7\n4,6\t104,5\n9,5\t143,0\n18,2\t180,8\n33,0\t206,6\n57,5\t225,1\n96,0\t243,3\n150,3\t252,8\n221,0\t256,8' },
+      kin: { sel: 'pso', p: {}, inp: { C0: 100, V: 0.1, m: 0.08 },
+        data: '# Azul de metileno, C0 = 100 mg/L, 0,1 L e 0,08 g de carvão (dados ilustrativos)\nt\tCt\n0\t100,0\n2\t80,9\n5\t63,6\n10\t49,0\n15\t40,3\n20\t34,3\n30\t27,8\n45\t24,1\n60\t19,8\n90\t17,3\n120\t14,6\n180\t13,2' },
+      bt: { sel: 'thomas', p: {}, inp: { C0: 50, Q: 10, m: 5, Z: 10, D: 1.5, nF: 2.5, yb: 5, ys: 95 },
+        data: '# Coluna de carvão ativado: C0 = 50 mg/L, Q = 10 mL/min, 5 g, Z = 10 cm (dados ilustrativos)\nt\tC\n0\t0,02\n50\t0,05\n100\t0,13\n150\t0,34\n200\t0,91\n250\t2,38\n300\t6,11\n350\t13,78\n400\t24,81\n450\t36,19\n500\t44,93\n550\t47,15\n600\t48,08\n700\t49,27\n800\t49,77' } };
+  }
+  function fwNormTab(o, d) {
+    const r = Object.assign({}, d, o || {});
+    r.inp = Object.assign({}, d.inp, (o && o.inp) || {}); r.p = Object.assign({}, (o && o.p) || {});
+    Object.keys(d.inp).forEach(k => { r.inp[k] = +r.inp[k]; if (!isFinite(r.inp[k])) r.inp[k] = d.inp[k]; });
+    if (typeof r.data !== 'string') r.data = d.data;
+    return r;
+  }
+  function adsNorm(p) {
+    const d = adsPreset(), o = Object.assign({}, d, p || {});
+    ['iso', 'kin', 'bt'].forEach(k => { o[k] = fwNormTab(p && p[k], d[k]); if (!ADS_TABS[k].models.some(m => m.id === o[k].sel)) o[k].sel = d[k].sel; });
+    if (!ADS_TABS[o.tab] && o.tab !== 'dry') o.tab = 'iso';
+    ['V', 'm', 'Q', 'D', 'Z', 'C0', 'M', 'Cs'].forEach(k => ['iso', 'kin', 'bt'].forEach(t => { if (k in o[t].inp && !(o[t].inp[k] > 0)) o[t].inp[k] = d[t].inp[k]; }));
+    return o;
+  }
+  // ajusta todos os modelos de uma aba; p de cada modelo começa no melhor ajuste
+  function fwTab(TABS, m, key, cache) {
+    const T = TABS[key], t = m[key], pr = T.prep(t), X = [], Y = [];
+    pr.X.forEach((x, i) => { if (isFinite(x) && isFinite(pr.Y[i])) { X.push(x); Y.push(pr.Y[i]); } });
+    const all = cache || (X.length >= 3 ? fwFitAll(T.models, X, Y, pr.ctx) : { fits: {}, best: null });
+    T.models.forEach(md => { const f = all.fits[md.id]; const cur = t.p[md.id]; if (!(Array.isArray(cur) && cur.length === md.p.length && cur.every(isFinite))) t.p[md.id] = f && f.ok ? f.p.slice() : md.p.map(() => 1); });
+    const md = T.models.find(q => q.id === t.sel), p = t.p[md.id], Yc = X.map(x => md.f(p, x, pr.ctx));
+    return { T, t, X, Y, ctx: pr.ctx, how: pr.how, err: X.length < 3 ? (pr.err || 'são precisos pelo menos 3 pontos') : '', fits: all.fits, best: all.best, md, p, cur: X.length ? fwStats(Y, Yc, md.p.length) : null };
+  }
+  // malha para desenhar a curva de um modelo
+  function fwGrid(X, n, from0) { const lo = from0 ? 0 : Math.max(0, fwMin(X)), hi = fwMax(X) * 1.05, g = []; for (let k = 0; k <= n; k++) g.push(lo + (hi - lo) * k / n); return g; }
+  // ruptura: tempos de ruptura e de saturação, capacidade, ZTM e volumes pelo modelo (ou pelos dados)
+  function adsBtDerived(md, p, c, inp, X, Y) {
+    const tmax = Math.max(fwMax(X), 1) * 6, n = 3000, ts = [], ys = [];
+    for (let k = 0; k <= n; k++) { const t = tmax * k / n; ts.push(t); ys.push(md.f(p, t, c)); }
+    const yb = inp.yb / 100, ysat = inp.ys / 100, tb = fwCross(ts, ys, yb), tsat = fwCross(ts, ys, ysat);
+    let qtot = NaN; if (isFinite(tsat)) { qtot = 0; for (let k = 1; k < ts.length && ts[k] <= tsat; k++) qtot += 0.5 * ((1 - ys[k - 1]) + (1 - ys[k])) * (ts[k] - ts[k - 1]); qtot *= c.C0 * c.Q / 1000; }
+    let qexp = 0; for (let k = 1; k < X.length; k++) qexp += 0.5 * ((1 - Y[k - 1]) + (1 - Y[k])) * (X[k] - X[k - 1]); qexp *= c.C0 * c.Q / 1000;
+    const A = Math.PI * c.D * c.D / 4, Vb = A * c.Z, fed = isFinite(tsat) ? c.C0 * c.Q * tsat / 1000 : NaN;
+    return { tb, tsat, qtot, qcol: qtot / c.m, qexp, qexpm: qexp / c.m, fed, rem: 100 * qtot / fed, mtz: isFinite(tb) && isFinite(tsat) ? c.Z * (tsat - tb) / tsat : NaN,
+      Vb, ebct: Vb / c.Q, Vtb: c.Q * tb / 1000, BV: c.Q * tb / Vb, U0: fwU0(c), A };
+  }
+  // linhas extras de resultado de cada aba (constantes derivadas)
+  function adsDerivedRows(key, r) {
+    const f = ckFmt, md = r.md, p = r.p, rows = [];
+    if (key === 'iso') {
+      const cmax = r.X.length ? fwMax(r.X) : NaN;
+      if (md.id === 'lang') rows.push(['Fator de separação RL = 1/(1 + KL·C0), com C0 = maior Ce', f(1 / (1 + p[1] * cmax)), '0 < RL < 1: favorável']);
+      if (md.id === 'freu') rows.push(['Intensidade 1/n', f(1 / p[1]), '1/n < 1: adsorção favorável']);
+      if (md.id === 'temk') rows.push(['Constante B = R·T/bT', f(FW_R * (r.ctx.T + 273.15) / p[1]), 'mg/g']);
+      if (md.id === 'dr') { const E = 1 / Math.sqrt(2 * p[1]); rows.push(['Energia média de adsorção E = 1/√(2·βDR)', f(E), 'kJ/mol · ' + (E < 8 ? 'E < 8: fisissorção' : E <= 16 ? '8 a 16: troca iônica' : 'E > 16: quimissorção')]); }
+      if (md.id === 'sips' || md.id === 'toth') rows.push(['Heterogeneidade', f(p[2]), 'igual a 1: volta a Langmuir']);
+      if (md.id === 'rp') rows.push(['Expoente β', f(p[2]), 'β = 1: Langmuir; β = 0: Henry']);
+    } else if (key === 'kin') {
+      if (md.id === 'pso') rows.push(['Taxa inicial h = k2·qe²', f(p[1] * p[0] * p[0]), 'mg/(g·min)'], ['Meia-vida t½ = 1/(k2·qe)', f(1 / (p[1] * p[0])), 'min']);
+      if (md.id === 'pfo') rows.push(['Meia-vida t½ = ln 2/k1', f(Math.LN2 / p[1]), 'min']);
+      if (md.id === 'wm') rows.push(['C ≠ 0: a difusão no poro não é a única etapa', f(p[1]), 'mg/g']);
+      if (r.Y.length) rows.push(['qt medido no último tempo', f(r.Y[r.Y.length - 1]), 'mg/g']);
+    } else if (key === 'bt') {
+      const d = adsBtDerived(md, p, r.ctx, r.t.inp, r.X, r.Y);
+      rows.push(['Tempo de ruptura tb (C/C0 = ' + f(r.t.inp.yb) + ' %)', f(d.tb), 'min'], ['Tempo de saturação ts (C/C0 = ' + f(r.t.inp.ys) + ' %)', f(d.tsat), 'min'],
+        ['Massa adsorvida até ts / capacidade da coluna', f(d.qtot) + ' mg / ' + f(d.qcol), 'mg/g'], ['Capacidade pelos dados (integral até o último ponto)', f(d.qexpm), 'mg/g'],
+        ['Remoção até ts (massa adsorvida ÷ alimentada)', f(d.rem), '%'], ['Zona de transferência de massa ZTM = Z·(ts − tb)/ts', f(d.mtz), 'cm'],
+        ['Volume tratado até a ruptura / volumes de leito', f(d.Vtb) + ' L / ' + f(d.BV), 'BV'], ['Tempo de contato no leito vazio EBCT / velocidade U0', f(d.ebct) + ' min / ' + f(d.U0), 'cm/min']);
+    }
+    return rows;
+  }
+  SF.fw = { parse: fwParse, stats: fwStats, fitAll: fwFitAll, grid: fwGrid, cross: fwCross, max: fwMax, min: fwMin };
+  SF.ads = { TABS: ADS_TABS, preset: adsPreset, norm: adsNorm, tab: (m, k, cache) => fwTab(ADS_TABS, m, k, cache), derived: adsDerivedRows, bt: adsBtDerived };
+
+  /* ---------------------------------------------------------------- secagem: modelos de camada fina sobre MR = (X − Xe)/(X0 − Xe) */
+  function dryGuessK(X, Y) { const P = X.map((x, i) => [x, Y[i]]).filter(q => q[0] > 0 && q[1] > 0.02 && q[1] < 0.98), l = fwLin(P.map(q => q[0]), P.map(q => Math.log(q[1]))); return l.b < 0 ? -l.b : 3 / fwMax(X); }
+  function dryGuessPage(X, Y) { const P = X.map((x, i) => [x, Y[i]]).filter(q => q[0] > 0 && q[1] > 0.02 && q[1] < 0.98), l = fwLin(P.map(q => Math.log(q[0])), P.map(q => Math.log(-Math.log(q[1]))));
+    return P.length > 2 && l.b > 0 ? [Math.exp(l.a), l.b] : [dryGuessK(X, Y), 1]; }
+  const DRY_MODELS = [
+    { id: 'lewis', name: 'Newton (Lewis)', eq: 'MR = exp(−k·t)', p: [{ k: 'k', u: '1/min' }], f: (p, t) => Math.exp(-p[0] * t), guess: (X, Y) => [dryGuessK(X, Y)] },
+    { id: 'page', name: 'Page', eq: 'MR = exp(−k·t^n)', p: [{ k: 'k', u: '1/min^n' }, { k: 'n', u: '—' }], f: (p, t) => Math.exp(-p[0] * Math.pow(t, p[1])), guess: dryGuessPage },
+    { id: 'pagem', name: 'Page modificado', eq: 'MR = exp(−(k·t)^n)', p: [{ k: 'k', u: '1/min' }, { k: 'n', u: '—' }], f: (p, t) => Math.exp(-Math.pow(p[0] * t, p[1])),
+      guess: (X, Y) => { const g = dryGuessPage(X, Y); return [Math.pow(g[0], 1 / g[1]), g[1]]; } },
+    { id: 'hp', name: 'Henderson e Pabis', eq: 'MR = a·exp(−k·t)', p: [{ k: 'a', u: '—' }, { k: 'k', u: '1/min' }], f: (p, t) => p[0] * Math.exp(-p[1] * t), guess: (X, Y) => [1, dryGuessK(X, Y)] },
+    { id: 'log', name: 'Logarítmico', eq: 'MR = a·exp(−k·t) + c', p: [{ k: 'a', u: '—' }, { k: 'k', u: '1/min' }, { k: 'c', u: '—', pos: false }], f: (p, t) => p[0] * Math.exp(-p[1] * t) + p[2], guess: (X, Y) => [1, dryGuessK(X, Y), 0] },
+    { id: 'two', name: 'Dois termos', eq: 'MR = a·exp(−k0·t) + b·exp(−k1·t)', p: [{ k: 'a', u: '—' }, { k: 'k0', u: '1/min' }, { k: 'b', u: '—' }, { k: 'k1', u: '1/min' }],
+      f: (p, t) => p[0] * Math.exp(-p[1] * t) + p[2] * Math.exp(-p[3] * t), guess: (X, Y) => { const k = dryGuessK(X, Y); return [0.6, 1.5 * k, 0.4, 0.5 * k]; } },
+    { id: 'mid', name: 'Midilli', eq: 'MR = a·exp(−k·t^n) + b·t', p: [{ k: 'a', u: '—' }, { k: 'k', u: '1/min^n' }, { k: 'n', u: '—' }, { k: 'b', u: '1/min', pos: false }],
+      f: (p, t) => p[0] * Math.exp(-p[1] * Math.pow(t, p[2])) + p[3] * t, guess: (X, Y) => { const g = dryGuessPage(X, Y); return [1, g[0], g[1], 0]; } },
+    { id: 'ws', name: 'Wang e Singh', eq: 'MR = 1 + a·t + b·t²', p: [{ k: 'a', u: '1/min', pos: false }, { k: 'b', u: '1/min²', pos: false }], f: (p, t) => 1 + p[0] * t + p[1] * t * t,
+      guess: (X, Y) => { const T = fwMax(X); return [-1.5 / T, 0.5 / (T * T)]; } },
+    { id: 'dif', name: 'Aproximação da difusão', eq: 'MR = a·exp(−k·t) + (1 − a)·exp(−k·b·t)', p: [{ k: 'a', u: '—', pos: false }, { k: 'k', u: '1/min' }, { k: 'b', u: '—' }],
+      f: (p, t) => p[0] * Math.exp(-p[1] * t) + (1 - p[0]) * Math.exp(-p[1] * p[2] * t), guess: (X, Y) => [0.5, 1.5 * dryGuessK(X, Y), 0.4] }
+  ];
+  // dados de secagem → X (b.s.), MR e taxa; aceita massa (g), X (b.s.), U (% b.u.) ou MR
+  const DRY_TABS = {
+    cin: { models: DRY_MODELS, cols: ['t', 'm'], xLab: 't (min)', yLab: 'MR',
+      prep(m) {
+        const d = fwParse(m.data, this.cols), i = m.inp, it = Math.max(0, fwCol(d, /^t/));
+        const iM = fwCol(d, /^(m|massa|w|peso)/), iX = fwCol(d, /^x/), iU = fwCol(d, /^(u|ubu|bu)/), iR = fwCol(d, /^mr/);
+        const t = [], Xs = []; let how = '', ms = NaN;
+        if (iR >= 0) { const X0 = i.U0 / (100 - i.U0); d.rows.forEach(r => { if (isFinite(r[iR])) { t.push(r[it]); Xs.push(i.Xe + r[iR] * (X0 - i.Xe)); } }); how = 'MR lida da tabela; X = Xe + MR·(X0 − Xe)'; }
+        else if (iX >= 0) { d.rows.forEach(r => { if (isFinite(r[iX])) { t.push(r[it]); Xs.push(r[iX]); } }); how = 'X (b.s.) lida da tabela'; }
+        else if (iU >= 0) { d.rows.forEach(r => { if (isFinite(r[iU])) { t.push(r[it]); Xs.push(r[iU] / (100 - r[iU])); } }); how = 'X = U/(100 − U), com U em % b.u.'; }
+        else { const c = iM >= 0 ? iM : 1, m0 = d.rows.length ? d.rows[0][c] : NaN; ms = m0 * (1 - i.U0 / 100);
+          d.rows.forEach(r => { if (isFinite(r[c])) { t.push(r[it]); Xs.push(r[c] / ms - 1); } }); how = 'X = m/ms − 1, com ms = m0·(1 − U0) = ' + ckFmt(ms) + ' g de sólido seco'; }
+        const X0 = t.length && t[0] === 0 ? Xs[0] : i.U0 / (100 - i.U0), Y = Xs.map(x => (x - i.Xe) / (X0 - i.Xe));
+        if (!isFinite(ms)) ms = i.m0 * (1 - i.U0 / 100);
+        return { X: t, Y, Xs, X0, ms, err: d.err, how, ctx: {} };
+      } }
+  };
+  function dryPreset() {
+    return { tab: 'cin',
+      cin: { sel: 'page', p: {}, inp: { U0: 86, Xe: 0.08, m0: 50, A: 100, L: 5, T: 60, v: 1.5 },
+        data: '# Fatias de maçã de 5 mm a 60 °C e 1,5 m/s (dados ilustrativos para a aula)\nt\tm\n0\t50,00\n15\t44,52\n30\t39,75\n45\t34,46\n60\t30,25\n75\t26,58\n90\t22,90\n105\t20,33\n120\t18,20\n150\t14,69\n180\t12,28\n210\t10,60\n240\t9,70\n270\t8,79\n300\t8,39\n360\t7,88\n420\t7,73' },
+      dryer: { reg: 'bat', U0: 86, Uf: 15, rho: 850, L: 5, A: 10, Fp: 100, Ta: 60, URa: 10, Tamb: 25, Var: 3000, vel: 1.5, P: 101.325, Xc: 2.5, method: 'mod' } };
+  }
+  function dryNorm(p) {
+    const d = dryPreset(), o = Object.assign({}, d, p || {});
+    o.cin = fwNormTab(p && p.cin, d.cin); if (!DRY_MODELS.some(m => m.id === o.cin.sel)) o.cin.sel = 'page';
+    o.dryer = Object.assign({}, d.dryer, (p && p.dryer) || {});
+    Object.keys(d.dryer).forEach(k => { if (typeof d.dryer[k] === 'number') { o.dryer[k] = +o.dryer[k]; if (!isFinite(o.dryer[k])) o.dryer[k] = d.dryer[k]; } });
+    if (o.dryer.reg !== 'cont') o.dryer.reg = 'bat';
+    if (o.dryer.method !== 'gk') o.dryer.method = 'mod';
+    if (o.tab !== 'dryer') o.tab = 'cin';
+    return o;
+  }
+  // taxas de secagem pelos dados (diferenças centrais) e umidade crítica estimada
+  function dryRates(t, Xs, ms, A) {
+    const n = t.length, r = [];
+    for (let k = 0; k < n; k++) { const a = Math.max(0, k - 1), b = Math.min(n - 1, k + 1); r.push(t[b] > t[a] ? -(Xs[b] - Xs[a]) / (t[b] - t[a]) : NaN); }
+    const sm = r.map((v, k) => { const w = r.slice(Math.max(0, k - 1), Math.min(n, k + 2)).filter(isFinite); return w.length ? w.reduce((s, x) => s + x, 0) / w.length : NaN; });
+    let kmax = 0; sm.forEach((v, k) => { if (v > sm[kmax]) kmax = k; });
+    let kc = kmax; while (kc + 1 < n && sm[kc + 1] >= 0.85 * sm[kmax]) kc++;
+    const flux = r.map(v => v * ms / 1000 * 60 / (A / 1e4));   // kg de água/(m²·h), ms em g e A em cm²
+    return { r, flux, Nmax: sm[kmax] * ms / 1000 * 60 / (A / 1e4), Xc: Xs[kc], hasConst: kc > kmax || kmax > 0, kc };
+  }
+  function dryTab(m, cache) {
+    const r = fwTab(DRY_TABS, m, 'cin', cache), pr = DRY_TABS.cin.prep(m.cin);
+    r.Xs = pr.Xs.filter((x, k) => isFinite(x) && isFinite(pr.Y[k])); r.X0 = pr.X0; r.ms = pr.ms;
+    r.rates = r.X.length >= 3 ? dryRates(r.X, r.Xs, r.ms, m.cin.inp.A) : null;
+    return r;
+  }
+  // tempo para chegar a MR pelo modelo (bissecção numa malha que cresce até passar)
+  function dryTimeTo(md, p, MR) {
+    if (!(MR > 0 && MR < 1)) return NaN;
+    let hi = 1; for (let k = 0; k < 60 && md.f(p, hi) > MR; k++) hi *= 2;
+    if (md.f(p, hi) > MR) return NaN;
+    let lo = 0; for (let k = 0; k < 80; k++) { const mid = 0.5 * (lo + hi); if (md.f(p, mid) > MR) lo = mid; else hi = mid; }
+    return 0.5 * (lo + hi);
+  }
+  // secador em batelada ou contínuo: taxa constante pelo coeficiente de convecção (ar paralelo à superfície, Geankoplis), período
+  // decrescente linear até Xe, ar de saída adiabático (h constante) e energia do aquecedor; tempo também pelo modelo ajustado
+  function dryDryer(m, kin) {
+    const D = m.dryer, PS = SF.psy, warn = [], f = ckFmt;
+    const sIn = PS.state('tbs_ur', D.Ta, D.URa, D.P).s, sAmb = PS.props(D.Tamb, sIn.W, D.P);
+    const X0 = D.U0 / (100 - D.U0), Xf = D.Uf / (100 - D.Uf), Xe = m.cin.inp.Xe, Xc = D.Xc;
+    if (!(Xf > Xe)) warn.push('a umidade final pedida fica abaixo da de equilíbrio Xe: o secador não chega lá');
+    if (!(X0 > Xf)) warn.push('a umidade final deve ser menor que a inicial');
+    const md = D.Var / 3600 / sIn.v;   // ar seco (kg/s)
+    const G = sIn.rho * D.vel * 3600, hc = 0.0204 * Math.pow(G, 0.8), lam = 2501 - 2.361 * sIn.Tbu;   // W/(m²·K) e kJ/kg
+    if (G < 2450 || G > 29300) warn.push('a velocidade mássica do ar G = ' + f(G) + ' kg/(m²·h) fica fora da faixa da correlação h = 0,0204·G^0,8 (2 450 a 29 300)');
+    const Nc = hc * (D.Ta - sIn.Tbu) / (lam * 1000) * 3600;   // kg/(m²·h)
+    const Ls = D.rho * (1 - D.U0 / 100) * D.L / 1000;   // kg de sólido seco por m² de bandeja ou esteira
+    // tempo pelo método da taxa constante e decrescente
+    let tGk = NaN;
+    if (Xf > Xe && Nc > 0) {
+      if (X0 > Xc) tGk = Xf >= Xc ? Ls * (X0 - Xf) / Nc : Ls * (X0 - Xc) / Nc + Ls * (Xc - Xe) / Nc * Math.log((Xc - Xe) / (Xf - Xe));
+      else tGk = Ls * (Xc - Xe) / Nc * Math.log((X0 - Xe) / (Xf - Xe));
+    }
+    // tempo pelo modelo ajustado, corrigido pela espessura (difusão: t ∝ L²)
+    let tMod = NaN; const Lexp = m.cin.inp.L;
+    if (kin && kin.md) { const MRf = (Xf - Xe) / (X0 - Xe), t1 = dryTimeTo(kin.md, kin.p, MRf); tMod = t1 * Math.pow(D.L / Lexp, 2) / 60; }
+    const th = D.method === 'gk' || !isFinite(tMod) ? tGk : tMod;
+    const out = { sIn, sAmb, X0, Xf, Xe, Xc, md, G, hc, lam, Nc, Ls, tGk, tMod, th, warn };
+    let evap;   // kg de água/h
+    if (D.reg === 'bat') {
+      out.mw = D.rho * D.A * D.L / 1000; out.ms = out.mw * (1 - D.U0 / 100); out.water = out.ms * (X0 - Xf);
+      evap = out.water / th; out.evapPeak = Nc * D.A;
+      out.mprod = out.ms * (1 + Xf);
+    } else {
+      out.Fs = D.Fp * (1 - D.U0 / 100); evap = out.Fs * (X0 - Xf); out.water = evap;
+      out.hold = out.Fs * th; out.Abelt = out.hold / Ls; out.mprod = out.Fs * (1 + Xf); out.evapPeak = evap;
+    }
+    out.evap = evap;
+    const Wout = sIn.W + evap / 3600 / md, Tout = (sIn.h - 2501 * Wout) / (1.006 + 1.86 * Wout);
+    out.Wout = Wout; out.Tout = Tout; out.URout = isFinite(Tout) ? PS.props(Tout, Wout, D.P).UR : NaN;
+    const Wpk = sIn.W + out.evapPeak / 3600 / md, Tpk = (sIn.h - 2501 * Wpk) / (1.006 + 1.86 * Wpk);
+    out.Tpk = Tpk; out.URpk = PS.props(Tpk, Wpk, D.P).UR;
+    const Wsat = PS.Wbu(sIn.Tbu, sIn.Tbu, D.P);
+    out.mdMin = out.evapPeak / 3600 / Math.max(1e-9, Wsat - sIn.W);
+    if (out.URpk > 100 || Wpk > Wsat) warn.push('o ar sai saturado no pico de evaporação: a vazão de ar é pequena para tirar a água (mínimo ≈ ' + f(out.mdMin * 3600 * sIn.v) + ' m³/h)');
+    out.Qh = md * (sIn.h - sAmb.h); out.Qev = evap * lam / 3600; out.eta = 100 * out.Qev / out.Qh; out.esp = out.Qh * 3600 / evap;
+    if (D.Ta <= D.Tamb) warn.push('o ar de entrada está mais frio que o ambiente: sem aquecedor');
+    if (!isFinite(tMod) && D.method !== 'gk') warn.push('o modelo cinético não chega à umidade final: usei o método da taxa constante e decrescente');
+    // curvas X × t pelos dois métodos e curva de taxa N × X
+    const tt = [], Xm = [], Xg = [], tEnd = Math.max(isFinite(th) ? th : 1, isFinite(tGk) ? tGk : 0) * 1.15;
+    for (let k = 0; k <= 120; k++) {
+      const t = tEnd * k / 120; tt.push(t);
+      Xm.push(kin && kin.md ? Xe + kin.md.f(kin.p, t * 60 * Math.pow(Lexp / D.L, 2)) * (X0 - Xe) : NaN);
+      const tc = X0 > Xc ? Ls * (X0 - Xc) / Nc : 0;
+      Xg.push(t <= tc ? X0 - Nc * t / Ls : Xe + (Math.min(X0, Xc) - Xe) * Math.exp(-Nc * (t - tc) / (Ls * (Xc - Xe))));
+    }
+    out.curves = { tt, Xm, Xg };
+    return out;
+  }
+  SF.dry = { MODELS: DRY_MODELS, TABS: DRY_TABS, preset: dryPreset, norm: dryNorm, tab: dryTab, dryer: dryDryer, timeTo: dryTimeTo };
+
+  // gráficos de uma aba de ajuste (dados, curva das barras e melhor ajuste; comparação de todos os modelos)
+  function fwPlots(r, opt) {
+    const f = ckFmt, g = fwGrid(r.X.length ? r.X : [0, 1], 160, opt.from0), plots = [];
+    if (!r.X.length) return plots;
+    const fit = r.fits[r.md.id], ser = [{ name: 'Dados', x: r.X, y: r.Y, mode: 'markers', size: 9, color: '#111' },
+      { name: r.md.name + ' (barras)', x: g, y: g.map(x => r.md.f(r.p, x, r.ctx)), color: '#2563c9', width: 3.5 }];
+    if (fit && fit.ok) ser.push({ name: 'Melhor ajuste de ' + r.md.name, x: g, y: g.map(x => r.md.f(fit.p, x, r.ctx)), color: '#d1302b', width: 2.2, dash: 'dash' });
+    plots.push({ kind: 'curves', title: opt.title + ': ' + r.md.name + (r.cur ? ' (R² = ' + f(r.cur.R2) + ')' : ''), data: { xLabel: opt.xLab, yLabel: opt.yLab, series: ser } });
+    const PAL = ['#2563c9', '#d1302b', '#1f8a5b', '#e07b00', '#7a3db8', '#00a3b4', '#c2185b', '#8a6d3b', '#4a5568'];
+    const cmp = [{ name: 'Dados', x: r.X, y: r.Y, mode: 'markers', size: 9, color: '#111' }];
+    r.T.models.forEach((md, k) => { const q = r.fits[md.id]; if (q && q.ok) cmp.push({ name: md.name + ' (R² = ' + f(q.st.R2) + ')', x: g, y: g.map(x => md.f(q.p, x, r.ctx)), color: PAL[k % PAL.length], width: md.id === r.best ? 3.5 : 1.8, dash: md.id === r.best ? 'solid' : 'dot' }); });
+    plots.push({ kind: 'curves', title: opt.title + ': todos os modelos ajustados', data: { xLabel: opt.xLab, yLabel: opt.yLab, series: cmp } });
+    return plots;
+  }
+  SF.fw.plots = fwPlots;
+
+  const fwResRows = (r, tag) => {
+    const f = ckFmt, res = [];
+    if (!r.X.length) return res;
+    const b = r.best && r.fits[r.best];
+    if (b) { const md = r.T.models.find(q => q.id === r.best); res.push({ k: tag + ': melhor modelo (menor AICc)', v: md.name + ' — ' + md.p.map((q, a) => q.k + ' = ' + f(b.p[a]) + (q.u !== '—' ? ' ' + q.u : '')).join('; ') + ' (R² = ' + f(b.st.R2) + ')', u: '' }); }
+    res.push({ k: tag + ': modelo nas barras', v: r.md.name + ' — ' + r.md.p.map((q, a) => q.k + ' = ' + f(r.p[a])).join('; ') + (r.cur ? ' (R² = ' + f(r.cur.R2) + ')' : ''), u: '' });
+    return res;
+  };
+  IMPL.ads_fit = function (th, b) {
+    const m = adsNorm(b.params && b.params.ads), res = [], warn = [], plots = [];
+    [['iso', 'Isoterma', 'Isoterma de adsorção', 'Ce (mg/L)', 'qe (mg/g)'], ['kin', 'Cinética', 'Cinética em batelada', 't (min)', 'qt (mg/g)'], ['bt', 'Ruptura', 'Curva de ruptura', 't (min)', 'C/C0']].forEach(([k, tag, title, xl, yl]) => {
+      const r = fwTab(ADS_TABS, m, k); if (r.err) { if (m[k].data.trim()) warn.push(tag + ': ' + r.err); return; }
+      fwResRows(r, tag).forEach(x => res.push(x));
+      adsDerivedRows(k, r).forEach(x => res.push({ k: tag + ': ' + x[0], v: x[1], u: x[2] }));
+      fwPlots(r, { title, xLab: xl, yLab: yl, from0: k !== 'iso' }).forEach(p => plots.push(p));
+    });
+    return { out: {}, res: decBR(decK(res)), warn: decW(warn), plots, massUtil: 0 };
+  };
+  IMPL.dry_fit = function (th, b) {
+    const m = dryNorm(b.params && b.params.dry), res = [], warn = [], plots = [], f = ckFmt;
+    const r = dryTab(m);
+    if (r.err) warn.push(r.err);
+    else {
+      fwResRows(r, 'Cinética').forEach(x => res.push(x));
+      if (r.rates) res.push({ k: 'Umidade crítica estimada pelos dados Xc', v: f(r.rates.Xc), u: 'kg água/kg ms' }, { k: 'Maior taxa de secagem medida', v: f(r.rates.Nmax), u: 'kg/(m²·h)' });
+      fwPlots(r, { title: 'Razão de umidade', xLab: 't (min)', yLab: 'MR = (X − Xe)/(X0 − Xe)', from0: true }).forEach(p => plots.push(p));
+    }
+    const d = dryDryer(m, r.err ? null : r);
+    res.push({ k: 'Secador (' + (m.dryer.reg === 'bat' ? 'batelada' : 'contínuo') + '): taxa constante Nc', v: f(d.Nc), u: 'kg/(m²·h)' },
+      { k: 'Tempo de secagem de ' + f(m.dryer.U0) + ' % até ' + f(m.dryer.Uf) + ' % b.u.', v: f(d.th), u: 'h' },
+      { k: 'Água evaporada', v: f(d.evap), u: 'kg/h' }, { k: 'Ar de saída: T / UR', v: f(d.Tout) + ' °C / ' + f(d.URout) + ' %', u: '' },
+      { k: 'Potência do aquecedor de ar / eficiência térmica', v: f(d.Qh) + ' kW / ' + f(d.eta) + ' %', u: '' });
+    d.warn.forEach(x => warn.push(x));
+    plots.push({ kind: 'curves', title: 'Secador: umidade em base seca × tempo', data: { xLabel: 't (h)', yLabel: 'X (kg água/kg ms)', series: [
+      { name: 'Modelo ajustado (espessura corrigida)', x: d.curves.tt, y: d.curves.Xm, color: '#2563c9', width: 3 }, { name: 'Taxa constante e decrescente', x: d.curves.tt, y: d.curves.Xg, color: '#e07b00', width: 3, dash: 'dash' }] } });
+    return { out: {}, res: decBR(decK(res)), warn: decW(warn), plots, massUtil: 0 };
+  };
+
   /* ================================================================== versão 5.30: metalurgia da panela (didática)
      Adição de ferroligas ao aço líquido na panela (refino secundário), para a disciplina de Resistência dos Materiais.
      Para cada elemento: massa de ferroliga (kg/t) × teor do elemento × rendimento = elemento que fica no aço. O rendimento
@@ -21644,6 +22126,26 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         note: 'O fator de intensificação foi tomado igual a 1: W fica até cerca de 1 % abaixo das tabelas da ASHRAE na faixa da carta. No resfriamento abaixo do orvalho, o ar sai saturado na temperatura da serpentina (serpentina ideal). A umidificação adiabática segue a linha de bulbo úmido constante.'
       };
     },
+    ads_fit: () => ({
+      name: 'Ajuste de modelos de adsorção: isotermas, cinética em batelada e curva de ruptura em coluna',
+      eqs: [eq('Langmuir: ' + sub(i('q'), 'e') + ' = ' + fr(sub(i('q'), 'm') + sub(i('K'), 'L') + sub(i('C'), 'e'), '1 + ' + sub(i('K'), 'L') + sub(i('C'), 'e')) + ',&nbsp; Freundlich: ' + sub(i('q'), 'e') + ' = ' + sub(i('K'), 'F') + sup(sub(i('C'), 'e'), '1/' + i('n')), 'isotermas de dois parâmetros; também Temkin e Dubinin-Radushkevich'),
+        eq('Sips: ' + sub(i('q'), 'e') + ' = ' + fr(sub(i('q'), 'm') + sup('(' + sub(i('K'), 's') + sub(i('C'), 'e') + ')', sub(i('n'), 's')), '1 + ' + sup('(' + sub(i('K'), 's') + sub(i('C'), 'e') + ')', sub(i('n'), 's'))) + ',&nbsp; Redlich-Peterson: ' + sub(i('q'), 'e') + ' = ' + fr(sub(i('K'), 'R') + sub(i('C'), 'e'), '1 + ' + sub(i('a'), 'R') + sup(sub(i('C'), 'e'), 'β')), 'isotermas de três parâmetros; também Toth e BET em solução'),
+        eq('PFO: ' + sub(i('q'), 't') + ' = ' + sub(i('q'), 'e') + '(1 − ' + sup('e', '−' + sub(i('k'), '1') + i('t')) + '),&nbsp; PSO: ' + sub(i('q'), 't') + ' = ' + fr(sub(i('k'), '2') + sup(sub(i('q'), 'e'), '2') + i('t'), '1 + ' + sub(i('k'), '2') + sub(i('q'), 'e') + i('t')), 'cinética em batelada; também Elovich, Weber-Morris e Avrami'),
+        eq('Thomas: ' + fr(i('C'), sub(i('C'), '0')) + ' = ' + fr('1', '1 + exp(' + sub(i('k'), 'Th') + sub(i('q'), 'Th') + i('m') + '/' + i('Q') + ' − ' + sub(i('k'), 'Th') + sub(i('C'), '0') + i('t') + ')') + ',&nbsp; Yoon-Nelson: ' + fr(i('C'), sub(i('C'), '0')) + ' = ' + fr('1', '1 + exp(' + sub(i('k'), 'YN') + '(τ − ' + i('t') + '))'), 'curva de ruptura; também Bohart-Adams, Yan e Clark'),
+        eq('mín ' + sum('pontos') + '(' + sub(i('y'), 'calc') + ' − ' + sub(i('y'), 'med') + ')²,&nbsp; AICc = ' + i('n') + ' ln(SQE/' + i('n') + ') + 2' + i('p') + ' + ' + fr('2' + i('p') + '(' + i('p') + ' + 1)', i('n') + ' − ' + i('p') + ' − 1'), 'Levenberg-Marquardt; o menor AICc indica o melhor modelo')],
+      sym: [[sub(i('q'), 'e'), 'quantidade adsorvida no equilíbrio (mg/g)'], [sub(i('C'), 'e'), 'concentração no equilíbrio (mg/L)'], [i('Q'), 'vazão da coluna (mL/min)'], [i('m'), 'massa de adsorvente (g)']],
+      note: 'qe = (C0 − Ce)·V/m em cada frasco. Na coluna, a capacidade vem da área acima da curva: q = Q·C0·∫(1 − C/C0)dt/m; ZTM = Z·(ts − tb)/ts. Os parâmetros positivos são ajustados em ln, o que evita valores negativos sem física.'
+    }),
+    dry_fit: () => ({
+      name: 'Determinação de parâmetros cinéticos de secagem: modelos de camada fina e secador',
+      eqs: [eq(i('X') + ' = ' + fr(i('m') + ' − ' + sub(i('m'), 's'), sub(i('m'), 's')) + ',&nbsp; ' + i('X') + ' = ' + fr(i('U'), '1 − ' + i('U')) + ',&nbsp; MR = ' + fr(i('X') + ' − ' + sub(i('X'), 'e'), sub(i('X'), '0') + ' − ' + sub(i('X'), 'e')), 'umidade em base seca e razão de umidade'),
+        eq('Page: MR = exp(−' + i('k') + sup(i('t'), i('n')) + '),&nbsp; Midilli: MR = ' + i('a') + ' exp(−' + i('k') + sup(i('t'), i('n')) + ') + ' + i('b') + i('t') + ',&nbsp; Henderson e Pabis: MR = ' + i('a') + ' exp(−' + i('k') + i('t') + ')', 'modelos de camada fina; também Newton, Page modificado, logarítmico, dois termos, Wang e Singh e aproximação da difusão'),
+        eq(sub(i('N'), 'c') + ' = ' + fr(i('h') + '(' + i('T') + ' − ' + sub(i('T'), 'bu') + ')', i('λ')) + ',&nbsp; ' + i('h') + ' = 0,0204 ' + sup(i('G'), '0,8'), 'taxa constante; superfície na temperatura de bulbo úmido (Geankoplis)'),
+        eq(i('t') + ' = ' + fr(sub(i('L'), 's'), sub(i('N'), 'c')) + '[(' + sub(i('X'), '0') + ' − ' + sub(i('X'), 'c') + ') + (' + sub(i('X'), 'c') + ' − ' + sub(i('X'), 'e') + ') ln ' + fr(sub(i('X'), 'c') + ' − ' + sub(i('X'), 'e'), sub(i('X'), 'f') + ' − ' + sub(i('X'), 'e')) + ']', 'tempo de secagem: taxa constante e decrescente linear'),
+        eq(sub(i('D'), 'ef') + ' = ' + fr(i('k') + sup(i('L'), '2'), 'π²') + ',&nbsp; ' + sub(i('W'), 'saída') + ' = ' + sub(i('W'), 'entrada') + ' + ' + fr(sub(i('ṁ'), 'água'), sub(i('ṁ'), 'ar seco')), 'difusividade (placa com 2 faces) e ar de saída a entalpia constante')],
+      sym: [[i('X'), 'umidade em base seca (kg água/kg ms)'], [sub(i('L'), 's'), 'sólido seco por área (kg/m²)'], [i('G'), 'velocidade mássica do ar (kg/(m²·h))'], [i('λ'), 'calor latente na temperatura de bulbo úmido (kJ/kg)']],
+      note: 'A taxa de secagem dos dados vem de diferenças centrais em X(t); a umidade crítica é estimada onde a taxa cai abaixo de 85 % do máximo. O tempo pelo modelo ajustado é corrigido pela espessura (t ∝ L²), como na difusão; a temperatura do ar não corrige o modelo, só a taxa constante.'
+    }),
     ladle_met: () => {
       const x = s2 => sub(i('x'), s2), eta = i('η');
       return {
@@ -22901,6 +23403,17 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'A temperatura entra pela lei de Arrhenius: cada reação tem o seu k na temperatura de referência e a sua energia de ativação Ea, e a barra deslizante de T recalcula todos os k (o reator continua isotérmico). No exemplo de reações paralelas, a rota indesejada A → C tem Ea = 80 kJ/mol, o dobro da rota A → B: a 25 °C saem 80 % de B, mas a 60 °C só 42 %. É a regra prática de que a temperatura alta favorece a reação de maior energia de ativação, que o gráfico ln k × 1000/T mostra como a reta mais inclinada.',
       'Com o ΔH de cada reação, o bloco calcula o calor liberado q(t), por reação e no total, o calor acumulado e a carga da camisa. O exemplo de Klatt e Engell é o Van de Vusse a 114,2 °C, com k₁ = k₂ = 1,287·10¹² h⁻¹·exp(−9 758,3/T), k₃ = 9,043·10⁹ L/(mol·h)·exp(−8 560/T), ΔH = +4,2, −11,0 e −41,85 kJ/mol (na tabela, −83,7 kJ por mol de 2A → D), C_Af = 5,1 mol/L, F/V = 14,19 h⁻¹ e V = 10 L. O simulador reproduz o ponto de operação do artigo: C_A = 2,14 e C_B = 1,09 mol/L. As reações liberam 1,34 kW; a alimentação, entrando a 104,9 °C, absorve 1,03 kW para chegar a 114,2 °C, e a camisa retira os 0,31 kW restantes (1 110 kJ/h, contra 1 113,5 kJ/h de Klatt e Engell). Sem a camisa, a corrente esquentaria 12 K.',
       'Na aula de laboratório, o aluno cola na aba 3 a tabela medida (t, as concentrações e, se houver, a temperatura de cada ensaio), marca os k que quer estimar e clica em Ajustar. O programa minimiza a soma dos quadrados entre o calculado e o medido pelo método de Levenberg-Marquardt, mostra cada k com o intervalo de confiança de 95 %, o R² e o gráfico de paridade, e sobrepõe os pontos às curvas. Com ensaios em mais de uma temperatura, ajusta também as energias de ativação. O exemplo em série A → B → C traz dados didáticos simulados (modelo com ruído de 2 %) a 25, 35 e 45 °C: partindo de k₁ = 0,3 e k₂ = 0,1 min⁻¹, o ajuste encontra 0,500 e 0,203 min⁻¹, com Ea de 50 e 69 kJ/mol (os valores usados para gerar os dados são 0,5, 0,2, 50 e 70).'] },
+    ads_fit: { ex: ex('ajuste-adsorcao-azul-metileno', 'Ajuste de adsorção: azul de metileno em carvão ativado'), p: [
+      'Este bloco ajusta modelos de adsorção a dados de laboratório, como a janela de cinética química: o aluno cola a tabela, escolhe o modelo e move as barras deslizantes de cada parâmetro, vendo a curva passar pelos pontos e o R² mudar na hora. O melhor ajuste de cada modelo fica em vermelho, para comparar.',
+      'Aba 1, isotermas: equilíbrio em batelada, com Ce e qe (ou C0 e Ce, e o programa calcula qe = (C0 − Ce)·V/m). Modelos de Langmuir (qm e KL, com o fator de separação RL), Freundlich (KF e n), Temkin, Sips, Redlich-Peterson, Toth, Dubinin-Radushkevich (com a energia média E, que separa fisissorção de quimissorção) e BET em solução.',
+      'Aba 2, cinética em batelada: qt × t pelos modelos de pseudoprimeira ordem (Lagergren), pseudossegunda ordem (Ho e McKay, com a taxa inicial h e a meia-vida), Elovich, difusão intrapartícula (Weber-Morris) e Avrami.',
+      'Aba 3, curva de ruptura em coluna contínua: C/C0 × t pelos modelos de Thomas, Yoon-Nelson, Bohart-Adams, Yan (dose-resposta) e Clark. Saem o tempo de ruptura e de saturação, a capacidade da coluna (área acima da curva), a remoção, a zona de transferência de massa, os volumes de leito tratados e o EBCT.',
+      'Todos os modelos são ajustados por mínimos quadrados não lineares (Levenberg-Marquardt, vários pontos de partida, parâmetros positivos em ln) e comparados por R², R² ajustado, RMSE, χ² reduzido e AICc, com o intervalo de confiança de 95 % de cada constante. Os dados do exemplo são ilustrativos, gerados para a aula.'] },
+    dry_fit: { ex: ex('cinetica-secagem-maca', 'Cinética de secagem: fatias de maçã a 60 °C'), p: [
+      'Este bloco determina os parâmetros cinéticos de secagem a partir de dados de qualquer secador (bandejas, túnel, leito, infravermelho, micro-ondas, solar…): o aluno cola a massa da amostra no tempo (ou a umidade em base seca, em base úmida ou a razão de umidade), escolhe o modelo e move as barras deslizantes.',
+      'Aba 1, camada fina: o programa calcula a umidade em base seca X, a razão de umidade MR = (X − Xe)/(X0 − Xe), a taxa de secagem −dX/dt por diferenças centrais e a umidade crítica, e ajusta os modelos de Newton (Lewis), Page, Page modificado, Henderson e Pabis, logarítmico, dois termos, Midilli, Wang e Singh e aproximação da difusão. Mostra MR × t, X × t, taxa × t e taxa × X, e estima a difusividade efetiva pela 2ª lei de Fick.',
+      'Aba 2, secador em batelada ou contínuo: com a umidade do produto na entrada e na saída (base úmida), a temperatura, a umidade relativa, a vazão e a velocidade do ar, a área das bandejas ou a vazão de produto e a espessura da fatia, o programa calcula a taxa constante pelo coeficiente de convecção (a superfície fica no bulbo úmido), o tempo de secagem pelos períodos de taxa constante e decrescente e pelo modelo ajustado (corrigido pela espessura), a área de esteira, o ar de saída pela carta psicrométrica e a energia do aquecedor.',
+      'Os modelos são comparados por R², R² ajustado, RMSE, χ² reduzido, AICc e o desvio relativo médio P (%), como nos artigos de secagem. Os dados do exemplo são ilustrativos, gerados para a aula.'] },
     psychro_chart: { ex: ex('carta-psicrometrica-ar-condicionado', 'Carta psicrométrica: ar-condicionado (resfriamento e desumidificação)'), p: [
       'A carta psicrométrica reúne num só gráfico as propriedades do ar úmido: temperatura de bulbo seco, umidade absoluta, umidade relativa, bulbo úmido, ponto de orvalho, entalpia e volume específico. Como o ar úmido tem dois graus de liberdade numa pressão fixa, duas propriedades independentes marcam um ponto, e todas as outras são lidas nele.',
       'Neste bloco, o aluno escolhe o par de entradas (bulbo seco e umidade relativa, bulbo seco e bulbo úmido, ponto de orvalho, umidade absoluta, entalpia…), move as barras deslizantes ou digita os valores, ou clica na carta. O ponto e as linhas guia até os eixos se movem na hora, e a tabela mostra cada propriedade com a fórmula usada.',
@@ -23666,6 +24179,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     reactor_shutdown: { w: 150, h: 110, ports: {} },
     chem_kinetics: { w: 150, h: 110, ports: {} },
     psychro_chart: { w: 150, h: 110, ports: {} },
+    ads_fit: { w: 150, h: 110, ports: {} },
+    dry_fit: { w: 150, h: 110, ports: {} },
     ladle_met: { w: 150, h: 110, ports: {} },
     gold_cil: { w: 150, h: 110, ports: {} },
     cocoa_roaster: { w: 150, h: 100, ports: { feed: P(22, 0, 'u', 'in'), vapor: P(124, 0, 'u', 'out'), product: P(150, 74, 'r', 'out'), q_in: P(75, 100, 'd', 'ein') } },
@@ -24732,6 +25247,18 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       L([[14, 87], [50, 83], [80, 76], [106, 64], [130, 48]], 'lnd'), L([[14, 87], [60, 85], [100, 80], [134, 72]], 'lnd'),
       L([[48, 78], [80, 88]], 'ln'), L([[72, 60], [108, 88]], 'ln'), L([[92, 42], [122, 70]], 'ln'),
       C(92, 66, 5, 'enb'), L([[92, 71], [92, 88]], 'hot'), L([[92, 66], [136, 66]], 'hot'), T(75, 101, 'UR · Tbu · W')],
+    ads_fit: () => [ // ajuste de adsorção: coluna com carvão, curva de ruptura em S com os pontos medidos e uma barra deslizante
+      R(4, 4, 142, 102, 8, 'bodyw'), R(12, 14, 18, 62, 4), L([[16, 24], [26, 24]], 'lnd'), L([[16, 36], [26, 36]], 'lnd'), L([[16, 48], [26, 48]], 'lnd'), L([[16, 60], [26, 60]], 'lnd'),
+      L([[21, 6], [21, 14]], 'cold'), L([[21, 76], [21, 84]], 'cold'),
+      L([[40, 76], [136, 76]]), L([[40, 76], [40, 12]]), L([[40, 74], [66, 72], [80, 64], [90, 44], [100, 22], [114, 15], [136, 14]], 'cold'),
+      C(58, 73, 2.6, 'enb'), C(82, 60, 2.6, 'enb'), C(94, 34, 2.6, 'enb'), C(112, 16, 2.6, 'enb'),
+      L([[12, 98], [136, 98]]), C(78, 98, 4.5, 'bodyb'), T(75, 89, 'qm · KL · kTh')],
+    dry_fit: () => [ // cinética de secagem: fatias na bandeja, curva MR × t caindo (Page) com pontos e uma barra deslizante
+      R(4, 4, 142, 102, 8, 'bodyw'), L([[12, 80], [44, 80]]), R(14, 72, 8, 6, 1), R(25, 72, 8, 6, 1), R(36, 72, 8, 6, 1),
+      L([[16, 66], [20, 58], [16, 50]], 'hot'), L([[29, 66], [33, 58], [29, 50]], 'hot'), L([[40, 66], [44, 58], [40, 50]], 'hot'),
+      L([[54, 80], [138, 80]]), L([[54, 80], [54, 12]]), L([[54, 14], [64, 20], [76, 34], [90, 52], [106, 66], [122, 73], [138, 76]], 'cold'),
+      C(64, 20, 2.6, 'enb'), C(80, 40, 2.6, 'enb'), C(100, 61, 2.6, 'enb'), C(124, 73, 2.6, 'enb'),
+      L([[12, 98], [136, 98]]), C(98, 98, 4.5, 'bodyb'), T(75, 89, 'Page · MR')],
     ladle_met: () => [ // panela: vaso com aço líquido e escória, plugue de argônio com bolhas, ferroligas caindo da calha e barras de resistência
       L([[0, 12], [30, 12], [46, 28]], 'lnd'), C(46, 20, 3.4, 'bodyb'), C(55, 27, 2.8, 'bodyb'), Pg([[18, 34], [112, 34], [102, 90], [28, 90]], 'bodyw'),
       L([[19, 42], [111, 42]], 'hot'), L([[21, 37], [109, 37]], 'lnd'), C(65, 82, 2.4, 'enb'), C(60, 70, 3, 'enb'), C(69, 58, 3.4, 'enb'), C(63, 48, 2.4, 'enb'),
@@ -30839,6 +31366,15 @@ def pfr_transiente(P, nome):
       name: 'Cinética química: Van de Vusse com calor (Klatt e Engell)', components: ['water'], model: 'IDEAL', fixedLayout: true,
       blocks: [{ id: 'RQ-101', x: 80, y: 80, type: 'chem_kinetics', name: 'RQ-101 Van de Vusse a 114,2 °C (Klatt e Engell)', params: { kin: SF.chemKin.example('klatt') } }],
       streams: [] } },
+    // ajuste de adsorção e cinética de secagem (versão 5.36): janelas com as tabelas já preenchidas
+    { key: 'ajuste-adsorcao-azul-metileno', title: 'Ajuste de adsorção: azul de metileno em carvão ativado — isotermas, cinética em batelada e curva de ruptura em coluna (barras deslizantes)', fs: {
+      name: 'Ajuste de adsorção: azul de metileno em carvão ativado', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [{ id: 'ADS-101', x: 80, y: 80, type: 'ads_fit', name: 'ADS-101 Azul de metileno em carvão ativado', params: { ads: SF.ads.preset() } }],
+      streams: [] } },
+    { key: 'cinetica-secagem-maca', title: 'Cinética de secagem: fatias de maçã a 60 °C — Page, Midilli e outros modelos, taxa de secagem e secador de bandejas (barras deslizantes)', fs: {
+      name: 'Cinética de secagem: fatias de maçã', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [{ id: 'CSE-101', x: 80, y: 80, type: 'dry_fit', name: 'CSE-101 Fatias de maçã a 60 °C', params: { dry: SF.dry.preset() } }],
+      streams: [] } },
     // carta psicrométrica didática (versão 5.29)
     { key: 'carta-psicrometrica-ar-condicionado', title: 'Carta psicrométrica: ar-condicionado — ar a 32 °C e 60 % resfriado na serpentina até 13 °C (desumidificação, calor sensível e latente)', fs: {
       name: 'Carta psicrométrica: ar-condicionado', components: ['water'], model: 'IDEAL', fixedLayout: true,
@@ -32463,7 +32999,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { psychro_chart: 'CP', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
+  const PREFIX = { ads_fit: 'ADS', dry_fit: 'CSE', psychro_chart: 'CP', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -32544,8 +33080,8 @@ def pfr_transiente(P, nome):
     onChange: kind => { if (kind === 'move') { persist(); return; } afterChange(false); }, onBeforeMove: pushUndo,
     onConnect: (a, ap, b, bp) => { pushUndo(); connect(a, ap, b, bp); afterChange(true); },
     onInvalid: msg => toast(msg),
-    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } if (blockType(id) === 'gold_cil') { if (!auWin) auOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
-    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); if (blockType(id) === 'gold_cil' && !auWin) auOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
+    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') { if (!fwWin) fwOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } if (blockType(id) === 'gold_cil') { if (!auWin) auOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
+    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if ((blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') && !fwWin) fwOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); if (blockType(id) === 'gold_cil' && !auWin) auOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
     onDropType: (t, x, y) => addBlock(t, x, y)
   });
 
@@ -32569,6 +33105,8 @@ def pfr_transiente(P, nome):
     afterChange(true); pfd.select({ kind: 'block', id });
     if (type === 'chem_kinetics') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a janela do bloco cinético', 4200);
     if (type === 'psychro_chart') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a carta psicrométrica', 4200);
+    if (type === 'ads_fit') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a janela de ajuste de adsorção', 4200);
+    if (type === 'dry_fit') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a janela de cinética de secagem', 4200);
     if (type === 'ladle_met') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a metalurgia da panela', 4200);
     if (type === 'gold_cil') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a rota do ouro', 4200);
     return id;
@@ -32743,6 +33281,7 @@ def pfr_transiente(P, nome):
     bindFields(b);
     el.querySelectorAll('[data-ckopen]').forEach(bt => { bt.onclick = () => ckOpen(b.id); });
     el.querySelectorAll('[data-psopen]').forEach(bt => { bt.onclick = () => psyOpen(b.id); });
+    el.querySelectorAll('[data-fwopen]').forEach(bt => { bt.onclick = () => fwOpen(b.id); });
     el.querySelectorAll('[data-ladopen]').forEach(bt => { bt.onclick = () => ladOpen(b.id); });
     el.querySelectorAll('[data-auopen]').forEach(bt => { bt.onclick = () => auOpen(b.id); });
   }
@@ -32777,7 +33316,9 @@ def pfr_transiente(P, nome):
     if (f.type === 'chemkin') return chemKinSummary(b);
     if (f.type === 'ladle') return ladSummary(b);
     if (f.type === 'gold') return auSummary(b);
-    if (f.type === 'psychro') return psySummary(b);   // carta psicrométrica: resumo e botão da janela   // cinética química: resumo e botão da janela do bloco
+    if (f.type === 'psychro') return psySummary(b);
+    if (f.type === 'adsfit') return fwSummary(b, 'ads');
+    if (f.type === 'dryfit') return fwSummary(b, 'dry');   // ajuste de adsorção e de secagem: resumo e botão da janela   // carta psicrométrica: resumo e botão da janela   // cinética química: resumo e botão da janela do bloco
     if (f.type === 'reactions') return reactionsHTML(b);
     const hint = typeof f.hint === 'function' ? f.hint(b.params || {}) : f.hint;
     let ph = '', fa = '';
@@ -33331,6 +33872,14 @@ def pfr_transiente(P, nome):
       ['Temperatura e calor', 'Ea (kJ/mol) e ΔH (kJ/mol de reação) em cada linha; barra deslizante de T (reator isotérmico) e T de referência; V, ρ, cp e Tf para o calor liberado, a carga da camisa e a elevação adiabática.'],
       ['Dados e ajuste', 'aba 3: cole t, CA, CB… (e T, se houver vários ensaios); marque os k e clique em Ajustar. Sai o k com IC de 95 %, R², paridade e Ea quando há várias temperaturas.'],
       ['Regime', '<b>contínuo</b> (CSTR, F/V = 4/7 min⁻¹ e C_Af = 10 mol/L) ou <b>batelada</b> (F/V = 0); tempo final de 10 min; produto desejado B para o máximo da curva de Bequette.']] },
+    ads_fit: { ex: 'Azul de metileno em carvão ativado, com as três tabelas já preenchidas', items: [
+      ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir as abas de isotermas, cinética e curva de ruptura, com as barras deslizantes e os gráficos.'],
+      ['Dados', 'cole do Excel: Ce e qe (ou C0 e Ce); t e Ct (ou qt); t e C (ou C/C0). As condições (V, m, C0, Q, Z, D) ficam abaixo da tabela.'],
+      ['Ajuste', 'todos os modelos são ajustados sozinhos; o melhor de cada um fica em vermelho e o melhor no geral ganha ★ (menor AICc).']] },
+    dry_fit: { ex: 'Fatias de maçã a 60 °C, com a tabela já preenchida', items: [
+      ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir a cinética de camada fina e o secador, com as barras deslizantes e os gráficos.'],
+      ['Dados', 't (min) e a massa (g), X (base seca), U (% base úmida) ou MR; a umidade inicial em base úmida, Xe, a área e a espessura da amostra.'],
+      ['Secador', 'batelada (área das bandejas) ou contínuo (vazão de produto); temperatura, umidade relativa, vazão e velocidade do ar.']] },
     psychro_chart: { ex: 'Ar a 25 °C e 50 % no nível do mar, pré-setado no bloco', items: [
       ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir a carta com as barras deslizantes, a tabela de propriedades e os processos.'],
       ['Entradas', 'escolha o par: bulbo seco + UR, bulbo seco + bulbo úmido, bulbo seco + orvalho, bulbo seco + W, bulbo seco + h, h + UR ou bulbo úmido + UR. Também dá para clicar na carta.'],
@@ -34074,6 +34623,7 @@ def pfr_transiente(P, nome):
   function openModal(title, bodyHTML, actions) {
     if (ckWin) ckClose();
     if (psyWin) psyClose();
+    if (fwWin) fwClose();
     if (ladWin) ladClose();
     if (auWin) auClose();
     $('#modalTitle').textContent = title; $('#modalBody').innerHTML = bodyHTML; const a = $('#modalActions'); a.innerHTML = '';
@@ -34086,6 +34636,7 @@ def pfr_transiente(P, nome):
     if ($('#modal').hidden) return;
     if (ckWin) ckClose();
     if (psyWin) psyClose();
+    if (fwWin) fwClose();
     if (ladWin) ladClose();
     if (auWin) auClose();
     $('#modal').hidden = true;
@@ -35125,6 +35676,296 @@ def pfr_transiente(P, nome):
       '<p class="small muted">' + (m.ore ? AUG.ORES[m.ore].nome : 'Minério personalizado') + ' · ' + m.N + ' tanques de CIL</p>';
   }
 
+  /* ------------------------------------------------------------------ versão 5.36: janelas de ajuste de adsorção e de cinética de secagem
+     Abrem ao clicar no ícone, como a cinética química. Cada aba de ajuste tem a tabela de dados (já preenchida com o exemplo),
+     as condições do ensaio, o modelo com as barras deslizantes dos parâmetros (o melhor ajuste em vermelho), a comparação de
+     todos os modelos (R², R² ajustado, RMSE, χ², AICc) e os gráficos. O ajuste só é refeito quando os dados ou as condições
+     mudam; mover uma barra só redesenha a curva e recalcula o R². */
+  let fwWin = null;   // { id, kind: 'ads' | 'dry', m, dirty, undo, raf, cache: {}, rng: {} }
+  const FW_KIND = {
+    ads: { type: 'ads_fit', key: 'ads', title: 'Ajuste de modelos de adsorção: isotermas, cinética e curva de ruptura', E: () => SF.ads,
+      tabs: [['iso', '1. Isotermas (equilíbrio em batelada)'], ['kin', '2. Cinética em batelada'], ['bt', '3. Curva de ruptura (coluna contínua)']] },
+    dry: { type: 'dry_fit', key: 'dry', title: 'Determinação de parâmetros cinéticos de secagem', E: () => SF.dry,
+      tabs: [['cin', '1. Cinética de secagem (camada fina)'], ['dryer', '2. Secador: batelada ou contínuo']] }
+  };
+  const FW_TAB = {
+    iso: { name: 'Isoterma de adsorção', xLab: 'Ce (mg/L)', yLab: 'qe (mg/g)', from0: false,
+      hint: 'Equilíbrio em batelada: cada linha é um frasco. Cole <code>Ce</code> e <code>qe</code> ou então <code>C0</code> e <code>Ce</code> (o programa calcula qe = (C0 − Ce)·V/m). Escolha o modelo, mova as barras e compare com o melhor ajuste em <b class="ck-red">vermelho</b>.',
+      inp: [['V', 'Volume de solução por frasco V (L)'], ['m', 'Massa de adsorvente por frasco m (g)'], ['T', 'Temperatura T (°C), para Temkin e Dubinin-Radushkevich'], ['M', 'Massa molar do adsorvato M (g/mol), para Dubinin-Radushkevich'], ['Cs', 'Solubilidade do adsorvato Cs (mg/L), para BET']],
+      ph: 'Ce\tqe\n0,8\t35,8\n2,1\t69,7' },
+    kin: { name: 'Cinética em batelada', xLab: 't (min)', yLab: 'qt (mg/g)', from0: true,
+      hint: 'Um frasco acompanhado no tempo. Cole <code>t</code> (min) e <code>Ct</code> (mg/L; o programa calcula qt = (C0 − Ct)·V/m) ou então <code>t</code> e <code>qt</code> (mg/g).',
+      inp: [['C0', 'Concentração inicial C0 (mg/L)'], ['V', 'Volume de solução V (L)'], ['m', 'Massa de adsorvente m (g)']],
+      ph: 't\tCt\n0\t100\n5\t63,6' },
+    bt: { name: 'Curva de ruptura', xLab: 't (min)', yLab: 'C/C0', from0: true,
+      hint: 'Coluna de leito fixo alimentada continuamente. Cole <code>t</code> (min) e <code>C</code> (mg/L na saída) ou então <code>t</code> e <code>C/C0</code>. Com a curva, saem o tempo de ruptura e de saturação, a capacidade da coluna e a zona de transferência de massa. Thomas, Yoon-Nelson e Bohart-Adams são a mesma curva logística escrita com constantes diferentes: dão o mesmo R².',
+      inp: [['C0', 'Concentração na entrada C0 (mg/L)'], ['Q', 'Vazão Q (mL/min)'], ['m', 'Massa de adsorvente no leito m (g)'], ['Z', 'Altura do leito Z (cm)'], ['D', 'Diâmetro interno da coluna D (cm)'], ['nF', 'n de Freundlich (para o modelo de Clark)'], ['yb', 'Ponto de ruptura C/C0 (%)'], ['ys', 'Ponto de saturação C/C0 (%)']],
+      ph: 't\tC\n0\t0\n300\t6,1' },
+    cin: { name: 'Razão de umidade', xLab: 't (min)', yLab: 'MR = (X − Xe)/(X0 − Xe)', from0: true,
+      hint: 'Ensaio de secagem em camada fina. Cole <code>t</code> (min) e a massa da amostra <code>m</code> (g), ou então <code>X</code> (base seca), <code>U</code> (% base úmida) ou <code>MR</code>. O programa calcula X, a razão de umidade MR, a taxa de secagem e a umidade crítica, e ajusta os modelos de camada fina.',
+      inp: [['U0', 'Umidade inicial em base úmida U0 (%)'], ['Xe', 'Umidade de equilíbrio Xe (kg água/kg ms)'], ['m0', 'Massa inicial da amostra m0 (g), se a tabela não começa em t = 0'], ['A', 'Área da amostra exposta ao ar A (cm²)'], ['L', 'Espessura da fatia L (mm)'], ['T', 'Temperatura do ar no ensaio (°C)'], ['v', 'Velocidade do ar no ensaio (m/s)']],
+      ph: 't\tm\n0\t50,00\n15\t44,67' }
+  };
+  const fwN = v => String(+(+v).toPrecision(6));
+  const fwF = v => (isFinite(v) ? CK.fmt(v) : '—');
+  const fwNum = v => { const x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : null; };
+  function fwTabRes(key) {   // resultado da aba (com os ajustes guardados em cache)
+    const w = fwWin, E = FW_KIND[w.kind].E();
+    const r = w.kind === 'dry' ? E.tab(w.m, w.cache[key]) : E.tab(w.m, key, w.cache[key]);
+    if (!w.cache[key]) w.cache[key] = { fits: r.fits, best: r.best };
+    return r;
+  }
+  // faixa das barras de um modelo (guardada até os dados mudarem)
+  function fwRange(key, md, fit, p) {
+    const w = fwWin, id = key + ':' + md.id;
+    if (!w.rng[id]) w.rng[id] = md.p.map((d, a) => {
+      const b = fit && fit.ok ? fit.p[a] : p[a], c = p[a];
+      if (d.pos !== false) return [0, Math.max(3 * Math.abs(b), 1.5 * Math.abs(c), 1e-9)];
+      const s = Math.max(3 * Math.abs(b), 1.5 * Math.abs(c), 1e-6); return [b - s, b + s];
+    });
+    const R = w.rng[id]; md.p.forEach((d, a) => { if (p[a] < R[a][0]) R[a][0] = p[a]; if (p[a] > R[a][1]) R[a][1] = p[a]; });
+    return R;
+  }
+  function fwSliders(key, r) {
+    const md = r.md, fit = r.fits[md.id], R = fwRange(key, md, fit, r.p);
+    return md.p.map((d, a) => '<div class="fw-sl"><label for="fwS' + a + '">' + esc(d.k) + '</label>' +
+      '<input type="range" id="fwS' + a + '" data-fws="' + a + '" min="' + fwN(R[a][0]) + '" max="' + fwN(R[a][1]) + '" step="any" value="' + fwN(r.p[a]) + '" aria-label="' + esc(d.k) + ' (barra deslizante)">' +
+      '<input type="number" id="fwV' + a + '" data-fwv="' + a + '" step="any" inputmode="decimal" value="' + fwN(r.p[a]) + '" aria-label="' + esc(d.k) + ' (' + esc(d.u) + ')">' +
+      '<span class="fw-u">' + esc(d.u) + '</span>' +
+      '<button type="button" class="ck-ref" data-fwref="' + a + '"' + (fit && fit.ok ? '' : ' disabled') + ' title="Volta ao melhor ajuste">Ref: ' + (fit && fit.ok ? fwF(fit.p[a]) : '—') + '</button></div>').join('');
+  }
+  function fwFitPane(key, r) {
+    const T = FW_TAB[key], t = fwWin.m[key], models = r.T.models;
+    return '<p class="ck-hint">' + T.hint + '</p>' +
+      '<div class="ck-box fw-o1"><h3>Dados experimentais <span class="ck-sub">(cole do Excel; linhas com # são comentários)</span></h3>' +
+        '<label class="ck-lbl" for="fwData">Tabela de dados</label><textarea id="fwData" class="ck-data" rows="8" spellcheck="false" placeholder="' + esc(T.ph) + '">' + esc(t.data) + '</textarea>' +
+        '<p class="ck-note" id="fwInfo"></p>' +
+        T.inp.map(([k, lab]) => '<div class="ck-f"><label for="fwI_' + k + '">' + lab + '</label><input id="fwI_' + k + '" data-fwi="' + k + '" type="number" step="any" inputmode="decimal" value="' + fwN(t.inp[k]) + '"></div>').join('') +
+      '</div>' +
+      '<div class="ck-box fw-o2"><h3>Modelo e barras deslizantes <span class="ck-sub">(tempo real; o melhor ajuste em <b class="ck-red">vermelho</b>)</span></h3>' +
+        '<div class="ck-f"><label for="fwModel">Modelo</label><select id="fwModel">' + models.map(md => '<option value="' + md.id + '"' + (md.id === t.sel ? ' selected' : '') + '>' + esc(md.name) + '</option>').join('') + '</select></div>' +
+        '<pre class="ck-edo" id="fwEq"></pre>' +
+        '<div id="fwSl">' + fwSliders(key, r) + '</div>' +
+        '<p class="ck-st" id="fwStatus" role="status" aria-live="polite"></p>' +
+        '<div class="ck-btns"><button type="button" class="ck-redbtn" id="fwRefAll">↺ Barras no melhor ajuste (vermelho)</button><button type="button" class="primary" id="fwBest">★ Usar o melhor modelo</button></div>' +
+      '</div>' +
+      '<div class="ck-box fw-o4"><h3>Comparação dos modelos <span class="ck-sub">(menor AICc = melhor; ★)</span></h3><div class="ck-tw"><table class="grid ck-res fw-cmp" id="fwCmp"></table></div>' +
+        '<p class="ck-note">R²aj desconta o número de parâmetros; χ² = SQE/(n − p); AICc = n·ln(SQE/n) + 2p + 2p(p + 1)/(n − p − 1). Mínimos quadrados não lineares (Levenberg-Marquardt) com vários pontos de partida.</p></div>';
+  }
+  function fwFitRight(key) {
+    const dry = key === 'cin';
+    return '<div class="ck-box fw-o3"><h3 id="fwH1">' + esc(FW_TAB[key].name) + '</h3><div id="fwP1" class="ck-plot"></div></div>' +
+      '<div class="ck-box fw-o5"><h3>Constantes do modelo <span class="ck-sub" id="fwResSub"></span></h3><div class="ck-tw"><table class="grid ck-res" id="fwRes"></table></div></div>' +
+      (dry ? '<div class="ck-box fw-o6"><h3>Umidade em base seca × tempo</h3><div id="fwP3" class="ck-plot"></div></div>' +
+        '<div class="ck-box fw-o6"><h3>Taxa de secagem × tempo</h3><div id="fwP4" class="ck-plot"></div></div>' +
+        '<div class="ck-box fw-o6"><h3>Taxa de secagem × umidade (curva de secagem)</h3><div id="fwP5" class="ck-plot"></div></div>' : '') +
+      '<div class="ck-box fw-o6"><h3>Todos os modelos ajustados</h3><div id="fwP2" class="ck-plot"></div></div>' +
+      '<button type="button" id="fwCharts" class="ck-wide fw-o7">📊 Abrir os gráficos no painel (tamanho grande e PNG)</button>';
+  }
+  // aba do secador (batelada ou contínuo)
+  const FW_DSL = [['Ta', 'Temperatura do ar de entrada', '°C', 30, 120, 0.5], ['URa', 'Umidade relativa do ar de entrada', '%', 0, 100, 0.5], ['Var', 'Vazão de ar na entrada', 'm³/h', 100, 20000, 10],
+    ['vel', 'Velocidade do ar sobre o produto', 'm/s', 0.2, 8, 0.05], ['L', 'Espessura da fatia ou da camada', 'mm', 1, 40, 0.5]];
+  function fwDryerPane() {
+    const D = fwWin.m.dryer, cont = D.reg === 'cont';
+    const fld = (k, lab, extra) => '<div class="ck-f"><label for="fwD_' + k + '">' + lab + '</label><input id="fwD_' + k + '" data-fwd="' + k + '" type="number" step="any" inputmode="decimal" value="' + fwN(D[k]) + '"' + (extra || '') + '></div>';
+    return '<p class="ck-hint">Projeto do secador com o ajuste da aba 1. Na taxa constante, a superfície fica na temperatura de bulbo úmido e N<sub>c</sub> = h·(T − T<sub>bu</sub>)/λ, com h = 0,0204·G<sup>0,8</sup> (ar paralelo à superfície). Depois de X<sub>c</sub>, a taxa cai em linha reta até X<sub>e</sub>. O tempo também sai do modelo ajustado, corrigido pela espessura (t ∝ L²). O ar sai pela linha de bulbo úmido da carta psicrométrica.</p>' +
+      '<div class="ck-box fw-o1"><h3>Operação</h3><div class="ck-seg" role="radiogroup" aria-label="Regime de operação">' +
+        '<button type="button" role="radio" data-fwreg="bat" aria-checked="' + !cont + '">Batelada (bandejas)</button><button type="button" role="radio" data-fwreg="cont" aria-checked="' + cont + '">Contínuo (esteira ou túnel)</button></div>' +
+        FW_DSL.map(([k, lab, u, mn, mx, st]) => '<div class="ps-sl"><label for="fwDn_' + k + '">' + lab + ' <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in"><input id="fwDs_' + k + '" data-fwds="' + k + '" type="range" min="' + Math.min(mn, Math.floor(D[k])) + '" max="' + Math.max(mx, Math.ceil(D[k])) + '" step="' + st + '" value="' + fwN(D[k]) + '" aria-label="' + lab + ' (barra deslizante)"><input id="fwDn_' + k + '" data-fwdn="' + k + '" type="number" step="any" inputmode="decimal" value="' + fwN(D[k]) + '"></div></div>').join('') +
+      '</div>' +
+      '<div class="ck-box fw-o2"><h3>Produto e ar</h3>' +
+        fld('U0', 'Umidade do produto na entrada, base úmida U0 (%)') + fld('Uf', 'Umidade final desejada, base úmida Uf (%)') + fld('rho', 'Massa específica do produto úmido (kg/m³)') +
+        (cont ? fld('Fp', 'Vazão de produto úmido na entrada (kg/h)') : fld('A', 'Área de secagem das bandejas A (m²)')) +
+        fld('Tamb', 'Temperatura do ar ambiente, antes do aquecedor (°C)') + fld('P', 'Pressão atmosférica (kPa)') +
+        fld('Xc', 'Umidade crítica Xc (kg água/kg ms)') +
+        '<div class="ck-btns"><button type="button" id="fwXc">Usar o Xc estimado pelos dados da aba 1</button></div>' +
+        '<div class="ck-f"><label for="fwMeth">Tempo de secagem usado no projeto</label><select id="fwMeth"><option value="mod"' + (D.method === 'mod' ? ' selected' : '') + '>Modelo ajustado na aba 1</option><option value="gk"' + (D.method === 'gk' ? ' selected' : '') + '>Taxa constante e decrescente</option></select></div>' +
+        '<p class="ck-st" id="fwStatus" role="status" aria-live="polite"></p>' +
+      '</div>';
+  }
+  function fwDryerRight() {
+    return '<div class="ck-box fw-o3"><h3>Umidade em base seca × tempo no secador</h3><div id="fwP1" class="ck-plot"></div></div>' +
+      '<div class="ck-box fw-o5"><h3>Resultados do secador</h3><div class="ck-tw"><table class="grid ck-res fw-dres" id="fwRes"></table></div></div>' +
+      '<div class="ck-box fw-o6"><h3>Taxa de secagem × umidade</h3><div id="fwP2" class="ck-plot"></div></div>' +
+      '<button type="button" id="fwCharts" class="ck-wide fw-o7">📊 Abrir os gráficos no painel (tamanho grande e PNG)</button>';
+  }
+  function fwHTML() {
+    const w = fwWin, K = FW_KIND[w.kind], tab = w.m.tab;
+    return '<div class="ck fw"><div class="ck-left"><div class="ck-tabs fw-o0" role="tablist" aria-label="Abas da janela de ajuste">' +
+      K.tabs.map(([k, lab]) => '<button type="button" role="tab" data-fwtab="' + k + '" aria-selected="' + (k === tab) + '"' + (k === tab ? '' : ' tabindex="-1"') + '>' + lab + '</button>').join('') + '</div>' +
+      '<div id="fwLeft" class="fw-left"></div></div><div class="ck-right fw-right" id="fwRight"></div></div>';
+  }
+  function fwPaint() {   // desenha a aba atual
+    const w = fwWin, key = w.m.tab;
+    if (key === 'dryer') { $('#fwLeft').innerHTML = fwDryerPane(); $('#fwRight').innerHTML = fwDryerRight(); fwBindDryer(); }
+    else { const r = fwTabRes(key); $('#fwLeft').innerHTML = fwFitPane(key, r); $('#fwRight').innerHTML = fwFitRight(key); fwBindFit(key); }
+    $('#fwCharts').onclick = () => { const id = w.id; fwCommit(); closeModal(); setTimeout(() => { runSimulation(true); renderCharts(id); if (SF.mobile) setMView('charts'); }, 30); };
+    fwRun();
+  }
+  function fwOpen(id) {
+    const b = state.blocks.find(x => x.id === id); if (!b) return;
+    const kind = b.type === 'ads_fit' ? 'ads' : b.type === 'dry_fit' ? 'dry' : null; if (!kind) return;
+    const K = FW_KIND[kind], E = K.E(); if (!E) return;
+    const m = E.norm(b.params[K.key]);
+    openModal(b.name + ' — ' + K.title, '<div id="fwRoot"></div>', []);
+    $('#modal .modal-card').classList.add('ck-card');
+    fwWin = { id, kind, m, dirty: false, undo: false, raf: 0, cache: {}, rng: {} };
+    $('#fwRoot').innerHTML = fwHTML(); fwBindTabs(); fwPaint();
+  }
+  function fwCommit() {
+    const w = fwWin, b = w && state.blocks.find(x => x.id === w.id); if (!b) return;
+    if (!w.undo) { pushUndo(); w.undo = true; }
+    b.params[FW_KIND[w.kind].key] = JSON.parse(JSON.stringify(w.m)); w.dirty = true; persist();
+  }
+  function fwClose() {
+    const w = fwWin; fwWin = null; if (!w) return;
+    cancelAnimationFrame(w.raf);
+    ['fwP1', 'fwP2', 'fwP3', 'fwP4', 'fwP5'].forEach(i => { const d = document.getElementById(i); if (d && window.Plotly) Plotly.purge(d); });
+    $('#modal .modal-card').classList.remove('ck-card');
+    if (w.dirty) { afterChange(false); renderProps(); setTimeout(() => runSimulation(true), 0); }
+  }
+  const fwLater = () => { const w = fwWin; if (!w) return; cancelAnimationFrame(w.raf); w.raf = requestAnimationFrame(fwRun); };
+  function fwBindTabs() {
+    const body = $('#fwRoot');
+    body.querySelectorAll('[data-fwtab]').forEach(bt => { bt.onclick = () => {
+      const t = bt.dataset.fwtab; if (fwWin.m.tab === t) return;
+      body.querySelectorAll('[data-fwtab]').forEach(o => { const on = o.dataset.fwtab === t; o.setAttribute('aria-selected', String(on)); o.tabIndex = on ? 0 : -1; });
+      ['fwP1', 'fwP2', 'fwP3', 'fwP4', 'fwP5'].forEach(i => { const d = document.getElementById(i); if (d && window.Plotly) Plotly.purge(d); });
+      fwWin.m.tab = t; fwCommit(); fwPaint();
+    }; bt.onkeydown = e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault();
+      const all = [...body.querySelectorAll('[data-fwtab]')], k = all.indexOf(bt), o = all[(k + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; o.click(); o.focus(); }; });
+  }
+  // dados ou condições mudaram: refaz o ajuste e volta as barras ao melhor ajuste de cada modelo
+  function fwRefit(key, keepP) {
+    const w = fwWin; delete w.cache[key];
+    Object.keys(w.rng).forEach(k => { if (k.indexOf(key + ':') === 0) delete w.rng[k]; });
+    if (!keepP) w.m[key].p = {};
+    if (key === 'cin') delete w.cache.dryer;
+  }
+  function fwBindFit(key) {
+    const w = fwWin, t = () => w.m[key];
+    $('#fwData').onchange = e => { t().data = e.target.value; fwRefit(key); fwCommit(); fwPaint(); };
+    document.querySelectorAll('[data-fwi]').forEach(inp => { inp.onchange = () => {
+      const k = inp.dataset.fwi, v = fwNum(inp.value); if (v == null) { inp.value = fwN(t().inp[k]); return; }
+      t().inp[k] = v; fwRefit(key); fwCommit(); fwPaint(); }; });
+    $('#fwModel').onchange = e => { t().sel = e.target.value; fwCommit(); fwPaint(); };
+    const setP = (a, v, from) => {
+      const md = FW_KIND[w.kind].E().TABS[key].models.find(q => q.id === t().sel), p = t().p[md.id];
+      if (md.p[a].pos !== false) v = Math.max(v, 1e-12);
+      p[a] = v;
+      const s = $('#fwS' + a), n = $('#fwV' + a);
+      if (from !== 'slider' && s) { if (v < +s.min) s.min = fwN(v); if (v > +s.max) s.max = fwN(v); s.value = fwN(v); }
+      if (from !== 'input' && n) n.value = fwN(v);
+    };
+    const bindSl = () => {
+      document.querySelectorAll('[data-fws]').forEach(sl => { sl.oninput = () => { setP(+sl.dataset.fws, +sl.value, 'slider'); fwLater(); }; sl.onchange = () => { fwCommit(); fwLater(); }; });
+      document.querySelectorAll('[data-fwv]').forEach(n => { n.onchange = () => { const v = fwNum(n.value); if (v == null) return; setP(+n.dataset.fwv, v, 'input'); fwCommit(); fwRun(); }; });
+      document.querySelectorAll('[data-fwref]').forEach(bt => { bt.onclick = () => { const r = fwTabRes(key), f = r.fits[r.md.id]; if (!f || !f.ok) return; setP(+bt.dataset.fwref, f.p[+bt.dataset.fwref]); fwCommit(); fwRun(); }; });
+    };
+    bindSl();
+    $('#fwRefAll').onclick = () => { const r = fwTabRes(key), f = r.fits[r.md.id]; if (!f || !f.ok) return; f.p.forEach((v, a) => setP(a, v)); fwCommit(); fwRun(); toast('Barras no melhor ajuste de ' + r.md.name); };
+    $('#fwBest').onclick = () => { const r = fwTabRes(key); if (!r.best) return; t().sel = r.best; const f = r.fits[r.best]; t().p[r.best] = f.p.slice(); fwCommit(); fwPaint(); toast('Melhor modelo: ' + r.T.models.find(q => q.id === r.best).name); };
+  }
+  function fwBindDryer() {
+    const w = fwWin, D = () => w.m.dryer;
+    document.querySelectorAll('[data-fwreg]').forEach(bt => { bt.onclick = () => { D().reg = bt.dataset.fwreg; fwCommit(); fwPaint(); }; });
+    document.querySelectorAll('[data-fwds]').forEach(s => { const k = s.dataset.fwds, n = $('#fwDn_' + k);
+      s.oninput = () => { n.value = s.value; D()[k] = +s.value; fwLater(); }; s.onchange = () => { fwCommit(); fwLater(); };
+      n.onchange = () => { const v = fwNum(n.value); if (v == null) { n.value = s.value; return; } if (v < +s.min) s.min = Math.floor(v); if (v > +s.max) s.max = Math.ceil(v); s.value = v; D()[k] = v; fwCommit(); fwRun(); }; });
+    document.querySelectorAll('[data-fwd]').forEach(inp => { inp.onchange = () => { const k = inp.dataset.fwd, v = fwNum(inp.value); if (v == null) { inp.value = fwN(D()[k]); return; } D()[k] = v; fwCommit(); fwRun(); }; });
+    $('#fwMeth').onchange = e => { D().method = e.target.value; fwCommit(); fwRun(); };
+    $('#fwXc').onclick = () => { const r = fwTabRes('cin'); if (!r.rates || !isFinite(r.rates.Xc)) { toast('Sem dados na aba 1 para estimar Xc'); return; } D().Xc = +r.rates.Xc.toPrecision(4); $('#fwD_Xc').value = fwN(D().Xc); fwCommit(); fwRun(); toast('Xc = ' + fwF(D().Xc) + ' kg água/kg ms (estimado pelos dados)'); };
+  }
+  const fwTable = (el, head, rows) => { el.innerHTML = '<thead><tr>' + head.map(h => '<th scope="col">' + h + '</th>').join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody>'; };
+  function fwRun() {
+    const w = fwWin; if (!w || !$('#fwP1')) return;
+    if (w.m.tab === 'dryer') return fwRunDryer();
+    const key = w.m.tab, T = FW_TAB[key], r = fwTabRes(key), st = $('#fwStatus'), md = r.md, fit = r.fits[md.id];
+    $('#fwInfo').textContent = r.X.length ? r.X.length + ' pontos lidos · ' + r.how + '.' : (r.err || 'Sem dados.');
+    $('#fwEq').textContent = md.eq + '\n' + md.p.map(d => d.k + ' (' + d.u + ')').join(' · ');
+    if (r.err) { st.className = 'ck-st err'; st.textContent = '⚠ ' + r.err + '.'; }
+    else if (r.cur) {
+      st.className = 'ck-st ' + (fit && fit.ok && r.cur.R2 >= fit.st.R2 - 1e-4 ? 'ok' : 'warn');
+      st.textContent = 'Com as barras: R² = ' + fwF(r.cur.R2) + ' e RMSE = ' + fwF(r.cur.rmse) + (fit && fit.ok ? ' · melhor ajuste de ' + md.name + ': R² = ' + fwF(fit.st.R2) : '') + '.';
+    }
+    // comparação dos modelos
+    const dry = key === 'cin';
+    fwTable($('#fwCmp'), ['Modelo', 'R²', 'R²aj', 'RMSE', 'χ²', 'AICc'].concat(dry ? ['P (%)'] : []).concat(['']),
+      r.T.models.map(q => { const f = r.fits[q.id], on = q.id === md.id;
+        if (!f || !f.ok) return '<tr><th scope="row">' + esc(q.name) + '</th><td colspan="' + (dry ? 7 : 6) + '">' + esc(f ? f.msg : '—') + '</td></tr>';
+        return '<tr class="' + (q.id === r.best ? 'fw-best ' : '') + (on ? 'fw-on' : '') + '"><th scope="row">' + (q.id === r.best ? '★ ' : '') + esc(q.name) + '</th><td class="num">' + fwF(f.st.R2) + '</td><td class="num">' + fwF(f.st.R2a) + '</td><td class="num">' + fwF(f.st.rmse) + '</td><td class="num">' + fwF(f.st.chi2) + '</td><td class="num">' + fwF(f.st.aic) + '</td>' +
+          (dry ? '<td class="num">' + fwF(f.st.P) + '</td>' : '') + '<td><button type="button" class="fw-use" data-fwuse="' + q.id + '"' + (on ? ' disabled' : '') + '>' + (on ? 'em uso' : 'Usar') + '</button></td></tr>'; }));
+    document.querySelectorAll('[data-fwuse]').forEach(bt => { bt.onclick = () => { w.m[key].sel = bt.dataset.fwuse; fwCommit(); fwPaint(); }; });
+    // constantes do modelo nas barras e do melhor ajuste
+    $('#fwResSub').textContent = '(' + md.name + ')';
+    const rows = md.p.map((d, a) => '<tr><th scope="row">' + esc(d.k) + '</th><td class="num"><b>' + fwF(r.p[a]) + '</b></td><td class="num ck-red">' + (fit && fit.ok ? fwF(fit.p[a]) : '—') + '</td><td class="num">' + (fit && fit.ok && isFinite(fit.ci[a][0]) ? fwF(fit.ci[a][0]) + ' a ' + fwF(fit.ci[a][1]) : '—') + '</td><td>' + esc(d.u) + '</td></tr>');
+    if (r.cur) rows.push('<tr><th scope="row">R²</th><td class="num"><b>' + fwF(r.cur.R2) + '</b></td><td class="num ck-red">' + (fit && fit.ok ? fwF(fit.st.R2) : '—') + '</td><td></td><td></td></tr>');
+    const der = dry ? fwDryDerived(r) : SF.ads.derived(key, r);
+    der.forEach(x => rows.push('<tr class="fw-der"><th scope="row" colspan="2">' + x[0] + '</th><td class="num" colspan="2"><b>' + x[1] + '</b></td><td>' + x[2] + '</td></tr>'));
+    fwTable($('#fwRes'), ['Parâmetro', 'Barras', 'Melhor ajuste', 'IC 95 %', 'Unidade'], rows);
+    // gráficos
+    const P = SF.fw.plots(r, { title: T.name, xLab: T.xLab, yLab: T.yLab, from0: T.from0 });
+    if (P[0]) { ckPlot($('#fwP1'), P[0], (SF.mobile ? '' : T.name + ': ') + md.name, 360); ckPlot($('#fwP2'), P[1], SF.mobile ? '' : 'Todos os modelos', 360); }
+    else ['fwP1', 'fwP2'].forEach(i => { const d = $('#' + i); if (d && window.Plotly) Plotly.purge(d); });
+    if (dry && r.X.length) fwDryPlots(r);
+  }
+  // secagem: grandezas derivadas do ajuste
+  function fwDryDerived(r) {
+    const f = fwF, i = fwWin.m.cin.inp, out = [];
+    if (!r.X.length) return out;
+    out.push(['Umidade inicial X0 (base seca)', f(r.X0), 'kg água/kg ms'], ['Sólido seco da amostra ms', f(r.ms), 'g']);
+    if (r.rates) out.push(['Umidade crítica estimada Xc', f(r.rates.Xc), r.rates.hasConst ? 'kg água/kg ms (fim da taxa constante)' : 'kg água/kg ms (sem taxa constante clara)'],
+      ['Maior taxa de secagem medida', f(r.rates.Nmax), 'kg água/(m²·h)']);
+    const hp = r.fits.hp; if (hp && hp.ok) { const D = hp.p[1] / 60 * Math.pow(i.L / 1000, 2) / (Math.PI * Math.PI); out.push(['Difusividade efetiva (Fick, placa com 2 faces, pelo k de Henderson e Pabis)', f(D), 'm²/s']); }
+    const t90 = SF.dry.timeTo(r.md, r.p, 0.1); out.push(['Tempo para MR = 0,1 (90 % da água removível), pelas barras', f(t90), 'min']);
+    return out;
+  }
+  function fwDryPlots(r) {
+    const xe = fwWin.m.cin.inp.Xe, g = SF.fw.grid(r.X, 160, true), md = r.md, p = r.p, X0 = r.X0;
+    const Xm = t => xe + md.f(p, t) * (X0 - xe), rate = t => { const h = Math.max(1e-3, 1e-3 * (g[g.length - 1] || 1)); return -(Xm(t + h) - Xm(Math.max(0, t - h))) / (t + h - Math.max(0, t - h)); };
+    const pt = { kind: 'curves', title: 'X', data: { xLabel: 't (min)', yLabel: 'X (kg água/kg ms)', series: [{ name: 'Dados', x: r.X, y: r.Xs, mode: 'markers', size: 9, color: '#111' }, { name: md.name + ' (barras)', x: g, y: g.map(Xm), color: '#2563c9', width: 3.5 }] } };
+    ckPlot($('#fwP3'), pt, SF.mobile ? '' : 'Umidade em base seca', 320);
+    const rr = r.rates ? r.rates.r : [];
+    ckPlot($('#fwP4'), { kind: 'curves', title: 'taxa', data: { xLabel: 't (min)', yLabel: '−dX/dt (kg água/(kg ms·min))', series: [{ name: 'Dados (diferenças centrais)', x: r.X, y: rr, mode: 'markers', size: 9, color: '#111' }, { name: md.name + ' (barras)', x: g, y: g.map(rate), color: '#e07b00', width: 3.5 }] } }, SF.mobile ? '' : 'Taxa de secagem', 320);
+    ckPlot($('#fwP5'), { kind: 'curves', title: 'curva', data: { xLabel: 'X (kg água/kg ms)', yLabel: '−dX/dt (kg água/(kg ms·min))', series: [{ name: 'Dados', x: r.Xs, y: rr, mode: 'markers', size: 9, color: '#111' }, { name: md.name + ' (barras)', x: g.map(Xm), y: g.map(rate), color: '#1f8a5b', width: 3.5 }] } }, SF.mobile ? '' : 'Curva de secagem', 320);
+  }
+  function fwRunDryer() {
+    const w = fwWin, kin = fwTabRes('cin'), d = SF.dry.dryer(w.m, kin.err ? null : kin), D = w.m.dryer, f = fwF, st = $('#fwStatus');
+    const warn = d.warn.slice(); if (kin.err) warn.unshift('sem ajuste na aba 1 (' + kin.err + ')');
+    st.className = 'ck-st ' + (warn.length ? 'warn' : 'ok');
+    if (warn.length) st.innerHTML = '⚠ ' + warn.map(x => '<span>' + esc(x) + '</span>').join('; ') + '.';
+    else st.textContent = '✔ Tempo de secagem: ' + f(d.th) + ' h (' + (D.method === 'gk' ? 'taxa constante e decrescente' : kin.md.name) + ').';
+    const R = (lab, v, u) => '<tr><th scope="row">' + lab + '</th><td class="num"><b>' + v + '</b></td><td>' + u + '</td></tr>';
+    const rows = [R('Umidade na entrada X0 / na saída Xf (base seca)', f(d.X0) + ' / ' + f(d.Xf), 'kg água/kg ms'), R('Umidade de equilíbrio Xe / crítica Xc', f(d.Xe) + ' / ' + f(d.Xc), 'kg água/kg ms'),
+      R('Ar de entrada: bulbo úmido / W / h', f(d.sIn.Tbu) + ' °C / ' + f(1000 * d.sIn.W) + ' g/kg / ' + f(d.sIn.h) + ' kJ/kg', ''),
+      R('Velocidade mássica G / coeficiente de convecção h', f(d.G) + ' kg/(m²·h) / ' + f(d.hc), 'W/(m²·K)'),
+      R('Taxa constante Nc = h·(T − Tbu)/λ', f(d.Nc), 'kg água/(m²·h)'), R('Carga de sólido seco por área Ls', f(d.Ls), 'kg ms/m²'),
+      R('Tempo pela taxa constante e decrescente', f(d.tGk), 'h'), R('Tempo pelo modelo ajustado (' + (kin.md ? kin.md.name : '—') + '), espessura corrigida', f(d.tMod), 'h')];
+    if (D.reg === 'bat') rows.push(R('Produto úmido na bandeja / sólido seco', f(d.mw) + ' / ' + f(d.ms), 'kg'), R('Água a evaporar', f(d.water), 'kg'), R('Produto seco obtido', f(d.mprod), 'kg'),
+      R('Evaporação média / no período de taxa constante', f(d.evap) + ' / ' + f(d.evapPeak), 'kg/h'));
+    else rows.push(R('Sólido seco que entra Fs', f(d.Fs), 'kg/h'), R('Água evaporada', f(d.evap), 'kg/h'), R('Produto seco', f(d.mprod), 'kg/h'),
+      R('Tempo de residência / produto retido no secador', f(d.th) + ' h / ' + f(d.hold), 'kg ms'), R('Área de esteira necessária', f(d.Abelt), 'm²'));
+    rows.push(R('Ar seco', f(d.md * 3600), 'kg/h'), R('Ar de saída (média): T / UR', f(d.Tout) + ' °C / ' + f(d.URout), '%'), R('Ar de saída no pico de evaporação: T / UR', f(d.Tpk) + ' °C / ' + f(d.URpk), '%'),
+      R('Aquecedor de ar (de ' + f(D.Tamb) + ' a ' + f(D.Ta) + ' °C)', f(d.Qh), 'kW'), R('Calor de evaporação da água', f(d.Qev), 'kW'),
+      R('Eficiência térmica / consumo específico', f(d.eta) + ' % / ' + f(d.esp), 'kJ/kg de água'));
+    fwTable($('#fwRes'), ['Grandeza', 'Valor', 'Unidade'], rows);
+    const c = d.curves, ser = [{ name: 'Modelo ajustado (' + (kin.md ? kin.md.name : '—') + ')', x: c.tt, y: c.Xm, color: '#2563c9', width: 3.5 }, { name: 'Taxa constante e decrescente', x: c.tt, y: c.Xg, color: '#e07b00', width: 3, dash: 'dash' }];
+    if (isFinite(d.th)) ser.push({ name: 'Xf no tempo de projeto', x: [d.th], y: [d.Xf], mode: 'markers', size: 12, symbol: 'diamond', color: '#d1302b' });
+    ckPlot($('#fwP1'), { kind: 'curves', title: 'X', data: { xLabel: 't (h)', yLabel: 'X (kg água/kg ms)', series: ser } }, SF.mobile ? '' : 'Secador: X × t', 360);
+    const Xg = [], Ng = [], top = Math.max(d.X0, d.Xc) * 1.02; for (let k = 0; k <= 80; k++) { const X = d.Xe + (top - d.Xe) * k / 80; Xg.push(X); Ng.push(X >= d.Xc ? d.Nc : d.Nc * (X - d.Xe) / (d.Xc - d.Xe)); }
+    const s2 = [{ name: 'Secador: taxa constante e decrescente', x: Xg, y: Ng, color: '#e07b00', width: 3.5 }];
+    if (kin.rates) s2.push({ name: 'Ensaio da aba 1 (dados)', x: kin.Xs, y: kin.rates.flux, mode: 'markers', size: 9, color: '#111' });
+    ckPlot($('#fwP2'), { kind: 'curves', title: 'N', data: { xLabel: 'X (kg água/kg ms)', yLabel: 'N (kg água/(m²·h))', series: s2 } }, SF.mobile ? '' : 'Curva de taxa de secagem', 340);
+  }
+  // painel de propriedades: resumo e botão da janela
+  function fwSummary(b, kind) {
+    const K = FW_KIND[kind], E = K.E(); if (!E) return '';
+    const m = E.norm(b.params[K.key]), li = [];
+    if (kind === 'ads') [['iso', 'Isoterma'], ['kin', 'Cinética'], ['bt', 'Ruptura']].forEach(([k, lab]) => { const md = E.TABS[k].models.find(q => q.id === m[k].sel); li.push('<li>' + lab + ': ' + esc(md.name) + (m[k].data.trim() ? '' : ' (sem dados)') + '</li>'); });
+    else { const md = E.MODELS.find(q => q.id === m.cin.sel); li.push('<li>Camada fina: ' + esc(md.name) + (m.cin.data.trim() ? '' : ' (sem dados)') + '</li>', '<li>Secador: ' + (m.dryer.reg === 'bat' ? 'batelada' : 'contínuo') + ', ar a ' + fwF(m.dryer.Ta) + ' °C e ' + fwF(m.dryer.vel) + ' m/s</li>'); }
+    return '<button type="button" class="primary ck-open" data-fwopen="1">' + (kind === 'ads' ? '🧲 Abrir a janela de ajuste de adsorção (barras, modelos e gráficos)' : '🌡️ Abrir a janela de cinética de secagem (barras, modelos e gráficos)') + '</button><ul class="ck-sum">' + li.join('') + '</ul>';
+  }
+
   function reportHTML(svg) {
     const blocks = state.blocks.filter(b => results.blocks[b.id] && (results.blocks[b.id].res || []).length && b.type !== 'feed');
     const t = totals();
@@ -35255,10 +36096,10 @@ def pfr_transiente(P, nome):
     { id: 'reat', chip: 'Reatores', name: 'Reatores, cinética e controle', keys: 'cstr pfr pid-cstr cinetica-van-de-vusse-bequette cinetica-serie-ajuste-k cinetica-paralela-seletividade cinetica-van-de-vusse-calor gibbs-reforma nox-oxidacao embalagem-o2' },
     { id: 'bio', chip: 'Bioprocessos', name: 'Bioprocessos', keys: 'biorreatores-tosetto biorreator-tosetto-um biorreatores-dois-serie biorreator-monod biorreator-verhulst biodiesel-transesterificacao biodigestor-rural biodigestor-granja-suinos' },
     { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate palmito-conserva' },
-    { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'carta-psicrometrica-ar-condicionado carta-psicrometrica-secagem-altitude secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
+    { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'cinetica-secagem-maca carta-psicrometrica-ar-condicionado carta-psicrometrica-secagem-altitude secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
     { id: 'termo', chip: 'Termodinâmica', name: 'Termodinâmica: ciclos e processos com água', keys: 'ciclo-rankine-simples calorimetro-estrangulamento' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica refrig cag-shopping-torre r407c-evaporador' },
-    { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'metais-carvoes-pb eta-convencional ete-refrigerantes-daf-fosforo' },
+    { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'ajuste-adsorcao-azul-metileno metais-carvoes-pb eta-convencional ete-refrigerantes-daf-fosforo' },
     { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'ouro-cil-quartzo ouro-cil-so-ar ouro-cil-cobre ouro-cil-fluxograma ouro-cil-arsenio-ete metalurgia-panela-sae4140 metalurgia-panela-arbl-x70 metalurgia-panela-boro-ordem zinco-blenda-metal aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada oxigenio-liquido-siderurgia alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
     { id: 'ind', chip: 'Indústria química', name: 'Ácidos, cimento, papel, petróleo e cosméticos', keys: 'acido-sulfurico-enxofre acido-sulfurico-gas-metalurgico acido-nitrico-diluicao cimento-fabrica-completa forno-cimento papel-celulose-fabrica-integrada digestor-kraft-eucalipto refinaria-petroleo shampoo-capilar' },
     { id: 'nuc', chip: 'Nuclear', name: 'Nuclear', keys: 'ciclo-combustivel-nuclear usina-nuclear-pwr cinetica-sem-moderador cinetica-parreira-bosch-neto cinetica-triga-ufmg cinetica-scram-pwr parada-xenonio-angra2' },
@@ -35691,7 +36532,7 @@ def pfr_transiente(P, nome):
   if (exUrl) setTimeout(() => {   // exemplo pedido na URL; a carta psicrométrica e a cinética abrem já com a janela do bloco
     loadExample(exUrl);
     const b = exUrl.fs.blocks.length === 1 && exUrl.fs.blocks[0];
-    if (b && (b.type === 'psychro_chart' || b.type === 'chem_kinetics' || b.type === 'ladle_met' || b.type === 'gold_cil')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'psychro_chart' ? psyOpen : b.type === 'ladle_met' ? ladOpen : b.type === 'gold_cil' ? auOpen : ckOpen)(b.id); }, 600);
+    if (b && (b.type === 'psychro_chart' || b.type === 'chem_kinetics' || b.type === 'ladle_met' || b.type === 'gold_cil' || b.type === 'ads_fit' || b.type === 'dry_fit')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'ads_fit' || b.type === 'dry_fit' ? fwOpen : b.type === 'psychro_chart' ? psyOpen : b.type === 'ladle_met' ? ladOpen : b.type === 'gold_cil' ? auOpen : ckOpen)(b.id); }, 600);
   }, 0);
 })();
 

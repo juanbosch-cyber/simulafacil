@@ -1,3 +1,32 @@
+SIMULA FÁCIL IA 5.35.0 – Coluna de adsorção multimetais (14/12/2026)
+====================================================================
+
+Pedido do autor: uma coluna de adsorção na paleta em que se escolhem os metais a adsorver, com vários metais ao
+mesmo tempo. Sem exemplo novo (pedido do autor).
+
+- Equipamento novo na paleta (Adsorção e difusão): "Coluna de adsorção multimetais (Langmuir estendido)", prefixo CAM.
+  - Entrada: água contaminada. Saídas: água tratada (média até a ruptura) e rejeito (água de lavagem e regeneração,
+    com os metais retidos). O balanço de massa fecha por construção.
+  - 11 metais: Pb²⁺, Cd²⁺, Cu²⁺, Zn²⁺, Ni²⁺, Hg²⁺, Cr(VI), As(V), Mn²⁺, Fe²⁺ e Al³⁺. A coluna adsorve todos os íons
+    metálicos da corrente, só os que passam do limite na entrada ou uma lista informada (Pb Cd Mn…).
+  - 4 adsorventes com valores típicos da literatura (ordem de grandeza): carvão ativado de coco, carvão de osso
+    (os mesmos valores do bloco de metais em carvões), hidróxido férrico granular (GFH) e resina quelante
+    iminodiacética; ou um adsorvente personalizado (símbolo, qm e KL de cada metal).
+  - Modelo: isoterma de Langmuir estendido (os metais disputam os mesmos sítios) e força motriz linear (LDF) em leito
+    fixo; o líquido retido no leito é desprezado e, em cada passo de tempo, o balanço de cada ponto da malha é
+    resolvido por Newton com todos os metais juntos (conservativo e estável com passos longos). Mostra o roll-up:
+    o metal de menor afinidade sai acima da entrada, deslocado pelos de maior afinidade.
+  - Ruptura pelo limite escolhido: CONAMA 357 classe 2, CONAMA 430 ou Portaria GM/MS 888/2021. Resultados: tempo de
+    serviço, metal que rompe primeiro, volumes de leito, trocas ou regenerações por ano, consumo de adsorvente,
+    remoção e massa retida de cada metal e capacidade de cada um sozinho e com os outros. Cinco gráficos: curvas de
+    ruptura, saída ÷ limite, carga de equilíbrio sozinho e em mistura, perfil de carga no leito e remoção.
+  - Avisos: tempo de contato abaixo de 5 min, velocidade acima da faixa usual, precipitação acima do pH de cada
+    metal, oxiânions na resina quelante, roll-up e competição com Ca²⁺, Mg²⁺ e matéria orgânica (fora do modelo).
+  - Conferido: com 20, 40 e 120 pontos de malha o tempo de serviço muda menos de 4 %; o meio de cada curva fica a
+    cerca de 1 % do tempo estequiométrico.
+- Componentes novos: "Íon ferro Fe²⁺ dissolvido" e "Íon alumínio Al³⁺ dissolvido" (banco principal 636 → 638).
+- Quatro idiomas (pt-BR, es-ES, en-US, zh-CN).
+
 SIMULA FÁCIL IA 5.34.0 – Palmito em conserva e polpa de banana (11/12/2026)
 ==========================================================================
 

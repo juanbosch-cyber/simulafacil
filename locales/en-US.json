@@ -387,6 +387,7 @@
    "colunaDeFlotacaoDeBancada": "",
    "colunaDeFlotacaoIndustrialItabirito": "",
    "colunaMccabeThieleComPre": "",
+   "colunasEmParaleloDiametroE": "columns in parallel, diameter and bed height at industrial scale; breakthrough comes from the limit chosen for each metal; the grid along the bed has 40 points.",
    "comAUmidadeFinalO": "",
    "comCorrentesValeAVazao": "",
    "comUmAerogeradorNoMesmo": "with a wind turbine on the same flowsheet, both blocks show the side-by-side comparison and the complementarity.",
@@ -497,6 +498,7 @@
    "entradaAguaBrutaSaidaAgua": "",
    "entradaAguaCoaguladaSaidaAgua": "",
    "entradaAguaContaminadaESaida": "inlet <0>contaminated water</0> and outlet <1>treated water</1> (average up to breakthrough). Add the metal ion to the component list (for example, <2>Lead ion Pb²⁺</2>); without it, the C₀ field is used and the stream does not change.",
+   "entradaAguaContaminadaSaidasAgua": "inlet <0>contaminated water</0>; outlets <1>treated water</1> (average until breakthrough) and <2>reject</2> (backwash and regeneration water with the retained metals). Add the ions to the component list (for example, <3>Lead ion Pb²⁺</3> and <4>Manganese ion Mn²⁺</4>).",
    "entradaAguaDecantadaSaidasAgua": "",
    "entradaAguaFiltradaSaidaAgua": "",
    "entradaAguaFloculadaSaidasAgua": "",
@@ -708,6 +710,7 @@
    "meioDe275G": "",
    "membranaEBomba": "",
    "mesas": "",
+   "metaisEAdsorventes": "Metals and adsorbents",
    "metalECarvao": "Metal and char",
    "microrganismo": "",
    "mineralQueFlotaQuartzoK": "",
@@ -871,6 +874,7 @@
    "t10FileirasPerpendicularesAoVento": "10 rows perpendicular to the wind, 7 diameters apart; 4 diameters between the turbines of a row; alternate rows shifted half a position.",
    "t10MKgRM": "",
    "t1134KgSDe": "",
+   "t11MetaisPbCdCu": "11 metals (Pb²⁺, Cd²⁺, Cu²⁺, Zn²⁺, Ni²⁺, Hg²⁺, Cr(VI), As(V), Mn²⁺, Fe²⁺ and Al³⁺) and 4 adsorbents with typical values: activated carbon, bone char, granular ferric hydroxide and chelating resin; or a custom adsorbent (symbol, qm and KL of each metal).",
    "t12THM3": "",
    "t130CiclonesEmParaleloBarra": "",
    "t145C95DaGibbsita": "",
@@ -2281,6 +2285,9 @@
   "al_ads": {
    "nome": "Exchangeable aluminum in the clay (as Al₂O₃)"
   },
+  "al_ion": {
+   "nome": "Dissolved aluminium ion Al³⁺ (solute, as Al, M=26.98)"
+  },
   "albite": {
    "nome": "Albite: sodium feldspar (gangue of the Caetité albitites and lithium pegmatites)"
   },
@@ -2478,6 +2485,9 @@
   },
   "fe2so43": {
    "nome": "Dissolved ferric sulfate (non-volatile solute)"
+  },
+  "fe_ion": {
+   "nome": "Dissolved iron ion Fe²⁺ (solute, as Fe, M=55.85)"
   },
   "feo": {
    "nome": "Wüstite: iron(II) oxide (steelmaking slag)"
@@ -6089,6 +6099,56 @@
     },
     "thU": {
      "rotulo": "Custom char: batch adsorption half-life t½"
+    }
+   }
+  },
+  "hm_multi": {
+   "nome": "Multi-metal adsorption column (extended Langmuir): several metals compete for the sites of activated carbon, bone char, granular ferric hydroxide or chelating resin; breakthrough curves, service time and reject",
+   "param": {
+    "Dc": {
+     "rotulo": "Diameter of each column"
+    },
+    "Lc": {
+     "rotulo": "Bed height"
+    },
+    "ads": {
+     "rotulo": "Adsorbent"
+    },
+    "custom": {
+     "rotulo": "Custom adsorbent: one line per metal with the symbol, qm (mg/g) and KL (L/mg)"
+    },
+    "epsB": {
+     "rotulo": "Bed porosity (comes with the adsorbent's typical value)"
+    },
+    "kf": {
+     "rotulo": "Mass transfer coefficient kf (LDF) (blank = adsorbent's typical value)"
+    },
+    "list": {
+     "rotulo": "List of metals (symbols separated by spaces: Pb Cd Cu Zn Ni Hg Cr As Mn Fe Al)"
+    },
+    "nC": {
+     "rotulo": "Columns in parallel"
+    },
+    "nodes": {
+     "rotulo": "Grid points along the bed"
+    },
+    "norma": {
+     "rotulo": "Outlet limit that defines breakthrough"
+    },
+    "pH": {
+     "rotulo": "Water pH in the column"
+    },
+    "rej": {
+     "rotulo": "Backwash and regeneration water (fraction of the inlet water)"
+    },
+    "rhoB": {
+     "rotulo": "Bed density (comes with the adsorbent's typical value)"
+    },
+    "sel": {
+     "rotulo": "Metals the column adsorbs"
+    },
+    "tEnd": {
+     "rotulo": "Simulated operating time (blank = 1.5 times the longest stoichiometric time)"
     }
    }
   },
@@ -11685,6 +11745,7 @@
    "rejeitoArgilaLavada": "tailings (washed clay)",
    "rejeitoCamadaLeve": "tailings (light layer)",
    "rejeitoComCianeto": "tailings with cyanide",
+   "rejeitoLavagemRegeneracaoEMetais": "reject (backwash, regeneration and retained metals)",
    "rejeitoParaABarragem": "tailings to the dam",
    "rejeitoParaADestruicaoDo": "tailings (to cyanide destruction)",
    "rejeitoRetrolavagensESalmoura": "reject (backwashes and brine)",
@@ -12078,7 +12139,7 @@
    "novoNa47O": "<0>New in 4.7:</0> the <1>evaporator with energy outlet</1> (the vapor's latent heat leaves through an energy stream and heats the next effect, with the triple-effect example and energy load optimization) and the <2>continuous filters</2>: plate-and-frame filter press and rotary vacuum filter, next to the hydrocyclone, with inlets and outlets.",
    "novoNaVersao40": "New in version 4.0",
    "oAgenteDeIaTambem": "The AI agent also uses the extended database, by the compound's CAS number.",
-   "oSimulaFacilIa4": "SIMULA FÁCIL IA 4.0 gained an extended database with 39,756 compounds, on top of the 636 in the main database. Each compound has critical properties, acentric factor, normal boiling point, liquid density, ideal-gas Cp and enthalpy of vaporization; when data exist, also vapor pressure and enthalpies and Gibbs energies of formation. Just type the name or the CAS number. And there's more: ready-made databases of <0>microorganisms</0> for bioprocesses, <1>foods and beverages</1> for food engineering and <2>refrigerants</2> for the refrigeration unit operation.",
+   "oSimulaFacilIa4": "SIMULA FÁCIL IA 4.0 gained an extended database with 39,756 compounds, on top of the 638 in the main database. Each compound has critical properties, acentric factor, normal boiling point, liquid density, ideal-gas Cp and enthalpy of vaporization; when data exist, also vapor pressure and enthalpies and Gibbs energies of formation. Just type the name or the CAS number. And there's more: ready-made databases of <0>microorganisms</0> for bioprocesses, <1>foods and beverages</1> for food engineering and <2>refrigerants</2> for the refrigeration unit operation.",
    "poling": "Poling",
    "pubchem": "PubChem",
    "qualidadeDosDados": "Data quality",
@@ -13807,9 +13868,7 @@
    "tenacidade": "Toughness"
   },
   "LAD_EL": {
-   "al": "Al",
    "ca": "Ca",
-   "mn": "Mn",
    "nb": "Nb",
    "si": "Si",
    "ti": "Ti"
@@ -13856,11 +13915,45 @@
    "saccharomycesCerevisiaeCat1Industria": "Saccharomyces cerevisiae CAT-1 (Brazilian industrial) — glucose, anaerobic: μmax only",
    "saccharomycesCerevisiaeCbs8066Glicos": "Saccharomyces cerevisiae CBS 8066 — glucose, anaerobic (Verduyn et al., 1990)"
   },
+  "MM_ADS": {
+   "hidroxidoFerricoGranular": "granular ferric hydroxide",
+   "resinaQuelante": "chelating resin"
+  },
+  "MM_ADS_N": {
+   "hidroxidoFerricoGranularGfhFeooh": "Granular ferric hydroxide (GFH, β-FeOOH)",
+   "resinaQuelanteIminodiaceticaFormaSod": "Iminodiacetic chelating resin (sodium form)"
+  },
   "MM_CEM": {
    "moinhoDeCimentoClinquerGesso": "cement mill: clinker + gypsum + additions"
   },
+  "MM_CUST": {
+   "adsorventePersonalizado": "custom adsorbent"
+  },
+  "MM_CUSTOM_DEF": {
+   "pb45008Cd": "Pb 45 0.08 Cd 15 0.04 Cu 20 0.05 Zn 12 0.03 Ni 10 0.03 Hg 80 0.2 Cr 35 0.06 As 4 0.02 Mn 5 0.02 Fe 10 0.03 Al 6 0.02"
+  },
+  "MM_CUSTOM_N": {
+   "personalizadoTabelaDeQmE": "Custom (table of qm and KL below)"
+  },
+  "MM_MET": {
+   "al": "Al",
+   "al2": "Al³⁺",
+   "fe": "Fe²⁺",
+   "mn": "Mn",
+   "mn2": "Mn²⁺"
+  },
+  "MM_NORMA": {
+   "conama357Classe2Qualidade": "CONAMA 357, class 2 (river quality)",
+   "conama430LancamentoDeEfluente": "CONAMA 430 (effluent discharge)",
+   "portariaGmMs8882021": "Portaria GM/MS 888/2021 (drinking water)"
+  },
   "MM_RAW": {
    "moinhoDeCruMisturaCrua": "raw mill: raw mix → raw meal (with drying)"
+  },
+  "MM_SEL": {
+   "informarAListaAbaixo": "enter the list below",
+   "soOsQuePassamDo": "only those above the limit at the inlet",
+   "todosOsIonsMetalicosDa": "all metal ions in the stream"
   },
   "MW_CONT": {
    "continuoTunelDeMicroOndas": "continuous: microwave tunnel with belt (feed → product)"
@@ -13982,13 +14075,20 @@
   },
   "TYPES": {
    "abacaxiFatias": "Pineapple (slices)",
+   "cadaColunaTemODiametro": "each column has the diameter and height below; the flow is split equally",
    "faixaUsual035A": "usual range: 0.35 to 0.55",
    "faixaUsual05A": "usual range: 0.5 to 10 1/h; blank = calculated from the kinetic fit",
+   "faixaUsual05A2": "usual range: 0.5 to 5 1/h for 0.5 to 1.5 mm grains",
    "faixaUsual15A": "usual range: 1.5 to 2 times the stoichiometric time, to see the whole curve",
+   "faixaUsual1A3": "usual range: 1 to 3 m (empty bed contact time of 5 to 20 min)",
+   "faixaUsual1A4": "usual range: 1 to 4 m in industrial columns (velocity of 5 to 15 m/h)",
+   "faixaUsual1A5": "usual range: 1 to 5 %",
    "faixaUsual200A450": "usual range: 200 to 450 kg/m³ for biochars, 450 to 550 for activated carbon and 650 to 850 for bone char",
+   "faixaUsual5A8": "usual range: 5 to 8; above a metal's precipitation pH, part of it reaches the column as a solid",
    "faixaUsualEmColunasDe": "usual range in laboratory columns: 0.3 to 2 mm",
    "faixaUsualEmLaboratorio1": "usual range in the laboratory: 1 to 5 cm (at least 20 times the particle size)",
-   "faixaUsualEmLaboratorio3": "usual range in the laboratory: 3 to 30 cm"
+   "faixaUsualEmLaboratorio3": "usual range in the laboratory: 3 to 30 cm",
+   "pbCdHgAsMn": "Pb Cd Hg As Mn"
   },
   "UHE": {
    "deMinasGerais": "in Minas Gerais",
@@ -14374,7 +14474,6 @@
    "destruicaoDoCianeto": "cyanide destruction",
    "gessoFormado": "Gypsum formed",
    "kgT": "{{v0}} / {{v1}} kg/t",
-   "limite": "Limit",
    "menosSoQueAEstequiometria": "less SO₂ than stoichiometric (2.46 g per g of CN): not all the cyanide is destroyed",
    "mgLLimiteMgL": "{{v0}} → {{v1}} mg/L (limit {{v2}} mg/L)",
    "oRejeitoSaiComMg": "the tailings leave with {{v0}} mg/L WAD CN, above {{v1}} mg/L (International Cyanide Code, for birds and animals at the dam): increase the SO₂",
@@ -16319,7 +16418,6 @@
    "confiraOPolimeroACaptura": "",
    "emOperacao1ReservaOcupadas": "{{v0}} in operation (+ 1 standby), {{v1}} % utilized; flow of {{v2}} m³/h",
    "energiaPotenciaEmOperacao": "Energy / power in operation",
-   "kgD": "kg/d",
    "kwhDKwKwhM": "{{v0}} kWh/d / {{v1}} kW ({{v2}} kWh/m³ of sludge)",
    "ligueOLodoAdensadoNa": "",
    "lodoAdensadoNaEntrada": "Thickened sludge at the inlet",
@@ -16547,7 +16645,6 @@
    "habitantes": "{{v0}} inhabitants",
    "lSHabLHab": "{{v0}} / {{v1}} / {{v2}} L/s ({{v3}} inhab × {{v4}} L/(inhab·d))",
    "mAdotadoM": "{{v0}} / {{v1}} m³ ({{v2}} m³ adopted)",
-   "mgL": "{{v0}} mg/L",
    "nivel": "Level",
    "oCloroResidualChegaA": "the residual chlorine reaches {{v0}} mg/L at the end of the network: Ordinance 888/2021 requires at least 0.2 mg/L throughout the system; increase the chlorine or rechlorinate",
    "oDiagramaDeMassasPede": "",
@@ -17342,6 +17439,86 @@
    "yoonNelsonKynTempoDe": "Yoon–Nelson: kYN · τ (time to 50 %)",
    "yoonNelsonR": "Yoon–Nelson (R² = {{v0}})",
    "yoonNelsonR2": "Yoon–Nelson: R²"
+  },
+  "hm_multi": {
+   "aColunaPassaDoLimite": "The column exceeds the {{v0}} limit almost from the start (at {{v1}} min): the bed is too short for this water. Increase the bed height or the number of columns, or change the adsorbent.",
+   "aCompeticaoComCaE": "Competition with Ca²⁺ and Mg²⁺ (hardness) and with dissolved organic matter is not in the model: it lowers the capacity, especially for the resin and activated carbon. Confirm with pilot column tests.",
+   "aResinaQuelanteQuaseNao": "The chelating resin hardly retains oxyanions such as {{v0}}: use granular ferric hydroxide for it.",
+   "adsorventePersonalizadoLinhaInformeQ": "custom adsorbent, line {{v0}}: enter positive qm and KL",
+   "adsorventePersonalizadoLinhaSimboloD": "custom adsorbent, line {{v0}}: unknown symbol \"{{v1}}\" (use Pb Cd Cu Zn Ni Hg Cr As Mn Fe Al)",
+   "aguaDeLavagemERegeneracao": "Backwash and regeneration water (reject)",
+   "aguaTratadaDentroDoLimite": "Treated water within the limit ({{v0}})",
+   "aguaTratadaMediaAteA": "treated water: average until breakthrough; reject: {{v0}} % of the water and the retained metals ({{v1}})",
+   "ate40MHNa": "up to 40 m/h for the resin",
+   "cSaidaLimite": "Outlet C ÷ limit",
+   "cadaMetalEntradaMediaNa": "— EACH METAL (inlet → outlet average until breakthrough)",
+   "capacidadeDeEquilibrioSozinhoCom": "{{v0}}: equilibrium capacity alone → with the other metals",
+   "capacidadeMaximaEAfinidadeDe": "{{v0}}: Langmuir maximum capacity and affinity",
+   "cargaDeEquilibrioCadaMetal": "Equilibrium loading: each metal alone and with the others",
+   "cargaDoLeitoNoFim": "Bed loading at the end of the simulation ({{v0}} d)",
+   "cationsEOxianionsAsV": "Cations and oxyanions (As(V), Cr(VI)) compete for the same sites in the model; in practice they partly occupy different sites, and the competition between them is smaller than calculated.",
+   "colunasEmParaleloDiametroAltura": "Columns in parallel · diameter · bed height",
+   "comOsOutrosMetais": "With the other metals",
+   "comoHidroxidoDeAluminio": "as aluminium hydroxide",
+   "comoHidroxidoOuCarbonato": "as hydroxide or carbonate",
+   "conama357Classe2": "CONAMA 357, class 2",
+   "conama430": "CONAMA 430",
+   "concentracaoNaSaidaLimite": "Outlet concentration ÷ limit ({{v0}})",
+   "consumoDeAdsorventeLeitoTempo": "Adsorbent use (bed ÷ service time)",
+   "curvasDeRupturaDosMetais": "Breakthrough curves of the metals in the same column ({{v0}})",
+   "diametroAlturaEDensidadeDo": "bed diameter, height and density must be positive",
+   "eluatoDaRegeneracao": "regeneration eluate",
+   "emPhParteDoPrecipita": "At pH {{v0}} part of the {{v1}} precipitates{{v2}}: the solids must be removed beforehand (settling and filtration), or they clog the bed. The column computes only the dissolved fraction.",
+   "entradaCC1": "Inlet (C/C₀ = 1)",
+   "entradaSaidaLimite": "{{v0}}: inlet → outlet · limit ({{v1}})",
+   "kgD": "{{v0}} % · {{v1}} kg/d",
+   "kgD2": "kg/d",
+   "ldfKfTipicoDoAdsorvente": "LDF: kf (adsorbent's typical value)",
+   "limite": "Limit",
+   "limiteDeMgL": "{{v0}} (limit of {{v1}} mg/L)",
+   "limiteDeSaidaUsadoNa": "Outlet limit used for breakthrough",
+   "massaDeAdsorvente": "Adsorbent mass",
+   "metalQueRompePrimeiro": "First metal to break through",
+   "mgG": "{{v0}} → {{v1}} mg/g",
+   "mgGLMg": "{{v0}} mg/g · {{v1}} L/mg",
+   "mgL": "{{v0}} → {{v1}} mg/L · {{v2}}",
+   "mgL2": "{{v0}} mg/L",
+   "nao": "no: {{v0}}",
+   "naoOLeitoSaturadoE": "no (the saturated bed is replaced)",
+   "nenhumIonMetalicoEscolhidoChega": "No chosen metal ion reaches the column: add the ions to the component list (Lead ion Pb²⁺, Manganese ion Mn²⁺…) and to the inlet stream.",
+   "nenhumMetalPassouDoLimite": "No metal exceeded the limit in the simulated time ({{v0}} d): the service time is at least that. Increase the simulated operating time to see the breakthrough.",
+   "nenhumNoTempoSimulado": "none in the simulated time",
+   "oEstaNaListaMas": "{{v0}} is on the list, but the component \"{{v1}}\" is not in the project's component list.",
+   "oFeSeOxidaA": "(Fe²⁺ oxidizes to Fe³⁺ and forms ferric hydroxide)",
+   "oMgLNaoEsta": "{{v0}} ({{v1}} mg/L) is not among the chosen metals: it passes through the column without being adsorbed and does not compete for the sites.",
+   "oNaoEstaNaTabela": "{{v0}} is not in the custom adsorbent table: it passes through the column without being adsorbed.",
+   "oSaiDaColunaCom": "{{v0}} leaves the column at up to {{v1}} times the inlet concentration (roll-up): the metals with higher affinity displace it from the sites. Replace the bed before its front reaches the outlet.",
+   "phDaAgua": "Water pH",
+   "portaria888": "Portaria 888",
+   "posicaoNoLeitoM": "Position in the bed (m)",
+   "queFicamNoLeitoSaturado": "which stay in the saturated bed, sent to a class I landfill",
+   "regeneracoesPorAno": "Regenerations per year",
+   "regeneravelNoLocal": "Regenerable on site",
+   "remocao": "Removal (%)",
+   "remocaoDeCadaMetalAte": "Removal of each metal until column breakthrough",
+   "remocaoRetido": "{{v0}}: removal · retained",
+   "resinaPorRegeneracaoOLeito": "Resin per regeneration (the whole bed)",
+   "rupturaDaColunaD": "Column breakthrough ({{v0}} d)",
+   "semLimite": "no limit",
+   "simAcidoDiluidoEDepois": "yes (dilute acid, then NaOH)",
+   "simEmTodosOsMetais": "yes, for all adsorbed metals",
+   "sozinhoNaColuna": "Alone in the column",
+   "t5A15MH": "5 to 15 m/h in granular beds",
+   "tempoD": "Time (d)",
+   "tempoDeContatoNoLeito": "Empty bed contact time of {{v0}} min: below 5 min, the mass transfer zone takes up much of the bed. Increase the bed height or the number of columns.",
+   "tempoDeOperacaoSimulado": "Simulated operating time",
+   "tempoDeServico": "— SERVICE TIME",
+   "tempoDeServicoAteA": "Service time until breakthrough",
+   "tempoEstequiometricoRupturaNoLimite": "{{v0}}: stoichiometric time · breakthrough at the limit · C/C₀ = 0.5",
+   "trocasDoLeitoPorAno": "Bed changes per year",
+   "vazaoDeAgua": "Water flow rate",
+   "velocidadeSuperficialDeMH": "Superficial velocity of {{v0}} m/h: above the usual range ({{v1}}); head loss and backwash expansion are high. Increase the diameter or the number of columns.",
+   "volumeDoLeitoTotal": "Bed volume (total)"
   },
   "humidAir": {
    "semOComponenteArNa": ""

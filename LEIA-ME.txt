@@ -1,3 +1,24 @@
+SIMULA FÁCIL IA 5.37.0 – Difusividade efetiva e energia de ativação na secagem (14/12/2026)
+=========================================================================================
+
+Pedido do autor: incluir a difusividade e a energia de ativação no ícone de cinética de secagem.
+
+- Nova aba "2. Difusividade e energia de ativação" na janela de cinética de secagem (o secador passou a ser a aba 3):
+  - Dados: t (min) na primeira coluna e uma coluna de MR (ou de X em base seca, com Xe) por temperatura, com a
+    temperatura em °C no cabeçalho (t 50 60 70).
+  - Geometria: placa (fatia com uma ou duas faces expostas), cilindro longo ou esfera, com a espessura ou o diâmetro.
+  - Difusividade efetiva em cada temperatura pela 2ª lei de Fick: série completa (ajuste não linear, IC de 95 %) e
+    inclinação de ln MR × t (primeiro termo, MR ≤ 0,7); também k e n de Page em cada temperatura.
+  - Energia de ativação e D0: reta de Arrhenius ln Deff × 1/T (com IC de Ea), pela inclinação, pela constante k de
+    Page e pelo ajuste global de todas as curvas juntas, Deff = Dref·exp[−Ea/R·(1/T − 1/Tref)].
+  - Barras deslizantes de Dref (Deff na temperatura média) e Ea movem todas as curvas ao mesmo tempo; o ajuste
+    global aparece em vermelho, com botões para voltar a ele ou à reta de Arrhenius em 2 etapas.
+  - Gráficos: MR × t em cada temperatura, ln Deff × 1000/T e ln MR × t.
+- O exemplo "Fatias de maçã a 60 °C" traz a tabela preenchida a 50, 60 e 70 °C (Ea ≈ 30 kJ/mol, Deff ≈ 4,6·10⁻¹⁰ m²/s
+  a 60 °C; dados ilustrativos gerados para a aula). Os resultados do bloco incluem Deff e Ea.
+- A aba da coluna de adsorção passou a se chamar "3. Coluna contínua: curva de ruptura (breakthrough)", para ficar
+  claro que a janela de adsorção também ajusta o sistema contínuo.
+
 SIMULA FÁCIL IA 5.36.0 – Ajuste de adsorção e cinética de secagem (14/12/2026)
 ==============================================================================
 

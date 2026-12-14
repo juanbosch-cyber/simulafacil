@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.34.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.35.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1925,7 +1925,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.34.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.35.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2081,7 +2081,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.34.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.35.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -3634,6 +3634,9 @@ window.SIMULAFACIL_CONFIG = {
     { id: 'hg-ion', name: 'Íon mercúrio Hg²⁺ (soluto, M=200,59)', formula: 'Hg2+', mw: 200.59, rho: 13530, nv: true, cpl: 28, tags: 'mercúrio mercurio metal pesado contaminante rio garimpo' },
     { id: 'cr6-ion', name: 'Cromo hexavalente Cr(VI) (cromato; soluto, como Cr, M=52,00)', formula: 'CrO4 2-', mw: 51.996, rho: 7190, nv: true, cpl: 23.4, tags: 'cromo hexavalente cromato metal pesado contaminante curtume' },
     { id: 'as5-ion', name: 'Arsênio As(V) (arsenato; soluto, como As, M=74,92)', formula: 'AsO4 3-', mw: 74.922, rho: 5730, nv: true, cpl: 24.6, tags: 'arsênio arsenio arsenato contaminante rio mineração' },
+    // versão 5.35: ferro e alumínio dissolvidos, para a coluna de adsorção multimetais (a massa molar é a do elemento, para dar mg/L do metal)
+    { id: 'fe-ion', name: 'Íon ferro Fe²⁺ dissolvido (soluto, como Fe, M=55,85)', formula: 'Fe2+', mw: 55.845, rho: 7874, nv: true, cpl: 25.1, tags: 'ferro dissolvido metal contaminante rio água efluente' },
+    { id: 'al-ion', name: 'Íon alumínio Al³⁺ dissolvido (soluto, como Al, M=26,98)', formula: 'Al3+', mw: 26.982, rho: 2700, nv: true, cpl: 24.2, tags: 'alumínio aluminio dissolvido metal contaminante rio água efluente' },
     { id: 'inert-solid', name: 'Sólido inerte (farelo/torta)', formula: '(C6H10O5)n', mw: 162.14, rho: 1500, solid: true, cpl: 210 },
     { id: 'glucose', name: 'Glicose (soluto não volátil)', formula: 'C6H12O6', mw: 180.156, rho: 1540, nv: true, cpl: 219 },
     // solutos de bebidas (refrigerantes, energéticos): não voláteis; c_p do sólido
@@ -5013,6 +5016,13 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   const HM_ADS_N = ['Carvão de osso bovino (bone char)', 'Carvão ativado granular de casca de coco', 'Biocarvão de capim-elefante (500 °C)', 'Biocarvão de bagaço de cana (500 °C)', 'Biocarvão de casca de arroz (500 °C)', 'Biocarvão de esterco bovino (500 °C)'];
   const HM_CUSTOM_N = 'Personalizado (informar os parâmetros abaixo)';
   const HM_DATA = ['ilustrativos (gerados com valores típicos da literatura)', 'meus dados (tabelas abaixo)'];
+  // versão 5.35: listas da coluna de adsorção multimetais (os dados ficam em MM_ADS e MM_MET, perto do IMPL)
+  const MM_ADS_N = ['Carvão ativado granular de casca de coco', 'Carvão de osso bovino (bone char)', 'Hidróxido férrico granular (GFH, β-FeOOH)', 'Resina quelante iminodiacética (forma sódica)'];
+  const MM_CUSTOM_N = 'Personalizado (tabela de qm e KL abaixo)';
+  const MM_SEL = ['todos os íons metálicos da corrente', 'só os que passam do limite na entrada', 'informar a lista abaixo'];
+  const MM_NORMA = ['CONAMA 357, classe 2 (qualidade do rio)', 'CONAMA 430 (lançamento de efluente)', 'Portaria GM/MS 888/2021 (água potável)'];
+  // tabela de partida do adsorvente personalizado: símbolo, qm (mg/g) e KL (L/mg) de cada metal (valores típicos do carvão ativado)
+  const MM_CUSTOM_DEF = 'Pb 45 0.08\nCd 15 0.04\nCu 20 0.05\nZn 12 0.03\nNi 10 0.03\nHg 80 0.2\nCr 35 0.06\nAs 4 0.02\nMn 5 0.02\nFe 10 0.03\nAl 6 0.02';
   // tabelas de partida do modo "meus dados": os dados ilustrativos do chumbo no carvão de osso (troque pelos seus)
   const HM_ISO_DEF = '0.263 9.7\n0.893 24.3\n1.82 37.8\n3.67 55.6\n11.6 83.4\n38.7 107.4\n127 126.2\n175 121.4\n273 127.7';
   const HM_KIN_DEF = '0 0.0\n2 5.5\n5 12.4\n10 21.7\n15 29.5\n20 34.8\n30 43.7\n45 51.7\n60 58.4\n90 66.8\n120 71.1\n180 75.1\n240 76.9\n360 81.9\n480 83.6\n720 82.1\n1440 91.4';
@@ -5994,6 +6004,22 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'lim', label: 'Limite de saída que define a ruptura (vem com o limite da CONAMA 430 do metal)', u: 'mg/L', def: 0.5, fill: q => hmMetOf(q.metal).c430, hint: q => hmHintLim(q) },
       { k: 'tEnd', label: 'Tempo de operação da coluna (vazio = 1,6 vez o tempo estequiométrico)', u: 'h', def: '', auto: r => hmAuto(r, 'tEnd'), hint: 'faixa usual: 1,5 a 2 vezes o tempo estequiométrico, para ver a curva inteira' },
       { k: 'Qp', label: 'Vazão de projeto para o aumento de escala', u: 'm³/h', def: 1 }] },
+    hm_multi: { label: 'Coluna de adsorção multimetais (Langmuir estendido): vários metais disputam os sítios de carvão ativado, carvão de osso, hidróxido férrico granular ou resina quelante; curvas de ruptura, tempo de serviço e rejeito', cat: 'Adsorção e difusão', ins: ['feed'], outs: ['product', 'waste'], params: [
+      { k: 'ads', label: 'Adsorvente', type: 'select', options: MM_ADS_N.concat([MM_CUSTOM_N]), def: MM_ADS_N[0], link: (q, old) => mmLinkAds(q, old) },
+      { k: 'custom', label: 'Adsorvente personalizado: uma linha por metal com o símbolo, qm (mg/g) e KL (L/mg)', type: 'matrix', def: MM_CUSTOM_DEF, when: q => q.ads === MM_CUSTOM_N },
+      { k: 'sel', label: 'Metais que a coluna adsorve', type: 'select', options: MM_SEL, def: MM_SEL[0] },
+      { k: 'list', label: 'Lista de metais (símbolos separados por espaço: Pb Cd Cu Zn Ni Hg Cr As Mn Fe Al)', type: 'string', def: 'Pb Cd Hg As Mn', when: q => q.sel === MM_SEL[2] },
+      { k: 'norma', label: 'Limite de saída que define a ruptura', type: 'select', options: MM_NORMA, def: MM_NORMA[0] },
+      { k: 'pH', label: 'pH da água na coluna', u: '', def: 7, hint: 'faixa usual: 5 a 8; acima do pH de precipitação de um metal, parte dele chega à coluna como sólido' },
+      { k: 'nC', label: 'Colunas em paralelo', u: '', def: 1, hint: 'cada coluna tem o diâmetro e a altura abaixo; a vazão se divide igualmente' },
+      { k: 'Dc', label: 'Diâmetro de cada coluna', u: 'm', def: 1.5, hint: 'faixa usual: 1 a 4 m nas colunas industriais (velocidade de 5 a 15 m/h)' },
+      { k: 'Lc', label: 'Altura do leito', u: 'm', def: 1.5, hint: 'faixa usual: 1 a 3 m (tempo de contato no leito vazio de 5 a 20 min)' },
+      { k: 'rhoB', label: 'Densidade do leito (vem com o valor típico do adsorvente)', u: 'kg/m³', def: 480, fill: q => mmAdsOf(q.ads).rho },
+      { k: 'epsB', label: 'Porosidade do leito (vem com o valor típico do adsorvente)', u: '0–1', def: 0.42, fill: q => mmAdsOf(q.ads).eps },
+      { k: 'kf', label: 'Coeficiente de transferência de massa kf (LDF) (vazio = típico do adsorvente)', u: '1/h', def: '', auto: r => mmAuto(r, 'kf'), hint: 'faixa usual: 0,5 a 5 1/h para grãos de 0,5 a 1,5 mm' },
+      { k: 'tEnd', label: 'Tempo de operação simulado (vazio = 1,5 vez o maior tempo estequiométrico)', u: 'd', def: '', auto: r => mmAuto(r, 'tEnd') },
+      { k: 'rej', label: 'Água de lavagem e regeneração (fração da água que entra)', u: '%', def: 2, hint: 'faixa usual: 1 a 5 %' },
+      { k: 'nodes', label: 'Pontos da malha ao longo do leito', u: '', def: 40 }] },
     ro_membrane: { label: 'Osmose reversa (membranas em espiral): pressão osmótica, fluxo de permeado, área, número de elementos, recuperação e energia da bomba', cat: 'Membranas e troca iônica', ins: ['feed'], outs: ['permeate', 'concentrate'], params: [
       { k: 'spec', label: 'Especificar', type: 'select', options: ['°Brix do concentrado', 'recuperação de água (permeado ÷ água da alimentação)'], def: '°Brix do concentrado' },
       { k: 'BxC', label: '°Brix do concentrado (sólidos dissolvidos, % em massa)', u: '°Bx', def: 25, when: q => !/^recupera/.test(q.spec || '') },
@@ -12295,6 +12321,217 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     if (!met.an && met.pHp) pser.push({ name: 'Início da precipitação do hidróxido (pH ' + f2(met.pHp) + ')', x: [met.pHp, met.pHp], y: [0, 1.1], color: '#d1302b', width: 2, dash: 'dash' });
     plots.push({ kind: 'curves', title: 'Efeito do pH na capacidade de adsorção', data: { xLabel: 'pH', yLabel: 'q / q(pH ótimo)', yRange: [0, 1.15], xRange: [1.5, 10], series: pser } });
     return { out: { product: out }, res, warn, plots, hm: { iso: iso.map(r => [r[0], r[1]]), kin, col, auto: { kf: kfA, tEnd: tEndA } } };
+  };
+
+  /* ------------------------------------------------------------------ coluna de adsorção multimetais (Langmuir estendido, leito fixo) */
+  // metais: limites em mg/L do elemento (CONAMA 357 classe 2, CONAMA 430 e Portaria GM/MS 888/2021; null = sem limite),
+  // pH ótimo (pHo), início da precipitação (pHp, cátions) e pKa do oxiânion (pK, ânions), como no bloco de metais em carvões
+  const MM_MET = [
+    { e: 'Pb', s: 'Pb²⁺', id: 'pb-ion', an: false, lim: [0.01, 0.5, 0.01], pHo: 5, pHp: 6.5 },
+    { e: 'Cd', s: 'Cd²⁺', id: 'cd-ion', an: false, lim: [0.001, 0.2, 0.003], pHo: 6, pHp: 8.5 },
+    { e: 'Cu', s: 'Cu²⁺', id: 'cu-ion', an: false, lim: [0.009, 1.0, 2.0], pHo: 5, pHp: 6 },
+    { e: 'Zn', s: 'Zn²⁺', id: 'zn-ion', an: false, lim: [0.18, 5.0, 5.0], pHo: 6, pHp: 7.5 },
+    { e: 'Ni', s: 'Ni²⁺', id: 'ni-ion', an: false, lim: [0.025, 2.0, 0.07], pHo: 6.5, pHp: 8 },
+    { e: 'Hg', s: 'Hg²⁺', id: 'hg-ion', an: false, lim: [0.0002, 0.01, 0.001], pHo: 5.5, pHp: 7 },
+    { e: 'Cr', s: 'Cr(VI)', id: 'cr6-ion', an: true, lim: [0.05, 0.1, 0.05], pHo: 2, pK: 4 },
+    { e: 'As', s: 'As(V)', id: 'as5-ion', an: true, lim: [0.01, 0.5, 0.01], pHo: 4, pK: 6.5 },
+    { e: 'Mn', s: 'Mn²⁺', id: 'mn-ion', an: false, lim: [0.1, 1.0, 0.1], pHo: 6.5, pHp: 8.5 },
+    { e: 'Fe', s: 'Fe²⁺', id: 'fe-ion', an: false, lim: [0.3, 15, 0.3], pHo: 5, pHp: 6.5 },
+    { e: 'Al', s: 'Al³⁺', id: 'al-ion', an: false, lim: [0.1, null, 0.2], pHo: 5, pHp: 6 }];
+  // adsorventes: Langmuir qm (mg/g) e KL (L/mg) de cada metal, na ordem de MM_MET (valores típicos da literatura, ordem de grandeza);
+  // carvão ativado e carvão de osso com os mesmos valores do bloco de metais em carvões; t½ = meia-vida da adsorção (min), que dá o kf
+  const MM_ADS = [
+    { n: MM_ADS_N[0], sh: 'carvão ativado', rho: 480, eps: 0.42, th: 60, regen: false,
+      qm: [45, 15, 20, 12, 10, 80, 35, 4, 5, 10, 6], KL: [0.08, 0.04, 0.05, 0.03, 0.03, 0.2, 0.06, 0.02, 0.02, 0.03, 0.02] },
+    { n: MM_ADS_N[1], sh: 'carvão de osso', rho: 750, eps: 0.40, th: 30, regen: false,
+      qm: [130, 45, 42, 35, 25, 22, 8, 12, 15, 20, 10], KL: [0.2, 0.08, 0.1, 0.06, 0.05, 0.05, 0.02, 0.05, 0.04, 0.05, 0.04] },
+    { n: MM_ADS_N[2], sh: 'hidróxido férrico granular', rho: 1200, eps: 0.38, th: 90, regen: false,
+      qm: [30, 8, 20, 10, 6, 12, 15, 40, 6, 15, 5], KL: [0.5, 0.1, 0.3, 0.1, 0.05, 0.2, 0.3, 1.5, 0.05, 0.2, 0.05] },
+    { n: MM_ADS_N[3], sh: 'resina quelante', rho: 720, eps: 0.38, th: 10, regen: true,
+      qm: [180, 110, 85, 70, 70, 150, 2, 2, 50, 60, 25], KL: [1.0, 0.3, 2.0, 0.4, 0.6, 1.5, 0.005, 0.005, 0.08, 0.3, 0.2] }];
+  const MM_CUST = { n: MM_CUSTOM_N, sh: 'adsorvente personalizado', rho: 500, eps: 0.45, th: 30, regen: false };
+  const mmAdsOf = n => MM_ADS.find(a => a.n === n) || (n === MM_CUSTOM_N ? MM_CUST : MM_ADS[0]);
+  function mmLinkAds(q, old) {   // ao trocar o adsorvente, os valores típicos novos entram no lugar dos antigos; um valor digitado fica
+    const a = mmAdsOf(old), b = mmAdsOf(q.ads), o = {};
+    [['rhoB', 'rho'], ['epsB', 'eps']].forEach(([k, c]) => { if (hmSame(q[k], a[c])) o[k] = b[c]; });
+    return o;
+  }
+  const mmAuto = (r, k) => r && r.mm && r.mm.auto && isFinite(r.mm.auto[k]) ? (+r.mm.auto[k]).toLocaleString(sfLocale(), { maximumSignificantDigits: 3 }) : null;
+
+  IMPL.hm_multi = function (th, b, ins) {
+    const s = ins.feed, p = b.params, warn = [], plots = [], f2 = v => nfx(v);
+    const fpr = (x, n) => x.toPrecision(n).replace('.', sfSepDec());
+    if (!s || !(s.F > 0)) throw new Error('conecte a corrente de água contaminada');
+    const v0 = s.F * th.vL(s.z) * 1000;                        // L/s
+    if (!(v0 > 0)) throw new Error('vazão de líquido nula na entrada');
+    const Q = v0 / 1000;                                        // m³/s
+    const custom = p.ads === MM_CUSTOM_N, ad = mmAdsOf(p.ads), ia = MM_ADS.indexOf(ad);
+    const iN = Math.max(0, MM_NORMA.indexOf(p.norma)), nNorma = ['CONAMA 357, classe 2', 'CONAMA 430', 'Portaria 888'][iN];
+    const pH = clamp(num(p.pH, 7), 1, 12);
+    // isotermas de cada metal no adsorvente escolhido (o personalizado vem da tabela)
+    let cust = null;
+    if (custom) {
+      cust = {};
+      String(p.custom || '').split(/\n/).map(l => l.trim()).filter(l => l && !/^#/.test(l)).forEach((l, k) => {
+        const w = l.replace(/,/g, '.').split(/[\s;\t]+/), ln = k + 1;
+        const m = MM_MET.find(x => x.e.toLowerCase() === String(w[0] || '').toLowerCase());
+        if (!m) throw new Error('adsorvente personalizado, linha ' + ln + ': símbolo "' + w[0] + '" desconhecido (use Pb Cd Cu Zn Ni Hg Cr As Mn Fe Al)');
+        const qm = +w[1], KL = +w[2];
+        if (!(qm >= 0 && KL >= 0)) throw new Error('adsorvente personalizado, linha ' + ln + ': informe qm e KL positivos');
+        cust[m.e] = { qm, KL };
+      });
+    }
+    // metais escolhidos
+    const lim = m => m.lim[iN];
+    const lista = String(p.list || '').split(/[\s,;]+/).map(x => x.trim().toLowerCase()).filter(Boolean);
+    const sel = p.sel === MM_SEL[2] ? 2 : p.sel === MM_SEL[1] ? 1 : 0;
+    const conc = k => s.flows[k] / v0 * th.c[k].mw * 1000;  // mg/L do elemento
+    const act = [];
+    MM_MET.forEach(m => {
+      const k = th.ids.indexOf(m.id);
+      if (k < 0 || !(s.flows[k] > 0)) return;
+      const C0 = conc(k);
+      const escolhido = sel === 0 || (sel === 1 && lim(m) != null && C0 > lim(m)) || (sel === 2 && lista.indexOf(m.e.toLowerCase()) >= 0);
+      if (!escolhido) { warn.push('O ' + m.s + ' (' + fpr(C0, 3) + ' mg/L) não está entre os metais escolhidos: passa pela coluna sem ser adsorvido e não disputa os sítios.'); return; }
+      const iso = custom ? cust[m.e] : { qm: ad.qm[MM_MET.indexOf(m)], KL: ad.KL[MM_MET.indexOf(m)] };
+      if (!iso) { warn.push('O ' + m.s + ' não está na tabela do adsorvente personalizado: passa pela coluna sem ser adsorvido.'); return; }
+      const fpH = hmPH(m, pH);
+      act.push({ m, k, C0, qm: iso.qm * fpH, K: iso.KL, fpH, lim: lim(m) });
+      if (!m.an && m.pHp && pH > m.pHp) warn.push('Em pH ' + f2(pH) + ' parte do ' + m.s + ' precipita' + (m.e === 'Fe' ? ' (o Fe²⁺ se oxida a Fe³⁺ e forma hidróxido férrico)' : m.e === 'Al' ? ' como hidróxido de alumínio' : ' como hidróxido ou carbonato') + ': os sólidos devem ser retirados antes (decantação e filtração), senão entopem o leito. A coluna calcula só a fração dissolvida.');
+      if (m.an && ia === 3) warn.push('A resina quelante quase não retém oxiânions como o ' + m.s + ': use hidróxido férrico granular para ele.');
+    });
+    MM_MET.forEach(m => { if (sel === 2 && lista.indexOf(m.e.toLowerCase()) >= 0 && th.ids.indexOf(m.id) < 0) warn.push('O ' + m.s + ' está na lista, mas o componente "' + m.id + '" não está na lista de componentes do projeto.'); });
+    // geometria do leito
+    const nC = Math.max(1, Math.round(num(p.nC, 1))), Dc = num(p.Dc, 1.5), Lc = num(p.Lc, 1.5);
+    const rhoB = num(p.rhoB, ad.rho), eps = clamp(num(p.epsB, ad.eps), 0.2, 0.8);
+    if (!(Dc > 0 && Lc > 0 && rhoB > 0)) throw new Error('diâmetro, altura e densidade do leito devem ser positivos');
+    const A = nC * Math.PI * Dc * Dc / 4, us = Q / A, Vb = A * Lc, EBCT = Vb / Q / 60, mAds = rhoB * Vb;   // m², m/s, m³, min, kg
+    const kfA = Math.LN2 / ad.th * 60, kf = (num(p.kf, 0) > 0 ? num(p.kf, 0) : kfA) / 3600;              // 1/h → 1/s
+    const rej = clamp(num(p.rej, 2), 0, 50) / 100;
+    if (EBCT < 5) warn.push('Tempo de contato no leito vazio de ' + f2(EBCT) + ' min: abaixo de 5 min, a zona de transferência de massa ocupa boa parte do leito. Aumente a altura do leito ou o número de colunas.');
+    if (us * 3600 > (ia === 3 ? 40 : 20)) warn.push('Velocidade superficial de ' + f2(us * 3600) + ' m/h: acima da faixa usual (' + (ia === 3 ? 'até 40 m/h na resina' : '5 a 15 m/h nos leitos granulares') + '); a perda de carga e a expansão na lavagem ficam altas. Aumente o diâmetro ou o número de colunas.');
+    // saídas sem metais adsorvidos: só a divisão da água de lavagem
+    const prodF = s.flows.map(f => f * (1 - rej)), wasteF = s.flows.map(f => f * rej);
+    const res = [
+      { k: 'Adsorvente', v: ad.n, u: '' }, { k: 'Regenerável no local', v: ad.regen ? 'sim (ácido diluído e depois NaOH)' : 'não (o leito saturado é trocado)', u: '' },
+      { k: 'Limite de saída usado na ruptura', v: MM_NORMA[iN], u: '' }, { k: 'pH da água', v: pH, u: '' },
+      { k: 'Colunas em paralelo · diâmetro · altura do leito', v: nC + ' · ' + f2(Dc) + ' m · ' + f2(Lc) + ' m', u: '' },
+      { k: 'Volume do leito (total)', v: Vb, u: 'm³' }, { k: 'Massa de adsorvente', v: mAds / 1000, u: 't' },
+      { k: 'Vazão de água', v: Q * 3600, u: 'm³/h' }, { k: 'Velocidade superficial', v: us * 3600, u: 'm/h' },
+      { k: 'Tempo de contato no leito vazio (EBCT)', v: EBCT, u: 'min' },
+      { k: num(p.kf, 0) > 0 ? 'LDF: kf (informado)' : 'LDF: kf (típico do adsorvente)', v: kf * 3600, u: '1/h' }];
+    if (!act.length) {
+      warn.push('Nenhum íon metálico escolhido chega à coluna: inclua os íons na lista de componentes (Íon chumbo Pb²⁺, Íon manganês Mn²⁺…) e na corrente de entrada.');
+      return { out: { product: mkStream(th, prodF, s.T, s.P), waste: mkStream(th, wasteF, s.T, s.P) }, res, warn, plots, mm: { auto: { kf: kfA } } };
+    }
+    const n = act.length, qm = act.map(a => a.qm), K = act.map(a => a.K), C0 = act.map(a => a.C0);
+    const qstar = (C, out) => { let D = 1; for (let i = 0; i < n; i++) D += K[i] * Math.max(C[i], 0); for (let i = 0; i < n; i++) out[i] = qm[i] * K[i] * Math.max(C[i], 0) / D; return D; };
+    const q0 = new Float64Array(n); qstar(C0, q0);              // carga em equilíbrio com a água de entrada (competitiva), mg/g
+    const tSt = act.map((a, i) => rhoB * q0[i] * Lc / (us * C0[i]));          // s: tempo estequiométrico de cada frente (teoria do equilíbrio)
+    const regs = act.filter(a => a.lim != null).map(a => act.indexOf(a));
+    const tRef = Math.max(...(regs.length ? regs : act.map((a, i) => i)).map(i => tSt[i]));
+    const tEndA = 1.5 * tRef / 86400;                            // d
+    const tEnd = (num(p.tEnd, 0) > 0 ? num(p.tEnd, 0) : tEndA) * 86400;
+    // malha: pontos ao longo do leito; fluido em regime pseudoestacionário (o líquido retido é pequeno diante da carga do sólido);
+    // em cada passo, o balanço de massa de cada ponto é resolvido por Newton com a LDF integrada no passo (conservativo e estável)
+    const N = clamp(Math.round(num(p.nodes, 40)), 10, 200), dz = Lc / N;
+    const q = Array.from({ length: N }, () => new Float64Array(n)), Cn = Array.from({ length: N }, () => new Float64Array(n));
+    const qs = new Float64Array(n), J = Array.from({ length: n }, () => new Float64Array(n + 1)), Fv = new Float64Array(n), Cg = new Float64Array(n);
+    const tt = [0], cout = act.map(() => [0]);
+    let t = 0, guard = 0, mIn = 0, mOut = act.map(() => 0);
+    const dtMin = tEnd * 1e-4, dtMax = tEnd / 800;
+    while (t < tEnd - 1e-9 && guard++ < 20000) {
+      const dt = Math.min(Math.max(dtMin, 0.004 * t), dtMax, tEnd - t);
+      const phi = Math.exp(-kf * dt), a = rhoB * (1 - phi) * dz / (us * dt);
+      let up = C0;
+      for (let z = 0; z < N; z++) {
+        const C = Cn[z], qo = q[z];
+        for (let i = 0; i < n; i++) Cg[i] = Math.min(Math.max(C[i], 0), up[i] * 3 + 1e-12) || up[i];
+        for (let it = 0; it < 30; it++) {
+          const D = qstar(Cg, qs);
+          let err = 0;
+          for (let i = 0; i < n; i++) { Fv[i] = Cg[i] + a * (qs[i] - qo[i]) - up[i]; err = Math.max(err, Math.abs(Fv[i]) / (C0[i] + 1e-12)); }
+          if (err < 1e-10) break;
+          for (let i = 0; i < n; i++) { for (let j = 0; j < n; j++) J[i][j] = (i === j ? 1 : 0) + a * qm[i] * K[i] * ((i === j ? D : 0) - Math.max(Cg[i], 0) * K[j]) / (D * D); J[i][n] = -Fv[i]; }
+          for (let c = 0; c < n; c++) {                             // eliminação de Gauss com pivotamento parcial
+            let pv = c; for (let r = c + 1; r < n; r++) if (Math.abs(J[r][c]) > Math.abs(J[pv][c])) pv = r;
+            if (pv !== c) { const tmp = J[c]; J[c] = J[pv]; J[pv] = tmp; }
+            for (let r = c + 1; r < n; r++) { const f = J[r][c] / J[c][c]; if (f) for (let j = c; j <= n; j++) J[r][j] -= f * J[c][j]; }
+          }
+          for (let r = n - 1; r >= 0; r--) { let sum = J[r][n]; for (let j = r + 1; j < n; j++) sum -= J[r][j] * Fv[j]; Fv[r] = sum / J[r][r]; }
+          let lam = 1; for (let i = 0; i < n; i++) if (Cg[i] + Fv[i] < 0) lam = Math.min(lam, 0.9 * Cg[i] / Math.max(-Fv[i], 1e-300));
+          for (let i = 0; i < n; i++) Cg[i] = Math.max(Cg[i] + lam * Fv[i], 0);
+        }
+        qstar(Cg, qs);
+        for (let i = 0; i < n; i++) { C[i] = Cg[i]; qo[i] = qs[i] + (qo[i] - qs[i]) * phi; }
+        up = C;
+      }
+      t += dt; tt.push(t);
+      for (let i = 0; i < n; i++) cout[i].push(Cn[N - 1][i]);
+    }
+    // ruptura de cada metal (saída acima do limite) e da coluna (o primeiro metal regulado que passa do limite)
+    const cross = (i, c) => { const y = cout[i]; for (let k = 1; k < y.length; k++) if (y[k] > c) return y[k - 1] >= c ? tt[k - 1] : tt[k - 1] + (tt[k] - tt[k - 1]) * (c - y[k - 1]) / (y[k] - y[k - 1]); return null; };
+    const tbr = act.map((x, i) => x.lim != null ? cross(i, x.lim) : null);
+    const t50 = act.map((x, i) => cross(i, 0.5 * x.C0));
+    const firsts = act.map((x, i) => i).filter(i => tbr[i] != null).sort((i, j) => tbr[i] - tbr[j]);
+    const iCtl = firsts.length ? firsts[0] : -1;
+    let tS = iCtl >= 0 ? tbr[iCtl] : tEnd;
+    if (iCtl < 0) warn.push('Nenhum metal passou do limite no tempo simulado (' + f2(tEnd / 86400) + ' d): o tempo de serviço é pelo menos esse. Aumente o tempo de operação simulado para ver a ruptura.');
+    // concentração média na saída até a ruptura (integral da curva), com piso no primeiro intervalo
+    const avg = act.map((x, i) => {
+      if (!(tS > 0)) return cout[i][1];
+      let sI = 0; for (let k = 1; k < tt.length; k++) { const a0 = tt[k - 1], a1 = Math.min(tt[k], tS); if (a1 <= a0) break; const y1 = cout[i][k - 1] + (cout[i][k] - cout[i][k - 1]) * (a1 - a0) / (tt[k] - a0); sI += 0.5 * (cout[i][k - 1] + y1) * (a1 - a0); }
+      return sI / tS;
+    });
+    if (tS < 3600) warn.push('A coluna passa do limite de ' + act[iCtl].m.s + ' quase desde o início (em ' + f2(tS / 60) + ' min): o leito é curto para essa água. Aumente a altura do leito ou o número de colunas, ou troque o adsorvente.');
+    act.forEach((x, i) => {
+      const mx = Math.max(...cout[i]) / x.C0;
+      if (mx > 1.05) warn.push('O ' + x.m.s + ' sai da coluna com até ' + f2(mx) + ' vezes a concentração de entrada (roll-up): os metais de maior afinidade o deslocam dos sítios. Troque o leito antes que a frente dele chegue à saída.');
+    });
+    if (act.some(x => x.m.an) && act.some(x => !x.m.an)) warn.push('Cátions e oxiânions (As(V), Cr(VI)) disputam os mesmos sítios no modelo; na prática ocupam sítios em parte diferentes, e a competição entre eles é menor do que a calculada.');
+    warn.push('A competição com Ca²⁺ e Mg²⁺ (dureza) e com a matéria orgânica dissolvida não está no modelo: ela reduz a capacidade, sobretudo na resina e no carvão ativado. Confirme com ensaios em coluna piloto.');
+    // correntes: a água tratada sai com a média até a ruptura; os metais retidos saem no rejeito (eluato da regeneração ou leito saturado)
+    act.forEach((x, i) => { const fin = s.flows[x.k]; prodF[x.k] = fin * (1 - rej) * avg[i] / x.C0; wasteF[x.k] = fin - prodF[x.k]; });
+    const cyc = tS / 86400, kgDay = mAds / Math.max(cyc, 1e-9);
+    res.push(
+      { k: '— TEMPO DE SERVIÇO', v: '', u: '' },
+      { k: 'Metal que rompe primeiro', v: iCtl >= 0 ? act[iCtl].m.s + ' (limite de ' + fpr(act[iCtl].lim, 2) + ' mg/L)' : 'nenhum no tempo simulado', u: '' },
+      { k: 'Tempo de serviço até a ruptura', v: cyc, u: 'd' },
+      { k: 'Volumes de leito tratados até a ruptura', v: Q * tS / Vb, u: 'BV' },
+      { k: ad.regen ? 'Regenerações por ano' : 'Trocas do leito por ano', v: 365 / Math.max(cyc, 1e-9), u: '' },
+      { k: ad.regen ? 'Resina por regeneração (o leito inteiro)' : 'Consumo de adsorvente (leito ÷ tempo de serviço)', v: ad.regen ? mAds / 1000 : kgDay, u: ad.regen ? 't' : 'kg/d' },
+      { k: 'Tempo de operação simulado', v: tEnd / 86400, u: 'd' },
+      { k: 'Água de lavagem e regeneração (rejeito)', v: rej * Q * 86400, u: 'm³/d' },
+      { k: '— CADA METAL (entrada → média na saída até a ruptura)', v: '', u: '' });
+    act.forEach((x, i) => {
+      res.push({ k: x.m.s + ': entrada → saída · limite (' + nNorma + ')', v: fpr(x.C0, 3) + ' → ' + fpr(avg[i], 3) + ' mg/L · ' + (x.lim != null ? fpr(x.lim, 2) + ' mg/L' : 'sem limite'), u: '' });
+      res.push({ k: x.m.s + ': remoção · retido', v: f2(100 * (1 - avg[i] / x.C0)) + ' % · ' + fpr((x.C0 - avg[i]) * Q * 86.4, 3) + ' kg/d', u: '' });
+      res.push({ k: x.m.s + ': capacidade de equilíbrio sozinho → com os outros metais', v: fpr(x.qm * x.K * x.C0 / (1 + x.K * x.C0), 3) + ' → ' + fpr(q0[i], 3) + ' mg/g', u: '' });
+      res.push({ k: x.m.s + ': capacidade máxima e afinidade de Langmuir', v: f2(x.qm) + ' mg/g · ' + fpr(x.K, 2) + ' L/mg', u: '' });
+      res.push({ k: x.m.s + ': tempo estequiométrico · ruptura no limite · C/C₀ = 0,5', v: f2(tSt[i] / 86400) + ' d · ' + (tbr[i] != null ? f2(tbr[i] / 86400) + ' d' : x.lim != null ? 'não atingida' : 'sem limite') + ' · ' + (t50[i] != null ? f2(t50[i] / 86400) + ' d' : 'não atingido'), u: '' });
+    });
+    const okAll = act.every((x, i) => x.lim == null || avg[i] <= x.lim * (1 + 1e-9));
+    res.push({ k: 'Água tratada dentro do limite (' + nNorma + ')', v: okAll ? 'sim, em todos os metais adsorvidos' : 'não: ' + act.filter((x, i) => x.lim != null && avg[i] > x.lim * (1 + 1e-9)).map(x => x.m.s).join(', '), u: '' });
+    res.push({ k: 'Corrente de saída', v: 'água tratada: média até a ruptura; rejeito: ' + f2(100 * rej) + ' % da água e os metais retidos (' + (ad.regen ? 'eluato da regeneração' : 'que ficam no leito saturado, levado a aterro classe I') + ')', u: '' });
+    // gráficos
+    const days = tt.map(x => x / 86400), cols = ['#2563c9', '#d1495b', '#2e9e6b', '#e0a100', '#7b4fc9', '#00838f', '#c2185b', '#6d4c41', '#ef6c00', '#455a64', '#9e9d24'];
+    const ds = (x, y) => { const d = downsample(x, y, 400); return { x: d.t, y: d.y }; };
+    const ymax = Math.max(1.15, ...act.map((x, i) => Math.max(...cout[i]) / x.C0 * 1.05));
+    plots.push({ kind: 'curves', title: 'Curvas de ruptura dos metais na mesma coluna (' + ad.sh + ')', data: { xLabel: 'Tempo (d)', yLabel: 'C / C₀', yRange: [0, ymax], xRange: [0, tEnd / 86400],
+      series: act.map((x, i) => Object.assign({ name: x.m.s, color: cols[i % cols.length], width: 3 }, ds(days, cout[i].map(c => c / x.C0)))).concat([{ name: 'Ruptura da coluna (' + f2(cyc) + ' d)', x: [cyc, cyc], y: [0, ymax], color: '#222222', width: 2, dash: 'dash' }]),
+      hlines: [{ y: 1, name: 'Entrada (C/C₀ = 1)', color: '#888888' }] } });
+    const rl = act.map((x, i) => i).filter(i => act[i].lim != null);
+    if (rl.length) plots.push({ kind: 'curves', title: 'Concentração na saída ÷ limite (' + nNorma + ')', data: { xLabel: 'Tempo (d)', yLabel: 'C saída ÷ limite', yLog: true, xRange: [0, tEnd / 86400],
+      series: rl.map(i => Object.assign({ name: act[i].m.s, color: cols[i % cols.length], width: 3 }, ds(days, cout[i].map(c => Math.max(c / act[i].lim, 1e-4))))),
+      hlines: [{ y: 1, name: 'Limite', color: '#c2185b' }] } });
+    plots.push({ kind: 'bars', title: 'Carga de equilíbrio: cada metal sozinho e com os outros', data: { categories: act.map(x => x.m.s), yLabel: 'q (mg/g)',
+      series: [{ name: 'Sozinho na coluna', y: act.map(x => x.qm * x.K * x.C0 / (1 + x.K * x.C0)), color: '#9db8e3' }, { name: 'Com os outros metais', y: Array.from(q0), color: '#2563c9' }] } });
+    const zz = Array.from({ length: N }, (v, j) => (j + 0.5) * dz);
+    plots.push({ kind: 'curves', title: 'Carga do leito no fim da simulação (' + f2(tEnd / 86400) + ' d)', data: { xLabel: 'Posição no leito (m)', yLabel: 'q / q₀', xRange: [0, Lc],
+      series: act.map((x, i) => ({ name: x.m.s, x: zz, y: q.map(r => q0[i] > 0 ? r[i] / q0[i] : 0), color: cols[i % cols.length], width: 3 })) } });
+    plots.push({ kind: 'bars', title: 'Remoção de cada metal até a ruptura da coluna', data: { categories: act.map(x => x.m.s), yLabel: '%',
+      series: [{ name: 'Remoção (%)', y: act.map((x, i) => 100 * (1 - avg[i] / x.C0)), color: '#2e9e6b' }] } });
+    return { out: { product: mkStream(th, prodF, s.T, s.P), waste: mkStream(th, wasteF, s.T, s.P) }, res, warn, plots, mm: { auto: { kf: kfA, tEnd: tEndA } } };
   };
 
   /* ------------------------------------------------------------------ embalagem: difusão de O2 com reação (2ª lei de Fick) */
@@ -21666,6 +21903,18 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         [sub(i('k'), 'Th') + ', ' + sub(q, '0'), 'constante e capacidade de Thomas'], [i('τ'), 'tempo para C/C₀ = 0,5'], [sub(i('N'), '0'), 'capacidade volumétrica do leito (mg/L)'], [sub(i('U'), '0') + ', ' + i('Z'), 'velocidade superficial e altura do leito'], [sub(t, 'r'), 'tempo de ruptura (limite de saída)']],
       note: 'Os ajustes são por mínimos quadrados não lineares (Nelder–Mead sobre o logaritmo dos parâmetros); Weber–Morris e Bohart–Adams por regressão linear. A curva da coluna é prevista pela EDP com os parâmetros da batelada (Langmuir ajustado e k₁ da pseudo-primeira ordem como kf) e comparada com os dados da coluna. A dispersão axial vem da correlação de Chung e Wen para líquidos.'
     }),
+    hm_multi: () => ({
+      name: 'Coluna de adsorção multimetais: Langmuir estendido em leito fixo',
+      eqs: [eq(sup(sub(q, 'i'), '*') + ' = ' + fr(sub(q, 'm,i') + sub(i('K'), 'i') + sub(C, 'i'), '1 + Σ<sub>j</sub> ' + sub(i('K'), 'j') + sub(C, 'j')), 'isoterma de Langmuir estendido (os metais disputam os mesmos sítios)'),
+        eq(sub(i('u'), 's') + pd(sub(C, 'i'), z) + ' = −' + sub(i('ρ'), 'b') + pd(sub(q, 'i'), t), 'balanço de cada metal no leito (o líquido retido no leito é desprezado)'),
+        eq(pd(sub(q, 'i'), t) + ' = ' + sub(i('k'), 'f') + '[' + sup(sub(q, 'i'), '*') + '(' + C + ') − ' + sub(q, 'i') + ']', 'força motriz linear (LDF), integrada exatamente em cada passo de tempo'),
+        eq(sub(t, 'est,i') + ' = ' + fr(sub(i('ρ'), 'b') + sub(q, '0,i') + i('L'), sub(i('u'), 's') + sub(C, '0,i')), 'tempo estequiométrico da frente de cada metal'),
+        eq(sub(C, 'i') + '(' + i('L') + ', ' + sub(t, 'r') + ') = ' + sub(C, 'lim,i'), 'ruptura: o primeiro metal que passa do seu limite define o tempo de serviço'),
+        eq('EBCT = ' + fr(sub(V, 'leito'), Q) + ',&nbsp; BV = ' + fr(Q + sub(t, 'r'), sub(V, 'leito')) + ',&nbsp; consumo = ' + fr(i('m'), sub(t, 'r')), 'tempo de contato, volumes de leito e consumo de adsorvente')],
+      sym: [[sub(C, 'i'), 'concentração do metal i na água (mg/L)'], [sub(q, 'i'), 'carga do metal i no adsorvente (mg/g)'], [sub(q, 'm,i') + ', ' + sub(i('K'), 'i'), 'capacidade máxima e afinidade de Langmuir do metal i'],
+        [sub(i('u'), 's'), 'velocidade superficial'], [sub(i('ρ'), 'b'), 'densidade do leito'], [sub(i('k'), 'f'), 'coeficiente de transferência de massa (força motriz linear)'], [sub(q, '0,i'), 'carga em equilíbrio com a água de entrada, com todos os metais'], [sub(t, 'r'), 'tempo de serviço até a ruptura']],
+      note: 'Método das linhas: o leito é dividido em pontos; em cada passo de tempo, o balanço de cada ponto é resolvido por Newton (todos os metais juntos), com a LDF integrada no passo. O esquema conserva a massa e é estável com passos longos; a malha faz o papel da dispersão axial. O metal de menor afinidade pode sair acima da entrada (roll-up), deslocado pelos de maior afinidade.'
+    }),
     ix_resin: () => ({
       name: 'Resina de troca iônica para descoloração',
       eqs: [eq('R–Cl + Cor⁻ → R–Cor + Cl⁻', 'a resina aniônica forte troca o cloreto pelos corantes aniônicos'),
@@ -22735,6 +22984,10 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'Os metais pesados chegam aos rios com efluentes de mineração, metalurgia, reciclagem de baterias, curtumes e galvanoplastia, e com o garimpo de ouro. Não se degradam e se acumulam nos peixes. Carvões baratos os retiram da água: o carvão de osso (rico em hidroxiapatita), o carvão ativado e os biocarvões de resíduos agrícolas, como o capim-elefante, o bagaço de cana, a casca de arroz e o esterco. O metal fica preso por troca iônica com o cálcio e o potássio das cinzas, por precipitação de fosfatos e carbonatos na superfície, por complexação com os grupos –COOH e –OH, por atração eletrostática e pela interação com os elétrons π dos anéis aromáticos; o cromo hexavalente ainda é reduzido a Cr(III).',
       'O bloco segue o caminho do laboratório: ensaios em batelada (isoterma e cinética), escolha do modelo e coluna de leito fixo. Ajusta Langmuir, Freundlich e Sips aos dados de equilíbrio, pseudo-primeira ordem, pseudo-segunda ordem e Weber–Morris aos dados cinéticos, e Thomas, Yoon–Nelson e Bohart–Adams à curva de ruptura. Depois prevê a curva da coluna com a mesma EDP do bloco de adsorção em leito fixo, usando o Langmuir ajustado e o k₁ da cinética, e calcula a ruptura no limite da CONAMA 430, a água tratada, o consumo de carvão e a zona de transferência de massa. Sem dados próprios, ele gera dados ilustrativos a partir de valores típicos da literatura, com 3 % de ruído; com "meus dados", ajusta as tabelas coladas.',
       'No exemplo, água com 50 mg/L de Pb²⁺ (como o efluente de uma recicladora de baterias) passa a 10 mL/min por 5 cm de carvão de osso (6,6 g) em pH 5. O ajuste de Langmuir dá qm de cerca de 126 mg/g (o de Sips descreve ainda melhor os dados), a cinética segue a pseudo-segunda ordem (meia-vida de cerca de 30 min) e o chumbo fica preso sobretudo por dissolução da hidroxiapatita e precipitação de hidroxipiromorfita, Pb₁₀(PO₄)₆(OH)₂, e por troca com o Ca²⁺. A coluna trata cerca de 13,5 L (cerca de 1 500 volumes de leito) até a saída chegar a 0,5 mg/L, em cerca de 22,5 horas, e Thomas, Yoon–Nelson e a EDP descrevem bem a curva. Troque o carvão para comparar: o carvão ativado de coco retém menos chumbo, e o de esterco, mais.'] },
+    hm_multi: { p: [
+      'Nos efluentes de mineração, metalurgia e galvanoplastia, os metais não aparecem sozinhos: chumbo, cádmio, cobre, zinco, manganês e arsênio chegam juntos à coluna e disputam os mesmos sítios do adsorvente. O metal de maior afinidade ocupa os sítios e empurra os outros, que rompem antes e podem sair acima da concentração de entrada (roll-up).',
+      'O bloco usa a isoterma de Langmuir estendido para todos os metais escolhidos ao mesmo tempo e calcula a curva de ruptura de cada um na mesma coluna. O tempo de serviço é o momento em que o primeiro metal passa do limite escolhido (CONAMA 357, CONAMA 430 ou Portaria 888). A água tratada sai com a média até a ruptura; o rejeito leva a água de lavagem e os metais retidos.',
+      'Os adsorventes têm valores típicos da literatura (ordem de grandeza): carvão ativado, carvão de osso, hidróxido férrico granular (bom para arsênio e chumbo) e resina quelante iminodiacética (boa para cobre, chumbo, mercúrio e níquel, mas não para oxiânions). Para projeto, troque-os pelos seus ensaios no adsorvente personalizado e confirme em coluna piloto.'] },
     ix_resin: { ex: ex('refino-acucar', 'Açúcar: refino do açúcar cristal'), p: [
       'A resina aniônica forte, na forma cloreto, troca o cloreto pelos corantes de carga negativa da calda. Ela faz o acabamento da descoloração, depois do carvão ativado ou da carbonatação, e é regenerada com salmoura alcalina (NaCl com um pouco de NaOH).',
       'O bloco calcula o tempo de serviço até a resina saturar, os volumes de leito tratados por ciclo, o sal de cada regeneração, as águas doces (a calda retida no leito empurrada pela água de adoçamento) e o efluente com a salmoura usada e os corantes. A água de adoçamento, de enxágue e da salmoura entra pelos campos do bloco.',
@@ -23165,6 +23418,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     ro_membrane: { feed: 'alimentação (água doce)', permeate: 'permeado (água)', concentrate: 'concentrado' },
     gac_column: { feed: 'calda a descolorir', product: 'calda descolorida' },
     hm_char: { feed: 'água contaminada', product: 'água tratada' },
+    hm_multi: { feed: 'água contaminada', product: 'água tratada', waste: 'rejeito (lavagem, regeneração e metais retidos)' },
     ix_resin: { feed: 'calda a descolorir', product: 'calda descolorida', sweet: 'águas doces (adoçamento)', waste: 'efluente da regeneração (salmoura)' },
     pw_tank: { feed: 'água purificada', hot: 'água para a fase quente', cold: 'água para a fase fria', stock: 'excedente (fica no tanque)' },
     shampoo_tank: { water_hot: 'água da fase quente', water_cold: 'água da fase fria', anionic: 'tensoativo aniônico (LESS)', amphoteric: 'tensoativo anfótero (betaína)', glycerin: 'glicerina',
@@ -23434,6 +23688,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     ro_membrane: { w: 190, h: 90, ports: { feed: P(0, 45, 'l', 'in'), concentrate: P(190, 30, 'r', 'out'), permeate: P(190, 72, 'r', 'out') } },
     gac_column: { w: 120, h: 130, ports: { feed: P(0, 20, 'l', 'in'), product: P(120, 112, 'r', 'out') } },
     hm_char: { w: 70, h: 130, ports: { feed: P(0, 18, 'l', 'in'), product: P(70, 112, 'r', 'out') } },
+    hm_multi: { w: 80, h: 140, ports: { feed: P(0, 18, 'l', 'in'), product: P(80, 118, 'r', 'out'), waste: P(40, 140, 'd', 'out') } },
     ix_resin: { w: 130, h: 140, ports: { feed: P(0, 22, 'l', 'in'), product: P(130, 118, 'r', 'out'), sweet: P(130, 40, 'r', 'out'), waste: P(65, 140, 'd', 'out') } },
     pw_tank: { w: 150, h: 120, ports: { feed: P(0, 30, 'l', 'in'), hot: P(150, 70, 'r', 'out'), cold: P(150, 96, 'r', 'out'), stock: P(68, 120, 'd', 'out') } },
     shampoo_tank: { w: 170, h: 150, ports: { water_hot: P(0, 34, 'l', 'in'), water_cold: P(0, 60, 'l', 'in'), anionic: P(0, 86, 'l', 'in'), amphoteric: P(48, 0, 'u', 'in'), glycerin: P(64, 0, 'u', 'in'),
@@ -23654,6 +23909,13 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       const o = [L([[0, 18], [12, 18]]), R(12, 6, 46, 118, 16), L([[58, 112], [70, 112]]), L([[16, 28], [54, 28]], 'lnd'), L([[16, 102], [54, 102]], 'lnd')];
       for (let y = 36; y <= 94; y += 10) for (let x = (((y - 36) / 10) % 2 ? 22 : 18); x <= 52; x += 9) o.push(C(x, y, 3.6, 'bodyb'));
       [[27, 46], [40, 66], [22, 86], [45, 36], [31, 76]].forEach(([x, y]) => o.push(C(x, y, 1.8, 'bodyw')));
+      return o; },
+    hm_multi: () => { // coluna multimetais: grãos do adsorvente com íons de três metais presos (pontos claros, pequenos e contornados) e rejeito embaixo
+      const o = [L([[0, 18], [14, 18]]), R(14, 6, 52, 124, 16), L([[66, 118], [80, 118]]), L([[40, 130], [40, 140]], 'lnd'), L([[18, 28], [62, 28]], 'lnd'), L([[18, 110], [62, 110]], 'lnd')];
+      for (let y = 36; y <= 102; y += 9) for (let x = (((y - 36) / 9) % 2 ? 24 : 20); x <= 60; x += 9) o.push(C(x, y, 3.4, 'bodyb'));
+      [[29, 44], [47, 62], [25, 90]].forEach(([x, y]) => o.push(C(x, y, 2, 'bodyw')));
+      [[52, 40], [34, 72], [56, 96]].forEach(([x, y]) => o.push(C(x, y, 1.4, 'bodyw')));
+      [[40, 52], [22, 66], [46, 84]].forEach(([x, y]) => o.push(C(x, y, 2.2, 'ln')));
       return o; },
     gac_column: () => { // duas colunas de carvão ativado granular em série (carrossel), cheias de grãos pretos
       const o = [L([[0, 20], [14, 20]]), R(14, 8, 32, 112, 12), R(66, 8, 32, 112, 12), R(18, 28, 24, 84, 3, 'bodyb'), R(70, 28, 24, 84, 3, 'bodyb'),
@@ -32201,7 +32463,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { psychro_chart: 'CP', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
+  const PREFIX = { psychro_chart: 'CP', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -32577,6 +32839,10 @@ def pfr_transiente(P, nome):
       ['Metal e carvão', '8 metais (Pb²⁺, Cd²⁺, Cu²⁺, Zn²⁺, Ni²⁺, Hg²⁺, Cr(VI) e As(V)) e 6 carvões com valores típicos da literatura: osso, ativado de coco, capim-elefante, bagaço de cana, casca de arroz e esterco bovino; ou um carvão personalizado.'],
       ['Dados', '<b>ilustrativos</b>: gerados pelo simulador (não são medidas). <b>meus dados</b>: cole as três tabelas (Ce e qe; t e qt; t e C/C₀), com espaço ou tabulação entre as colunas.'],
       ['Coluna', '5 cm de leito com 1,5 cm de diâmetro no exemplo; densidade, porosidade e tamanho de partícula típicos do carvão; ruptura no limite da CONAMA 430 (0,5 mg/L para o chumbo).']] },
+    hm_multi: { items: [
+      ['Correntes', 'entrada <b>água contaminada</b>; saídas <b>água tratada</b> (média até a ruptura) e <b>rejeito</b> (água de lavagem e regeneração com os metais retidos). Inclua os íons na lista de componentes (por exemplo, <b>Íon chumbo Pb²⁺</b> e <b>Íon manganês Mn²⁺</b>).'],
+      ['Metais e adsorventes', '11 metais (Pb²⁺, Cd²⁺, Cu²⁺, Zn²⁺, Ni²⁺, Hg²⁺, Cr(VI), As(V), Mn²⁺, Fe²⁺ e Al³⁺) e 4 adsorventes com valores típicos: carvão ativado, carvão de osso, hidróxido férrico granular e resina quelante; ou um adsorvente personalizado (símbolo, qm e KL de cada metal).'],
+      ['Coluna', 'colunas em paralelo, diâmetro e altura do leito em escala industrial; a ruptura vem do limite escolhido para cada metal; a malha ao longo do leito tem 40 pontos.']] },
     ix_resin: { ex: 'Açúcar: refino do açúcar cristal', items: [
       ['Correntes', 'entrada <b>calda a descolorir</b>; saídas <b>calda descolorida</b>, <b>águas doces</b> (adoçamento) e <b>efluente</b> (salmoura usada e corantes). Inclua <b>Corantes do açúcar</b> e <b>Cloreto de sódio</b> na lista; com <b>Hidróxido de sódio</b> a soda da salmoura também aparece.'],
       ['Resina e regeneração', '2 m³ de resina com capacidade de 8 g de corante por litro; 60 % de remoção; 2 volumes de leito de salmoura com 10 % de NaCl e 0,2 % de NaOH, 2 de enxágue, 1 de calda retida e 4 de água de adoçamento.']] },

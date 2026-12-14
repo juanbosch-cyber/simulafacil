@@ -387,6 +387,7 @@
    "colunaDeFlotacaoDeBancada": "",
    "colunaDeFlotacaoIndustrialItabirito": "",
    "colunaMccabeThieleComPre": "",
+   "colunasEmParaleloDiametroE": "并联柱数、直径和床层高度均为工业规模；穿透由每种金属所选的限值决定；沿床层的网格有 40 个点。",
    "comAUmidadeFinalO": "",
    "comCorrentesValeAVazao": "",
    "comUmAerogeradorNoMesmo": "同一流程图中有风力发电机时，两个模块会并列显示比较结果和互补性。",
@@ -497,6 +498,7 @@
    "entradaAguaBrutaSaidaAgua": "",
    "entradaAguaCoaguladaSaidaAgua": "",
    "entradaAguaContaminadaESaida": "入口<0>受污染的水</0>，出口<1>处理后的水</1>（穿透前的平均值）。请把金属离子加入组分列表（例如<2>铅离子 Pb²⁺</2>）；没有该离子时，使用 C₀ 字段，物流不变。",
+   "entradaAguaContaminadaSaidasAgua": "入口 <0>受污染的水</0>；出口 <1>处理后的水</1>（穿透前的平均值）和 <2>废液</2>（含截留金属的反洗和再生水）。请把离子加入组分列表（例如 <3>铅离子 Pb²⁺</3> 和 <4>锰离子 Mn²⁺</4>）。",
    "entradaAguaDecantadaSaidasAgua": "",
    "entradaAguaFiltradaSaidaAgua": "",
    "entradaAguaFloculadaSaidasAgua": "",
@@ -708,6 +710,7 @@
    "meioDe275G": "",
    "membranaEBomba": "",
    "mesas": "",
+   "metaisEAdsorventes": "金属和吸附剂",
    "metalECarvao": "金属与炭",
    "microrganismo": "",
    "mineralQueFlotaQuartzoK": "",
@@ -871,6 +874,7 @@
    "t10FileirasPerpendicularesAoVento": "10 排垂直于风向，排距 7 倍转子直径；同排风机间距 4 倍直径；相邻排错开半个位置。",
    "t10MKgRM": "",
    "t1134KgSDe": "",
+   "t11MetaisPbCdCu": "11 种金属（Pb²⁺、Cd²⁺、Cu²⁺、Zn²⁺、Ni²⁺、Hg²⁺、Cr(VI)、As(V)、Mn²⁺、Fe²⁺ 和 Al³⁺）和 4 种带典型值的吸附剂：活性炭、骨炭、颗粒氢氧化铁和螯合树脂；也可自定义吸附剂（每种金属的符号、qm 和 KL）。",
    "t12THM3": "",
    "t130CiclonesEmParaleloBarra": "",
    "t145C95DaGibbsita": "",
@@ -2281,6 +2285,9 @@
   "al_ads": {
    "nome": "黏土中的可交换铝（以 Al₂O₃ 计）"
   },
+  "al_ion": {
+   "nome": "溶解态铝离子 Al³⁺（溶质，以 Al 计，M=26.98）"
+  },
   "albite": {
    "nome": "钠长石（Caetité 钠长岩和锂伟晶岩中的脉石）"
   },
@@ -2478,6 +2485,9 @@
   },
   "fe2so43": {
    "nome": "溶解的硫酸铁（非挥发性溶质）"
+  },
+  "fe_ion": {
+   "nome": "溶解态铁离子 Fe²⁺（溶质，以 Fe 计，M=55.85）"
   },
   "feo": {
    "nome": "方铁矿：氧化亚铁（炼钢渣）"
@@ -6089,6 +6099,56 @@
     },
     "thU": {
      "rotulo": "自定义炭：批量吸附半衰期 t½"
+    }
+   }
+  },
+  "hm_multi": {
+   "nome": "多金属吸附柱（扩展 Langmuir）：多种金属竞争活性炭、骨炭、颗粒氢氧化铁或螯合树脂的吸附位点；穿透曲线、运行时间和废液",
+   "param": {
+    "Dc": {
+     "rotulo": "每根柱的直径"
+    },
+    "Lc": {
+     "rotulo": "床层高度"
+    },
+    "ads": {
+     "rotulo": "吸附剂"
+    },
+    "custom": {
+     "rotulo": "自定义吸附剂：每种金属一行，写符号、qm（mg/g）和 KL（L/mg）"
+    },
+    "epsB": {
+     "rotulo": "床层孔隙率（随吸附剂的典型值）"
+    },
+    "kf": {
+     "rotulo": "传质系数 kf（LDF）（留空 = 吸附剂典型值）"
+    },
+    "list": {
+     "rotulo": "金属列表（符号以空格分隔：Pb Cd Cu Zn Ni Hg Cr As Mn Fe Al）"
+    },
+    "nC": {
+     "rotulo": "并联柱数"
+    },
+    "nodes": {
+     "rotulo": "沿床层的网格点数"
+    },
+    "norma": {
+     "rotulo": "定义穿透的出水限值"
+    },
+    "pH": {
+     "rotulo": "柱内水的 pH"
+    },
+    "rej": {
+     "rotulo": "反洗和再生用水（占进水的比例）"
+    },
+    "rhoB": {
+     "rotulo": "床层密度（随吸附剂的典型值）"
+    },
+    "sel": {
+     "rotulo": "柱吸附的金属"
+    },
+    "tEnd": {
+     "rotulo": "模拟运行时间（留空 = 最大化学计量时间的 1.5 倍）"
     }
    }
   },
@@ -11685,6 +11745,7 @@
    "rejeitoArgilaLavada": "尾矿（洗后黏土）",
    "rejeitoCamadaLeve": "尾矿（轻层）",
    "rejeitoComCianeto": "含氰尾矿",
+   "rejeitoLavagemRegeneracaoEMetais": "废液（反洗、再生和截留的金属）",
    "rejeitoParaABarragem": "送往尾矿库的尾矿",
    "rejeitoParaADestruicaoDo": "尾矿（去氰化物破坏）",
    "rejeitoRetrolavagensESalmoura": "废水（反洗水和盐水）",
@@ -12078,7 +12139,7 @@
    "novoNa47O": "<0>4.7 版新增：</0><1>带能量输出的蒸发器</1>（二次蒸汽的潜热经能量流输出并加热下一效，附三效示例和能量负荷优化）以及<2>连续过滤机</2>：板框压滤机和转鼓真空过滤机，与水力旋流器并列，均有进出口。",
    "novoNaVersao40": "4.0 版新增",
    "oAgenteDeIaTambem": "AI 助手也会通过化合物的 CAS 号使用扩展数据库。",
-   "oSimulaFacilIa4": "SIMULA FÁCIL IA 4.0 新增了包含 39 756 种化合物的扩展数据库，另加主数据库中的 636 种。每种化合物都有临界性质、偏心因子、正常沸点、液体密度、理想气体 Cp 和汽化焓；如有数据，还包括蒸气压以及生成焓和生成吉布斯能。只需输入名称或 CAS 号。此外还有：生物过程用<0>微生物</0>、食品工程用<1>食品与饮料</1>以及制冷操作用<2>制冷剂</2>的现成数据库。",
+   "oSimulaFacilIa4": "SIMULA FÁCIL IA 4.0 新增了包含 39 756 种化合物的扩展数据库，另加主数据库中的 638 种。每种化合物都有临界性质、偏心因子、正常沸点、液体密度、理想气体 Cp 和汽化焓；如有数据，还包括蒸气压以及生成焓和生成吉布斯能。只需输入名称或 CAS 号。此外还有：生物过程用<0>微生物</0>、食品工程用<1>食品与饮料</1>以及制冷操作用<2>制冷剂</2>的现成数据库。",
    "poling": "Poling",
    "pubchem": "PubChem",
    "qualidadeDosDados": "数据质量",
@@ -13805,9 +13866,7 @@
    "tenacidade": "韧性"
   },
   "LAD_EL": {
-   "al": "Al",
    "ca": "Ca",
-   "mn": "Mn",
    "nb": "Nb",
    "si": "Si",
    "ti": "Ti"
@@ -13854,11 +13913,45 @@
    "saccharomycesCerevisiaeCat1Industria": "酿酒酵母 CAT-1（巴西工业菌株）— 葡萄糖，厌氧：仅 μmax",
    "saccharomycesCerevisiaeCbs8066Glicos": "酿酒酵母 CBS 8066 — 葡萄糖，厌氧（Verduyn 等，1990）"
   },
+  "MM_ADS": {
+   "hidroxidoFerricoGranular": "颗粒氢氧化铁",
+   "resinaQuelante": "螯合树脂"
+  },
+  "MM_ADS_N": {
+   "hidroxidoFerricoGranularGfhFeooh": "颗粒氢氧化铁（GFH，β-FeOOH）",
+   "resinaQuelanteIminodiaceticaFormaSod": "亚氨基二乙酸螯合树脂（钠型）"
+  },
   "MM_CEM": {
    "moinhoDeCimentoClinquerGesso": "水泥磨：熟料 + 石膏 + 掺合料"
   },
+  "MM_CUST": {
+   "adsorventePersonalizado": "自定义吸附剂"
+  },
+  "MM_CUSTOM_DEF": {
+   "pb45008Cd": "Pb 45 0.08 Cd 15 0.04 Cu 20 0.05 Zn 12 0.03 Ni 10 0.03 Hg 80 0.2 Cr 35 0.06 As 4 0.02 Mn 5 0.02 Fe 10 0.03 Al 6 0.02"
+  },
+  "MM_CUSTOM_N": {
+   "personalizadoTabelaDeQmE": "自定义（下方的 qm 和 KL 表）"
+  },
+  "MM_MET": {
+   "al": "Al",
+   "al2": "Al³⁺",
+   "fe": "Fe²⁺",
+   "mn": "Mn",
+   "mn2": "Mn²⁺"
+  },
+  "MM_NORMA": {
+   "conama357Classe2Qualidade": "CONAMA 357，第 2 类（河流水质）",
+   "conama430LancamentoDeEfluente": "CONAMA 430（废水排放）",
+   "portariaGmMs8882021": "Portaria GM/MS 888/2021（饮用水）"
+  },
   "MM_RAW": {
    "moinhoDeCruMisturaCrua": "生料磨：原料混合物 → 生料粉（带烘干）"
+  },
+  "MM_SEL": {
+   "informarAListaAbaixo": "在下方输入列表",
+   "soOsQuePassamDo": "仅入口处超过限值的金属",
+   "todosOsIonsMetalicosDa": "物流中的所有金属离子"
   },
   "MW_CONT": {
    "continuoTunelDeMicroOndas": "连续式：带输送带的微波隧道（进料 → 产品）"
@@ -13980,13 +14073,20 @@
   },
   "TYPES": {
    "abacaxiFatias": "菠萝（切片）",
+   "cadaColunaTemODiametro": "每根柱的直径和高度见下方；流量平均分配",
    "faixaUsual035A": "常见范围：0.35 至 0.55",
    "faixaUsual05A": "常见范围：0.5 至 10 1/h；留空 = 由动力学拟合计算",
+   "faixaUsual05A2": "常用范围：粒径 0.5 至 1.5 mm 时为 0.5 至 5 1/h",
    "faixaUsual15A": "常见范围：化学计量时间的 1.5 至 2 倍，以便看到完整曲线",
+   "faixaUsual1A3": "常用范围：1 至 3 m（空床接触时间 5 至 20 min）",
+   "faixaUsual1A4": "常用范围：工业柱 1 至 4 m（流速 5 至 15 m/h）",
+   "faixaUsual1A5": "常用范围：1 至 5 %",
    "faixaUsual200A450": "常见范围：生物炭 200 至 450 kg/m³，活性炭 450 至 550，骨炭 650 至 850",
+   "faixaUsual5A8": "常用范围：5 至 8；pH 高于某金属的沉淀 pH 时，部分该金属以固体形式进入柱",
    "faixaUsualEmColunasDe": "实验室柱的常见范围：0.3 至 2 mm",
    "faixaUsualEmLaboratorio1": "实验室常见范围：1 至 5 cm（至少为颗粒粒径的 20 倍）",
-   "faixaUsualEmLaboratorio3": "实验室常见范围：3 至 30 cm"
+   "faixaUsualEmLaboratorio3": "实验室常见范围：3 至 30 cm",
+   "pbCdHgAsMn": "Pb Cd Hg As Mn"
   },
   "UHE": {
    "deMinasGerais": "米纳斯吉拉斯州",
@@ -14372,7 +14472,6 @@
    "destruicaoDoCianeto": "氰化物破坏",
    "gessoFormado": "生成的石膏",
    "kgT": "{{v0}} / {{v1}} kg/t",
-   "limite": "限值",
    "menosSoQueAEstequiometria": "SO₂ 低于化学计量（每克 CN 2.46 g）：氰化物不能完全破坏",
    "mgLLimiteMgL": "{{v0}} → {{v1}} mg/L（限值 {{v2}} mg/L）",
    "oRejeitoSaiComMg": "尾矿 CN WAD 为 {{v0}} mg/L，高于 {{v1}} mg/L（国际氰化物管理规范，保护尾矿库的鸟类和动物）：请增加 SO₂",
@@ -16317,7 +16416,6 @@
    "confiraOPolimeroACaptura": "",
    "emOperacao1ReservaOcupadas": "{{v0}} 台运行（+ 1 台备用），利用率 {{v1}} %；流量 {{v2}} m³/h",
    "energiaPotenciaEmOperacao": "运行能耗 / 功率",
-   "kgD": "kg/d",
    "kwhDKwKwhM": "{{v0}} kWh/d / {{v1}} kW（每 m³ 污泥 {{v2}} kWh）",
    "ligueOLodoAdensadoNa": "",
    "lodoAdensadoNaEntrada": "进口浓缩污泥",
@@ -16545,7 +16643,6 @@
    "habitantes": "{{v0}} 人",
    "lSHabLHab": "{{v0}} / {{v1}} / {{v2}} L/s（{{v3}} 人 × {{v4}} L/(人·d)）",
    "mAdotadoM": "{{v0}} / {{v1}} m³（取 {{v2}} m³）",
-   "mgL": "{{v0}} mg/L",
    "nivel": "水位",
    "oCloroResidualChegaA": "管网末梢余氯 {{v0}} mg/L：第 888/2021 号部令要求全系统至少 0.2 mg/L；请增加投氯或补氯",
    "oDiagramaDeMassasPede": "",
@@ -17340,6 +17437,86 @@
    "yoonNelsonKynTempoDe": "Yoon–Nelson：kYN · τ（50 % 的时间）",
    "yoonNelsonR": "Yoon–Nelson（R² = {{v0}}）",
    "yoonNelsonR2": "Yoon–Nelson：R²"
+  },
+  "hm_multi": {
+   "aColunaPassaDoLimite": "柱几乎从一开始（{{v1}} min 时）就超过 {{v0}} 的限值：对这种水来说床层太短。请增加床层高度或柱数，或更换吸附剂。",
+   "aCompeticaoComCaE": "模型未考虑 Ca²⁺ 和 Mg²⁺（硬度）以及溶解性有机物的竞争：它们会降低容量，尤其对树脂和活性炭。请用中试柱试验确认。",
+   "aResinaQuelanteQuaseNao": "螯合树脂几乎不截留 {{v0}} 这类含氧阴离子：请改用颗粒氢氧化铁。",
+   "adsorventePersonalizadoLinhaInformeQ": "自定义吸附剂，第 {{v0}} 行：请输入正的 qm 和 KL",
+   "adsorventePersonalizadoLinhaSimboloD": "自定义吸附剂，第 {{v0}} 行：未知符号 \"{{v1}}\"（请用 Pb Cd Cu Zn Ni Hg Cr As Mn Fe Al）",
+   "aguaDeLavagemERegeneracao": "反洗和再生用水（废液）",
+   "aguaTratadaDentroDoLimite": "处理后的水符合限值（{{v0}}）",
+   "aguaTratadaMediaAteA": "处理后的水：穿透前的平均值；废液：{{v0}} % 的水和截留的金属（{{v1}}）",
+   "ate40MHNa": "树脂最高 40 m/h",
+   "cSaidaLimite": "出水 C ÷ 限值",
+   "cadaMetalEntradaMediaNa": "— 每种金属（入口 → 穿透前出口平均值）",
+   "capacidadeDeEquilibrioSozinhoCom": "{{v0}}：平衡容量 单独 → 与其他金属共存",
+   "capacidadeMaximaEAfinidadeDe": "{{v0}}：Langmuir 最大容量和亲和力",
+   "cargaDeEquilibrioCadaMetal": "平衡负载：每种金属单独存在和与其他金属共存时",
+   "cargaDoLeitoNoFim": "模拟结束时的床层负载（{{v0}} d）",
+   "cationsEOxianionsAsV": "模型中阳离子和含氧阴离子（As(V)、Cr(VI)）竞争相同的位点；实际上它们部分占据不同的位点，彼此的竞争比计算值小。",
+   "colunasEmParaleloDiametroAltura": "并联柱数 · 直径 · 床层高度",
+   "comOsOutrosMetais": "与其他金属共存",
+   "comoHidroxidoDeAluminio": "生成氢氧化铝",
+   "comoHidroxidoOuCarbonato": "生成氢氧化物或碳酸盐",
+   "conama357Classe2": "CONAMA 357，第 2 类",
+   "conama430": "CONAMA 430",
+   "concentracaoNaSaidaLimite": "出口浓度 ÷ 限值（{{v0}}）",
+   "consumoDeAdsorventeLeitoTempo": "吸附剂消耗（床层 ÷ 运行时间）",
+   "curvasDeRupturaDosMetais": "同一柱中各金属的穿透曲线（{{v0}}）",
+   "diametroAlturaEDensidadeDo": "床层直径、高度和密度必须为正",
+   "eluatoDaRegeneracao": "再生洗脱液",
+   "emPhParteDoPrecipita": "在 pH {{v0}} 时部分 {{v1}} 沉淀{{v2}}：须先去除固体（沉淀和过滤），否则会堵塞床层。本柱只计算溶解部分。",
+   "entradaCC1": "入口（C/C₀ = 1）",
+   "entradaSaidaLimite": "{{v0}}：入口 → 出口 · 限值（{{v1}}）",
+   "kgD": "{{v0}} % · {{v1}} kg/d",
+   "kgD2": "kg/d",
+   "ldfKfTipicoDoAdsorvente": "LDF：kf（吸附剂典型值）",
+   "limite": "限值",
+   "limiteDeMgL": "{{v0}}（限值 {{v1}} mg/L）",
+   "limiteDeSaidaUsadoNa": "穿透所用的出水限值",
+   "massaDeAdsorvente": "吸附剂质量",
+   "metalQueRompePrimeiro": "最先穿透的金属",
+   "mgG": "{{v0}} → {{v1}} mg/g",
+   "mgGLMg": "{{v0}} mg/g · {{v1}} L/mg",
+   "mgL": "{{v0}} → {{v1}} mg/L · {{v2}}",
+   "mgL2": "{{v0}} mg/L",
+   "nao": "否：{{v0}}",
+   "naoOLeitoSaturadoE": "否（更换饱和床层）",
+   "nenhumIonMetalicoEscolhidoChega": "没有所选的金属离子进入柱：请把离子加入组分列表（铅离子 Pb²⁺、锰离子 Mn²⁺……）和进料物流。",
+   "nenhumMetalPassouDoLimite": "在模拟时间（{{v0}} d）内没有金属超过限值：运行时间至少为此值。请延长模拟运行时间以观察穿透。",
+   "nenhumNoTempoSimulado": "模拟时间内无",
+   "oEstaNaListaMas": "{{v0}} 在列表中，但组分 \"{{v1}}\" 不在项目的组分列表中。",
+   "oFeSeOxidaA": "（Fe²⁺ 被氧化为 Fe³⁺ 并生成氢氧化铁）",
+   "oMgLNaoEsta": "{{v0}}（{{v1}} mg/L）不在所选金属中：它穿过柱而不被吸附，也不竞争位点。",
+   "oNaoEstaNaTabela": "{{v0}} 不在自定义吸附剂的表中：它穿过柱而不被吸附。",
+   "oSaiDaColunaCom": "{{v0}} 的出口浓度最高达到入口浓度的 {{v1}} 倍（roll-up）：亲和力更强的金属把它从位点上置换出来。请在它的前沿到达出口前更换床层。",
+   "phDaAgua": "水的 pH",
+   "portaria888": "Portaria 888",
+   "posicaoNoLeitoM": "床层位置（m）",
+   "queFicamNoLeitoSaturado": "留在饱和床层中，运往 I 类填埋场",
+   "regeneracoesPorAno": "每年再生次数",
+   "regeneravelNoLocal": "可就地再生",
+   "remocao": "去除率（%）",
+   "remocaoDeCadaMetalAte": "柱穿透前各金属的去除率",
+   "remocaoRetido": "{{v0}}：去除率 · 截留量",
+   "resinaPorRegeneracaoOLeito": "每次再生的树脂量（整个床层）",
+   "rupturaDaColunaD": "柱穿透（{{v0}} d）",
+   "semLimite": "无限值",
+   "simAcidoDiluidoEDepois": "是（先用稀酸，再用 NaOH）",
+   "simEmTodosOsMetais": "是，所有被吸附的金属均符合",
+   "sozinhoNaColuna": "单独在柱中",
+   "t5A15MH": "颗粒床层 5 至 15 m/h",
+   "tempoD": "时间（d）",
+   "tempoDeContatoNoLeito": "空床接触时间为 {{v0}} min：低于 5 min 时，传质区占据床层的很大部分。请增加床层高度或柱数。",
+   "tempoDeOperacaoSimulado": "模拟运行时间",
+   "tempoDeServico": "— 运行时间",
+   "tempoDeServicoAteA": "穿透前的运行时间",
+   "tempoEstequiometricoRupturaNoLimite": "{{v0}}：化学计量时间 · 达到限值的穿透 · C/C₀ = 0.5",
+   "trocasDoLeitoPorAno": "每年更换床层次数",
+   "vazaoDeAgua": "水流量",
+   "velocidadeSuperficialDeMH": "表面流速为 {{v0}} m/h：高于常用范围（{{v1}}）；压降和反洗时的膨胀都偏高。请增大直径或柱数。",
+   "volumeDoLeitoTotal": "床层体积（总计）"
   },
   "humidAir": {
    "semOComponenteArNa": ""

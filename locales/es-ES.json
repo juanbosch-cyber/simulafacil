@@ -387,6 +387,7 @@
    "colunaDeFlotacaoDeBancada": "",
    "colunaDeFlotacaoIndustrialItabirito": "",
    "colunaMccabeThieleComPre": "",
+   "colunasEmParaleloDiametroE": "columnas en paralelo, diámetro y altura del lecho a escala industrial; la ruptura viene del límite elegido para cada metal; la malla a lo largo del lecho tiene 40 puntos.",
    "comAUmidadeFinalO": "",
    "comCorrentesValeAVazao": "",
    "comUmAerogeradorNoMesmo": "con un aerogenerador en el mismo diagrama de flujo, los dos bloques muestran la comparación lado a lado y la complementariedad.",
@@ -497,6 +498,7 @@
    "entradaAguaBrutaSaidaAgua": "",
    "entradaAguaCoaguladaSaidaAgua": "",
    "entradaAguaContaminadaESaida": "entrada <0>agua contaminada</0> y salida <1>agua tratada</1> (media hasta la ruptura). Incluya el ion del metal en la lista de componentes (por ejemplo, <2>Ion plomo Pb²⁺</2>); sin él, vale el campo C₀ y la corriente no cambia.",
+   "entradaAguaContaminadaSaidasAgua": "entrada <0>agua contaminada</0>; salidas <1>agua tratada</1> (media hasta la ruptura) y <2>rechazo</2> (agua de lavado y regeneración con los metales retenidos). Incluya los iones en la lista de componentes (por ejemplo, <3>Ion plomo Pb²⁺</3> e <4>Ion manganeso Mn²⁺</4>).",
    "entradaAguaDecantadaSaidasAgua": "",
    "entradaAguaFiltradaSaidaAgua": "",
    "entradaAguaFloculadaSaidasAgua": "",
@@ -708,6 +710,7 @@
    "meioDe275G": "",
    "membranaEBomba": "",
    "mesas": "",
+   "metaisEAdsorventes": "Metales y adsorbentes",
    "metalECarvao": "Metal y carbón",
    "microrganismo": "",
    "mineralQueFlotaQuartzoK": "",
@@ -871,6 +874,7 @@
    "t10FileirasPerpendicularesAoVento": "10 filas perpendiculares al viento, separadas 7 diámetros; 4 diámetros entre los aerogeneradores de la fila; filas alternas desplazadas media posición.",
    "t10MKgRM": "",
    "t1134KgSDe": "",
+   "t11MetaisPbCdCu": "11 metales (Pb²⁺, Cd²⁺, Cu²⁺, Zn²⁺, Ni²⁺, Hg²⁺, Cr(VI), As(V), Mn²⁺, Fe²⁺ y Al³⁺) y 4 adsorbentes con valores típicos: carbón activado, carbón de hueso, hidróxido férrico granular y resina quelante; o un adsorbente personalizado (símbolo, qm y KL de cada metal).",
    "t12THM3": "",
    "t130CiclonesEmParaleloBarra": "",
    "t145C95DaGibbsita": "",
@@ -2281,6 +2285,9 @@
   "al_ads": {
    "nome": "Aluminio intercambiable de la arcilla (como Al₂O₃)"
   },
+  "al_ion": {
+   "nome": "Ion aluminio Al³⁺ disuelto (soluto, como Al, M=26,98)"
+  },
   "albite": {
    "nome": "Albita: feldespato sódico (ganga de las albititas de Caetité y de las pegmatitas de litio)"
   },
@@ -2478,6 +2485,9 @@
   },
   "fe2so43": {
    "nome": "Sulfato férrico disuelto (soluto no volátil)"
+  },
+  "fe_ion": {
+   "nome": "Ion hierro Fe²⁺ disuelto (soluto, como Fe, M=55,85)"
   },
   "feo": {
    "nome": "Wustita: óxido de hierro(II) (escoria de acería)"
@@ -6089,6 +6099,56 @@
     },
     "thU": {
      "rotulo": "Carbón personalizado: vida media de la adsorción en el lote t½"
+    }
+   }
+  },
+  "hm_multi": {
+   "nome": "Columna de adsorción multimetales (Langmuir extendido): varios metales compiten por los sitios de carbón activado, carbón de hueso, hidróxido férrico granular o resina quelante; curvas de ruptura, tiempo de servicio y rechazo",
+   "param": {
+    "Dc": {
+     "rotulo": "Diámetro de cada columna"
+    },
+    "Lc": {
+     "rotulo": "Altura del lecho"
+    },
+    "ads": {
+     "rotulo": "Adsorbente"
+    },
+    "custom": {
+     "rotulo": "Adsorbente personalizado: una línea por metal con el símbolo, qm (mg/g) y KL (L/mg)"
+    },
+    "epsB": {
+     "rotulo": "Porosidad del lecho (viene con el valor típico del adsorbente)"
+    },
+    "kf": {
+     "rotulo": "Coeficiente de transferencia de masa kf (LDF) (vacío = típico del adsorbente)"
+    },
+    "list": {
+     "rotulo": "Lista de metales (símbolos separados por espacio: Pb Cd Cu Zn Ni Hg Cr As Mn Fe Al)"
+    },
+    "nC": {
+     "rotulo": "Columnas en paralelo"
+    },
+    "nodes": {
+     "rotulo": "Puntos de la malla a lo largo del lecho"
+    },
+    "norma": {
+     "rotulo": "Límite de salida que define la ruptura"
+    },
+    "pH": {
+     "rotulo": "pH del agua en la columna"
+    },
+    "rej": {
+     "rotulo": "Agua de lavado y regeneración (fracción del agua que entra)"
+    },
+    "rhoB": {
+     "rotulo": "Densidad del lecho (viene con el valor típico del adsorbente)"
+    },
+    "sel": {
+     "rotulo": "Metales que adsorbe la columna"
+    },
+    "tEnd": {
+     "rotulo": "Tiempo de operación simulado (vacío = 1,5 veces el mayor tiempo estequiométrico)"
     }
    }
   },
@@ -11685,6 +11745,7 @@
    "rejeitoArgilaLavada": "relave (arcilla lavada)",
    "rejeitoCamadaLeve": "estéril (capa ligera)",
    "rejeitoComCianeto": "relave con cianuro",
+   "rejeitoLavagemRegeneracaoEMetais": "rechazo (lavado, regeneración y metales retenidos)",
    "rejeitoParaABarragem": "relave hacia la presa",
    "rejeitoParaADestruicaoDo": "relave (hacia la destrucción del cianuro)",
    "rejeitoRetrolavagensESalmoura": "rechazo (contralavados y salmuera)",
@@ -12078,7 +12139,7 @@
    "novoNa47O": "<0>Novedad en la 4.7:</0> el <1>evaporador con salida de energía</1> (el calor latente del vapor sale por una corriente de energía y calienta el siguiente efecto, con el ejemplo del triple efecto y la optimización de la carga energética) y los <2>filtros continuos</2>: filtro prensa de placas y filtro rotatorio a vacío, junto al hidrociclón, con entradas y salidas.",
    "novoNaVersao40": "Novedad en la versión 4.0",
    "oAgenteDeIaTambem": "El agente de IA también usa la base ampliada, por el número CAS del compuesto.",
-   "oSimulaFacilIa4": "SIMULA FÁCIL IA 4.0 incorporó una base ampliada con 39 756 compuestos, que se suman a los 636 de la base principal. Cada compuesto trae propiedades críticas, factor acéntrico, temperatura normal de ebullición, densidad del líquido, Cp de gas ideal y entalpía de vaporización; cuando hay datos, también presión de vapor y entalpías y energías de Gibbs de formación. Basta con escribir el nombre o el número CAS. Y hay más: bases listas de <0>microorganismos</0> para bioprocesos, de <1>alimentos y bebidas</1> para la ingeniería de alimentos y de <2>fluidos refrigerantes</2> para la operación de refrigeración.",
+   "oSimulaFacilIa4": "SIMULA FÁCIL IA 4.0 incorporó una base ampliada con 39 756 compuestos, que se suman a los 638 de la base principal. Cada compuesto trae propiedades críticas, factor acéntrico, temperatura normal de ebullición, densidad del líquido, Cp de gas ideal y entalpía de vaporización; cuando hay datos, también presión de vapor y entalpías y energías de Gibbs de formación. Basta con escribir el nombre o el número CAS. Y hay más: bases listas de <0>microorganismos</0> para bioprocesos, de <1>alimentos y bebidas</1> para la ingeniería de alimentos y de <2>fluidos refrigerantes</2> para la operación de refrigeración.",
    "poling": "Poling",
    "pubchem": "PubChem",
    "qualidadeDosDados": "Calidad de los datos",
@@ -13807,9 +13868,7 @@
    "tenacidade": "Tenacidad"
   },
   "LAD_EL": {
-   "al": "Al",
    "ca": "Ca",
-   "mn": "Mn",
    "nb": "Nb",
    "si": "Si",
    "ti": "Ti"
@@ -13856,11 +13915,45 @@
    "saccharomycesCerevisiaeCat1Industria": "Saccharomyces cerevisiae CAT-1 (industrial brasileña) — glucosa, anaerobia: solo μmáx",
    "saccharomycesCerevisiaeCbs8066Glicos": "Saccharomyces cerevisiae CBS 8066 — glucosa, anaerobia (Verduyn et al., 1990)"
   },
+  "MM_ADS": {
+   "hidroxidoFerricoGranular": "hidróxido férrico granular",
+   "resinaQuelante": "resina quelante"
+  },
+  "MM_ADS_N": {
+   "hidroxidoFerricoGranularGfhFeooh": "Hidróxido férrico granular (GFH, β-FeOOH)",
+   "resinaQuelanteIminodiaceticaFormaSod": "Resina quelante iminodiacética (forma sódica)"
+  },
   "MM_CEM": {
    "moinhoDeCimentoClinquerGesso": "molino de cemento: clínker + yeso + adiciones"
   },
+  "MM_CUST": {
+   "adsorventePersonalizado": "adsorbente personalizado"
+  },
+  "MM_CUSTOM_DEF": {
+   "pb45008Cd": "Pb 45 0.08 Cd 15 0.04 Cu 20 0.05 Zn 12 0.03 Ni 10 0.03 Hg 80 0.2 Cr 35 0.06 As 4 0.02 Mn 5 0.02 Fe 10 0.03 Al 6 0.02"
+  },
+  "MM_CUSTOM_N": {
+   "personalizadoTabelaDeQmE": "Personalizado (tabla de qm y KL abajo)"
+  },
+  "MM_MET": {
+   "al": "Al",
+   "al2": "Al³⁺",
+   "fe": "Fe²⁺",
+   "mn": "Mn",
+   "mn2": "Mn²⁺"
+  },
+  "MM_NORMA": {
+   "conama357Classe2Qualidade": "CONAMA 357, clase 2 (calidad del río)",
+   "conama430LancamentoDeEfluente": "CONAMA 430 (vertido de efluentes)",
+   "portariaGmMs8882021": "Portaria GM/MS 888/2021 (agua potable)"
+  },
   "MM_RAW": {
    "moinhoDeCruMisturaCrua": "molino de crudo: mezcla cruda → harina (con secado)"
+  },
+  "MM_SEL": {
+   "informarAListaAbaixo": "indicar la lista abajo",
+   "soOsQuePassamDo": "solo los que superan el límite en la entrada",
+   "todosOsIonsMetalicosDa": "todos los iones metálicos de la corriente"
   },
   "MW_CONT": {
    "continuoTunelDeMicroOndas": "continuo: túnel de microondas con cinta (alimentación → producto)"
@@ -13982,13 +14075,20 @@
   },
   "TYPES": {
    "abacaxiFatias": "Piña (rodajas)",
+   "cadaColunaTemODiametro": "cada columna tiene el diámetro y la altura de abajo; el caudal se divide por igual",
    "faixaUsual035A": "rango habitual: 0,35 a 0,55",
    "faixaUsual05A": "rango habitual: 0,5 a 10 1/h; vacío = calculado con el ajuste de la cinética",
+   "faixaUsual05A2": "rango usual: 0,5 a 5 1/h para granos de 0,5 a 1,5 mm",
    "faixaUsual15A": "rango habitual: 1,5 a 2 veces el tiempo estequiométrico, para ver la curva completa",
+   "faixaUsual1A3": "rango usual: 1 a 3 m (tiempo de contacto en lecho vacío de 5 a 20 min)",
+   "faixaUsual1A4": "rango usual: 1 a 4 m en las columnas industriales (velocidad de 5 a 15 m/h)",
+   "faixaUsual1A5": "rango usual: 1 a 5 %",
    "faixaUsual200A450": "rango habitual: 200 a 450 kg/m³ en los biocarbones, 450 a 550 en el carbón activado y 650 a 850 en el carbón de hueso",
+   "faixaUsual5A8": "rango usual: 5 a 8; por encima del pH de precipitación de un metal, parte de él llega a la columna como sólido",
    "faixaUsualEmColunasDe": "rango habitual en columnas de laboratorio: 0,3 a 2 mm",
    "faixaUsualEmLaboratorio1": "rango habitual en laboratorio: 1 a 5 cm (al menos 20 veces el tamaño de las partículas)",
-   "faixaUsualEmLaboratorio3": "rango habitual en laboratorio: 3 a 30 cm"
+   "faixaUsualEmLaboratorio3": "rango habitual en laboratorio: 3 a 30 cm",
+   "pbCdHgAsMn": "Pb Cd Hg As Mn"
   },
   "UHE": {
    "deMinasGerais": "de Minas Gerais",
@@ -14374,7 +14474,6 @@
    "destruicaoDoCianeto": "destrucción del cianuro",
    "gessoFormado": "Yeso formado",
    "kgT": "{{v0}} / {{v1}} kg/t",
-   "limite": "Límite",
    "menosSoQueAEstequiometria": "menos SO₂ que la estequiometría (2,46 g por g de CN): el cianuro no se destruye por completo",
    "mgLLimiteMgL": "{{v0}} → {{v1}} mg/L (límite {{v2}} mg/L)",
    "oRejeitoSaiComMg": "el relave sale con {{v0}} mg/L de CN WAD, por encima de {{v1}} mg/L (Código Internacional del Cianuro, para aves y animales en la presa): aumente el SO₂",
@@ -16319,7 +16418,6 @@
    "confiraOPolimeroACaptura": "",
    "emOperacao1ReservaOcupadas": "{{v0}} en operación (+ 1 de reserva), {{v1}} % ocupadas; caudal de {{v2}} m³/h",
    "energiaPotenciaEmOperacao": "Energía / potencia en operación",
-   "kgD": "kg/d",
    "kwhDKwKwhM": "{{v0}} kWh/d / {{v1}} kW ({{v2}} kWh/m³ de lodo)",
    "ligueOLodoAdensadoNa": "",
    "lodoAdensadoNaEntrada": "Lodo espesado a la entrada",
@@ -16547,7 +16645,6 @@
    "habitantes": "{{v0}} habitantes",
    "lSHabLHab": "{{v0}} / {{v1}} / {{v2}} L/s ({{v3}} hab × {{v4}} L/(hab·d))",
    "mAdotadoM": "{{v0}} / {{v1}} m³ (adoptado {{v2}} m³)",
-   "mgL": "{{v0}} mg/L",
    "nivel": "Nivel",
    "oCloroResidualChegaA": "el cloro residual llega a {{v0}} mg/L en el extremo de la red: la Portaria 888/2021 exige al menos 0,2 mg/L en todo el sistema; aumenta el cloro o haz recloración",
    "oDiagramaDeMassasPede": "",
@@ -17342,6 +17439,86 @@
    "yoonNelsonKynTempoDe": "Yoon–Nelson: kYN · τ (tiempo del 50 %)",
    "yoonNelsonR": "Yoon–Nelson (R² = {{v0}})",
    "yoonNelsonR2": "Yoon–Nelson: R²"
+  },
+  "hm_multi": {
+   "aColunaPassaDoLimite": "La columna supera el límite de {{v0}} casi desde el inicio (en {{v1}} min): el lecho es corto para esta agua. Aumente la altura del lecho o el número de columnas, o cambie el adsorbente.",
+   "aCompeticaoComCaE": "La competencia con Ca²⁺ y Mg²⁺ (dureza) y con la materia orgánica disuelta no está en el modelo: reduce la capacidad, sobre todo en la resina y en el carbón activado. Confírmelo con ensayos en columna piloto.",
+   "aResinaQuelanteQuaseNao": "La resina quelante casi no retiene oxianiones como el {{v0}}: use hidróxido férrico granular para él.",
+   "adsorventePersonalizadoLinhaInformeQ": "adsorbente personalizado, línea {{v0}}: indique qm y KL positivos",
+   "adsorventePersonalizadoLinhaSimboloD": "adsorbente personalizado, línea {{v0}}: símbolo \"{{v1}}\" desconocido (use Pb Cd Cu Zn Ni Hg Cr As Mn Fe Al)",
+   "aguaDeLavagemERegeneracao": "Agua de lavado y regeneración (rechazo)",
+   "aguaTratadaDentroDoLimite": "Agua tratada dentro del límite ({{v0}})",
+   "aguaTratadaMediaAteA": "agua tratada: media hasta la ruptura; rechazo: {{v0}} % del agua y los metales retenidos ({{v1}})",
+   "ate40MHNa": "hasta 40 m/h en la resina",
+   "cSaidaLimite": "C salida ÷ límite",
+   "cadaMetalEntradaMediaNa": "— CADA METAL (entrada → media en la salida hasta la ruptura)",
+   "capacidadeDeEquilibrioSozinhoCom": "{{v0}}: capacidad de equilibrio solo → con los demás metales",
+   "capacidadeMaximaEAfinidadeDe": "{{v0}}: capacidad máxima y afinidad de Langmuir",
+   "cargaDeEquilibrioCadaMetal": "Carga de equilibrio: cada metal solo y con los demás",
+   "cargaDoLeitoNoFim": "Carga del lecho al final de la simulación ({{v0}} d)",
+   "cationsEOxianionsAsV": "Cationes y oxianiones (As(V), Cr(VI)) compiten por los mismos sitios en el modelo; en la práctica ocupan en parte sitios distintos, y la competencia entre ellos es menor que la calculada.",
+   "colunasEmParaleloDiametroAltura": "Columnas en paralelo · diámetro · altura del lecho",
+   "comOsOutrosMetais": "Con los demás metales",
+   "comoHidroxidoDeAluminio": "como hidróxido de aluminio",
+   "comoHidroxidoOuCarbonato": "como hidróxido o carbonato",
+   "conama357Classe2": "CONAMA 357, clase 2",
+   "conama430": "CONAMA 430",
+   "concentracaoNaSaidaLimite": "Concentración en la salida ÷ límite ({{v0}})",
+   "consumoDeAdsorventeLeitoTempo": "Consumo de adsorbente (lecho ÷ tiempo de servicio)",
+   "curvasDeRupturaDosMetais": "Curvas de ruptura de los metales en la misma columna ({{v0}})",
+   "diametroAlturaEDensidadeDo": "el diámetro, la altura y la densidad del lecho deben ser positivos",
+   "eluatoDaRegeneracao": "eluato de la regeneración",
+   "emPhParteDoPrecipita": "A pH {{v0}} parte del {{v1}} precipita{{v2}}: los sólidos deben retirarse antes (decantación y filtración), si no obstruyen el lecho. La columna calcula solo la fracción disuelta.",
+   "entradaCC1": "Entrada (C/C₀ = 1)",
+   "entradaSaidaLimite": "{{v0}}: entrada → salida · límite ({{v1}})",
+   "kgD": "{{v0}} % · {{v1}} kg/d",
+   "kgD2": "kg/d",
+   "ldfKfTipicoDoAdsorvente": "LDF: kf (típico del adsorbente)",
+   "limite": "Límite",
+   "limiteDeMgL": "{{v0}} (límite de {{v1}} mg/L)",
+   "limiteDeSaidaUsadoNa": "Límite de salida usado en la ruptura",
+   "massaDeAdsorvente": "Masa de adsorbente",
+   "metalQueRompePrimeiro": "Metal que rompe primero",
+   "mgG": "{{v0}} → {{v1}} mg/g",
+   "mgGLMg": "{{v0}} mg/g · {{v1}} L/mg",
+   "mgL": "{{v0}} → {{v1}} mg/L · {{v2}}",
+   "mgL2": "{{v0}} mg/L",
+   "nao": "no: {{v0}}",
+   "naoOLeitoSaturadoE": "no (el lecho saturado se sustituye)",
+   "nenhumIonMetalicoEscolhidoChega": "Ningún ion metálico elegido llega a la columna: incluya los iones en la lista de componentes (Ion plomo Pb²⁺, Ion manganeso Mn²⁺…) y en la corriente de entrada.",
+   "nenhumMetalPassouDoLimite": "Ningún metal superó el límite en el tiempo simulado ({{v0}} d): el tiempo de servicio es al menos ese. Aumente el tiempo de operación simulado para ver la ruptura.",
+   "nenhumNoTempoSimulado": "ninguno en el tiempo simulado",
+   "oEstaNaListaMas": "El {{v0}} está en la lista, pero el componente \"{{v1}}\" no está en la lista de componentes del proyecto.",
+   "oFeSeOxidaA": "(el Fe²⁺ se oxida a Fe³⁺ y forma hidróxido férrico)",
+   "oMgLNaoEsta": "El {{v0}} ({{v1}} mg/L) no está entre los metales elegidos: pasa por la columna sin ser adsorbido y no compite por los sitios.",
+   "oNaoEstaNaTabela": "El {{v0}} no está en la tabla del adsorbente personalizado: pasa por la columna sin ser adsorbido.",
+   "oSaiDaColunaCom": "El {{v0}} sale de la columna con hasta {{v1}} veces la concentración de entrada (roll-up): los metales de mayor afinidad lo desplazan de los sitios. Cambie el lecho antes de que su frente llegue a la salida.",
+   "phDaAgua": "pH del agua",
+   "portaria888": "Portaria 888",
+   "posicaoNoLeitoM": "Posición en el lecho (m)",
+   "queFicamNoLeitoSaturado": "que quedan en el lecho saturado, llevado a vertedero clase I",
+   "regeneracoesPorAno": "Regeneraciones por año",
+   "regeneravelNoLocal": "Regenerable en el sitio",
+   "remocao": "Remoción (%)",
+   "remocaoDeCadaMetalAte": "Remoción de cada metal hasta la ruptura de la columna",
+   "remocaoRetido": "{{v0}}: remoción · retenido",
+   "resinaPorRegeneracaoOLeito": "Resina por regeneración (el lecho entero)",
+   "rupturaDaColunaD": "Ruptura de la columna ({{v0}} d)",
+   "semLimite": "sin límite",
+   "simAcidoDiluidoEDepois": "sí (ácido diluido y después NaOH)",
+   "simEmTodosOsMetais": "sí, en todos los metales adsorbidos",
+   "sozinhoNaColuna": "Solo en la columna",
+   "t5A15MH": "5 a 15 m/h en los lechos granulares",
+   "tempoD": "Tiempo (d)",
+   "tempoDeContatoNoLeito": "Tiempo de contacto en lecho vacío de {{v0}} min: por debajo de 5 min, la zona de transferencia de masa ocupa buena parte del lecho. Aumente la altura del lecho o el número de columnas.",
+   "tempoDeOperacaoSimulado": "Tiempo de operación simulado",
+   "tempoDeServico": "— TIEMPO DE SERVICIO",
+   "tempoDeServicoAteA": "Tiempo de servicio hasta la ruptura",
+   "tempoEstequiometricoRupturaNoLimite": "{{v0}}: tiempo estequiométrico · ruptura en el límite · C/C₀ = 0,5",
+   "trocasDoLeitoPorAno": "Cambios del lecho por año",
+   "vazaoDeAgua": "Caudal de agua",
+   "velocidadeSuperficialDeMH": "Velocidad superficial de {{v0}} m/h: por encima del rango usual ({{v1}}); la pérdida de carga y la expansión en el lavado son altas. Aumente el diámetro o el número de columnas.",
+   "volumeDoLeitoTotal": "Volumen del lecho (total)"
   },
   "humidAir": {
    "semOComponenteArNa": ""

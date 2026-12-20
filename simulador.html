@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.38.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.39.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -840,6 +840,8 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 .estr.sel { stroke-width: 3.4; }
 .str-lbl.e rect { stroke: var(--energy); } .str-lbl.e text { fill: var(--energy-ink, #8a6400); font-weight: 700; }
 .blk .en { fill: #fff4c7; stroke: #c99a00; stroke-width: 1.5; } .blk .enb { fill: #f2b705; stroke: #a77c00; stroke-width: .8; }
+.blk .nucl { fill: #8fd3ff; stroke: #1f7bd8; stroke-width: 1.2; } .blk .mar { fill: #c6ecef; stroke: #0f9e96; stroke-width: 1.2; } .blk .marl { fill: none; stroke: #0f9e96; stroke-width: 1.6; }
+:root[data-theme="dark"] .blk .mar { fill: #12474b; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .blk .mar { fill: #12474b; } }
 .port:hover, .port.arm { r: 7; stroke-width: 2.5; }
 .port.free { opacity: .95; }
 .str { fill: none; stroke: var(--stream); stroke-width: 2; }
@@ -1839,6 +1841,37 @@ body.mobile .agua-ctl .ac-t { display: none; }
 :root[data-theme="dark"] .wexc.wexc-aluminio { background: linear-gradient(135deg, #222c36, #12181e); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-aluminio { background: linear-gradient(135deg, #222c36, #12181e); } }
 /* versão 5.26 — exemplo do zinco: correntes cinza-azuladas (zinco SHG) */
+/* mega datacenter de IA (5.39): correntes com a cor do que levam; com a animação ligada, a energia pulsa, os LEDs das GPUs e das boias
+   piscam e o núcleo do reator brilha em azul (como a luz de Cherenkov na piscina do reator) */
+#pfd.megadc .str:not(.sel) { stroke-width: 3.2; stroke-linecap: round; }
+#pfd.megadc .estr:not(.sel) { stroke-width: 3; }
+#pfd .cor .str-lbl text { fill: var(--stream); } #pfd .cor .str-lbl.e text { fill: var(--energy); } #pfd .cor .str-lbl rect { stroke: var(--stream); }
+#pfd.megadc.vivo .estr.fl { animation-name: sfFlowE, sfPulsoE; animation-timing-function: linear, ease-in-out; }
+#pfd.megadc.vivo .blk[data-type="ai_datacenter"] circle.enb, #pfd.megadc.vivo .blk[data-type="wave_farm"] circle.enb { animation: sfLed 1.2s steps(1, end) infinite; }
+#pfd.megadc.vivo .blk[data-type="ai_datacenter"] circle.enb:nth-of-type(3n+1) { animation-duration: .9s; animation-delay: -.3s; }
+#pfd.megadc.vivo .blk[data-type="ai_datacenter"] circle.enb:nth-of-type(3n+2) { animation-duration: 1.5s; animation-delay: -.8s; }
+#pfd.megadc.vivo .blk .nucl { animation: sfCherenkov 1.8s ease-in-out infinite; }
+@keyframes sfPulsoE { 0%, 100% { stroke-width: 2.6; filter: none; } 50% { stroke-width: 4.6; filter: drop-shadow(0 0 4px var(--energy)); } }
+@keyframes sfLed { 0% { fill: #2fe07a; } 50% { fill: #f2b705; opacity: .35; } }
+@keyframes sfCherenkov { 0%, 100% { fill: #8fd3ff; filter: none; } 50% { fill: #3d8bff; filter: drop-shadow(0 0 6px #4dabf7); } }
+@media (prefers-reduced-motion: reduce) { #pfd.megadc .blk * { animation: none !important; } }
+#pfd .mega-box { pointer-events: none; } #pfd .mega-box rect { fill: var(--panel); stroke: #8b3fd9; stroke-width: 2; filter: drop-shadow(0 2px 6px rgba(0,0,0,.14)); }
+#pfd .mega-box text { font: 600 13px var(--font); fill: var(--ink); } #pfd .mega-box .mb-t { font: 700 15px var(--font-cond); fill: #8b3fd9; }
+#pfd .mega-box .mb-b { font-weight: 800; fill: #d6336c; } #pfd .mega-box .mb-a { fill: #0c8f68; }
+:root[data-theme="dark"] #pfd .mega-box .mb-t { fill: #c39bff; } :root[data-theme="dark"] #pfd .mega-box .mb-a { fill: #3fd7a5; } :root[data-theme="dark"] #pfd .mega-box .mb-b { fill: #ff7aa8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pfd .mega-box .mb-t { fill: #c39bff; } :root:not([data-theme="light"]) #pfd .mega-box .mb-a { fill: #3fd7a5; } :root:not([data-theme="light"]) #pfd .mega-box .mb-b { fill: #ff7aa8; } }
+#pfd.megadc.vivo .mega-box rect { animation: sfBorda 2.4s ease-in-out infinite; }
+@keyframes sfBorda { 0%, 100% { stroke: #8b3fd9; } 50% { stroke: #d6336c; } }
+.mega-leg { position: absolute; right: 10px; top: 10px; z-index: 5; max-width: 260px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.mega-leg summary { cursor: pointer; font-weight: 700; min-height: 28px; display: flex; align-items: center; }
+.mega-leg ul { list-style: none; margin: 4px 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; }
+.mega-leg li { display: flex; align-items: center; gap: 6px; } .mega-leg i { width: 18px; height: 5px; border-radius: 3px; flex: none; }
+.mega-leg p { margin: 4px 0 0; color: var(--muted); }
+body.mobile .mega-leg { top: 64px; left: 10px; right: auto; bottom: auto; max-width: min(320px, calc(100% - 20px)); max-height: calc(100% - 180px); overflow: auto; }
+body.mobile .mega-leg summary { min-height: var(--tap); }
+.wexc.wexc-megadc { --c: #8b3fd9; background: linear-gradient(135deg, #f3ecff, #dcefff 60%, #d6f5ee); }
+:root[data-theme="dark"] .wexc.wexc-megadc { background: linear-gradient(135deg, #2a1748, #0f2a44 60%, #0d3530); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .wexc.wexc-megadc { background: linear-gradient(135deg, #2a1748, #0f2a44 60%, #0d3530); } }
 #pfd.zinco { --stream: #4d7586; }
 :root[data-theme="dark"] #pfd.zinco { --stream: #a9c6d2; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pfd.zinco { --stream: #a9c6d2; } }
@@ -1948,7 +1981,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.38.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.39.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2003,6 +2036,11 @@ body.kb .m-fab-ex { display: none; }
     </div>
     <div class="canvas-wrap" id="canvasWrap">
       <svg id="pfd" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxograma do processo"></svg>
+      <details class="mega-leg" id="megaLeg" hidden><summary>Cores das correntes</summary><ul>
+        <li><i style="background:#8b3fd9"></i>Nuclear</li><li><i style="background:#2f8fe0"></i>Vento</li><li><i style="background:#e0a100"></i>Sol</li><li><i style="background:#0fa3a0"></i>Ondas</li>
+        <li><i style="background:#d6336c"></i>Energia para o datacenter</li><li><i style="background:#e03131"></i>Água pura quente</li><li><i style="background:#1c7ed6"></i>Água pura fria</li>
+        <li><i style="background:#0ca678"></i>Água do mar</li><li><i style="background:#f76707"></i>Água do mar aquecida</li></ul>
+        <p>Com <b>Animar correntes</b> ligado, a energia pulsa, os LEDs das GPUs piscam e o núcleo do reator brilha.</p></details>
       <div class="empty-hint" id="emptyHint">
         <h2>Comece pelo agente ou pela paleta</h2>
         <p>Descreva o processo ao agente (pode anexar uma figura do fluxograma), escolha um exemplo pronto ou clique nos equipamentos à esquerda.</p>
@@ -2104,7 +2142,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.38.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.39.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -6691,7 +6729,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'fe', label: 'Fator de emissão da rede (SIN 2023: cerca de 0,04 tCO₂/MWh)', u: 'tCO₂/MWh', def: 0.0385 },
       { k: 'feg', label: 'Fator de emissão de uma térmica a gás natural (ciclo combinado)', u: 'tCO₂/MWh', def: 0.4 }] },
     wind_farm: { label: 'Parque eólico (conjunto de aerogeradores): fileiras, espaçamento, perda por esteira (modelo de Jensen) e energia por mês', cat: 'Energias renováveis', ins: [], outs: [], eouts: ['q_out'], params: [
-      { k: 'local', label: 'Local (médias mensais típicas, para ensino)', type: 'select', options: ['Litoral do Ceará (Fortaleza/Aquiraz)', 'Sertão de Pernambuco e Bahia (Petrolina/Juazeiro)', 'Campos das Vertentes, MG (São João del-Rei)', 'Litoral do Rio Grande do Sul (Osório)', 'Oeste do Texas, EUA (Abilene/Sweetwater)', 'Personalizado (campos)'], def: 'Litoral do Ceará (Fortaleza/Aquiraz)' },
+      { k: 'local', label: 'Local (médias mensais típicas, para ensino)', type: 'select', options: ['Litoral do Ceará (Fortaleza/Aquiraz)', 'Sertão de Pernambuco e Bahia (Petrolina/Juazeiro)', 'Campos das Vertentes, MG (São João del-Rei)', 'Litoral do Rio Grande do Sul (Osório)', 'Litoral do Rio de Janeiro (Cabo Frio a Angra dos Reis)', 'Oeste do Texas, EUA (Abilene/Sweetwater)', 'Personalizado (campos)'], def: 'Litoral do Ceará (Fortaleza/Aquiraz)' },
       { k: 'vref', label: 'Velocidade média anual do vento na altura de referência (só Personalizado)', u: 'm/s', def: 7 },
       { k: 'href', label: 'Altura de referência da medição do vento (só Personalizado)', u: 'm', def: 100 },
       { k: 'kw', label: 'Fator de forma de Weibull k (só Personalizado; 2 = Rayleigh)', u: '', def: 2 },
@@ -6721,7 +6759,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'fe', label: 'Fator de emissão da rede (SIN 2023: cerca de 0,04 tCO₂/MWh)', u: 'tCO₂/MWh', def: 0.0385 },
       { k: 'feg', label: 'Fator de emissão de uma térmica a gás natural (ciclo combinado)', u: 'tCO₂/MWh', def: 0.4 }] },
     pv_farm: { label: 'Conjunto de placas fotovoltaicas (usina solar de grande porte): fileiras, strings, inversores, relação CC/CA, corte de potência e área', cat: 'Energias renováveis', ins: [], outs: [], eouts: ['q_out'], params: [
-      { k: 'local', label: 'Local (médias mensais típicas, para ensino)', type: 'select', options: ['Litoral do Ceará (Fortaleza/Aquiraz)', 'Sertão de Pernambuco e Bahia (Petrolina/Juazeiro)', 'Campos das Vertentes, MG (São João del-Rei)', 'Litoral do Rio Grande do Sul (Osório)', 'Personalizado (campos)'], def: 'Sertão de Pernambuco e Bahia (Petrolina/Juazeiro)' },
+      { k: 'local', label: 'Local (médias mensais típicas, para ensino)', type: 'select', options: ['Litoral do Ceará (Fortaleza/Aquiraz)', 'Sertão de Pernambuco e Bahia (Petrolina/Juazeiro)', 'Campos das Vertentes, MG (São João del-Rei)', 'Litoral do Rio Grande do Sul (Osório)', 'Litoral do Rio de Janeiro (Cabo Frio a Angra dos Reis)', 'Personalizado (campos)'], def: 'Sertão de Pernambuco e Bahia (Petrolina/Juazeiro)' },
       { k: 'ghi', label: 'Irradiação global horizontal média anual (só Personalizado)', u: 'kWh/(m²·dia)', def: 5.5 },
       { k: 'Tamb', label: 'Temperatura média do ar (só Personalizado)', u: '°C', def: 25 },
       { k: 'Pn', label: 'Potência dos módulos (corrente contínua, CC)', u: 'MWp', def: 100 },
@@ -6849,7 +6887,55 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'cc', label: 'Ciclos de concentração da torre (estimativa da água; o bloco da torre dá o valor exato)', u: '', def: 4 },
       { k: 'feRede', label: 'Fator de emissão da rede local (Texas, ERCOT: cerca de 0,37 tCO₂/MWh)', u: 'tCO₂/MWh', def: 0.37 },
       { k: 'pRede', label: 'Preço da energia comprada da rede', u: 'US$/MWh', def: 70 },
-      { k: 'pEol', label: 'Preço da energia eólica no contrato de longo prazo (PPA)', u: 'US$/MWh', def: 30 }] },
+      { k: 'pEol', label: 'Preço da energia eólica no contrato de longo prazo (PPA)', u: 'US$/MWh', def: 30 },
+      { k: 'rej', label: 'Para onde vai o calor dos racks', type: 'select', options: ['Torre de resfriamento (evapora água doce)', 'Água do mar (circuito secundário aberto, trocadores de titânio, sem evaporar água doce)'], def: 'Torre de resfriamento (evapora água doce)' },
+      { k: 'dTmar', label: 'Aquecimento da água do mar nos trocadores (só com água do mar)', u: '°C', def: 8 },
+      { k: 'Hmar', label: 'Altura de bombeamento da água do mar (captação, filtros, trocadores e emissário)', u: 'm', def: 20 }] },
+    /* versão 5.39: usina nuclear PWR inteira num só ícone (fonte de energia elétrica), parque de energia das ondas e subestação que soma as fontes */
+    nuclear_plant: { label: 'Usina nuclear PWR (fonte de energia elétrica): reatores, geradores de vapor, turbinas e condensador a água do mar num só ícone; ciclo de Rankine com regeneração, urânio por ano e potência firme', cat: 'Usina nuclear (PWR)', ins: [], outs: [], eouts: ['q_out'], params: [
+      { k: 'tipo', label: 'Reator', type: 'select', options: ['PWR de 4 circuitos, tipo Angra 2: 3 765 MWt, vapor a 64,5 bar', 'PWR de 3ª geração com segurança passiva, tipo AP1000: 3 415 MWt, vapor a 55,7 bar', 'PWR de 3ª geração de grande porte, tipo EPR: 4 590 MWt, vapor a 77 bar', 'Personalizado (campos)'], def: 'PWR de 4 circuitos, tipo Angra 2: 3 765 MWt, vapor a 64,5 bar' },
+      { k: 'Qt', label: 'Potência térmica de cada reator (só Personalizado)', u: 'MWt', def: 3765 },
+      { k: 'Ps', label: 'Pressão do vapor nos geradores de vapor (só Personalizado)', u: 'bar', def: 64.5 },
+      { k: 'N', label: 'Número de reatores (unidades iguais no mesmo sítio)', u: '', def: 2 },
+      { k: 'Tmar', label: 'Temperatura da água do mar na captação', u: '°C', def: 24 },
+      { k: 'dTmar', label: 'Aquecimento da água do mar no condensador', u: '°C', def: 8 },
+      { k: 'ttd', label: 'Diferença entre o vapor que condensa e a água do mar na saída do condensador', u: '°C', def: 4 },
+      { k: 'nPA', label: 'Pré-aquecedores da água de alimentação (com vapor extraído das turbinas)', u: '', def: 7 },
+      { k: 'Tfw', label: 'Temperatura da água de alimentação na entrada dos geradores de vapor', u: '°C', def: 218 },
+      { k: 'etaT', label: 'Eficiência isentrópica das turbinas (já com a perda pela umidade do vapor)', u: '%', def: 83 },
+      { k: 'etaG', label: 'Eficiência do gerador elétrico', u: '%', def: 98.5 },
+      { k: 'aux', label: 'Consumo próprio da usina (bombas do primário, da alimentação e da água do mar, ventilação)', u: '% da bruta', def: 5.5 },
+      { k: 'cf', label: 'Fator de capacidade (paradas para recarga e manutenção incluídas)', u: '%', type: 'range', min: 50, max: 98, step: 1, def: 92 },
+      { k: 'ciclo', label: 'Intervalo entre recargas de cada reator', u: 'meses', def: 18 },
+      { k: 'dRec', label: 'Duração de cada parada para recarga', u: 'dias', def: 30 },
+      { k: 'Bd', label: 'Queima média de descarga do combustível', u: 'MWd/kgU', def: 50 },
+      { k: 'enr', label: 'Enriquecimento do combustível novo', u: '% de U-235', def: 4.25 },
+      { k: 'capex', label: 'Custo de instalação (overnight, sem juros na obra)', u: 'R$/kW', def: 30000 },
+      { k: 'om', label: 'Operação e manutenção fixas', u: 'R$/(kW·ano)', def: 650 },
+      { k: 'comb', label: 'Combustível e fundo para o combustível usado e o descomissionamento', u: 'R$/MWh', def: 45 },
+      { k: 'vida', label: 'Vida útil', u: 'anos', def: 60 },
+      { k: 'taxa', label: 'Taxa de desconto', u: '% ao ano', def: 8 },
+      { k: 'preco', label: 'Preço de venda da energia', u: 'R$/MWh', def: 450 }] },
+    wave_farm: { label: 'Parque de energia das ondas (conversores no mar): fluxo de energia das ondas, conversores, energia por mês, área no mar e custo', cat: 'Energias renováveis', ins: [], outs: [], eouts: ['q_out'], params: [
+      { k: 'local', label: 'Local (médias mensais típicas das ondas, para ensino)', type: 'select', options: ['Litoral do Rio de Janeiro (Cabo Frio a Angra dos Reis)', 'Litoral do Ceará (Pecém)', 'Litoral do Rio Grande do Sul (Rio Grande)', 'Personalizado (campos)'], def: 'Litoral do Rio de Janeiro (Cabo Frio a Angra dos Reis)' },
+      { k: 'Hs', label: 'Altura significativa média das ondas (só Personalizado)', u: 'm', def: 1.8 },
+      { k: 'Te', label: 'Período de energia médio das ondas (só Personalizado)', u: 's', def: 8.5 },
+      { k: 'conv', label: 'Conversor', type: 'select', options: ['Atenuador articulado flutuante: 750 kW, 150 m de comprimento', 'Absorvedor pontual (boia com gerador linear): 300 kW, 20 m de diâmetro', 'Coluna de água oscilante no quebra-mar (turbina a ar): 400 kW, 20 m de largura', 'Personalizado (campos)'], def: 'Atenuador articulado flutuante: 750 kW, 150 m de comprimento' },
+      { k: 'Pn', label: 'Potência nominal do conversor (só Personalizado)', u: 'kW', def: 750 },
+      { k: 'B', label: 'Dimensão característica do conversor: comprimento ou largura (só Personalizado)', u: 'm', def: 150 },
+      { k: 'cwr', label: 'Largura de captura ÷ dimensão característica (só Personalizado)', u: '', def: 0.2 },
+      { k: 'N', label: 'Número de conversores', u: '', def: 200 },
+      { k: 'aConv', label: 'Área de mar por conversor (espaçamento, ancoragens e corredores de navegação)', u: 'ha', def: 4 },
+      { k: 'etaPTO', label: 'Eficiência da conversão em eletricidade (sistema hidráulico ou turbina, gerador e conversor)', u: '%', def: 75 },
+      { k: 'Hmax', label: 'Altura significativa acima da qual o conversor se protege e para (tempestade)', u: 'm', def: 7 },
+      { k: 'perdas', label: 'Outras perdas (indisponibilidade, cabo submarino e subestação)', u: '%', def: 8 },
+      { k: 'capex', label: 'Custo de instalação', u: 'R$/kW', def: 25000 },
+      { k: 'om', label: 'Operação e manutenção', u: 'R$/(kW·ano)', def: 900 },
+      { k: 'vida', label: 'Vida útil', u: 'anos', def: 20 },
+      { k: 'taxa', label: 'Taxa de desconto', u: '% ao ano', def: 8 },
+      { k: 'preco', label: 'Preço de venda da energia', u: 'R$/MWh', def: 450 }] },
+    power_bus: { label: 'Subestação (barramento de alta tensão): soma a energia de até 4 fontes e entrega ao consumidor, com as perdas dos transformadores', cat: 'Energias renováveis', ins: [], outs: [], eins: ['q_in1', 'q_in2', 'q_in3', 'q_in4'], eouts: ['q_out'], params: [
+      { k: 'perdas', label: 'Perdas nos transformadores e nas linhas até o consumidor', u: '%', def: 0.8 }] },
     nuclear_reactor: { label: 'Reator nuclear PWR (água pressurizada): potência térmica, circuito primário, combustível, recarga, enriquecimento e calor de decaimento', cat: 'Usina nuclear (PWR)', ins: ['cold_leg', 'fuel'], outs: ['hot_leg', 'spent'], params: [
       { k: 'Qt', label: 'Potência térmica do núcleo', u: 'MWt', def: 3765 },
       { k: 'Pp', label: 'Pressão do primário (fixada pelo pressurizador)', u: 'bar', def: 158 },
@@ -10624,6 +10710,9 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     'Litoral do Rio Grande do Sul (Osório)': { ghi: [6.2, 5.6, 4.8, 3.8, 2.9, 2.4, 2.6, 3.3, 3.9, 5.0, 6.0, 6.4], v: [7.6, 7.2, 7.0, 6.8, 6.8, 7.0, 7.3, 7.8, 8.2, 8.3, 8.2, 7.9], k: 2.2,
       T: [23.8, 23.9, 22.8, 20.2, 17.2, 14.8, 14.3, 15.2, 16.6, 18.7, 20.8, 22.7], alt: 10, lat: 29.9, hpk: 16, amp: 0.12 }
   };
+  // litoral do Rio de Janeiro (5.39): vento de nordeste mais forte na primavera e no verão, à tarde (brisa do mar e ressurgência de Cabo Frio)
+  RENOV_SITES['Litoral do Rio de Janeiro (Cabo Frio a Angra dos Reis)'] = { ghi: [5.9, 6.0, 5.1, 4.4, 3.7, 3.4, 3.6, 4.2, 4.4, 5.0, 5.4, 5.8], v: [7.9, 7.6, 7.0, 6.4, 6.0, 6.1, 6.5, 7.1, 7.7, 8.1, 8.2, 8.1], k: 2.3,
+    T: [26.5, 27.0, 26.3, 24.8, 23.1, 22.0, 21.6, 22.2, 22.6, 23.6, 24.6, 25.8], alt: 10, lat: 22.9, hpk: 15, amp: 0.16 };
   // oeste do Texas (EUA): vento mais forte na primavera e à noite (jato de baixos níveis); só para os blocos eólicos (hemisfério norte)
   RENOV_SITES['Oeste do Texas, EUA (Abilene/Sweetwater)'] = { ghi: [3.3, 4.1, 5.2, 6.2, 6.7, 7.1, 7.0, 6.4, 5.5, 4.5, 3.5, 3.0], v: [7.7, 8.0, 8.6, 8.8, 8.3, 8.0, 7.0, 6.4, 6.7, 7.3, 7.6, 7.5], k: 2.3,
     T: [7.0, 9.5, 13.8, 18.4, 22.9, 27.2, 29.1, 28.7, 24.6, 18.8, 12.2, 7.6], alt: 520, lat: null, hpk: 1, amp: 0.2 };
@@ -15385,12 +15474,12 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   /* comparação entre as fontes (5.23): com uma hidrelétrica ou uma térmica a carvão no fluxograma, junto de outra fonte, cada bloco mostra
      a comparação de todas: energia, fator de capacidade, custo nivelado, área, emissões no ciclo de vida (medianas do IPCC, 2014) e a
      geração mês a mês. */
-  const FONTES = ['wind_turbine', 'wind_farm', 'pv_plant', 'pv_farm', 'hydro_plant', 'coal_plant'];
-  const COR_FONTE = { 'Eólica': '#2563c9', 'Solar': '#e0a100', 'Hidrelétrica': '#00a3b4', 'Carvão': '#5b5f66' };
+  const FONTES = ['wind_turbine', 'wind_farm', 'pv_plant', 'pv_farm', 'hydro_plant', 'coal_plant', 'nuclear_plant', 'wave_farm'];
+  const COR_FONTE = { 'Eólica': '#2563c9', 'Solar': '#e0a100', 'Hidrelétrica': '#00a3b4', 'Carvão': '#5b5f66', 'Nuclear': '#7a3db8', 'Ondas': '#0f9e96' };
   function energiaCompare(b, r, blocks, R) {
     if (!r.ren) return;
     const ids = Object.keys(blocks).filter(id => FONTES.indexOf(blocks[id].type) >= 0 && R[id] && R[id].ren);
-    if (ids.length < 2 || !ids.some(id => /hydro_plant|coal_plant/.test(blocks[id].type))) return;
+    if (ids.length < 2 || !ids.some(id => /hydro_plant|coal_plant|nuclear_plant|wave_farm/.test(blocks[id].type))) return;
     const F = ids.map(id => Object.assign({ nome: blocks[id].name || id }, R[id].ren)), f = (v, d) => (+v).toFixed(d), j = (fn) => F.map(fn).join(' / ');
     const lcI = s => (s.lc != null ? s.lc : s.tipo === 'Eólica' ? 11 : s.tipo === 'Solar' ? 48 : 24);
     const nomes = F.map(s => s.tipo).join(' / ');
@@ -15421,11 +15510,13 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
      quente vai ao trocador de placas (CDU) e dali à torre de resfriamento, sem chillers. PUE = potência total ÷ potência de TI.
      Ordens de grandeza para ensino (Uptime Institute, 2024; ASHRAE TC 9.9, classes W32 a W45; LBNL, 2024). */
   const DC_CASA_EUA = 10.5;   // MWh por ano de uma casa média nos EUA (EIA, 2022)
+  // referências brasileiras (MW): Angra 1 (640) + Angra 2 (1 350) em operação, Angra 3 (1 405) em obras, Itaipu (14 000) e o consumo médio do país (cerca de 80 GW médios)
+  const BR_REF = { angra12: 1990, angra3: 1405, itaipu: 14000, brasil: 80000 };
   IMPL.ai_datacenter = function (th, b, ins) {
     const p = b.params, warn = [], f = (v, d) => (+v).toFixed(d);
     if (th.ids.indexOf('water') < 0) throw new Error('inclua Água na lista de componentes');
     const nR = Math.round(num(p.nR, 80)), kWr = num(p.kWr, 125), nG = Math.max(1, Math.round(num(p.nG, 72)));
-    if (!(nR >= 1 && nR <= 20000)) throw new Error('o datacenter deve ter de 1 a 20 000 racks');
+    if (!(nR >= 1 && nR <= 200000)) throw new Error('o datacenter deve ter de 1 a 200 000 racks');
     if (!(kWr > 0 && kWr <= 600)) throw new Error('a potência de cada rack deve ficar entre 0 e 600 kW');
     const u = clamp(num(p.util, 85), 1, 100) / 100, fL = clamp(num(p.fLiq, 85), 0, 100) / 100, PitN = nR * kWr;   // kW
     const s = ins && ins.in, cS = connected(s); if (cS) onlyWater(th, s, 'água dos racks');
@@ -15433,17 +15524,22 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const Tin = cS ? K2C(s.T) : num(p.Tsup, 32), m = cS ? s.mass : PitN / (4.18 * dTn);   // kg/s (c_p da água ≈ 4,18 kJ/(kg·K))
     const rhoW = 995, Vm3h = m * 3600 / rhoW, dPb = Math.max(0, num(p.dP, 2.5)), etaB = clamp(num(p.etaB, 70), 10, 95) / 100;
     const Wb = m / rhoW * dPb * 1e5 / etaB / 1000;   // kW; as bombas giram com vazão constante e o atrito aquece a água
+    // calor para a torre (evapora água doce) ou para o mar (circuito secundário aberto: só as bombas da água do mar gastam energia)
+    const mar = /^Água do mar/.test(p.rej || ''), dTmar = clamp(num(p.dTmar, 8), 2, 15), Hmar = Math.max(0, num(p.Hmar, 20));
     const kC = Math.max(0, num(p.kCool, 2)) / 100, etaU = clamp(num(p.etaUPS, 97), 50, 100) / 100, pD = Math.max(0, num(p.pDist, 1.5)) / 100, pA = Math.max(0, num(p.pAux, 2)) / 100;
     // potências (kW) com a carga u das GPUs: no-breaks só na TI; transformadores e cabos em tudo o que passa; auxiliares fixos
-    const pot = uu => { const it = PitN * uu, q = it + Wb, cool = kC * q, aux = pA * PitN, ups = it * (1 / etaU - 1), pass = it + ups + Wb + cool + aux, dist = pD * pass;
+    const pot = uu => { const it = PitN * uu, q = it + Wb, cool = mar ? q / (CP_MAR * dTmar) * 9.81 * Hmar / 0.8 / 1000 : kC * q, aux = pA * PitN, ups = it * (1 / etaU - 1), pass = it + ups + Wb + cool + aux, dist = pD * pass;
       return { it, q, Wb, cool, ups, aux, dist, tot: pass + dist }; };
     const P = pot(u), Qw = P.q, PUE = P.tot / P.it;
     // água pura com o estado exato (IAPWS-IF97), como a torre de resfriamento: o trocador (CDU) e a torre fecham o mesmo balanço
     const Pb = cS ? s.P / 1e5 : 3, h1 = cS ? H2O.ofStream(s).h : H2O.liq(Pb, C2K(Tin)).h, st2 = H2O.fromPH(Pb, h1 + Qw / m), out = h2oStream(th, m, Pb, st2);
     const ToutC = K2C(st2.T), E = P.tot * 8.76, Eit = P.it * 8.76;   // MWh/ano
     // água da torre (estimativa): cerca de 85 % do calor sai por evaporação (λ ≈ 2 400 kJ/kg); reposição = evaporação·ciclos/(ciclos − 1)
-    const cc = Math.max(1.2, num(p.cc, 4)), Ev = 0.85 * Qw / 2400, Mk = Ev * cc / (cc - 1), WUE = Mk * 3600 / P.it;   // kg/s e L/kWh de TI
+    const cc = Math.max(1.2, num(p.cc, 4)), EvT = 0.85 * Qw / 2400, MkT = EvT * cc / (cc - 1), Ev = mar ? 0 : EvT, Mk = mar ? 0 : MkT, WUE = Mk * 3600 / P.it;   // kg/s e L/kWh de TI
+    const mMar = Qw / (CP_MAR * dTmar), hab = MkT * 86400 / 150;   // água do mar (kg/s); habitantes abastecidos com a reposição da torre (150 L por pessoa por dia)
     const area = nR * 3, dens = PitN / area;   // salão dos racks: cerca de 3 m² por rack com os corredores
+    // datacenters de centenas de MW ou mais: potências em MW, sem notação científica
+    const big = PitN >= 1e5, mw = x => (big ? grp(x / 1000) : f(x / 1000, 2)), kv = x => (big ? +(x / 1000).toFixed(1) : +x.toFixed(0)), uk = big ? 'MW' : 'kW';
     const eIn = ins && ins.q_in && ins.q_in.energy && ins.q_in.Q != null && ins.q_in.Q > 0 ? ins.q_in : null, Pw = eIn ? eIn.Q / 1000 : null;   // kW
     const fe = Math.max(0, num(p.feRede, 0.37)), pR = Math.max(0, num(p.pRede, 70));
     if (Tin > 45) warn.push('água a ' + f(Tin, 1) + ' °C nas placas frias: acima da classe W45 da ASHRAE; os chips esquentam demais e reduzem a frequência');
@@ -15455,48 +15551,56 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     if (fL < 0.6 && kWr > 40) warn.push('só ' + f(100 * fL, 0) + ' % do calor no líquido com racks de ' + f(kWr, 0) + ' kW: o ar não dá conta de densidades acima de 30 a 40 kW por rack');
     const res = [{ k: 'DATACENTER IA: central de dados de inteligência artificial (resfriamento líquido direto no chip)', v: '', u: '' },
       { k: 'Racks × potência nominal / GPUs no total', v: nR + ' × ' + f(kWr, 0) + ' kW / ' + grp(nR * nG) + ' GPUs (' + f(kWr * 1000 / nG, 0) + ' W por GPU com o servidor)', u: '' },
-      { k: 'Potência de TI: nominal / média com ' + f(100 * u, 0) + ' % de carga', v: f(PitN / 1000, 2) + ' / ' + f(P.it / 1000, 2) + ' MW', u: '' },
-      { k: 'Calor para a água: placas frias dos chips / serpentinas de porta traseira / bombas', v: f(fL * P.it / 1000, 2) + ' / ' + f((1 - fL) * P.it / 1000, 2) + ' / ' + f(Wb / 1000, 3) + ' MW', u: '' },
-      { k: 'Água dos racks: vazão', v: f(m, 1) + ' kg/s (' + f(Vm3h, 0) + ' m³/h; ' + f(Vm3h / nR * 1000 / 60, 0) + ' L/min por rack)', u: '' },
+      { k: 'Potência de TI: nominal / média com ' + f(100 * u, 0) + ' % de carga', v: mw(PitN) + ' / ' + mw(P.it) + ' MW', u: '' },
+      { k: 'Calor para a água: placas frias dos chips / serpentinas de porta traseira / bombas', v: mw(fL * P.it) + ' / ' + mw((1 - fL) * P.it) + ' / ' + (big ? grp(Wb / 1000) : f(Wb / 1000, 3)) + ' MW', u: '' },
+      { k: 'Água dos racks: vazão', v: grp(m) + ' kg/s (' + grp(Vm3h) + ' m³/h; ' + f(Vm3h / nR * 1000 / 60, 0) + ' L/min por rack)', u: '' },
       { k: 'Água dos racks: entrada → saída', v: f(Tin, 1) + ' → ' + f(ToutC, 1) + ' °C (ΔT = ' + f(ToutC - Tin, 1) + ' °C)', u: '' },
       { k: 'CONSUMO DE ENERGIA E PUE', v: '', u: '' },
-      { k: 'TI (GPUs, CPUs, memória e rede)', v: +(P.it).toFixed(0), u: 'kW' },
-      { k: 'Bombas do circuito dos racks (' + br(dPb) + ' bar)', v: +(P.Wb).toFixed(0), u: 'kW' },
-      { k: 'Ventiladores da torre e bombas da água de condensação (estimativa)', v: +(P.cool).toFixed(0), u: 'kW' },
-      { k: 'Perdas nos no-breaks / nos transformadores e cabos', v: f(P.ups, 0) + ' / ' + f(P.dist, 0) + ' kW', u: '' },
-      { k: 'Iluminação, escritórios e auxiliares', v: +(P.aux).toFixed(0), u: 'kW' },
-      { k: 'Potência total da instalação (média)', v: +(P.tot / 1000).toFixed(2), u: 'MW' },
+      { k: 'TI (GPUs, CPUs, memória e rede)', v: kv(P.it), u: uk },
+      { k: 'Bombas do circuito dos racks (' + br(dPb) + ' bar)', v: kv(P.Wb), u: uk },
+      { k: mar ? 'Bombas da água do mar (' + br(Hmar) + ' m de altura)' : 'Ventiladores da torre e bombas da água de condensação (estimativa)', v: kv(P.cool), u: uk },
+      { k: 'Perdas nos no-breaks / nos transformadores e cabos', v: (big ? grp(P.ups / 1000) + ' / ' + grp(P.dist / 1000) : f(P.ups, 0) + ' / ' + f(P.dist, 0)) + ' ' + uk, u: '' },
+      { k: 'Iluminação, escritórios e auxiliares', v: kv(P.aux), u: uk },
+      { k: 'Potência total da instalação (média)', v: big ? +(P.tot / 1000).toFixed(0) : +(P.tot / 1000).toFixed(2), u: 'MW' },
       { k: 'PUE = potência total ÷ potência de TI (média mundial ≈ 1,56; datacenters novos com líquido: 1,1 a 1,2)', v: +PUE.toFixed(3), u: '' },
-      { k: 'Energia consumida por ano: total / só a TI', v: f(E / 1000, 1) + ' / ' + f(Eit / 1000, 1) + ' GWh', u: '' },
-      { k: 'O mesmo consumo de casas nos EUA (' + br(DC_CASA_EUA) + ' MWh por ano cada)', v: grp(E / DC_CASA_EUA), u: '' },
-      { k: 'ÁGUA DA TORRE E ÁREA (estimativas)', v: '', u: '' },
+      { k: 'Energia consumida por ano: total / só a TI', v: (big ? grp(E / 1000) + ' / ' + grp(Eit / 1000) : f(E / 1000, 1) + ' / ' + f(Eit / 1000, 1)) + ' GWh', u: '' },
+      { k: 'O mesmo consumo de casas nos EUA (' + br(DC_CASA_EUA) + ' MWh por ano cada) / de residências brasileiras (' + br(CASA_MWH) + ' MWh)', v: grp(E / DC_CASA_EUA) + ' / ' + casas(E), u: '' },
+      { k: 'Consumo médio ÷ Angra 1 + 2, em operação (1 990 MW) / ÷ Angra 1 + 2 + 3, se Angra 3 for concluída (3 395 MW)', v: f(100 * P.tot / 1000 / BR_REF.angra12, P.tot > 2e5 ? 0 : 2) + ' / ' + f(100 * P.tot / 1000 / (BR_REF.angra12 + BR_REF.angra3), P.tot > 2e5 ? 0 : 2) + ' %', u: '' },
+      { k: 'Consumo médio ÷ potência de Itaipu (14 000 MW) / ÷ consumo médio do Brasil (cerca de 80 000 MW)', v: f(100 * P.tot / 1000 / BR_REF.itaipu, 2) + ' / ' + f(100 * P.tot / 1000 / BR_REF.brasil, 2) + ' %', u: '' }]
+      .concat(mar ? [{ k: 'ÁGUA DO MAR E ÁREA (estimativas)', v: '', u: '' },
+      { k: 'Água do mar nos trocadores de titânio (circuito secundário aberto)', v: f(mMar / RHO_MAR, 1) + ' m³/s (' + grp(mMar * 3.6 / RHO_MAR * 24) + ' mil m³/dia), aquecida ' + br(dTmar) + ' °C', u: '' },
+      { k: 'Água doce evaporada no resfriamento', v: 'nenhuma: o calor vai para o mar, e a água pura dos racks circula num circuito fechado', u: '' },
+      { k: 'Com torre de resfriamento, a reposição de água doce seria de', v: grp(MkT * 86.4) + ' m³/dia: o abastecimento de uma cidade de ' + grp(hab) + ' habitantes (150 L por pessoa por dia)', u: '' }]
+      : [{ k: 'ÁGUA DA TORRE E ÁREA (estimativas)', v: '', u: '' },
       { k: 'Evaporação / reposição da torre (' + br(f(cc, 1)) + ' ciclos)', v: f(Ev * 3.6, 1) + ' / ' + f(Mk * 3.6, 1) + ' m³/h (' + grp(Mk * 86.4) + ' m³/dia)', u: '' },
-      { k: 'WUE = água de reposição ÷ energia de TI', v: +WUE.toFixed(2), u: 'L/kWh' },
-      { k: 'Salão dos racks (cerca de 3 m² por rack com corredores) / densidade', v: grp(area) + ' m² / ' + f(dens, 0) + ' kW/m²', u: '' }];
+      { k: 'A reposição da torre abasteceria uma cidade de (150 L por pessoa por dia)', v: grp(hab), u: 'habitantes' }])
+      .concat([{ k: 'WUE = água doce consumida ÷ energia de TI', v: +WUE.toFixed(2), u: 'L/kWh' },
+      { k: 'Salão dos racks (cerca de 3 m² por rack com corredores) / densidade', v: grp(area) + ' m² / ' + f(dens, 0) + ' kW/m²', u: '' }]);
     if (Pw != null) {
       const cob = Math.min(1, Pw / P.tot);
       res.push({ k: 'ENERGIA RECEBIDA PELA CORRENTE', v: '', u: '' },
-        { k: 'Potência média recebida / consumo médio', v: f(Pw / 1000, 2) + ' / ' + f(P.tot / 1000, 2) + ' MW (' + f(100 * Pw / P.tot, 0) + ' %)', u: '' },
-        { k: Pw >= P.tot ? 'Sobra na média do ano (vai para a rede)' : 'Falta na média do ano (vem da rede)', v: +(Math.abs(Pw - P.tot) / 1000).toFixed(2), u: 'MW' });
+        { k: 'Potência média recebida / consumo médio', v: mw(Pw) + ' / ' + mw(P.tot) + ' MW (' + f(100 * Pw / P.tot, 0) + ' %)', u: '' },
+        { k: Pw >= P.tot ? 'Sobra na média do ano (vai para a rede)' : 'Falta na média do ano (vem da rede)', v: +(Math.abs(Pw - P.tot) / 1000).toFixed(big ? 0 : 2), u: 'MW' });
       if (cob < 1) warn.push('a energia recebida cobre só ' + f(100 * cob, 0) + ' % do consumo médio: o resto vem da rede');
     }
-    res.push({ k: 'Só com a rede: custo da energia / CO₂ por ano', v: 'US$ ' + f(E * pR / 1e6, 1) + ' milhões / ' + grp(E * fe) + ' t', u: '' });
+    res.push({ k: 'Só com a rede: custo da energia / CO₂ por ano', v: 'US$ ' + (big ? grp(E * pR / 1e6) : f(E * pR / 1e6, 1)) + ' milhões / ' + grp(E * fe) + ' t', u: '' });
     // gráficos: para onde vai a potência; PUE e temperatura de saída × carga das GPUs (mesma vazão)
     const ux = [], pueY = [], toY = []; for (let k = 5; k <= 100; k += 5) { const q = pot(k / 100); ux.push(k); pueY.push(+(q.tot / q.it).toFixed(4)); toY.push(+(Tin + q.q / (m * 4.18)).toFixed(2)); }
-    const plots = [{ kind: 'bars', title: 'Para onde vai a potência do datacenter (MW)', data: { categories: ['TI (GPUs, CPUs, rede)', 'Bombas dos racks', 'Torre e condensação', 'No-breaks', 'Transformadores e cabos', 'Auxiliares'], yLabel: 'MW',
+    const plots = [{ kind: 'bars', title: 'Para onde vai a potência do datacenter (MW)', data: { categories: ['TI (GPUs, CPUs, rede)', 'Bombas dos racks', mar ? 'Bombas da água do mar' : 'Torre e condensação', 'No-breaks', 'Transformadores e cabos', 'Auxiliares'], yLabel: 'MW',
         series: [{ name: 'MW', y: [P.it, P.Wb, P.cool, P.ups, P.dist, P.aux].map(x => x / 1000), color: '#2563c9' }] } },
       { kind: 'curves', title: 'PUE × carga das GPUs: com pouca carga, bombas e auxiliares pesam mais', data: { xLabel: 'Carga média das GPUs (%)', yLabel: 'PUE', series: [
         { name: 'PUE', x: ux, y: pueY, color: '#7a3db8', width: 3.5 }, { name: 'Este datacenter', x: [100 * u], y: [+PUE.toFixed(4)], mode: 'markers', size: 13, symbol: 'star', color: '#111' }] } },
       { kind: 'curves', title: 'Temperatura da água na saída dos racks × carga das GPUs (mesma vazão)', data: { xLabel: 'Carga média das GPUs (%)', yLabel: 'Temperatura (°C)', series: [
         { name: 'Saída dos racks', x: ux, y: toY, color: '#d1302b', width: 3.5 }, { name: 'Entrada (placas frias)', x: [5, 100], y: [Tin, Tin], color: '#2f74d0', width: 2.5, dash: 'dash' }] } }];
     return { out: { out }, res: decBR(res), warn: decW(warn), plots, duty: P.tot * 1000, power: true, eports: { q_in: eIn ? eIn.Q : P.tot * 1000 }, massUtil: cS ? 0 : m,
-      dc: { Pkw: P.tot, Pit: P.it, E, fe, pR, pE: Math.max(0, num(p.pEol, 30)) } };
+      dc: { Pkw: P.tot, Pit: P.it, E, fe, pR, pE: Math.max(0, num(p.pEol, 30)), mar, aguaT: MkT * 86.4, hab } };
   };
   /* datacenter alimentado por vento: com um aerogerador ou parque eólico ligado na entrada de energia, confronta hora a hora (média de cada hora
      em cada mês) o consumo constante do datacenter com a geração eólica: parte usada direto, parte comprada da rede e o excedente */
   POST.ai_datacenter = function (b, r, blocks, R, S, conns) {
     if (!r.dc || !conns) return;
     const c = conns.find(x => x.to === b.id && x.toPort === 'q_in'); if (!c) return;
+    if (blocks[c.from] && blocks[c.from].type === 'power_bus') return dcMix(b, r, blocks, R, conns, c.from);
     const W = R[c.from] && R[c.from].ren; if (!W || !W.Em || !W.day) return;
     const f = (v, d) => (+v).toFixed(d), D = r.dc, Pdc = D.Pkw / 1000, Ed = W.E / 365;   // MW e MWh por dia
     const dir = new Array(12).fill(0), rede = new Array(12).fill(0), sobra = new Array(12).fill(0), cons = MES_DIAS.map(d => Pdc * 24 * d);
@@ -15527,6 +15631,222 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { kind: 'curves', title: 'Dia típico: consumo do datacenter × geração eólica (média do ano)', data: { xLabel: 'Hora do dia', yLabel: 'Potência (MW)', series: [
         { name: 'Geração eólica', x: hx, y: W.day, color: '#2563c9', width: 3.5 }, { name: 'Consumo do datacenter', x: [0, 24], y: [Pdc, Pdc], color: '#d1302b', width: 3, dash: 'dash' }] } }].concat(r.plots || []);
   };
+
+  /* ================================================================== versão 5.39: usina nuclear PWR como fonte de energia, energia das ondas e subestação
+     Usina nuclear: N reatores iguais num só ícone. O calor do núcleo vira vapor saturado nos geradores de vapor; o vapor move as turbinas
+     (ciclo de Rankine com pré-aquecedores abertos da água de alimentação e expansão com eficiência isentrópica em cada trecho, pela IAPWS-IF97)
+     e condensa num condensador resfriado com água do mar em circuito aberto, sem torre. Valores de referência para ensino: Angra 2 (3 765 MWt,
+     1 350 MWe brutos), AP1000 (3 415 MWt, cerca de 1 117 MWe) e EPR (4 590 MWt, cerca de 1 650 MWe). */
+  const PWR_TIPOS = [[/tipo Angra 2/, 3765, 64.5], [/tipo AP1000/, 3415, 55.7], [/tipo EPR/, 4590, 77]];
+  const CP_MAR = 3.99, RHO_MAR = 1025, LC_NUC = 12, LC_ONDAS = 17, LC_GAS = 490;   // água do mar (kJ/(kg·K), kg/m³); ciclo de vida (gCO₂e/kWh, IPCC 2014)
+  // ciclo de Rankine com vapor saturado seco e n pré-aquecedores abertos com o mesmo aquecimento cada um (kJ por kg de vapor vivo)
+  function rankineRegen(Ps, Pc, n, TfwK, etaT) {
+    const vv = H2O.sat(Ps), TcK = STEAM.Tsat(Pc * 1e5), hf = H2O.sat(Pc).hL, Pj = [], hj = [hf];
+    for (let j = 1; j <= n; j++) { const P = STEAM.psat(TcK + j * (TfwK - TcK) / n) / 1e5; Pj.push(P); hj.push(H2O.sat(P).hL); }
+    const pres = Pj.slice().reverse().concat([Pc]), hs = [vv.hV];   // da extração mais alta até o condensador
+    let st = { h: vv.hV, s: vv.sV, x: 1 };
+    pres.forEach(P => { const iso = H2O.fromPS(P, st.s), h = st.h - etaT * (st.h - iso.h), q = H2O.fromPH(P, h); st = { h, s: q.s, x: q.x }; hs.push(h); });
+    const F = new Array(n + 1); F[n] = 1;   // F[j]: água que sai do pré-aquecedor j (F[0]: vapor que chega ao condensador)
+    for (let j = n; j >= 1; j--) { const hx = hs[n - j + 1], y = F[j] * (hj[j] - hj[j - 1]) / (hx - hj[j - 1]); F[j - 1] = F[j] - y; }
+    let Wt = 0; for (let k = 0; k <= n; k++) Wt += F[n - k] * (hs[k] - hs[k + 1]);
+    const wp = 0.00105 * (Ps - Pc) * 100 / 0.8, Qin = vv.hV - hj[n] - wp, Qc = F[0] * (hs[n + 1] - hf);
+    return { eta: (Wt - wp) / Qin, Wt, wp, Qin, Qc, xExh: st.x, F0: F[0], TcK };
+  }
+  const urSWU = x => (2 * x - 1) * Math.log(x / (1 - x));   // função valor do enriquecimento
+  IMPL.nuclear_plant = function (th, b) {
+    const p = b.params, warn = [], f = (v, d) => (+v).toFixed(d);
+    const tp = PWR_TIPOS.find(t => t[0].test(p.tipo || '')) || (/Personalizado/.test(p.tipo || '') ? null : PWR_TIPOS[0]);
+    const Qt = tp ? tp[1] : num(p.Qt, 3765), Ps = tp ? tp[2] : num(p.Ps, 64.5), N = Math.round(num(p.N, 2));
+    if (!(Qt > 0 && Qt <= 6000)) throw new Error('a potência térmica de cada reator deve ficar entre 0 e 6 000 MWt');
+    if (!(Ps >= 20 && Ps <= 120)) throw new Error('a pressão do vapor deve ficar entre 20 e 120 bar (nos PWR, de 55 a 78 bar)');
+    if (!(N >= 1 && N <= 16)) throw new Error('o sítio deve ter de 1 a 16 reatores');
+    const Tm = num(p.Tmar, 24), dTm = num(p.dTmar, 8), ttd = Math.max(1, num(p.ttd, 4));
+    if (!(Tm > 0 && Tm < 35)) throw new Error('a temperatura da água do mar deve ficar entre 0 e 35 °C');
+    if (!(dTm >= 2 && dTm <= 15)) throw new Error('o aquecimento da água do mar deve ficar entre 2 e 15 °C');
+    const TcC = Tm + dTm + ttd, Pc = STEAM.psat(C2K(TcC)) / 1e5, TsatS = K2C(STEAM.Tsat(Ps * 1e5));
+    const nPA = clamp(Math.round(num(p.nPA, 7)), 0, 10), Tfw = Math.min(num(p.Tfw, 218), TsatS - 10), etaT = clamp(num(p.etaT, 83), 50, 95) / 100, etaG = clamp(num(p.etaG, 98.5), 80, 100) / 100;
+    if (nPA > 0 && !(Tfw > TcC + 10)) throw new Error('a água de alimentação precisa sair dos pré-aquecedores mais quente que o condensado (' + f(TcC, 1) + ' °C)');
+    const cy = rankineRegen(Ps, Pc, nPA, C2K(Tfw), etaT), cy0 = rankineRegen(Ps, Pc, 0, C2K(Tfw), etaT), etaC = 1 - C2K(TcC) / C2K(TsatS);
+    const aux = clamp(num(p.aux, 5.5), 0, 20) / 100, Pbr = Qt * cy.eta * etaG, Paux = Pbr * aux, Pliq = Pbr - Paux, etaL = Pliq / Qt;   // MW por reator
+    const cf = clamp(num(p.cf, 92), 1, 100) / 100, Pinst = Pliq * N * 1000, Pmed = Pinst * cf, E = Pmed * 8.76;   // kW, kW, MWh por ano
+    const Em = MES_DIAS.map(d => E * d / 365);
+    // condensador: calor para o mar, vazão e temperatura de devolução
+    const Qcond = Qt * cy.Qc / cy.Qin, mMar = Qcond * 1000 / (CP_MAR * dTm), Vmar = mMar / RHO_MAR, mV = Qt * 1000 / cy.Qin;   // MW, kg/s, m³/s, kg/s por reator
+    // combustível: queima de descarga → urânio enriquecido por ano; urânio natural e trabalho de separação (rejeito a 0,25 %)
+    const Bd = Math.max(5, num(p.Bd, 50)), xp = clamp(num(p.enr, 4.25), 0.8, 19.75) / 100, xf = 0.00711, xw = 0.0025;
+    const tU = Qt * N * cf * 365 / Bd / 1000, Fp = (xp - xw) / (xf - xw), swu = urSWU(xp) - urSWU(xw) + Fp * (urSWU(xw) - urSWU(xf));   // t/ano; kg de natural e UTS por kg de produto
+    // recargas escalonadas: quantos reatores ficam parados ao mesmo tempo e a potência firme que sobra
+    const ciclo = Math.max(6, num(p.ciclo, 18)), dRec = Math.max(1, num(p.dRec, 30)), fRec = dRec / (ciclo * 30.44), simult = N > 1 ? Math.max(1, Math.ceil(N * fRec - 1e-9)) : 1;
+    const firme = Math.max(0, N - simult) * Pliq, area = 50 * N;   // MW; cerca de 50 ha por reator (ilha nuclear, turbinas, pátios e subestação)
+    const ec = renovEcon(Object.assign({}, p, { om: num(p.om, 650) + num(p.comb, 45) * E / Math.max(Pinst, 1) }), Pinst, E, 0);
+    const co2 = LC_NUC * E / 1000, co2g = LC_GAS * E / 1000;   // t CO₂e por ano
+    if (Tm + dTm >= 40) warn.push('a água do mar volta a ' + f(Tm + dTm, 1) + ' °C: a Resolução CONAMA 430/2011 pede menos de 40 °C no lançamento');
+    if (cy.xExh < 0.86) warn.push('o vapor sai das turbinas com ' + f(100 * (1 - cy.xExh), 0) + ' % de umidade: nas usinas reais, o separador de umidade e reaquecedor (MSR) seca o vapor entre a turbina de alta e as de baixa (veja o exemplo "Usina nuclear PWR completa")');
+    if (Tm > 28) warn.push('mar quente (' + f(Tm, 1) + ' °C): o condensador trabalha numa pressão maior e a eficiência cai');
+    if (N === 1) warn.push('com um só reator, a energia para por cerca de ' + f(dRec, 0) + ' dias a cada recarga: um consumidor que não pode parar precisa de outro reator ou da rede');
+    const res = [{ k: 'USINA NUCLEAR PWR: ' + N + ' reator' + (N > 1 ? 'es' : '') + ' de ' + grp(Qt) + ' MWt (vapor saturado a ' + br(Ps) + ' bar)', v: '', u: '' },
+      { k: 'Potência elétrica por reator: bruta / consumo próprio / líquida', v: grp(Pbr) + ' / ' + grp(Paux) + ' / ' + grp(Pliq) + ' MW', u: '' },
+      { k: 'Potência líquida instalada (todos os reatores)', v: +(Pinst / 1000).toFixed(0), u: 'MW' },
+      { k: 'Eficiência: Carnot / Rankine simples / com ' + nPA + ' pré-aquecedores / líquida da usina', v: f(100 * etaC, 1) + ' / ' + f(100 * cy0.eta, 1) + ' / ' + f(100 * cy.eta, 1) + ' / ' + f(100 * etaL, 1) + ' %', u: '' },
+      { k: 'Condensador: vapor a ' + br(f(TcC, 1)) + ' °C', v: f(Pc * 1000, 1) + ' mbar (vácuo)', u: '' },
+      { k: 'Vapor vivo por reator / umidade no escape das turbinas', v: grp(mV) + ' kg/s / ' + f(100 * (1 - cy.xExh), 1) + ' %', u: '' },
+      { k: 'Água de alimentação dos geradores de vapor', v: +f(nPA > 0 ? Tfw : TcC, 1), u: '°C' },
+      { k: 'ÁGUA DO MAR (CONDENSADOR, SEM TORRE)', v: '', u: '' },
+      { k: 'Calor jogado no mar: por reator / todos', v: grp(Qcond) + ' / ' + grp(Qcond * N) + ' MW', u: '' },
+      { k: 'Vazão de água do mar: por reator / todos', v: f(Vmar, 1) + ' / ' + f(Vmar * N, 0) + ' m³/s', u: '' },
+      { k: 'Água do mar: captação → devolução', v: f(Tm, 1) + ' → ' + f(Tm + dTm, 1) + ' °C', u: '' },
+      { k: 'Água doce evaporada no resfriamento', v: 'nenhuma (o calor vai para o mar)', u: '' },
+      { k: 'ENERGIA, RECARGAS E POTÊNCIA FIRME', v: '', u: '' },
+      { k: 'Potência média (fator de capacidade de ' + f(100 * cf, 0) + ' %) / energia por ano', v: grp(Pmed / 1000) + ' MW / ' + grp(E / 1000) + ' GWh', u: '' },
+      { k: 'Recargas por ano / dias parados em cada uma', v: f(N * 12 / ciclo, 1) + ' / ' + f(dRec, 0), u: '' },
+      { k: 'Com as recargas escalonadas: reatores parados ao mesmo tempo (no máximo)', v: simult, u: '' },
+      { k: 'Potência firme, com ' + simult + ' reator' + (simult > 1 ? 'es' : '') + ' em recarga', v: +firme.toFixed(0), u: 'MW' },
+      { k: 'COMBUSTÍVEL', v: '', u: '' },
+      { k: 'Urânio enriquecido a ' + br(f(100 * xp, 2)) + ' % por ano (queima de ' + br(Bd) + ' MWd/kgU)', v: +tU.toFixed(1), u: 't' },
+      { k: 'Urânio natural / trabalho de separação por ano (rejeito a 0,25 %)', v: grp(tU * Fp) + ' t / ' + grp(tU * swu) + ' mil UTS', u: '' },
+      { k: 'Urânio enriquecido por TWh gerado', v: +(tU / (E / 1e6)).toFixed(2), u: 't/TWh' },
+      { k: 'ÁREA, CUSTO E EMISSÕES', v: '', u: '' },
+      { k: 'Área da usina (cerca de 50 ha por reator) / potência por área', v: grp(area) + ' ha / ' + f(Pmed * 1000 / (area * 1e4), 0) + ' W/m²', u: '' },
+      { k: 'Investimento (overnight)', v: 'R$ ' + f(ec.capex / 1e9, 1) + ' bilhões', u: '' },
+      { k: 'Custo nivelado da energia (LCOE, ' + ec.n + ' anos a ' + br(f(100 * ec.i, 1)) + ' % ao ano)', v: +ec.lcoe.toFixed(0), u: 'R$/MWh' },
+      { k: 'Emissões no ciclo de vida: nuclear (' + LC_NUC + ' g/kWh) / se fosse gás natural (' + LC_GAS + ' g/kWh)', v: grp(co2) + ' / ' + grp(co2g) + ' t CO₂e por ano', u: '' },
+      { k: 'Residências brasileiras atendidas (' + br(CASA_MWH) + ' MWh por ano cada)', v: casas(E), u: '' }];
+    // gráficos: destino do calor de um reator; eficiências; eficiência × temperatura do mar
+    const tx = [], ey = []; for (let t = 8; t <= 32; t += 2) { const P2 = STEAM.psat(C2K(t + dTm + ttd)) / 1e5; tx.push(t); ey.push(+(100 * rankineRegen(Ps, P2, nPA, C2K(Tfw), etaT).eta * etaG * (1 - aux)).toFixed(2)); }
+    const plots = [{ kind: 'bars', title: 'Para onde vai o calor de cada reator (MW)', data: { categories: ['Eletricidade líquida', 'Consumo próprio', 'Perdas do gerador', 'Calor para o mar'], yLabel: 'MW',
+        series: [{ name: 'MW', y: [Pliq, Paux, Qt * cy.eta * (1 - etaG), Qcond], color: '#7a3db8' }] } },
+      { kind: 'bars', title: 'Eficiência do ciclo (%): do limite de Carnot à usina real', data: { categories: ['Carnot', 'Rankine simples', 'Com pré-aquecedores', 'Líquida da usina'], yLabel: '%',
+        series: [{ name: '%', y: [100 * etaC, 100 * cy0.eta, 100 * cy.eta, 100 * etaL], color: '#2563c9' }] } },
+      { kind: 'curves', title: 'Eficiência líquida × temperatura da água do mar (mar frio, vácuo melhor no condensador)', data: { xLabel: 'Água do mar na captação (°C)', yLabel: 'Eficiência líquida (%)', series: [
+        { name: 'Eficiência líquida', x: tx, y: ey, color: '#7a3db8', width: 3.5 }, { name: 'Este local', x: [Tm], y: [+(100 * etaL).toFixed(2)], mode: 'markers', size: 13, symbol: 'star', color: '#111' }] } }];
+    return { out: {}, res: decBR(res), warn: decW(warn), plots, duty: -Pmed * 1000, power: true, eports: { q_out: Pmed * 1000 },
+      ren: { tipo: 'Nuclear', Pkw: Pinst, E, cf, Em, day: new Array(24).fill(Pmed / 1000), area, lcoe: ec.lcoe, pb: ec.pb, n: ec.n, vpl: ec.vpl, capex: ec.capex, co2, co2g, local: '', lc: LC_NUC,
+        nuc: { N, Pliq, firme, simult, Vmar: Vmar * N, Qmar: Qcond * N } } };
+  };
+
+  /* parque de energia das ondas: fluxo de energia das ondas em águas profundas J = ρg²H²T/(64π) ≈ 0,49·Hs²·Te (kW por metro de crista);
+     cada conversor captura a energia de uma largura de captura (fração da sua dimensão característica), até a potência nominal, e para nas
+     tempestades. Dentro de cada mês, a altura significativa segue uma distribuição de Weibull com k = 2 (Rayleigh). Médias mensais típicas,
+     aproximadas, para ensino (ordem de grandeza das boias e da reanálise de ondas da costa brasileira); para projeto, use dados medidos. */
+  const WAVE_SITES = {
+    'Litoral do Rio de Janeiro (Cabo Frio a Angra dos Reis)': { Hs: [1.35, 1.35, 1.45, 1.6, 1.75, 1.85, 1.9, 1.85, 1.75, 1.6, 1.5, 1.4], Te: [7.6, 7.7, 8.0, 8.6, 9.0, 9.3, 9.3, 9.1, 8.7, 8.3, 7.9, 7.7] },
+    'Litoral do Ceará (Pecém)': { Hs: [1.25, 1.2, 1.1, 1.05, 1.1, 1.25, 1.35, 1.45, 1.45, 1.4, 1.35, 1.3], Te: [7.5, 7.6, 7.4, 7.0, 6.6, 6.4, 6.4, 6.5, 6.6, 6.8, 7.0, 7.3] },
+    'Litoral do Rio Grande do Sul (Rio Grande)': { Hs: [1.35, 1.4, 1.5, 1.65, 1.85, 1.95, 1.95, 1.95, 1.85, 1.7, 1.5, 1.4], Te: [7.4, 7.6, 7.8, 8.2, 8.6, 8.9, 9.0, 8.9, 8.6, 8.2, 7.8, 7.6] }
+  };
+  const WAVE_CONV = [[/^Atenuador/, 750, 150, 0.2], [/^Absorvedor pontual/, 300, 20, 0.5], [/^Coluna de água/, 400, 20, 0.35]];
+  const waveJ = (H, T) => 0.49 * H * H * T;   // kW/m
+  IMPL.wave_farm = function (th, b) {
+    const p = b.params, warn = [], f = (v, d) => (+v).toFixed(d), si = WAVE_SITES[p.local], r12 = x => new Array(12).fill(x);
+    const Hs = si ? si.Hs : r12(num(p.Hs, 1.8)), Te = si ? si.Te : r12(num(p.Te, 8.5));
+    if (!si && !(Hs[0] > 0 && Hs[0] < 8)) throw new Error('a altura significativa média deve ficar entre 0 e 8 m');
+    if (!si && !(Te[0] >= 3 && Te[0] <= 20)) throw new Error('o período de energia deve ficar entre 3 e 20 s');
+    const cv = WAVE_CONV.find(c => c[0].test(p.conv || '')) || (/Personalizado/.test(p.conv || '') ? null : WAVE_CONV[0]);
+    const Pn = cv ? cv[1] : num(p.Pn, 750), B = cv ? cv[2] : num(p.B, 150), cwr = cv ? cv[3] : clamp(num(p.cwr, 0.2), 0.01, 1.5);
+    if (!(Pn > 0 && B > 0)) throw new Error('informe a potência nominal e a dimensão do conversor');
+    const N = Math.round(num(p.N, 200)); if (!(N >= 1 && N <= 5000)) throw new Error('o parque deve ter de 1 a 5 000 conversores');
+    const eta = clamp(num(p.etaPTO, 75), 10, 100) / 100, Hmax = Math.max(1, num(p.Hmax, 7)), loss = clamp(num(p.perdas, 8), 0, 90) / 100, aC = Math.max(0.1, num(p.aConv, 4));
+    const Pdev = (H, T) => (H > Hmax ? 0 : Math.min(Pn, eta * cwr * B * waveJ(H, T)));   // kW de um conversor
+    const kH = 2, G1 = gammaFn(1 + 1 / kH), dH = 0.05;
+    const mon = Hs.map((Hm, m) => { const c = Hm / G1; let P = 0, J = 0, sat = 0;
+      for (let H = dH / 2; H < 15; H += dH) { const w = (kH / c) * Math.pow(H / c, kH - 1) * Math.exp(-Math.pow(H / c, kH)) * dH, pd = Pdev(H, Te[m]); P += pd * w; J += waveJ(H, Te[m]) * w; if (pd >= Pn - 1e-9) sat += w; }
+      return { P, J, sat }; });
+    const Em = mon.map((q, m) => q.P * 24 * MES_DIAS[m] * N * (1 - loss) / 1000);   // MWh por mês
+    const E = Em.reduce((a, x) => a + x, 0), Pinst = Pn * N, cf = E / (Pinst * 8.76), Pmed = E / 8.76;   // MWh, kW, -, kW
+    const Jano = mon.reduce((a, q, m) => a + q.J * MES_DIAS[m], 0) / 365, area = N * aC, ec = renovEcon(p, Pinst, E, 0);
+    const co2 = LC_ONDAS * E / 1000, co2g = LC_GAS * E / 1000, mMax = Em.indexOf(Math.max(...Em)), mMin = Em.indexOf(Math.min(...Em));
+    if (cf < 0.15) warn.push('fator de capacidade de ' + f(100 * cf, 0) + ' %: o conversor é grande demais para as ondas do local (escolha outro conversor ou um local com mais energia)');
+    if (Jano < 8) warn.push('ondas fracas (' + f(Jano, 1) + ' kW/m em média): os parques de ondas costumam ficar onde há mais de 15 a 20 kW/m');
+    const res = [{ k: 'PARQUE DE ENERGIA DAS ONDAS: ' + N + ' conversores de ' + grp(Pn) + ' kW', v: '', u: '' },
+      { k: 'Local', v: si ? p.local : 'Personalizado', u: '' },
+      { k: 'Altura significativa média / período de energia médio', v: f(Hs.reduce((a, x) => a + x, 0) / 12, 2) + ' m / ' + f(Te.reduce((a, x) => a + x, 0) / 12, 1) + ' s', u: '' },
+      { k: 'Fluxo de energia das ondas: média do ano (mês mais fraco / mais forte)', v: f(Jano, 1) + ' kW/m (' + f(Math.min(...mon.map(q => q.J)), 1) + ' / ' + f(Math.max(...mon.map(q => q.J)), 1) + ')', u: '' },
+      { k: 'Largura de captura de um conversor (' + br(f(cwr, 2)) + ' × ' + br(B) + ' m)', v: +(cwr * B).toFixed(1), u: 'm' },
+      { k: 'Potência instalada / potência média', v: grp(Pinst / 1000) + ' / ' + f(Pmed / 1000, 1) + ' MW', u: '' },
+      { k: 'Energia por ano / fator de capacidade', v: grp(E / 1000) + ' GWh / ' + f(100 * cf, 1) + ' %', u: '' },
+      { k: 'Mês de mais energia / de menos (' + MESES[mMax] + ' / ' + MESES[mMin] + ')', v: f(Em[mMax] / 1000, 1) + ' / ' + f(Em[mMin] / 1000, 1) + ' GWh', u: '' },
+      { k: 'Tempo com o conversor na potência nominal (média do ano)', v: +(100 * mon.reduce((a, q, m) => a + q.sat * MES_DIAS[m], 0) / 365).toFixed(1), u: '%' },
+      { k: 'Área de mar ocupada / potência média por área', v: grp(area) + ' ha (' + f(area / 100, 1) + ' km²) / ' + f(Pmed * 1000 / (area * 1e4), 1) + ' W/m²', u: '' },
+      { k: 'Investimento / custo nivelado (LCOE, ' + ec.n + ' anos a ' + br(f(100 * ec.i, 1)) + ' % ao ano)', v: 'R$ ' + f(ec.capex / 1e9, 2) + ' bilhões / ' + grp(ec.lcoe) + ' R$/MWh', u: '' },
+      { k: 'Emissões no ciclo de vida: ondas (' + LC_ONDAS + ' g/kWh) / se fosse gás natural (' + LC_GAS + ' g/kWh)', v: grp(co2) + ' / ' + grp(co2g) + ' t CO₂e por ano', u: '' },
+      { k: 'Residências brasileiras atendidas', v: casas(E), u: '' }];
+    const Tm = Te.reduce((a, x) => a + x, 0) / 12, hx = [], py = [], jy = []; for (let H = 0; H <= Math.min(10, Hmax + 1.5) + 1e-9; H += 0.25) { hx.push(+H.toFixed(2)); py.push(+Pdev(H, Tm).toFixed(1)); jy.push(+(eta * cwr * B * waveJ(H, Tm)).toFixed(1)); }
+    const plots = [{ kind: 'curves', title: 'Fluxo de energia das ondas mês a mês (kW por metro de crista)', data: { xLabel: 'Mês', yLabel: 'kW/m', series: [{ name: 'Fluxo de energia', x: MESES, y: mon.map(q => +q.J.toFixed(2)), color: '#0f9e96', width: 3.5, markers: true }] } },
+      { kind: 'bars', title: 'Energia gerada por mês (GWh)', data: { categories: MESES, yLabel: 'GWh', series: [{ name: 'Ondas', y: Em.map(x => x / 1000), color: '#0f9e96' }] } },
+      { kind: 'curves', title: 'Curva de potência de um conversor (período de ' + br(f(Tm, 1)) + ' s)', data: { xLabel: 'Altura significativa (m)', yLabel: 'Potência (kW)', series: [
+        { name: 'Potência entregue', x: hx, y: py, color: '#0f9e96', width: 3.5 }, { name: 'Sem limite de potência', x: hx, y: jy, color: '#9aa3ad', width: 2, dash: 'dash' }] } }];
+    return { out: {}, res: decBR(res), warn: decW(warn), plots, duty: -Pmed * 1000, power: true, eports: { q_out: Pmed * 1000 },
+      ren: { tipo: 'Ondas', Pkw: Pinst, E, cf, Em, day: new Array(24).fill(Pmed / 1000), area, lcoe: ec.lcoe, pb: ec.pb, n: ec.n, vpl: ec.vpl, capex: ec.capex, co2, co2g, local: si ? p.local : 'Personalizado', lc: LC_ONDAS } };
+  };
+
+  // subestação: soma as fontes ligadas nas entradas e entrega ao consumidor, descontadas as perdas dos transformadores e das linhas
+  const BUS_IN = ['q_in1', 'q_in2', 'q_in3', 'q_in4'];
+  IMPL.power_bus = function (th, b, ins) {
+    const p = b.params, f = (v, d) => (+v).toFixed(d), loss = clamp(num(p.perdas, 0.8), 0, 20) / 100;
+    const Q = BUS_IN.map(k => (ins && ins[k] && ins[k].energy && ins[k].Q != null && isFinite(ins[k].Q) ? Math.max(0, ins[k].Q) : 0));
+    const tot = Q.reduce((a, x) => a + x, 0); if (!(tot > 0)) throw new Error('ligue pelo menos uma fonte de energia nas entradas da subestação');
+    const out = tot * (1 - loss), res = [{ k: 'SUBESTAÇÃO: soma das fontes (potência média)', v: '', u: '' }];
+    Q.forEach((q, k) => { if (q > 0) res.push({ k: 'Entrada ' + (k + 1), v: f(q / 1e6, 1) + ' MW (' + f(100 * q / tot, 1) + ' %)', u: '' }); });
+    res.push({ k: 'Total recebido / perdas (' + br(f(100 * loss, 1)) + ' %)', v: f(tot / 1e6, 1) + ' / ' + f((tot - out) / 1e6, 1) + ' MW', u: '' }, { k: 'Entregue ao consumidor', v: +(out / 1e6).toFixed(1), u: 'MW' });
+    const eports = { q_out: out }; BUS_IN.forEach((k, i) => { eports[k] = Q[i]; });
+    return { out: {}, res: decBR(res), warn: [], eports, bus: { loss } };
+  };
+
+  /* datacenter ligado a uma subestação com várias fontes: confronta hora a hora (média de cada hora em cada mês) o consumo constante com a
+     soma das fontes. O vento entra pela distribuição de Weibull de cada hora (como no datacenter com parque eólico); sol, ondas e nuclear
+     entram pela média de cada hora no mês. Sem baterias: o que falta vem da rede e o que sobra vai para a rede. */
+  function dcMix(b, r, blocks, R, conns, busId) {
+    const D = r.dc, Pdc = D.Pkw / 1000, f = (v, d) => (+v).toFixed(d), rb = R[busId], kb = 1 - (rb && rb.bus ? rb.bus.loss : 0);
+    const F = conns.filter(x => x.to === busId && BUS_IN.indexOf(x.toPort) >= 0).map(x => ({ id: x.from, nome: blocks[x.from].name || x.from, s: R[x.from] && R[x.from].ren })).filter(x => x.s && x.s.Em && x.s.day);
+    if (!F.length) return;
+    const wi = F.findIndex(x => x.s.pv && x.s.vmh && x.s.kw), det = F.filter((x, i) => i !== wi);
+    const hora = (s, m, h) => s.day[h] * (s.Em[m] / MES_DIAS[m]) / Math.max(s.E / 365, 1e-12);   // MW na hora h do mês m
+    const cons = MES_DIAS.map(d => Pdc * 24 * d);
+    // conta o ano inteiro; nucMW (opcional) troca a nuclear por uma potência fixa (semana com um reator em recarga)
+    const ano = nucMW => {
+      const dir = new Array(12).fill(0), rede = new Array(12).fill(0), sobra = new Array(12).fill(0); let fora = 0;
+      const conta = (m, pw, peso) => { const d = MES_DIAS[m] * peso; dir[m] += Math.min(pw, Pdc) * d; rede[m] += Math.max(0, Pdc - pw) * d; sobra[m] += Math.max(0, pw - Pdc) * d; if (pw < Pdc) fora += d; };
+      const base = (m, h) => det.reduce((a, x) => a + (nucMW != null && x.s.nuc ? nucMW : hora(x.s, m, h)), 0);
+      for (let m = 0; m < 12; m++) {
+        if (wi >= 0) {
+          const W = F[wi].s, k = W.kw, G1 = gammaFn(1 + 1 / k), dv = 0.5, vs = []; for (let v = dv / 2; v < 35; v += dv) vs.push(v);
+          const pc = vs.map(v => W.pv(v, m)), cel = [];
+          for (let h = 0; h < 24; h++) { const c = W.vmh(m, h) / G1; cel.push(vs.map(v => (k / c) * Math.pow(v / c, k - 1) * Math.exp(-Math.pow(v / c, k)) * dv)); }
+          const bruto = cel.reduce((a, fv) => a + fv.reduce((x, q, i) => x + q * pc[i], 0), 0), sm = (W.Em[m] / MES_DIAS[m]) / Math.max(bruto, 1e-12);
+          cel.forEach((fv, h) => { const b0 = base(m, h); fv.forEach((q, i) => conta(m, (b0 + pc[i] * sm) * kb, q)); });
+        } else for (let h = 0; h < 24; h++) conta(m, base(m, h) * kb, 1);
+      }
+      return { dir, rede, sobra, fora };
+    };
+    const A = ano(), dir = A.dir, rede = A.rede, sobra = A.sobra, fora = A.fora;
+    const sum = a => a.reduce((x, y) => x + y, 0), Dir = sum(dir), Rede = sum(rede), Sobra = sum(sobra), Cons = sum(cons), Eger = sum(F.map(x => x.s.E)) * kb;
+    const nuc = F.find(x => x.s.nuc), custo = sum(F.map(x => x.s.E * x.s.lcoe)) * kb, lc = sum(F.map(x => x.s.E * x.s.lc / 1000)) * kb;
+    const res = [{ k: 'DATACENTER × FONTES DE ENERGIA PELA SUBESTAÇÃO (' + (blocks[busId].name || busId) + ')', v: '', u: '' }];
+    F.forEach(x => res.push({ k: x.s.tipo + ' (' + x.nome + '): potência instalada / média / energia por ano', v: grp(x.s.Pkw / 1000) + ' / ' + grp(x.s.E / 8760) + ' MW / ' + grp(x.s.E / 1000) + ' GWh (' + f(100 * x.s.E * kb / Eger, 1) + ' %)', u: '' }));
+    res.push({ k: 'Energia das fontes por ano (depois da subestação) / consumo do datacenter', v: grp(Eger / 1000) + ' / ' + grp(Cons / 1000) + ' GWh (as fontes geram ' + f(100 * Eger / Cons, 0) + ' % do consumo)', u: '' },
+      { k: 'Consumo atendido direto pelas fontes, na hora em que geram (sem baterias)', v: +(100 * Dir / Cons).toFixed(1), u: '%' },
+      { k: 'Comprado da rede / excedente vendido à rede', v: grp(Rede / 1000) + ' / ' + grp(Sobra / 1000) + ' GWh por ano', u: '' },
+      { k: 'Horas do ano em que as fontes não dão conta sozinhas (média, sem baterias)', v: grp(fora), u: 'h' });
+    let Rec = null;
+    if (nuc) {
+      Rec = ano(nuc.s.nuc.firme); const cR = sum(Rec.dir) / Cons;
+      res.push({ k: 'Potência firme só da nuclear (' + nuc.s.nuc.simult + ' reator em recarga, sem vento, sol nem ondas) / consumo médio', v: grp(nuc.s.nuc.firme * kb) + ' / ' + grp(Pdc) + ' MW (' + f(100 * nuc.s.nuc.firme * kb / Pdc, 0) + ' %)', u: '' },
+        { k: 'Durante uma recarga, com vento, sol e ondas: consumo atendido direto / compra média da rede', v: f(100 * cR, 1) + ' % / ' + grp(sum(Rec.rede) / 8760) + ' MW', u: '' },
+        { k: 'Durante uma recarga: horas sem as fontes darem conta sozinhas (proporção do tempo)', v: f(100 * Rec.fora / 8760, 1), u: '%' });
+    }
+    res.push({ k: 'Custo da energia própria pelo custo nivelado (LCOE) de cada fonte', v: 'R$ ' + f(custo / 1e9, 1) + ' bilhões por ano (média de ' + grp(custo / Math.max(Eger, 1)) + ' R$/MWh)', u: '' },
+      { k: 'Emissões no ciclo de vida da energia própria / se viesse de termelétricas a gás', v: grp(lc) + ' / ' + grp(Eger * LC_GAS / 1000) + ' t CO₂e por ano', u: '' },
+      { k: 'CO₂ da energia comprada da rede (' + br(D.fe) + ' tCO₂/MWh)', v: grp(Rede * D.fe), u: 't por ano' });
+    r.res = r.res.concat(decBR(res));
+    r.warn = (r.warn || []).concat(['conta hora a hora pela média de cada hora em cada mês (o vento pela distribuição de Weibull de cada hora), sem baterias: nas calmarias sem sol o datacenter usa a nuclear e as ondas, e o que faltar vem da rede']);
+    if (nuc && nuc.s.nuc.firme * kb < Pdc) r.warn.push('com ' + nuc.s.nuc.simult + ' reator em recarga, a nuclear sozinha cobre ' + f(100 * nuc.s.nuc.firme * kb / Pdc, 0) + ' % do consumo: nessas semanas, vento, sol, ondas e a rede completam');
+    const cor = x => COR_FONTE[x.s.tipo] || '#7a3db8', hx = []; for (let h = 0; h < 24; h++) hx.push(h + 0.5);
+    const dia = F.map(x => x.s.day.map(v => v * kb)), tot = hx.map((_, h) => sum(dia.map(d => d[h])));
+    r.plots = [{ kind: 'bars', title: 'Mês a mês: energia de cada fonte, consumo do datacenter e compra da rede (GWh)', data: { categories: MESES, yLabel: 'GWh', series: F.map(x => ({ name: x.s.tipo, y: x.s.Em.map(v => v * kb / 1000), color: cor(x) }))
+        .concat([{ name: 'Consumo do datacenter', y: cons.map(v => v / 1000), color: '#d1302b' }, { name: 'Comprado da rede', y: rede.map(v => v / 1000), color: '#9aa3ad' }]) } },
+      { kind: 'curves', title: 'Dia típico (média do ano): geração de cada fonte × consumo do datacenter', data: { xLabel: 'Hora do dia', yLabel: 'Potência (MW)', series: F.map((x, k) => ({ name: x.s.tipo, x: hx, y: dia[k], color: cor(x), width: 3 }))
+        .concat([{ name: 'Soma das fontes', x: hx, y: tot, color: '#111', width: 3.5 }, { name: 'Consumo do datacenter', x: [0, 24], y: [Pdc, Pdc], color: '#d1302b', width: 3, dash: 'dash' }]) } },
+      { kind: 'bars', title: 'Energia por ano de cada fonte (GWh)', data: { categories: F.map(x => x.s.tipo), yLabel: 'GWh', series: [{ name: 'GWh por ano', y: F.map(x => x.s.E * kb / 1000), color: '#7a3db8' }] } }].concat(r.plots || []);
+  }
 
   /* ================================================================== versão 5.1: cinética e segurança do reator
      Cinética pontual com 6 grupos de nêutrons atrasados: modelo clássico de Duderstadt e Hamilton e o modelo com moderação de
@@ -21305,6 +21625,32 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       sym: [[i('η'), 'eficiência líquida pelo PCI: subcrítica 38 %, supercrítica 43 %, ultrassupercrítica 46 % (com hulha)'], [i('x') + '(C), ' + i('x') + '(S)', 'frações mássicas de carbono e enxofre no carvão como recebido'], [sub(i('e'), 'CO₂'), 'CO₂ emitido por MWh (linhito: cerca de 0,95 t; hulha: cerca de 0,75 t)']],
       note: 'O linhito é jovem e úmido (mais da metade da massa é água): gasta calor para secar e emite mais CO₂ por MWh. As usinas ultrassupercríticas trabalham acima do ponto crítico da água (221 bar, 374 °C), sem ebulição, e chegam perto de 46 %. No mercado europeu de carbono, cada tonelada de CO₂ precisa de uma licença: com o CO₂ a € 75/t, a licença custa mais do que o próprio carvão, e é isso que tirou o carvão da matriz de vários países europeus. A captura com aminas retira 90 % do CO₂, mas consome cerca de um quarto da energia da usina.'
     }),
+    nuclear_plant: () => ({
+      name: 'Usina nuclear PWR: ciclo de Rankine com pré-aquecedores, condensador a água do mar, urânio e potência firme',
+      eqs: [eq(sub(i('ṁ'), 'v') + ' = ' + fr(sub(i('Q'), 't'), sub(i('h'), 'vapor') + ' − ' + sub(i('h'), 'alim')), 'vapor saturado produzido nos geradores de vapor'),
+        eq(sub(i('h'), 'k+1') + ' = ' + sub(i('h'), 'k') + ' − ' + sub(i('η'), 'T') + '(' + sub(i('h'), 'k') + ' − ' + sub(i('h'), 's,k+1') + ')', 'expansão em cada trecho entre as extrações das turbinas'),
+        eq(sub(i('y'), 'j') + ' = ' + sub(i('F'), 'j') + fr(sub(i('h'), 'j') + ' − ' + sub(i('h'), 'j−1'), sub(i('h'), 'ext,j') + ' − ' + sub(i('h'), 'j−1')), 'vapor extraído para o pré-aquecedor aberto j'),
+        eq(sub(i('η'), 'líq') + ' = ' + fr('(' + sub(i('W'), 'T') + ' − ' + sub(i('W'), 'B') + ')' + sub(i('η'), 'G') + '(1 − consumo próprio)', sub(i('Q'), 't')) + ',&nbsp; ' + sub(i('η'), 'Carnot') + ' = 1 − ' + fr(sub(T, 'cond'), sub(T, 'GV')), 'eficiência da usina e o limite de Carnot'),
+        eq(sub(i('ṁ'), 'mar') + ' = ' + fr(sub(i('Q'), 'cond'), sub(i('c'), 'p') + 'Δ' + sub(T, 'mar')), 'água do mar no condensador (sem torre, sem evaporar água doce)'),
+        eq(sub(i('m'), 'U') + ' = ' + fr(i('N') + '·' + sub(i('Q'), 't') + '·FC·365', 'queima'), 'urânio enriquecido por ano'),
+        eq(sub(i('P'), 'firme') + ' = (' + i('N') + ' − ' + sub(i('n'), 'recarga') + ')·' + sub(i('P'), 'líq'), 'potência garantida com as recargas escalonadas')],
+      sym: [[sub(i('Q'), 't'), 'potência térmica de um reator'], [sub(i('η'), 'T'), 'eficiência isentrópica das turbinas'], [i('FC'), 'fator de capacidade'], [i('N'), 'número de reatores']],
+      note: 'Um reator PWR esquenta a água do primário (155 a 160 bar, sem ferver) e ela ferve a água do secundário nos geradores de vapor. O vapor saturado, a cerca de 280 °C, limita a eficiência a uns 34 a 36 %: dois terços do calor vão para o condensador. Perto do mar, esse calor vai para a água do mar, sem torre e sem gastar água doce. Os pré-aquecedores, com vapor tirado das turbinas, aquecem a água de alimentação e somam 5 a 6 pontos de eficiência ao ciclo simples.'
+    }),
+    wave_farm: () => ({
+      name: 'Energia das ondas: fluxo de energia, largura de captura e curva de potência do conversor',
+      eqs: [eq(i('J') + ' = ' + fr(i('ρ') + sup(i('g'), '2'), '64π') + sup(sub(i('H'), 's'), '2') + sub(i('T'), 'e') + ' ≈ 0,49·' + sup(sub(i('H'), 's'), '2') + sub(i('T'), 'e'), 'fluxo de energia das ondas em águas profundas (kW por metro de crista)'),
+        eq(i('P') + ' = min(' + sub(i('P'), 'n') + ', ' + sub(i('η'), 'PTO') + '·CWR·' + i('B') + '·' + i('J') + ')', 'potência de um conversor (zero acima da altura de proteção)'),
+        eq(i('E') + ' = ' + i('N') + '·' + sub(i('t'), 'mês') + '∫' + i('P') + '(' + i('H') + ')' + i('f') + '(' + i('H') + ') d' + i('H') + ' · (1 − perdas)', 'energia do mês, com a altura das ondas variando pela distribuição de Rayleigh')],
+      sym: [[sub(i('H'), 's'), 'altura significativa das ondas'], [sub(i('T'), 'e'), 'período de energia'], ['CWR', 'largura de captura ÷ dimensão do conversor'], [i('B'), 'comprimento ou largura do conversor']],
+      note: 'A energia das ondas cresce com o quadrado da altura: ondas de 2 m levam quatro vezes mais energia que ondas de 1 m. No Sudeste do Brasil, as frentes frias do inverno trazem as ondas mais fortes, quando o sol é mais fraco. A tecnologia ainda é cara (custo nivelado acima de R$ 1 000/MWh) e quase não há parques comerciais; o Brasil testou uma usina piloto no porto do Pecém, no Ceará, em 2012.'
+    }),
+    power_bus: () => ({
+      name: 'Subestação: soma das fontes e perdas nos transformadores',
+      eqs: [eq(sub(i('P'), 'saída') + ' = (1 − perdas)·Σ' + sub(i('P'), 'k'), 'potência entregue ao consumidor')],
+      sym: [[sub(i('P'), 'k'), 'potência média de cada fonte ligada']],
+      note: 'A subestação junta fontes diferentes num só barramento de alta tensão. Ligada a um datacenter, a comparação hora a hora passa a considerar todas as fontes juntas: o vento pela distribuição de Weibull de cada hora, o sol pelo dia típico de cada mês, e as ondas e a nuclear pela média do mês.'
+    }),
     ai_datacenter: () => ({
       name: 'DATACENTER IA: potência de TI, resfriamento líquido direto no chip, PUE e água',
       eqs: [eq(sub(i('P'), 'TI') + ' = ' + sub(i('N'), 'racks') + '·' + sub(i('P'), 'rack') + '·' + i('u'), 'potência média de TI: GPUs, CPUs, memória e rede'),
@@ -23123,11 +23469,23 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'A termelétrica a carvão queima o carvão moído numa caldeira de paredes de tubos d\'água; o vapor, a até 285 bar e 600 °C nas usinas ultrassupercríticas, se expande nas turbinas, que giram o gerador, e é condensado com água de rio ou de torre de resfriamento. O ciclo de Rankine com reaquecimento e até dez pré-aquecedores chega a cerca de 46 % de eficiência líquida, perto de dois terços do limite de Carnot entre as mesmas temperaturas.',
       'O linhito da Alemanha (Renânia e Lausitz) é jovem e tem mais de 50 % de água: vem da mina a céu aberto ao lado por correias, gasta calor para secar e emite cerca de 0,95 t de CO₂ por MWh. A hulha, importada da Colômbia ou da África do Sul, tem 25 MJ/kg e emite cerca de 0,75 t. O simulador calcula o carvão queimado, o ar e os gases pela análise elementar, o SO₂ antes e depois da dessulfurização (calcário que vira gesso), o NOx e o pó nos limites europeus, as cinzas, o calor do condensador e a água de resfriamento.',
       'Na Europa, cada tonelada de CO₂ emitida precisa de uma licença do mercado de carbono (EU ETS). No exemplo "Energia elétrica: quatro fontes com 1 000 MW cada", a usina de 1 000 MW a linhito tem custo nivelado de cerca de R$ 820/MWh, dos quais R$ 450 são licenças de CO₂ a € 75/t: mais do que o próprio carvão. A hidrelétrica, o parque eólico e a usina solar ficam entre R$ 120 e 190/MWh e emitem de 10 a 50 g de CO₂ por kWh no ciclo de vida, contra cerca de 980 g do linhito. O gráfico do custo × preço do CO₂ mostra a partir de qual preço a captura com aminas compensa.'] },
+    nuclear_plant: { ex: ex('mega-datacenter-nuclear-mar', 'Mega datacenter de IA de 10 GW no litoral do Rio de Janeiro'), p: [
+      'A usina nuclear PWR inteira cabe neste ícone: os reatores, os geradores de vapor, as turbinas, o gerador elétrico e o condensador resfriado com água do mar. Ele serve para usar a energia nuclear como fonte, como o parque eólico ou a usina solar; para ver cada equipamento por dentro, abra o exemplo "Usina nuclear PWR completa".',
+      'O bloco calcula o ciclo de Rankine pela IAPWS-IF97: vapor saturado dos geradores de vapor, expansão nas turbinas com a eficiência isentrópica, pré-aquecedores abertos com vapor extraído das turbinas e condensador a vácuo. Mostra as eficiências (Carnot, ciclo simples, com regeneração e líquida), a água do mar necessária, o urânio por ano, as recargas, a potência firme com um reator parado, a área, o custo nivelado e as emissões no ciclo de vida.',
+      'No exemplo do mega datacenter, 8 reatores do tipo Angra 2 (3 765 MWt cada) geram 1 367 MW brutos e 1 292 MW líquidos por reator (34,3 % de eficiência líquida). Com 92 % de fator de capacidade, entregam 9 507 MW em média e 83 TWh por ano, com cerca de 200 t de urânio enriquecido por ano, numa área de 400 ha. O condensador devolve ao mar 568 m³/s de água 8 °C mais quente, sem evaporar água doce.'] },
+    wave_farm: { ex: ex('mega-datacenter-nuclear-mar', 'Mega datacenter de IA de 10 GW no litoral do Rio de Janeiro'), p: [
+      'O parque de ondas tem conversores no mar que transformam o sobe e desce das ondas em eletricidade: atenuadores articulados (cobras de aço que se dobram nas juntas), boias com gerador linear ou colunas de água oscilante num quebra-mar (a onda empurra o ar por uma turbina).',
+      'O bloco calcula o fluxo de energia das ondas de cada mês (0,49·Hs²·Te, em kW por metro de crista), a potência de cada conversor pela largura de captura, limitada à potência nominal e zerada nas tempestades, e a energia, o fator de capacidade, a área de mar, o custo nivelado e as emissões.',
+      'No exemplo do mega datacenter, 200 atenuadores de 750 kW no litoral do Rio de Janeiro (14 kW/m em média, mais no inverno) geram cerca de 450 GWh por ano, com fator de capacidade de 34 % e 8 km² de mar, mas com custo nivelado acima de R$ 1 100/MWh.'] },
+    power_bus: { ex: ex('mega-datacenter-nuclear-mar', 'Mega datacenter de IA de 10 GW no litoral do Rio de Janeiro'), p: [
+      'A subestação recebe até quatro fontes de energia (nuclear, vento, sol, ondas ou qualquer equipamento que gere eletricidade) e entrega a soma ao consumidor, descontadas as perdas nos transformadores e nas linhas.',
+      'Ligada a um DATACENTER IA, faz o datacenter comparar hora a hora o consumo com todas as fontes juntas: quanto é atendido direto, quanto vem da rede, quanto sobra e o que acontece durante a recarga de um reator.'] },
     ai_datacenter: { ex: ex('datacenter-ia-eolica', 'Datacenter de IA no oeste do Texas resfriado a água, com parque eólico'), p: [
       'O DATACENTER IA representa uma central de dados de inteligência artificial, como as que se multiplicam nos Estados Unidos: um prédio com racks de GPUs que treinam e rodam os modelos de IA. Cada rack de alta densidade tem 72 GPUs e consome cerca de 125 a 140 kW. Toda essa eletricidade vira calor, que precisa sair o tempo todo.',
       'Com tanta potência num rack, o ar não basta. As placas frias, encostadas nos chips, levam cerca de 85 % do calor para a água; o resto sai no ar e é retirado por serpentinas na porta traseira do rack, ligadas à mesma água. A água chega a 30 a 35 °C e sai cerca de 10 °C mais quente. Um trocador de placas (a CDU, unidade de distribuição de líquido) passa o calor para a água da torre de resfriamento, que o joga no ar por evaporação, sem chillers.',
       'O bloco calcula a potência de TI, a vazão e a temperatura da água, as bombas, as perdas elétricas, o PUE (potência total ÷ potência de TI), a energia do ano, a água evaporada (WUE) e o custo e o CO₂ da energia da rede. Com um aerogerador ou parque eólico ligado na entrada de energia, confronta hora a hora o consumo com o vento: quanto é usado direto, quanto vem da rede e quanto sobra. Os valores em dólar são para o caso americano; as fontes de energia continuam em reais.',
-      'No exemplo "Datacenter de IA no oeste do Texas", 80 racks de 125 kW (10 MW de TI, 5 760 GPUs) com 85 % de carga consomem 9,35 MW em média, com PUE de 1,10. O parque de 6 aerogeradores de 4,2 MW no oeste do Texas (fator de capacidade de 46 %) gera 23 % a mais do que o datacenter consome no ano, mas o vento não sopra na hora certa: só 67 % do consumo é atendido direto, 26,8 GWh por ano vêm da rede e 45,5 GWh sobram e são vendidos. Mesmo assim, a conta de energia cai de US$ 5,7 para 3,5 milhões por ano e o CO₂ cai de 30 mil para 10 mil toneladas.'] },
+      'No exemplo "Datacenter de IA no oeste do Texas", 80 racks de 125 kW (10 MW de TI, 5 760 GPUs) com 85 % de carga consomem 9,35 MW em média, com PUE de 1,10. O parque de 6 aerogeradores de 4,2 MW no oeste do Texas (fator de capacidade de 46 %) gera 23 % a mais do que o datacenter consome no ano, mas o vento não sopra na hora certa: só 67 % do consumo é atendido direto, 26,8 GWh por ano vêm da rede e 45,5 GWh sobram e são vendidos. Mesmo assim, a conta de energia cai de US$ 5,7 para 3,5 milhões por ano e o CO₂ cai de 30 mil para 10 mil toneladas.',
+      'Perto do mar, o calor pode ir para a água do mar em vez da torre: a água pura dos racks circula num circuito fechado, como o primário de um reator, e troca calor com a água do mar em trocadores de placas de titânio. No exemplo "Mega datacenter de IA de 10 GW", 80 mil racks (5,8 milhões de GPUs) consomem 9 238 MW com PUE de 1,087, sem evaporar água doce: com torre, a reposição seria de 350 mil m³ por dia, a água de 2,3 milhões de pessoas. Ligado a uma subestação, o datacenter recebe a energia de 8 reatores PWR, de um parque eólico, de uma usina solar e de um parque de ondas, e mostra que mesmo com um reator em recarga 99,6 % do consumo é atendido direto pelas fontes.'] },
     retort: { ex: ex('palmito-conserva', 'Palmito em conserva: branqueamento, salmoura ácida, vidro e autoclave a 100 °C'), p: [
       'A autoclave esteriliza alimentos já fechados em latas, vidros ou embalagens flexíveis com vapor saturado sob pressão (121 °C a cerca de 2 bar absolutos). Nos alimentos de baixa acidez (pH acima de 4,6: carnes, milho, ervilha, palmito, pescado), o alvo é o Clostridium botulinum, cujos esporos resistem ao cozimento e, dentro da lata sem ar, produzem a toxina botulínica. O processo deve garantir 12 reduções decimais dos esporos (conceito 12D): de cada 10¹² esporos, sobra em média um.',
       'O calor entra pela parede e chega por último ao ponto frio. Em produtos pastosos ou sólidos (condução), o centro demora: numa lata 300 × 407, fₕ ≈ 60 min, e o centro ainda está longe da temperatura da autoclave quando o vapor é cortado. Em líquidos (convecção), o produto se mistura e aquece em poucos minutos. O simulador calcula a temperatura do ponto frio durante a subida, o patamar e o resfriamento (solução exata do cilindro finito ou modelo concentrado, com o princípio de Duhamel) e integra a letalidade pelo método geral: F = ∫10^((T − 121,1)/z) dt. Com z = 10 °C, esse valor é o F₀, e as reduções decimais são F/D₁₂₁. Palmito em conserva: o palmito tem pH natural perto de 6 (baixa acidez). Por isso a indústria o acidifica com salmoura de ácido cítrico até pH ≤ 4,5; nesse pH o C. botulinum não germina, e basta um tratamento a 100 °C contra os anaeróbios butíricos que estragam a conserva (escolha o microrganismo Clostridium pasteurianum, D₁₀₀ = 0,5 min, z = 8 °C). Com esse microrganismo, o bloco também mostra a comparação com o mesmo palmito SEM acidificar: quantas reduções de C. botulinum o processo daria e o patamar que seria preciso a 100 °C e a 121 °C para os 12D. A embalagem “Vidro de conserva 600 mL” usa a massa e o calor específico do vidro; acima de 100 °C, o vidro precisa de sobrepressão na autoclave, e o resfriamento deve ser gradual.',
@@ -23864,7 +24222,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     wood_yard: ['logs'], pulp_washer: ['pulp'], bleach_plant: ['pulp'], paper_machine: ['stock'], recovery_boiler: ['liquor'], causticizing: ['smelt'], steam_gen: ['water'], steam_turbine: ['steam'], cooling_tower: ['hot_in'],
     nuclear_reactor: ['cold_leg', 'fuel'], pwr_steam_gen: ['primary_in', 'feedwater'], msr: ['heating'], steam_condenser: ['cw_in', 'drain'], deaerator: ['drain1', 'drain2'], shampoo_tank: ['water_hot', 'water_cold', 'anionic', 'amphoteric', 'glycerin', 'pearl', 'additives'], cocoa_alkalizer: ['alkali'], conche: ['fat', 'emulsifier'], eta_washtank: ['feed2', 'feed3'], eta_thickener: ['feed2'] };
   // portas de energia (correntes de energia): não carregam matéria
-  const ENERGY_PORTS = { ei: 1, eo: 1, q_in: 1, q_out: 1, qc: 1, qr: 1, q_pre: 1 };
+  const ENERGY_PORTS = { ei: 1, eo: 1, q_in: 1, q_out: 1, qc: 1, qr: 1, q_pre: 1, q_in1: 1, q_in2: 1, q_in3: 1, q_in4: 1 };
   const isEnergyPort = p => !!ENERGY_PORTS[p];
   const isEnergyStream = s => !!s && (isEnergyPort(s.fromPort) || isEnergyPort(s.toPort));
   // calor que o equipamento troca por uma porta de energia (W; positivo no sentido da corrente)
@@ -24137,6 +24495,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     wind_farm: { q_out: 'energia elétrica gerada (potência média)' }, pv_farm: { q_out: 'energia elétrica gerada (potência média)' }, hydro_plant: { q_out: 'energia elétrica gerada (potência média)' },
     coal_plant: { q_out: 'energia elétrica gerada (potência média)', q_cond: 'calor rejeitado no condensador (média)' },
     ai_datacenter: { in: 'água fria para as placas frias dos racks', out: 'água quente para o trocador (CDU)', q_in: 'energia elétrica recebida (potência média)' },
+    nuclear_plant: { q_out: 'energia elétrica líquida (potência média)' }, wave_farm: { q_out: 'energia elétrica gerada (potência média)' },
+    power_bus: { q_in1: 'fonte de energia 1', q_in2: 'fonte de energia 2', q_in3: 'fonte de energia 3', q_in4: 'fonte de energia 4', q_out: 'energia entregue ao consumidor' },
     retort: { feed: 'produto envasado (opcional)', out: 'produto esterilizado (resfriado)', q_in: 'vapor de aquecimento', q_out: 'água de resfriamento' },
     pasteurizer: { feed: 'produto cru', out: 'produto pasteurizado', q_in: 'água quente (aquecimento)', q_out: 'água gelada (resfriamento)' },
     butter_churn: { feed: 'creme de leite', butter: 'manteiga', buttermilk: 'leitelho', q_out: 'resfriamento do creme' },
@@ -24213,6 +24573,9 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     hydro_plant: { w: 170, h: 120, ports: { q_out: P(170, 56, 'r', 'eout') } },
     coal_plant: { w: 180, h: 130, ports: { q_out: P(121, 0, 'u', 'eout'), q_cond: P(180, 96, 'r', 'eout') } },
     ai_datacenter: { w: 170, h: 124, ports: { q_in: P(0, 44, 'l', 'ein'), in: P(0, 100, 'l', 'in'), out: P(170, 108, 'r', 'out') } },
+    nuclear_plant: { w: 190, h: 124, ports: { q_out: P(190, 48, 'r', 'eout') } },
+    wave_farm: { w: 150, h: 100, ports: { q_out: P(150, 28, 'r', 'eout') } },
+    power_bus: { w: 110, h: 112, ports: { q_in1: P(0, 20, 'l', 'ein'), q_in2: P(0, 44, 'l', 'ein'), q_in3: P(0, 68, 'l', 'ein'), q_in4: P(0, 92, 'l', 'ein'), q_out: P(110, 56, 'r', 'eout') } },
     retort: { w: 110, h: 110, ports: { feed: P(0, 52, 'l', 'in'), out: P(110, 78, 'r', 'out'), q_in: P(34, 110, 'd', 'ein'), q_out: P(78, 110, 'd', 'eout') } },
     pasteurizer: { w: 170, h: 104, ports: { feed: P(0, 74, 'l', 'in'), out: P(170, 74, 'r', 'out'), q_in: P(80, 104, 'd', 'ein'), q_out: P(130, 104, 'd', 'eout') } },
     butter_churn: { w: 130, h: 96, ports: { feed: P(0, 30, 'l', 'in'), butter: P(130, 50, 'r', 'out'), buttermilk: P(65, 96, 'd', 'out'), q_out: P(110, 0, 'u', 'eout') } },
@@ -25000,6 +25363,32 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         o.push(L([[x + 7, 100], [x + 7, 88]], 'cold'), L([[x + 19, 88], [x + 19, 108]], 'hot')); });
       o.push(L([[0, 100], [143, 100]], 'cold'), L([[35, 108], [170, 108]], 'hot'), L([[0, 116], [170, 116]]));
       return o; },
+    nuclear_plant: () => { // usina nuclear PWR: faixa com o nome, cúpula de contenção com o núcleo (varetas), vapor para a casa das turbinas, torre de transmissão e o mar do condensador
+      const o = [R(0, 0, 190, 18, 3, 'bodyb'), T(95, 13, 'USINA NUCLEAR', 'lblb'), Pg([[0, 112], [190, 112], [190, 124], [0, 124]], 'mar')];
+      const arco = []; for (let k = 0; k <= 12; k++) { const a = Math.PI * k / 12; arco.push([38 - 28 * Math.cos(a), 52 - 26 * Math.sin(a)]); }
+      o.push(Pg(arco.concat([[66, 112], [10, 112]])), R(26, 66, 24, 36, 3, 'bodyw'), R(30, 74, 16, 24, 2, 'nucl'));
+      [33, 38, 43].forEach(x => o.push(L([[x, 76], [x, 96]], 'cold')));
+      o.push(T(38, 46, 'PWR', 'lblb'), L([[46, 70], [60, 70], [60, 76], [86, 76]], 'hot'), L([[86, 98], [56, 98], [56, 92], [50, 92]], 'cold'),
+        R(80, 58, 62, 54, 2), Pg([[86, 70], [110, 64], [110, 88], [86, 82]], 'bodyw'), R(114, 68, 18, 16, 2, 'bodyw'), T(123, 80, 'G', 'lbl'), L([[110, 76], [114, 76]]),
+        R(86, 92, 30, 12, 2, 'bodyw'), L([[94, 104], [94, 116]], 'cold'), L([[108, 104], [108, 116]], 'hot'),
+        L([[118, 120], [130, 120], [140, 116], [150, 120], [160, 116], [170, 120], [182, 116]], 'marl'), L([[6, 120], [16, 116], [26, 120], [36, 116], [46, 120], [56, 116], [66, 120], [76, 116]], 'marl'),
+        L([[150, 112], [163, 34], [176, 112]]), L([[154, 88], [172, 88]]), L([[157, 66], [169, 66]]), L([[146, 48], [180, 48]]), L([[150, 40], [176, 40]]),
+        L([[132, 76], [146, 76], [146, 48]], 'lnd'), L([[180, 48], [190, 48]], 'lnd'));
+      return o; },
+    wave_farm: () => { // parque de ondas: mar com cristas, atenuadores articulados flutuando, boia com ancoragem e cabo submarino até a subestação na costa
+      const o = [Pg([[0, 44], [150, 44], [150, 100], [0, 100]], 'mar')];
+      const crista = y => { const pts = []; for (let x = 0; x <= 150; x += 6) pts.push([x, y + 3 * Math.sin(x / 9)]); return pts; };
+      o.push(L(crista(44), 'marl'), L(crista(62), 'marl'), L(crista(80), 'marl'));
+      [[6, 38], [30, 42], [54, 38]].forEach(q => o.push(R(q[0], q[1], 22, 8, 4, 'bodyw')));
+      o.push(C(29, 43, 2.5, 'enb'), C(53, 43, 2.5, 'enb'), L([[16, 46], [12, 94]], 'lnd'), L([[66, 46], [72, 94]], 'lnd'),
+        C(96, 50, 7, 'bodyw'), R(93, 57, 6, 16, 1, 'bodyb'), L([[96, 73], [96, 94]], 'lnd'), C(96, 50, 2.5, 'enb'),
+        L([[72, 94], [118, 94], [118, 50], [128, 36]], 'lnd'), Pg([[112, 44], [150, 44], [150, 36], [120, 36]]), R(124, 16, 22, 20, 2, 'bodyw'), T(135, 30, '≈', 'lblb'), L([[146, 28], [150, 28]], 'lnd'));
+      return o; },
+    power_bus: () => { // subestação: quatro chegadas com disjuntores, barramento, transformador elevador e a saída para o consumidor
+      const o = [R(12, 4, 88, 104, 4), T(56, 18, 'SUBESTAÇÃO', 'lblb'), L([[34, 26], [34, 100]], 'hot')];
+      [20, 44, 68, 92].forEach(y => o.push(L([[0, y], [18, y]], 'lnd'), R(18, y - 5, 10, 10, 1, 'bodyw'), L([[28, y], [34, y]])));
+      o.push(L([[34, 56], [52, 56]]), C(60, 56, 10, 'bodyw'), C(74, 56, 10, 'bodyw'), L([[84, 56], [110, 56]], 'lnd'), T(67, 84, 'kV', 'lbl'));
+      return o; },
     retort: () => [ // autoclave vertical: vaso com tampa abaulada e grampos, manômetro, termômetro, cesto com latas, vapor e água
       R(20, 22, 70, 78, 8), Pg([[20, 26], [30, 14], [80, 14], [90, 26]]), R(16, 22, 78, 6, 2, 'bodyw'),
       L([[24, 22], [24, 18]]), L([[86, 22], [86, 18]]), L([[55, 14], [55, 6]]), C(55, 5, 4, 'bodyw'), L([[55, 5], [57, 3]]),
@@ -25375,7 +25764,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     body: { fill: '#ffe6dc', stroke: '#ec6a4c', lw: 1.6 }, bodyb: { fill: '#e6f0fb', stroke: '#1f6feb', lw: 1.4 }, bodyw: { fill: '#ffffff', stroke: '#1f6feb', lw: 1.4 },
     ln: { fill: 'none', stroke: '#ec6a4c', lw: 1.2 }, lnd: { fill: 'none', stroke: '#ec6a4c', lw: 1.2, dash: true },
     hot: { fill: 'none', stroke: '#d24a35', lw: 1.8 }, cold: { fill: 'none', stroke: '#2f74d0', lw: 1.8 },
-    lbl: { text: '#ec6a4c' }, lblb: { text: '#1f6feb' }, en: { fill: '#fff4c7', stroke: '#c99a00', lw: 1.5 }, enb: { fill: '#f2b705', stroke: '#a77c00', lw: 0.8 }
+    lbl: { text: '#ec6a4c' }, lblb: { text: '#1f6feb' }, en: { fill: '#fff4c7', stroke: '#c99a00', lw: 1.5 }, enb: { fill: '#f2b705', stroke: '#a77c00', lw: 0.8 },
+    nucl: { fill: '#8fd3ff', stroke: '#1f7bd8', lw: 1.2 }, mar: { fill: '#c6ecef', stroke: '#0f9e96', lw: 1.2 }, marl: { fill: 'none', stroke: '#0f9e96', lw: 1.6 }
   };
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -25510,8 +25900,30 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     return marks;
   }
   const isE = s => SF.flowsheet && SF.flowsheet.isEnergyStream(s);
-  const eLabel = (s, res) => { const e = res && res.energy && res.energy[s.id]; return s.name + (e && e.Q != null && isFinite(e.Q) ? ' · ' + fmt(e.Q / 1000, 1) + ' kW' : ''); };
+  // cores das correntes pelo significado (exemplo do mega datacenter, 5.39): fontes de energia, água pura quente e fria, água do mar
+  const COR_STR = { nuc: '#8b3fd9', eol: '#2f8fe0', sol: '#e0a100', ond: '#0fa3a0', ele: '#d6336c', quente: '#e03131', fria: '#1c7ed6', mar: '#0ca678', marq: '#f76707' };
+  const eLabel = (s, res) => { const e = res && res.energy && res.energy[s.id]; return s.name + (e && e.Q != null && isFinite(e.Q) ? ' · ' + potTxt(e.Q) : ''); };
+  // potência de uma corrente de energia (W): acima de 10 MW, em MW (sem notação científica)
+  const potTxt = Q => (Math.abs(Q) >= 1e8 ? fmt(Q / 1e6, 0) + ' MW' : Math.abs(Q) >= 1e7 ? fmt(Q / 1e6, 1) + ' MW' : fmt(Q / 1000, 1) + ' kW');
 
+  /* quadro de destaque do mega datacenter (5.39): o consumo médio comparado com Angra, Itaipu e o Brasil, e a água doce que o resfriamento
+     com água do mar deixa de gastar; refeito a cada simulação, perto da usina nuclear */
+  function megaBox(st, res) {
+    const dcB = st.blocks.find(b => b.type === 'ai_datacenter'), un = st.blocks.find(b => b.type === 'nuclear_plant');
+    const r = dcB && res && res.blocks && res.blocks[dcB.id], D = r && r.dc; if (!D) return '';
+    // números com separador de milhar e o separador decimal do idioma
+    const nf = (v, d) => { const t = (+v).toFixed(d).split('.'), sep = window.sfSepDec ? sfSepDec() : ','; return t[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (t[1] ? sep + t[1] : ''); };
+    const P = D.Pkw / 1000, pc = (x, d) => nf(100 * P / x, d), R = { angra12: 1990, angra3: 1405, itaipu: 14000, brasil: 80000 };
+    const x0 = un ? un.x + 420 : dcB.x, y0 = un ? un.y - 30 : dcB.y - 220, W = 400, li = [
+      ['t', 'Quanto é este datacenter?'], ['b', 'Consumo médio: ' + nf(P, 0) + ' MW (' + nf(P / 1000, 2) + ' GW)'],
+      ['n', 'Angra 1 + 2, em operação (1 990 MW): ' + pc(R.angra12, 0) + ' % (' + nf(P / R.angra12, 1) + ' vezes)'], ['n', 'Se Angra 3 for concluída (3 395 MW): ' + pc(R.angra12 + R.angra3, 0) + ' %'],
+      ['n', 'Itaipu (14 000 MW): ' + pc(R.itaipu, 0) + ' %'], ['n', 'Consumo médio do Brasil (cerca de 80 GW): ' + pc(R.brasil, 1) + ' %'],
+      ['a', D.mar ? 'Água doce no resfriamento: zero (água do mar)' : 'Água doce na torre: ' + nf(D.aguaT, 0) + ' m³/dia'],
+      ['a', (D.mar ? 'Com torre, gastaria a água de ' : 'A água de ') + nf(D.hab / 1e6, 2) + ' milhões de pessoas']];
+    let h = '<g class="mega-box" transform="translate(' + x0 + ',' + y0 + ')"><rect width="' + W + '" height="' + (18 + li.length * 21) + '" rx="10"/>';
+    li.forEach((l, k) => { h += '<text class="mb-' + l[0] + '" x="14" y="' + (26 + k * 21) + '">' + esc(l[1]) + '</text>'; });
+    return h + '</g>';
+  }
   function PFD(svg, opts) {
     this.svg = svg; this.o = opts; this.tx = 20; this.ty = 20; this.s = 1; this.sel = null; this.arm = null; this.drag = null;
     this._bind();
@@ -25522,7 +25934,9 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const st = this.o.getState(), res = this.o.getResults ? this.o.getResults() : null, self = this;
     const bmap = {}; st.blocks.forEach(b => { bmap[b.id] = b; });
     let h = '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--stream)"/></marker>' +
-      '<marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--energy)"/></marker></defs>';
+      '<marker id="arrE" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--energy)"/></marker>' +
+      // correntes com cor própria (s.cor, 5.39): uma seta da mesma cor para cada cor usada
+      Object.keys(COR_STR).filter(k => st.streams.some(s => s.cor === k)).map(k => '<marker id="arr-' + k + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + COR_STR[k] + '"/></marker>').join('') + '</defs>';
     h += '<g id="vp" transform="translate(' + this.tx + ',' + this.ty + ') scale(' + this.s + ')">';
     // correntes animadas: só quando a simulação deu certo (resultado válido e convergido) e o botão está ligado.
     // Duração de 2,6 s (vazões até 1000 vezes menores que a maior) a 0,8 s (a maior vazão), em escala logarítmica.
@@ -25543,7 +25957,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       const ss = res && res.streams && res.streams[s.id], en = isE(s);
       const tip = en ? 'Corrente de energia ' + esc(eLabel(s, res)) : ss ? esc(s.name) + ': ' + fmt(ss.T - 273.15, 1) + ' °C, ' + fmt(ss.P / 1e5, 3) + ' bar, ' + fmt(ss.F * 3.6, 3) + ' kmol/h, vf ' + fmt(ss.beta, 3) : esc(s.name);
       const lab = en ? eLabel(s, res) : String(s.name);
-      h += '<g data-stream="' + esc(s.id) + '"><title>' + tip + '</title><path class="' + (en ? 'estr' : 'str') + (sel ? ' sel' : '') + flow(qOf(s), en ? qE : qM) + '" d="' + d + '" marker-end="url(#' + (en ? 'arrE' : 'arr') + ')"/><path class="str-hit" d="' + d + '"/>';
+      const cor = COR_STR[s.cor];
+      h += '<g data-stream="' + esc(s.id) + '"' + (cor ? ' class="cor" style="--stream:' + cor + ';--energy:' + cor + ';--energy-ink:' + cor + '"' : '') + '><title>' + tip + '</title><path class="' + (en ? 'estr' : 'str') + (sel ? ' sel' : '') + flow(qOf(s), en ? qE : qM) + '" d="' + d + '" marker-end="url(#' + (cor ? 'arr-' + s.cor : en ? 'arrE' : 'arr') + ')"/><path class="str-hit" d="' + d + '"/>';
       const m = longestSeg(pts), w = Math.max(22, lab.length * 7 + 10);
       h += '<g class="str-lbl' + (en ? ' e' : '') + '"><rect x="' + (m.x - w / 2) + '" y="' + (m.y - 9) + '" width="' + w + '" height="18" rx="4"/><text x="' + m.x + '" y="' + (m.y + 4) + '">' + esc(lab) + '</text></g></g>';
     });
@@ -25560,14 +25975,14 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       if (m.Q == null || !isFinite(m.Q)) return;
       const into = m.Q > 0, y0 = m.up ? m.y - 30 : m.y + 30, y1 = m.y;
       const d = into ? 'M' + m.x + ' ' + y0 + ' L' + m.x + ' ' + y1 : 'M' + m.x + ' ' + y1 + ' L' + m.x + ' ' + y0;
-      h += '<path class="energy' + flow(Math.abs(m.Q), qE) + '" d="' + d + '" marker-end="url(#arrE)"/><text class="energy-lbl" x="' + (m.left ? m.x - 6 : m.x + 6) + '" y="' + ((y0 + y1) / 2 + 4) + '"' + (m.left ? ' style="text-anchor:end"' : '') + '>' + m.label + ' = ' + fmt(m.Q / 1000, 1) + ' kW</text>';
+      h += '<path class="energy' + flow(Math.abs(m.Q), qE) + '" d="' + d + '" marker-end="url(#arrE)"/><text class="energy-lbl" x="' + (m.left ? m.x - 6 : m.x + 6) + '" y="' + ((y0 + y1) / 2 + 4) + '"' + (m.left ? ' style="text-anchor:end"' : '') + '>' + m.label + ' = ' + potTxt(m.Q) + '</text>';
     }));
     // blocos
     const bad = res && res.errors ? new Set(res.errors.map(e => e.block)) : new Set();
     st.blocks.forEach(b => {
       const g = IC.G[b.type]; if (!g) return;
       const sel = this.sel && this.sel.kind === 'block' && this.sel.id === b.id;
-      h += '<g class="blk' + (sel ? ' sel' : '') + (bad.has(b.id) ? ' bad' : '') + '" data-block="' + esc(b.id) + '" transform="translate(' + b.x + ',' + b.y + ')">';
+      h += '<g class="blk' + (sel ? ' sel' : '') + (bad.has(b.id) ? ' bad' : '') + '" data-block="' + esc(b.id) + '" data-type="' + b.type + '" transform="translate(' + b.x + ',' + b.y + ')">';
       h += '<rect class="halo" x="-6" y="-6" width="' + (g.w + 12) + '" height="' + (g.h + 12) + '" rx="8" fill="transparent" stroke="none"/>';
       h += IC.draw(b.type, g.w, g.h);
       h += '<text class="lbl" x="' + (isCol(b.type) ? 50 : nameX(b)) + '" y="' + (g.h + 16) + '"' + (isCol(b.type) ? ' style="text-anchor:end"' : '') + '>' + esc(b.name || b.id) + '</text>';
@@ -25579,9 +25994,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       });
       h += '</g>';
     });
+    if (st.theme === 'megadc') h += megaBox(st, res);
     if (this.arm && this.arm.cur) { const a = portPos(bmap[this.arm.block], this.arm.port); if (a) h += '<path class="rubber" d="M' + a.x + ' ' + a.y + ' L' + this.arm.cur.x + ' ' + this.arm.cur.y + '"/>'; }
     h += '</g>';
     this.svg.innerHTML = h;
+    this.svg.classList.toggle('vivo', anim);   // correntes animadas ligadas: o tema do mega datacenter também faz os ícones piscarem
   };
   PFD.prototype.fit = function (minS) {
     const st = this.o.getState(); if (!st.blocks.length) { this.tx = 20; this.ty = 20; this.s = 1; this.render(); return; }
@@ -25697,7 +26114,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       body += '<path d="M' + p.x + ' ' + p.y + 'L' + e.x + ' ' + e.y + '" stroke="' + C.stream + '" stroke-width="2" marker-end="url(#xa)"/><text x="' + (e.x + 5) + '" y="' + (e.y + 5) + '" font-size="13" font-weight="700" fill="' + C.stream + '">' + esc(x.name) + '</text>'; });
     if (res && res.blocks) st.blocks.forEach(b => energyMarks(b, res.blocks[b.id], st.streams).forEach(m => {
       if (m.Q == null || !isFinite(m.Q)) return; const into = m.Q > 0, ya = m.up ? m.y - 32 : m.y + 32;
-      body += '<path d="' + (into ? 'M' + m.x + ' ' + ya + 'L' + m.x + ' ' + m.y : 'M' + m.x + ' ' + m.y + 'L' + m.x + ' ' + ya) + '" stroke="' + C.energy + '" stroke-width="2.2" marker-end="url(#xe)"/><text x="' + (m.left ? m.x - 7 : m.x + 7) + '" y="' + ((ya + m.y) / 2 + 5) + '"' + (m.left ? ' text-anchor="end"' : '') + ' font-size="12.5" font-weight="700" fill="' + C.energy + '">' + m.label + ' = ' + fmt(m.Q / 1000, 1) + ' kW</text>';
+      body += '<path d="' + (into ? 'M' + m.x + ' ' + ya + 'L' + m.x + ' ' + m.y : 'M' + m.x + ' ' + m.y + 'L' + m.x + ' ' + ya) + '" stroke="' + C.energy + '" stroke-width="2.2" marker-end="url(#xe)"/><text x="' + (m.left ? m.x - 7 : m.x + 7) + '" y="' + ((ya + m.y) / 2 + 5) + '"' + (m.left ? ' text-anchor="end"' : '') + ' font-size="12.5" font-weight="700" fill="' + C.energy + '">' + m.label + ' = ' + potTxt(m.Q) + '</text>';
     }));
     st.blocks.forEach(b => {
       const g = IC.G[b.type];
@@ -31773,6 +32190,26 @@ def pfr_transiente(P, nome):
       streams: [S('E1', 'PE', 'q_out', 'DC', 'q_in', 'Energia eólica'), S('1', 'F1', 'out', 'DC', 'in', '32 °C'), S('2', 'DC', 'out', 'CDU', 'hot_in', '42 °C'),
         S('3', 'CDU', 'hot_out', 'P1', 'in', '32 °C'), S('4', 'F2', 'out', 'CDU', 'cold_in', '28 °C'), S('5', 'CDU', 'cold_out', 'TR', 'hot_in', '37 °C'),
         S('6', 'TR', 'cold_out', 'P2', 'in', '28 °C'), S('7', 'TR', 'vapor', 'P3', 'in', 'Pluma'), S('8', 'TR', 'blowdown', 'P4', 'in', 'Purga')] } },
+    { key: 'mega-datacenter-nuclear-mar', title: 'Mega datacenter de IA de 10 GW no litoral do Rio de Janeiro: usina nuclear com 8 reatores PWR, eólica, solar e ondas, e resfriamento com água do mar (sem gastar água doce) — 80 mil racks, 5,8 milhões de GPUs', fs: {
+      name: 'Mega datacenter de IA de 10 GW: nuclear, vento, sol e ondas, resfriado com água do mar (RJ)', components: ['water'], model: 'IDEAL', fixedLayout: true, theme: 'megadc',
+      blocks: [
+        { id: 'UN', x: 0, y: 0, type: 'nuclear_plant', name: 'Usina nuclear UN-101 (8 reatores PWR tipo Angra 2)', params: { N: 8, Tmar: 24, dTmar: 8 } },
+        { id: 'PE', x: 0, y: 200, type: 'wind_farm', name: 'Parque eólico PE-101 (240 × 4,2 MW, Região dos Lagos)', params: { local: 'Litoral do Rio de Janeiro (Cabo Frio a Angra dos Reis)', modelo: 'Grande porte: 4,2 MW, rotor de 150 m, torre de 120 m', N: 240, nF: 12, sx: 7, sy: 4 } },
+        { id: 'UFV', x: 0, y: 380, type: 'pv_farm', name: 'Usina solar UFV-101 (1 500 MWp)', params: { local: 'Litoral do Rio de Janeiro (Cabo Frio a Angra dos Reis)', Pn: 1500 } },
+        { id: 'UO', x: 0, y: 530, type: 'wave_farm', name: 'Parque de ondas UO-101 (200 × 750 kW)', params: { N: 200 } },
+        { id: 'SE', x: 360, y: 230, type: 'power_bus', name: 'Subestação SE-101 (500 kV)', params: {} },
+        { id: 'DC', x: 710, y: 240, type: 'ai_datacenter', name: 'MEGA DATACENTER IA DC-101 (10 GW de TI)', params: { nR: 80000, kWr: 125, nG: 72, util: 85, rej: 'Água do mar (circuito secundário aberto, trocadores de titânio, sem evaporar água doce)', dTmar: 8, Hmar: 20, feRede: 0.0385 } },
+        { id: 'F1', x: 530, y: 400, type: 'feed', name: 'Água pura dos racks (circuito fechado)', params: { T: 32, P: 3, vf: '', flow: 730000000, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 1 } } },
+        { id: 'TC', x: 980, y: 300, type: 'hx_plate', name: 'TC-101', params: { spec: 'T saída quente', value: 32, U: 4000, plateArea: 3, dPh: 0, dPc: 0 } },
+        { id: 'P1', x: 1180, y: 520, type: 'product', name: 'Volta aos racks (32 °C)' },
+        { id: 'MAR', x: 790, y: 480, type: 'feed', name: 'Água do mar (captação, 24 °C)', params: { T: 24, P: 2, vf: '', flow: 1000000000, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 1 } } },
+        { id: 'RET', x: 1180, y: 200, type: 'product', name: 'Devolução ao mar (emissário)' }],
+      streams: [Object.assign(S('E1', 'UN', 'q_out', 'SE', 'q_in1', 'Nuclear'), { cor: 'nuc' }), Object.assign(S('E2', 'PE', 'q_out', 'SE', 'q_in2', 'Vento'), { cor: 'eol' }),
+        Object.assign(S('E3', 'UFV', 'q_out', 'SE', 'q_in3', 'Sol'), { cor: 'sol' }), Object.assign(S('E4', 'UO', 'q_out', 'SE', 'q_in4', 'Ondas'), { cor: 'ond' }),
+        Object.assign(S('E5', 'SE', 'q_out', 'DC', 'q_in', 'Energia'), { cor: 'ele' }),
+        Object.assign(S('1', 'F1', 'out', 'DC', 'in', '32 °C'), { cor: 'fria' }), Object.assign(S('2', 'DC', 'out', 'TC', 'hot_in', '42 °C'), { cor: 'quente' }),
+        Object.assign(S('3', 'TC', 'hot_out', 'P1', 'in', '32 °C'), { cor: 'fria' }), Object.assign(S('4', 'MAR', 'out', 'TC', 'cold_in', 'Mar 24 °C'), { cor: 'mar' }),
+        Object.assign(S('5', 'TC', 'cold_out', 'RET', 'in', 'Mar aquecido'), { cor: 'marq' })] } },
     { key: 'calorimetro-estrangulamento', title: 'Termodinâmica: válvula de estrangulamento com vapor úmido — calorímetro de estrangulamento (20 bar, título 0,97, expansão a 1 bar com entalpia constante)', fs: {
       name: 'Calorímetro de estrangulamento (vapor úmido)', components: ['water'], model: 'IDEAL',
       blocks: [
@@ -33120,7 +33557,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { ads_fit: 'ADS', dry_fit: 'CSE', psychro_chart: 'CP', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
+  const PREFIX = { nuclear_plant: 'UN', wave_farm: 'UO', power_bus: 'SE', ads_fit: 'ADS', dry_fit: 'CSE', psychro_chart: 'CP', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -33243,7 +33680,7 @@ def pfr_transiente(P, nome):
     else state.streams = state.streams.filter(s => s.id !== sel.id);
     pfd.sel = null; afterChange(true); renderProps();
   }
-  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); sv.classList.toggle('terras', state.theme === 'terras'); sv.classList.toggle('cana', state.theme === 'cana'); sv.classList.toggle('aluminio', state.theme === 'aluminio'); sv.classList.toggle('zinco', state.theme === 'zinco'); } }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
+  function shampooSync() { const sv = $('#pfd'); if (sv) { sv.classList.toggle('shampoo', state.theme === 'shampoo'); sv.classList.toggle('uranio', state.theme === 'uranio'); sv.classList.toggle('litio', state.theme === 'litio'); sv.classList.toggle('terras', state.theme === 'terras'); sv.classList.toggle('cana', state.theme === 'cana'); sv.classList.toggle('aluminio', state.theme === 'aluminio'); sv.classList.toggle('zinco', state.theme === 'zinco'); sv.classList.toggle('megadc', state.theme === 'megadc'); } const lg = $('#megaLeg'); if (lg) lg.hidden = state.theme !== 'megadc'; }   // correntes cor de pérola (shampoo) ou de yellowcake (urânio)
   function afterChange(structural) {
     results = null; setStatus('idle', 'Alterado — simule novamente');
     $('#emptyHint').hidden = state.blocks.length > 0; $('#projName').value = state.name;
@@ -33781,11 +34218,26 @@ def pfr_transiente(P, nome):
       ['Conduto e turbina', 'perda de carga por Darcy–Weisbach (rugosidade de 0,5 mm e K = 0,5); turbina escolhida pela rotação específica ou fixada; eficiência máxima de 94 % e gerador com transformador de 98 %.'],
       ['Operação', '92 % das unidades disponíveis; em cada mês liga o número de unidades que dá mais potência, cada uma entre a vazão mínima da turbina e a nominal.'],
       ['Economia e reservatório', 'R$ 7 000/kW, R$ 90/(kW·ano), 50 anos a 8 % ao ano; evaporação líquida de 600 mm por ano; emissões do lago de 0,02 tCO₂e/MWh (ordem de grandeza).']] },
+    nuclear_plant: { ex: 'Mega datacenter de IA de 10 GW no litoral do Rio de Janeiro', items: [
+      ['Reatores', '2 reatores do tipo Angra 2 (3 765 MWt, vapor saturado a 64,5 bar); também AP1000 (3 415 MWt, 55,7 bar), EPR (4 590 MWt, 77 bar) ou Personalizado.'],
+      ['Ciclo', '7 pré-aquecedores abertos até 218 °C, turbinas com 83 % de eficiência isentrópica (já com a perda pela umidade), gerador de 98,5 % e 5,5 % de consumo próprio.'],
+      ['Mar', 'água a 24 °C aquecida 8 °C no condensador, com 4 °C de diferença terminal (vapor condensando a 36 °C).'],
+      ['Operação e combustível', 'fator de capacidade de 92 %; recarga a cada 18 meses com 30 dias de parada; queima de 50 MWd/kgU com urânio a 4,25 %.'],
+      ['Economia', 'R$ 30 000/kW, R$ 650/(kW·ano) de O&amp;M, R$ 45/MWh de combustível e fundos, 60 anos a 8 % ao ano, venda a R$ 450/MWh.']] },
+    wave_farm: { ex: 'Mega datacenter de IA de 10 GW no litoral do Rio de Janeiro', items: [
+      ['Local', 'litoral do Rio de Janeiro, do Ceará (Pecém) ou do Rio Grande do Sul, com Hs e Te médios de cada mês; ou Personalizado.'],
+      ['Conversores', '200 atenuadores articulados de 750 kW e 150 m (largura de captura de 0,2 × 150 m); também boias de 300 kW e colunas de água oscilante de 400 kW.'],
+      ['Operação', '75 % de eficiência na conversão, proteção acima de 7 m de altura significativa, 8 % de outras perdas e 4 ha de mar por conversor.'],
+      ['Economia', 'R$ 25 000/kW, R$ 900/(kW·ano), 20 anos a 8 % ao ano, venda a R$ 450/MWh.']] },
+    power_bus: { ex: 'Mega datacenter de IA de 10 GW no litoral do Rio de Janeiro', items: [
+      ['Portas', 'até quatro entradas de energia (q_in1 a q_in4) e uma saída (q_out) para o consumidor.'],
+      ['Perdas', '0,8 % nos transformadores e nas linhas.']] },
     ai_datacenter: { ex: 'Datacenter de IA no oeste do Texas resfriado a água, com parque eólico', items: [
       ['Racks', '80 racks de 125 kW com 72 GPUs cada (10 MW de TI nominais) e carga média de 85 %; o salão ocupa cerca de 3 m² por rack com os corredores.'],
       ['Resfriamento', '85 % do calor pelas placas frias dos chips e o resto pelas serpentinas de porta traseira, na mesma água; água a 32 °C com aquecimento de 10 °C (sem corrente ligada); 2,5 bar de perda de carga e bombas de 70 %.'],
       ['Energia', 'no-breaks de 97 %, 1,5 % de perdas em transformadores e cabos, 2 % de auxiliares e 2 % do calor nos ventiladores da torre e nas bombas de condensação.'],
-      ['Água e custo', '85 % do calor sai por evaporação na torre, com 4 ciclos de concentração; rede a US$ 70/MWh e 0,37 tCO₂/MWh (ERCOT), vento a US$ 30/MWh.']] },
+      ['Água e custo', '85 % do calor sai por evaporação na torre, com 4 ciclos de concentração; rede a US$ 70/MWh e 0,37 tCO₂/MWh (ERCOT), vento a US$ 30/MWh.'],
+      ['Água do mar', 'opção de jogar o calor no mar (circuito secundário aberto, trocadores de titânio), com a água do mar aquecida 8 °C e 20 m de altura de bombeamento: não evapora água doce.']] },
     coal_plant: { ex: 'Energia elétrica: quatro fontes com 1 000 MW cada', items: [
       ['Carvão', 'linhito da Renânia (52 % de umidade, PCI de 9 MJ/kg), hulha importada (25 MJ/kg) ou carvão de Candiota (47 % de cinzas), com a análise elementar como recebido; ou Personalizado.'],
       ['Ciclo', 'eficiência líquida de referência com hulha e água a 15 °C: ultrassupercrítico 46 %, supercrítico 43 %, subcrítico 38,5 %; menos 2,5 pontos com linhito e 0,15 ponto por °C de água mais quente.'],
@@ -36318,7 +36770,7 @@ def pfr_transiente(P, nome):
     { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate polpa-banana-concentrada palmito-conserva' },
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'cinetica-secagem-maca carta-psicrometrica-ar-condicionado carta-psicrometrica-secagem-altitude secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
     { id: 'termo', chip: 'Termodinâmica', name: 'Termodinâmica: ciclos e processos com água', keys: 'ciclo-rankine-simples calorimetro-estrangulamento' },
-    { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica refrig cag-shopping-torre r407c-evaporador' },
+    { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica mega-datacenter-nuclear-mar refrig cag-shopping-torre r407c-evaporador' },
     { id: 'agua', chip: 'Água e efluentes', name: 'Água e efluentes', keys: 'ajuste-adsorcao-azul-metileno metais-carvoes-pb eta-convencional ete-refrigerantes-daf-fosforo' },
     { id: 'min', chip: 'Mineração e metalurgia', name: 'Mineração, metalurgia e sólidos', keys: 'ouro-cil-quartzo ouro-cil-so-ar ouro-cil-cobre ouro-cil-fluxograma ouro-cil-arsenio-ete metalurgia-panela-sae4140 metalurgia-panela-arbl-x70 metalurgia-panela-boro-ordem zinco-blenda-metal aluminio-bauxita terras-raras-argila-ionica litio-espodumenio-bateria mineracao-ferro-completo siderurgia-usina-integrada oxigenio-liquido-siderurgia alto-forno silo-tremonha sedimentador-continuo filtracao-continua flotacao-coluna-bancada flotacao-coluna-industrial flotacao-coluna-cobre' },
     { id: 'ind', chip: 'Indústria química', name: 'Ácidos, cimento, papel, petróleo e cosméticos', keys: 'acido-sulfurico-enxofre acido-sulfurico-gas-metalurgico acido-nitrico-diluicao cimento-fabrica-completa forno-cimento papel-celulose-fabrica-integrada digestor-kraft-eucalipto refinaria-petroleo shampoo-capilar' },
@@ -36521,8 +36973,8 @@ def pfr_transiente(P, nome):
     SF.examples.forEach(ex => {
       const main = (ex.fs.blocks.find(b => b.type !== 'feed' && b.type !== 'product') || ex.fs.blocks[0]).type;
       const b = document.createElement('button'); b.className = 'wexc'; b.type = 'button';
-      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio', ter = ex.fs.theme === 'terras', can = ex.fs.theme === 'cana', alu = ex.fs.theme === 'aluminio', zin = ex.fs.theme === 'zinco'; if (zin) b.classList.add('wexc-zinco'); if (alu) b.classList.add('wexc-aluminio'); if (can) b.classList.add('wexc-cana'); if (lit) b.classList.add('wexc-litio'); if (ter) b.classList.add('wexc-terras'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
-      b.innerHTML = IC.paletteIcon(main) + '<span>' + (zin || ex.key === 'metais-carvoes-pb' || alu || can || ter || lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
+      const choc = ex.fs.theme === 'chocolate', agua = ex.fs.theme === 'agua', sham = ex.fs.theme === 'shampoo', ura = ex.fs.theme === 'uranio', lit = ex.fs.theme === 'litio', ter = ex.fs.theme === 'terras', can = ex.fs.theme === 'cana', alu = ex.fs.theme === 'aluminio', zin = ex.fs.theme === 'zinco'; if (ex.fs.theme === 'megadc') b.classList.add('wexc-megadc'); if (zin) b.classList.add('wexc-zinco'); if (alu) b.classList.add('wexc-aluminio'); if (can) b.classList.add('wexc-cana'); if (lit) b.classList.add('wexc-litio'); if (ter) b.classList.add('wexc-terras'); if (choc) b.classList.add('wexc-choc'); if (agua) b.classList.add('wexc-agua'); if (sham) b.classList.add('wexc-shampoo'); if (ura) b.classList.add('wexc-uranio');
+      b.innerHTML = IC.paletteIcon(main) + '<span>' + (ex.fs.theme === 'megadc' || zin || ex.key === 'metais-carvoes-pb' || alu || can || ter || lit || ura || sham ? '<b class="wex-new">NOVO</b>' : '') + esc(ex.title) + '</span>';
       b.onclick = () => { closeWelcome(); loadFlowsheet(ex.fs); runSimulation(true); chocOpen(ex); toast('Exemplo carregado: ' + ex.title); };
       grid.appendChild(b);
     });

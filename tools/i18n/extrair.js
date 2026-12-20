@@ -27,7 +27,7 @@ const MODULOS = {
   'gibbs.js': 'gibbs', 'ternary.js': 'ternario', 'pcsaft.js': 'pcsaft', 'softsaft.js': 'softsaft', 'thermo.js': 'termo', 'ilsaft.js': 'ilsaft',
   'refrig.js': 'refrig', 'dbx.js': 'banco', 'units.js': 'unid', 'flowsheet.js': 'fluxo', 'icons.js': 'icones', 'pfd.js': 'pfd',
   'charts.js': 'graficos', 'examples.js': 'exemplos', 'gemini.js': 'gemini', 'agent.js': 'agente', 'tutoriais.js': 'tutoriais',
-  'chocolate.js': 'chocolate', 'agua.js': 'agua', 'app.js': 'app', 'pagina.js': 'inicio', 'inline': 'pagina'
+  'chocolate.js': 'chocolate', 'agua.js': 'agua', 'cortes.js': 'cortes', 'app.js': 'app', 'pagina.js': 'inicio', 'inline': 'pagina'
 };
 const FORA = ['theory.js', 'models.js', 'matlab.js', 'python.js', 'chemsep.js', 'i18n.js', 'i18next.min.js'];
 /* textos que não se traduzem: marcas, siglas e nomes próprios (ficam iguais em todos os idiomas) */

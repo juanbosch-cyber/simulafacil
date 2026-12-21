@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.41.1';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.42.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -2018,6 +2018,23 @@ body.mobile .agua-ctl .ac-t { display: none; }
 :root[data-theme="dark"] #pfd .mega-box .mb-t { fill: #c39bff; } :root[data-theme="dark"] #pfd .mega-box .mb-a { fill: #3fd7a5; } :root[data-theme="dark"] #pfd .mega-box .mb-b { fill: #ff7aa8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pfd .mega-box .mb-t { fill: #c39bff; } :root:not([data-theme="light"]) #pfd .mega-box .mb-a { fill: #3fd7a5; } :root:not([data-theme="light"]) #pfd .mega-box .mb-b { fill: #ff7aa8; } }
 #pfd.megadc.vivo .mega-box rect { animation: sfBorda 2.4s ease-in-out infinite; }
+/* caixa de texto do usuário no fluxograma (5.42.0): mesmo estilo do quadro do mega datacenter; arrasta-se como um equipamento */
+#pfd .nota { cursor: move; } #pfd .nota rect { fill: var(--panel); stroke: #8b3fd9; stroke-width: 2; filter: drop-shadow(0 2px 6px rgba(0,0,0,.14)); }
+#pfd .nota text { font: 600 13px var(--font); fill: var(--ink); pointer-events: none; } #pfd .nota .nt-t { font: 700 15px var(--font-cond); fill: #8b3fd9; }
+#pfd .nota .nt-v { font-style: italic; fill: var(--muted); }
+#pfd .nota.sel rect { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 4; }
+:root[data-theme="dark"] #pfd .nota .nt-t { fill: #c39bff; } :root[data-theme="dark"] #pfd .nota rect { stroke: #a77bf0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #pfd .nota .nt-t { fill: #c39bff; } :root:not([data-theme="light"]) #pfd .nota rect { stroke: #a77bf0; } }
+.canvas-bar .nota-btn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #8b3fd9; color: #6d28c2; background: #fff; border-radius: 99px; padding: 3px 12px; font-weight: 700; cursor: pointer; }
+.canvas-bar .nota-btn:hover { background: #f3ecfd; } .canvas-bar .nota-btn .mx-i { width: 15px; height: 15px; flex: none; }
+:root[data-theme="dark"] .canvas-bar .nota-btn { background: transparent; color: #c39bff; border-color: #a77bf0; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .canvas-bar .nota-btn { background: transparent; color: #c39bff; border-color: #a77bf0; } }
+body.mobile .canvas-bar .nota-btn { flex: none; width: var(--tap); height: var(--tap); padding: 0; justify-content: center; border-radius: var(--r-md); }
+@media (max-width: 360px) { body.mobile .canvas-bar { gap: 4px; padding-left: 6px; padding-right: 6px; } }   /* 320 px: o botão Texto cabe sem rolagem lateral */
+body.mobile .canvas-bar .nota-btn .mx-t { display: none; } body.mobile .canvas-bar .nota-btn .mx-i { width: 20px; height: 20px; }
+.nota-txt { width: 100%; box-sizing: border-box; min-height: 160px; resize: vertical; font: 15px/1.45 var(--font); padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md, 8px); background: var(--panel); color: var(--ink); }
+body.mobile .nota-txt { font-size: 16px; }
+.nota-lbl { display: block; font-weight: 700; margin: 8px 0 4px; }
 @keyframes sfBorda { 0%, 100% { stroke: #8b3fd9; } 50% { stroke: #d6336c; } }
 .mega-leg { position: absolute; right: 10px; top: 10px; z-index: 5; max-width: 260px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
 .mega-leg summary { cursor: pointer; font-weight: 700; min-height: 28px; display: flex; align-items: center; }
@@ -2138,7 +2155,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.41.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.42.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2187,6 +2204,7 @@ body.kb .m-fab-ex { display: none; }
       <button class="icon" id="zoomOut" type="button" title="Afastar" aria-label="Afastar">−</button>
       <button class="icon" id="zoomFit" type="button" title="Ajustar à tela" aria-label="Ajustar o fluxograma à tela">⤢</button>
       <button class="icon" id="zoomIn" type="button" title="Aproximar" aria-label="Aproximar">+</button>
+      <button id="btnNota" class="nota-btn" type="button" title="Escrever um texto no fluxograma (descrição do processo, observações)" aria-label="Adicionar uma caixa de texto ao fluxograma"><svg class="mx-i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M12 9v7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="mx-t">Texto</span></button>
       <button id="btnFlowAnim" class="anim-btn" type="button" aria-pressed="true"><svg class="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3M8 12h3M14 12h3M17 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mx-t">Animar correntes</span></button>
       <button id="pfdMax" class="max-btn" type="button" aria-pressed="false" aria-label="Maximizar o fluxograma" title="Maximizar o fluxograma em tela cheia (duplo clique na barra também) · Esc volta"><svg class="mx-i mx-max" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="mx-i mx-res" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mx-t">Maximizar</span></button>
       <button class="pp-btn" id="btnPP" type="button" title="Imagens com setas vermelhas mostrando cada passo (4 tutoriais)">🧭 Passo a passo</button>
@@ -2299,7 +2317,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.41.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.42.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -26103,6 +26121,23 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       '<defs>' + ['quente', 'mar'].map(k => '<marker id="arrS-' + k + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="' + COR_STR[k] + '"/></marker>').join('') + '</defs>' +
       seta(8, 20, 54, 68, 'quente') + seta(8, 70, 54, 22, 'mar') + '</g>';
   }
+  /* caixas de texto do usuário no fluxograma (5.42.0): a primeira linha é o título; linhas longas quebram nas palavras.
+     O tamanho da caixa sai do número de letras (sem medir o texto, para valer também no SVG exportado) */
+  function noteLines(n) {
+    const out = [];
+    String(n.text == null ? '' : n.text).replace(/\r/g, '').split('\n').forEach(l => {
+      let t = l.replace(/\s+$/, '');
+      while (t.length > 58) { let k = t.lastIndexOf(' ', 58); if (k < 20) k = 58; out.push(t.slice(0, k)); t = t.slice(k).replace(/^ /, ''); }
+      out.push(t);
+    });
+    while (out.length > 1 && out[out.length - 1] === '') out.pop();
+    return out.slice(0, 60);
+  }
+  function noteBox(n) {
+    const vazio = !String(n.text || '').trim(), li = vazio ? ['Caixa de texto vazia'] : noteLines(n);
+    const W = Math.round(Math.max(170, Math.min(460, 28 + Math.max.apply(null, li.map((l, k) => l.length * (k ? 7.2 : 8.2))))));
+    return { li, W, H: 18 + li.length * 21, vazio };
+  }
   function PFD(svg, opts) {
     this.svg = svg; this.o = opts; this.tx = 20; this.ty = 20; this.s = 1; this.sel = null; this.arm = null; this.drag = null;
     this._bind();
@@ -26173,6 +26208,12 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       });
       h += '</g>';
     });
+    (st.notes || []).forEach(n => {
+      const B = noteBox(n), sel = this.sel && this.sel.kind === 'note' && this.sel.id === n.id;
+      h += '<g class="nota' + (sel ? ' sel' : '') + '" data-note="' + esc(n.id) + '"' + (B.vazio ? '' : ' translate="no"') + ' transform="translate(' + n.x + ',' + n.y + ')"><rect width="' + B.W + '" height="' + B.H + '" rx="10"/>';
+      B.li.forEach((l, k) => { h += '<text class="' + (B.vazio ? 'nt-v' : k ? 'nt-n' : 'nt-t') + '" x="14" y="' + (26 + k * 21) + '">' + esc(l) + '</text>'; });
+      h += '</g>';
+    });
     if (st.theme === 'megadc') h += megaSetas(st) + megaBox(st, res);
     if (this.arm && this.arm.cur) { const a = portPos(bmap[this.arm.block], this.arm.port); if (a) h += '<path class="rubber" d="M' + a.x + ' ' + a.y + ' L' + this.arm.cur.x + ' ' + this.arm.cur.y + '"/>'; }
     h += '</g>';
@@ -26180,9 +26221,10 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     this.svg.classList.toggle('vivo', anim);   // correntes animadas ligadas: o tema do mega datacenter também faz os ícones piscarem
   };
   PFD.prototype.fit = function (minS) {
-    const st = this.o.getState(); if (!st.blocks.length) { this.tx = 20; this.ty = 20; this.s = 1; this.render(); return; }
+    const st = this.o.getState(); if (!st.blocks.length && !(st.notes || []).length) { this.tx = 20; this.ty = 20; this.s = 1; this.render(); return; }
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     st.blocks.forEach(b => { const g = IC.G[b.type]; x0 = Math.min(x0, b.x - 30); y0 = Math.min(y0, b.y - 50); x1 = Math.max(x1, b.x + g.w + 110); y1 = Math.max(y1, b.y + g.h + 70); });
+    (st.notes || []).forEach(n => { const B = noteBox(n); x0 = Math.min(x0, n.x - 20); y0 = Math.min(y0, n.y - 20); x1 = Math.max(x1, n.x + B.W + 20); y1 = Math.max(y1, n.y + B.H + 20); });
     const r = this.svg.getBoundingClientRect(), W = r.width || 800, H = r.height || 500;
     this.s = Math.max(minS > 0 ? minS : 0.3, Math.min(1.4, Math.min(W / (x1 - x0), H / (y1 - y0))));
     this.tx = (W - (x1 - x0) * this.s) / 2 - x0 * this.s; this.ty = (H - (y1 - y0) * this.s) / 2 - y0 * this.s;
@@ -26217,6 +26259,15 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         if (self.arm) { self._finishArm(bid, pn, io); return; }
         self.arm = { block: bid, port: pn, io, cur: self.toWorld(e) }; self.render(); return;
       }
+      const nota = e.target.closest('[data-note]');
+      if (nota) {
+        const id = nota.getAttribute('data-note'), n = (self.o.getState().notes || []).find(x => x.id === id), w = self.toWorld(e); if (!n) return;
+        if (self.arm) { self.arm = null; self.render(); }
+        self.drag = { note: id, dx: w.x - n.x, dy: w.y - n.y, started: false };
+        svg.setPointerCapture(e.pointerId);
+        if (!(self.sel && self.sel.kind === 'note' && self.sel.id === id)) self.select({ kind: 'note', id });
+        return;
+      }
       if (blk) {
         const id = blk.getAttribute('data-block'), b = self.o.getState().blocks.find(x => x.id === id), w = self.toWorld(e);
         if (self.arm) { self.arm = null; }
@@ -26238,7 +26289,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         self.s = ns; self.tx = t.x - r.left - wx * ns; self.ty = t.y - r.top - wy * ns; self.render(); return;
       }
       if (self.drag) {
-        const w = self.toWorld(e), b = self.o.getState().blocks.find(x => x.id === self.drag.id); if (!b) return;
+        const w = self.toWorld(e), st = self.o.getState(), b = self.drag.note ? (st.notes || []).find(x => x.id === self.drag.note) : st.blocks.find(x => x.id === self.drag.id); if (!b) return;
         if (!self.drag.started) { self.drag.started = true; if (self.o.onBeforeMove) self.o.onBeforeMove(); }
         b.x = Math.round((w.x - self.drag.dx) / 10) * 10; b.y = Math.round((w.y - self.drag.dy) / 10) * 10; moved = true; self.render(); return;
       }
@@ -26249,7 +26300,9 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     svg.addEventListener('pointercancel', e => { lift(e); if (!pts.size) { pinch = null; pan = null; if (self.drag) { const was = self.drag.started; self.drag = null; if (was && self.o.onChange) self.o.onChange('move'); } } });
     svg.addEventListener('pointerup', e => {
       if (lift(e) || pinch) return;
-      if (self.drag) { const was = self.drag.started, did = self.drag.id; self.drag = null; if (was && self.o.onChange) self.o.onChange('move'); else if (!was && self.o.onClick) self.o.onClick(did); return; }
+      if (self.drag) { const was = self.drag.started, did = self.drag.id, nid = self.drag.note; self.drag = null;
+        // dois cliques (ou toques) seguidos na caixa de texto abrem o texto: o dblclick do navegador se perde porque o 1º clique redesenha o SVG
+        if (nid && !was) { const t = Date.now(), u = self._ultNota; self._ultNota = { id: nid, t }; if (u && u.id === nid && t - u.t < 450) { self._ultNota = null; if (self.o.onOpenNote) self.o.onOpenNote(nid); } return; } if (was && self.o.onChange) self.o.onChange('move'); else if (!was && did && self.o.onClick) self.o.onClick(did); return; }
       if (pan) { pan = null; if (!moved) self.select(null); return; }
       if (self.arm) { // soltar sobre uma porta conclui a ligação (arrastar)
         const el = document.elementFromPoint(e.clientX, e.clientY), port = el && el.closest && el.closest('[data-port]'), blk = el && el.closest && el.closest('[data-block]');
@@ -26257,7 +26310,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       }
     });
     svg.addEventListener('wheel', e => { e.preventDefault(); const r = svg.getBoundingClientRect(); self.zoom(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-    svg.addEventListener('dblclick', e => { const blk = e.target.closest('[data-block]'); if (blk && self.o.onOpen) self.o.onOpen(blk.getAttribute('data-block')); });
+    svg.addEventListener('dblclick', e => { if (e.target.closest('[data-note]')) return; const blk = e.target.closest('[data-block]'); if (blk && self.o.onOpen) self.o.onOpen(blk.getAttribute('data-block')); });
     svg.addEventListener('dragover', e => e.preventDefault());
     svg.addEventListener('drop', e => { e.preventDefault(); const t = e.dataTransfer.getData('text/plain'); if (t && self.o.onDropType) { const w = self.toWorld(e); self.o.onDropType(t, w.x, w.y); } });
   };
@@ -26279,6 +26332,9 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     st.blocks.forEach(b => { const g = IC.G[b.type]; x0 = Math.min(x0, b.x - 60); y0 = Math.min(y0, b.y - 60); x1 = Math.max(x1, b.x + g.w + 160); y1 = Math.max(y1, b.y + g.h + 80); });
     st.streams.forEach(s => { const a = bmap[s.from], b = bmap[s.to]; if (!a || !b) return; route(portPos(a, s.fromPort), portPos(b, s.toPort), st.blocks, portOffset(st, s)).forEach(p => { y1 = Math.max(y1, p[1] + 30); }); });
+    const notas = (st.notes || []).filter(n => String(n.text || '').trim());
+    notas.forEach(n => { const B = noteBox(n); x0 = Math.min(x0, n.x - 30); y0 = Math.min(y0, n.y - 30); x1 = Math.max(x1, n.x + B.W + 30); y1 = Math.max(y1, n.y + B.H + 30); });
+    if (x0 > x1) { x0 = 0; y0 = 0; x1 = 600; y1 = 200; }
     const W0 = x1 - x0, titleH = 56;
     let body = '';
     st.streams.forEach(s => {
@@ -26299,6 +26355,12 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       const g = IC.G[b.type];
       body += '<g transform="translate(' + b.x + ',' + b.y + ')">' + IC.drawInline(b.type)
         + '<text x="' + (isCol(b.type) ? 50 : nameX(b)) + '" y="' + (g.h + 18) + '" font-size="14" font-weight="700" fill="' + C.ink + '" text-anchor="' + (isCol(b.type) ? 'end' : 'middle') + '">' + esc(b.name || b.id) + '</text></g>';
+    });
+    // caixas de texto do usuário (5.42.0)
+    notas.forEach(n => {
+      const B = noteBox(n);
+      body += '<g translate="no" transform="translate(' + n.x + ',' + n.y + ')"><rect width="' + B.W + '" height="' + B.H + '" rx="10" fill="#ffffff" stroke="#8b3fd9" stroke-width="2"/>' +
+        B.li.map((l, k) => '<text x="14" y="' + (26 + k * 21) + '" font-size="' + (k ? 13 : 15) + '" font-weight="' + (k ? 600 : 700) + '" fill="' + (k ? C.ink : '#8b3fd9') + '">' + esc(l) + '</text>').join('') + '</g>';
     });
     // tabela de correntes
     let table = '', tH = 0;
@@ -26334,7 +26396,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       '<g transform="translate(16,' + (titleH + (y1 - y0) + 10) + ')">' + table + '</g></svg>';
   }
 
-  SF.PFD = PFD; SF.pfd = { autoLayout, exportSVG, portPos, route, portOffset, nameX };
+  SF.PFD = PFD; SF.pfd = { autoLayout, exportSVG, portPos, route, portOffset, nameX, noteBox };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -32755,7 +32817,8 @@ def pfr_transiente(P, nome):
   function stateSummary(st) {
     return JSON.stringify({ nome: st.name, componentes: st.components, modelo: st.model,
       blocos: st.blocks.map(b => ({ id: b.id, tipo: b.type, nome: b.name, params: b.params })),
-      correntes: st.streams.map(s => ({ nome: s.name, de: s.from, porta_saida: s.fromPort, para: s.to, porta_entrada: s.toPort })) });
+      correntes: st.streams.map(s => ({ nome: s.name, de: s.from, porta_saida: s.fromPort, para: s.to, porta_entrada: s.toPort })),
+      textos: (st.notes || []).length ? st.notes.map(n => ({ id: n.id, texto: n.text })) : undefined });
   }
   function resultSummary(app) {
     const st = app.getState(), res = app.getResults();
@@ -32837,13 +32900,15 @@ def pfr_transiente(P, nome):
         inputSchema: { type: 'object', properties: {
           nome: { type: 'string' }, componentes: { type: 'array', items: { type: 'string' } }, modelo: { type: 'string' },
           blocos: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, tipo: { type: 'string' }, nome: { type: 'string' }, params: { type: 'object' } }, required: ['id', 'tipo'] } },
-          correntes: { type: 'array', items: { type: 'object', properties: { nome: { type: 'string' }, de: { type: 'string' }, porta_saida: { type: 'string' }, para: { type: 'string' }, porta_entrada: { type: 'string' } }, required: ['de', 'porta_saida', 'para', 'porta_entrada'] } } },
+          correntes: { type: 'array', items: { type: 'object', properties: { nome: { type: 'string' }, de: { type: 'string' }, porta_saida: { type: 'string' }, para: { type: 'string' }, porta_entrada: { type: 'string' } }, required: ['de', 'porta_saida', 'para', 'porta_entrada'] } },
+          textos: { type: 'array', description: 'Caixas de texto opcionais escritas no fluxograma, como a descrição do processo; ficam acima dos equipamentos. A primeira linha é o título; \\n muda de linha.', items: { type: 'object', properties: { texto: { type: 'string' } }, required: ['texto'] } } },
           required: ['componentes', 'modelo', 'blocos', 'correntes'] },
         execute: (input) => {
           ui.tool('Montando o fluxograma…');
           const fs = { name: String(input.nome || 'Processo do agente'), components: (input.componentes || []).map(String), model: String(input.modelo || 'NRTL'), binary: {} };
           fs.blocks = (input.blocos || []).map(b => normBlock(b, { defaultParams: t => { const st = app.getState(); const saved = st.components; st.components = fs.components; try { return app.defaultParams(t); } finally { st.components = saved; } } }));
           fs.streams = (input.correntes || []).map(normStream);
+          fs.notes = (input.textos || []).map((t, k) => ({ id: 'T' + (k + 1), text: String((t && (t.texto || t.text)) || '') }));
           validate(fs);
           app.load(fs); ui.tool('Simulando ' + fs.blocks.length + ' equipamentos…');
           return runAndSummarize();
@@ -32853,7 +32918,10 @@ def pfr_transiente(P, nome):
           alterar: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, nome: { type: 'string' }, params: { type: 'object' } }, required: ['id'] } },
           adicionar_blocos: { type: 'array', items: { type: 'object' } }, adicionar_correntes: { type: 'array', items: { type: 'object' } },
           remover_blocos: { type: 'array', items: { type: 'string' } }, remover_correntes: { type: 'array', items: { type: 'string' } },
-          componentes: { type: 'array', items: { type: 'string' } }, modelo: { type: 'string' }, nome: { type: 'string' } } },
+          componentes: { type: 'array', items: { type: 'string' } }, modelo: { type: 'string' }, nome: { type: 'string' },
+          adicionar_textos: { type: 'array', description: 'Caixas de texto novas no fluxograma (descrição do processo, observações); a primeira linha é o título.', items: { type: 'object', properties: { texto: { type: 'string' } }, required: ['texto'] } },
+          alterar_textos: { type: 'array', items: { type: 'object', properties: { id: { type: 'string' }, texto: { type: 'string' } }, required: ['id', 'texto'] } },
+          remover_textos: { type: 'array', items: { type: 'string' } } } },
         execute: (input) => {
           ui.tool('Ajustando o fluxograma…');
           const fs = JSON.parse(JSON.stringify(app.getState()));
@@ -32864,6 +32932,10 @@ def pfr_transiente(P, nome):
           (input.remover_correntes || []).forEach(n => { fs.streams = fs.streams.filter(s => s.name !== String(n) && s.id !== String(n)); });
           (input.adicionar_blocos || []).forEach(b => { const nb = normBlock(b, app); if (fs.blocks.some(x => x.id === nb.id)) throw new Error('bloco ' + nb.id + ' já existe'); fs.blocks.push(nb); });
           (input.alterar || []).forEach(a => { const b = fs.blocks.find(x => x.id === a.id); if (!b) throw new Error('bloco ' + a.id + ' não existe'); if (a.nome) b.name = a.nome; Object.assign(b.params, a.params || {}); });
+          fs.notes = fs.notes || [];
+          (input.remover_textos || []).forEach(id => { fs.notes = fs.notes.filter(n => n.id !== String(id)); });
+          (input.alterar_textos || []).forEach(a => { const n = fs.notes.find(x => x.id === String(a.id)); if (!n) throw new Error('caixa de texto ' + a.id + ' não existe'); n.text = String(a.texto == null ? '' : a.texto); });
+          (input.adicionar_textos || []).forEach(t => { let k = 1; while (fs.notes.some(n => n.id === 'T' + k)) k++; fs.notes.push({ id: 'T' + k, text: String((t && (t.texto || t.text)) || '') }); });
           (input.adicionar_correntes || []).forEach((s, k) => { const ns = normStream(s, fs.streams.length + k); fs.streams = fs.streams.filter(x => !(x.to === ns.to && x.toPort === ns.toPort) && !(x.from === ns.from && x.fromPort === ns.fromPort)); fs.streams.push(ns); });
           validate(fs);
           app.load(fs, !(input.adicionar_blocos || []).length);
@@ -35140,7 +35212,26 @@ def pfr_transiente(P, nome):
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
   const caps = { downloads: undefined };
 
-  function blank() { return { name: 'Novo processo', components: ['ethanol', 'water'], model: 'NRTL', blocks: [], streams: [], binary: {} }; }
+  function blank() { return { name: 'Novo processo', components: ['ethanol', 'water'], model: 'NRTL', blocks: [], streams: [], binary: {}, notes: [] }; }
+  /* caixas de texto (5.42.0): confere as notas de um arquivo aberto, do armazenamento do navegador ou da IA (lista, id único,
+     texto de até 3000 letras); as que vêm sem posição ficam marcadas para placeNotes pôr acima do fluxograma */
+  function cleanNotes(st) {
+    const ids = new Set();
+    st.notes = (Array.isArray(st.notes) ? st.notes : []).filter(n => n && typeof n === 'object').slice(0, 100).map((n, k) => {
+      let id = String(n.id || 'T' + (k + 1)).slice(0, 20); while (ids.has(id)) id += 'x'; ids.add(id);
+      const o = { id, x: Math.round(+n.x), y: Math.round(+n.y), text: String(n.text == null ? '' : n.text).slice(0, 3000) };
+      if (!isFinite(o.x) || !isFinite(o.y) || n.x == null || n.y == null) { o.x = 0; o.y = 0; o.auto = true; }
+      return o;
+    });
+    return st;
+  }
+  function placeNotes(st) {
+    const sem = st.notes.filter(n => n.auto); if (!sem.length) return;
+    let x0 = 1e9, y0 = 1e9; st.blocks.forEach(b => { x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); });
+    (st.notes.filter(n => !n.auto)).forEach(n => { x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); });
+    if (x0 > 1e8) { x0 = 40; y0 = 40; }
+    let y = y0 - 40; sem.slice().reverse().forEach(n => { y -= SF.pfd.noteBox(n).H; n.x = Math.round(x0 / 10) * 10; n.y = Math.round(y / 10) * 10; y -= 20; delete n.auto; });
+  }
   function pushUndo() { undoStack.push(JSON.stringify(state)); if (undoStack.length > 40) undoStack.shift(); }
   function undo() { if (!undoStack.length) return toast('Nada para desfazer'); state = JSON.parse(undoStack.pop()); results = null; afterChange(true); }
 
@@ -35217,7 +35308,8 @@ def pfr_transiente(P, nome):
     onInvalid: msg => toast(msg),
     onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') { if (!fwWin) fwOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } if (blockType(id) === 'gold_cil') { if (!auWin) auOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
     onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if ((blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') && !fwWin) fwOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); if (blockType(id) === 'gold_cil' && !auWin) auOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
-    onDropType: (t, x, y) => addBlock(t, x, y)
+    onDropType: (t, x, y) => addBlock(t, x, y),
+    onOpenNote: id => { if (!(pfd.sel && pfd.sel.kind === 'note' && pfd.sel.id === id)) pfd.select({ kind: 'note', id }); openNoteEditor(false); }
   });
 
   function nextBlockId(type) { const p = PREFIX[type] || 'B'; let k = 101; while (state.blocks.some(b => b.id === p + '-' + k)) k++; return p + '-' + k; }
@@ -35251,8 +35343,25 @@ def pfr_transiente(P, nome):
     const nm = name || nextStreamName(SF.flowsheet.isEnergyPort(fromPort) || SF.flowsheet.isEnergyPort(toPort)); let id = 'S' + nm.replace(/\W/g, ''); while (state.streams.some(s => s.id === id)) id += 'x';
     state.streams.push({ id, name: nm, from, fromPort, to, toPort });
   }
+  function nextNoteId() { let k = 1; while ((state.notes || []).some(n => n.id === 'T' + k)) k++; return 'T' + k; }
+  // a caixa de texto não muda o cálculo: só redesenha e guarda (os resultados da simulação continuam valendo)
+  function notesChanged() { pfd.render(); persist(); }
+  function addNote(text, x, y) {
+    pushUndo(); state.notes = state.notes || [];
+    const r = $('#pfd').getBoundingClientRect(), k = state.notes.length % 5;
+    if (x == null) { x = (r.width / 2 - pfd.tx) / pfd.s - 150 + k * 20; y = (r.height / 2 - pfd.ty) / pfd.s - 50 + k * 20; }
+    const id = nextNoteId();
+    state.notes.push({ id, x: Math.round(x / 10) * 10, y: Math.round(y / 10) * 10, text: text == null ? TX('Descrição do processo') + '\n' + TX('Escreva aqui o seu texto.') : String(text) });
+    $('#emptyHint').hidden = true; notesChanged(); pfd.select({ kind: 'note', id }); openNoteEditor(true);
+    return id;
+  }
+  function openNoteEditor(selectAll) {
+    if (SF.mobile) setMView('props');
+    setTimeout(() => { const t = $('#noteText'); if (!t) return; t.focus(); if (selectAll) t.select(); }, 80);
+  }
   function deleteSelected() {
     const sel = pfd.sel; if (!sel) return; pushUndo();
+    if (sel.kind === 'note') { state.notes = (state.notes || []).filter(n => n.id !== sel.id); pfd.sel = null; notesChanged(); renderProps(); updateSelBar(); return; }
     if (sel.kind === 'block') { state.blocks = state.blocks.filter(b => b.id !== sel.id); state.streams = state.streams.filter(s => s.from !== sel.id && s.to !== sel.id); }
     else state.streams = state.streams.filter(s => s.id !== sel.id);
     pfd.sel = null; afterChange(true); renderProps();
@@ -35404,9 +35513,21 @@ def pfr_transiente(P, nome):
         '<p class="muted">Ou selecione uma corrente para ver as propriedades dela.</p>' +
         '<div class="subhead">Equipamentos (' + state.blocks.length + ')</div>' +
         (state.blocks.length ? '<table class="grid"><tbody>' + state.blocks.map(b => '<tr><td><a href="#" data-sel="' + esc(b.id) + '">' + esc(b.name) + '</a></td><td>' + esc(U.TYPES[b.type].label) + '</td></tr>').join('') + '</tbody></table>' : '<p class="small muted">Nenhum ainda.</p>') +
-        '<div class="subhead">Dicas</div><ul class="small"><li>Ligue correntes clicando numa saída (círculo cheio) e depois numa entrada (círculo vazado).</li><li>Saídas sem ligação viram produtos automaticamente.</li><li>Duplo clique no equipamento para renomear.</li></ul>';
+        '<div class="subhead">Dicas</div><ul class="small"><li>Ligue correntes clicando numa saída (círculo cheio) e depois numa entrada (círculo vazado).</li><li>Saídas sem ligação viram produtos automaticamente.</li><li>Duplo clique no equipamento para renomear.</li><li>O botão Texto, na barra do fluxograma, põe uma caixa para escrever a descrição do processo ou observações.</li></ul>';
       el.querySelectorAll('[data-sel]').forEach(a => { a.onclick = e => { e.preventDefault(); pfd.select({ kind: 'block', id: a.dataset.sel }); }; });
       return;
+    }
+    if (sel.kind === 'note') {
+      const n = (state.notes || []).find(x => x.id === sel.id); if (!n) { el.innerHTML = ''; return; }
+      el.innerHTML = '<div class="subhead">Caixa de texto no fluxograma</div>' +
+        '<p class="small muted">A primeira linha vira o título, em destaque. Use Enter para mudar de linha. O texto é salvo no projeto (botão Salvar) e aparece no fluxograma final (PNG, SVG e HTML).</p>' +
+        '<label class="nota-lbl" for="noteText">Texto</label><textarea id="noteText" class="nota-txt" rows="8" maxlength="3000" translate="no">' + esc(n.text) + '</textarea>' +
+        '<p class="small muted">Arraste a caixa no fluxograma para mudar o lugar dela. Duplo clique na caixa volta para este texto.</p>' +
+        '<div class="row-actions"><button id="delNote">Excluir caixa de texto</button></div>';
+      const ta = $('#noteText'); let comUndo = false;
+      ta.oninput = () => { if (!comUndo) { pushUndo(); comUndo = true; } n.text = ta.value; notesChanged(); updateSelBar(); };
+      ta.onblur = () => { comUndo = false; };
+      $('#delNote').onclick = deleteSelected; return;
     }
     if (sel.kind === 'stream') {
       const s = state.streams.find(x => x.id === sel.id); if (!s) { el.innerHTML = ''; return; }
@@ -38377,7 +38498,9 @@ def pfr_transiente(P, nome):
       if (b.type === 'cstr' && /^(permanente|transiente)$/.test(b.params.mode)) { if (b.params.mode === 'transiente') b.params.start = 'partida (transiente)'; b.params.mode = 'contínuo'; }
     });
     state.streams.forEach((s, k) => { s.id = s.id || ('S' + (k + 1)); s.name = s.name || String(k + 1); });
+    cleanNotes(state);
     SF.pfd.autoLayout(state, !keepPositions && !state.fixedLayout); delete state.fixedLayout;
+    placeNotes(state);
     results = null; pfd.sel = null; afterChange(true); setTimeout(() => pfd.fit(), 30);
   }
   function defaultParamsSafe(type, st) { const saved = state; state = st; try { return U.TYPES[type] ? defaultParams(type) : {}; } finally { state = saved; } }
@@ -38564,6 +38687,7 @@ def pfr_transiente(P, nome):
   })();
   $('#fileOpen').onchange = e => { const f = e.target.files[0]; if (!f) return; f.text().then(t => { try { const fs = JSON.parse(t); if (!fs.blocks) throw new Error('arquivo sem blocos'); loadFlowsheet(fs, true); toast('Projeto aberto'); } catch (err) { toast('Arquivo inválido: ' + err.message); } }); e.target.value = ''; };
   $('#projName').onchange = e => { state.name = e.target.value || 'Processo'; persist(); };
+  $('#btnNota').onclick = () => addNote();
   $('#zoomIn').onclick = () => pfd.zoom(1.2); $('#zoomOut').onclick = () => pfd.zoom(1 / 1.2); $('#zoomFit').onclick = () => pfd.fit();
   document.addEventListener('keydown', e => {
     const tag = (e.target.tagName || '').toLowerCase(); const typing = tag === 'input' || tag === 'textarea' || tag === 'select';
@@ -38701,7 +38825,7 @@ def pfr_transiente(P, nome):
   let restored = false, travouAntes = false;
   try { travouAntes = localStorage.getItem('simulafacil.boot') === '1'; } catch (e) { /* */ }
   if (travouAntes) { try { const sv = localStorage.getItem('simulafacil.v1'); if (sv) localStorage.setItem('simulafacil.v1.travou', sv); localStorage.removeItem('simulafacil.v1'); } catch (e) { /* */ } }   // a abertura anterior não terminou: não recarrega o projeto que travou
-  try { const s = localStorage.getItem('simulafacil.v1'); if (s) { const fs = JSON.parse(s); if (fs && fs.blocks && fs.blocks.length) { state = Object.assign(blank(), fs); restored = true; } } } catch (e) { /* sem armazenamento */ }
+  try { const s = localStorage.getItem('simulafacil.v1'); if (s) { const fs = JSON.parse(s); if (fs && fs.blocks && (fs.blocks.length || (fs.notes || []).length)) { state = cleanNotes(Object.assign(blank(), fs)); placeNotes(state); restored = true; } } } catch (e) { /* sem armazenamento */ }
   if (!restored) { const ex = SF.examples[0]; state = Object.assign(blank(), JSON.parse(JSON.stringify(ex.fs))); SF.pfd.autoLayout(state, !state.fixedLayout); delete state.fixedLayout; }
   $('#projName').value = state.name; $('#emptyHint').hidden = state.blocks.length > 0; updateCompSummary();
   if (SF.choc) SF.choc.sync(state.theme === 'chocolate');
@@ -38743,6 +38867,7 @@ def pfr_transiente(P, nome):
     const sel = pfd.sel, bar = $('#mSel');
     if (!SF.mobile || !sel) { bar.hidden = true; return; }
     if (sel.kind === 'block') $('#mSelName').textContent = blockName(sel.id);
+    else if (sel.kind === 'note') { const n = (state.notes || []).find(x => x.id === sel.id), t = n ? String(n.text || '').split('\n')[0].trim() : ''; $('#mSelName').textContent = TX('Texto') + (t ? ': ' + t : ''); }
     else { const st = state.streams.find(x => x.id === sel.id); $('#mSelName').textContent = 'Corrente ' + (st ? st.name : sel.id); }
     bar.hidden = false;
   }

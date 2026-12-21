@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.41.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.41.1';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -2011,6 +2011,7 @@ body.mobile .agua-ctl .ac-t { display: none; }
 @keyframes sfLed { 0% { fill: #2fe07a; } 50% { fill: #f2b705; opacity: .35; } }
 @keyframes sfCherenkov { 0%, 100% { fill: #8fd3ff; filter: none; } 50% { fill: #3d8bff; filter: drop-shadow(0 0 6px #4dabf7); } }
 @media (prefers-reduced-motion: reduce) { #pfd.megadc .blk * { animation: none !important; } }
+#pfd .mega-setas { pointer-events: none; } #pfd .mega-setas line { stroke-width: 4; stroke-linecap: round; } #pfd .mega-setas .ms-halo { stroke: var(--panel); stroke-width: 8; }
 #pfd .mega-box { pointer-events: none; } #pfd .mega-box rect { fill: var(--panel); stroke: #8b3fd9; stroke-width: 2; filter: drop-shadow(0 2px 6px rgba(0,0,0,.14)); }
 #pfd .mega-box text { font: 600 13px var(--font); fill: var(--ink); } #pfd .mega-box .mb-t { font: 700 15px var(--font-cond); fill: #8b3fd9; }
 #pfd .mega-box .mb-b { font-weight: 800; fill: #d6336c; } #pfd .mega-box .mb-a { fill: #0c8f68; }
@@ -2137,7 +2138,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.41.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.41.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2194,8 +2195,8 @@ body.kb .m-fab-ex { display: none; }
       <svg id="pfd" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxograma do processo"></svg>
       <details class="mega-leg" id="megaLeg" hidden><summary>Cores das correntes</summary><ul>
         <li><i style="background:#8b3fd9"></i>Nuclear</li><li><i style="background:#2f8fe0"></i>Vento</li><li><i style="background:#e0a100"></i>Sol</li><li><i style="background:#0fa3a0"></i>Ondas</li>
-        <li><i style="background:#d6336c"></i>Energia para o datacenter</li><li><i style="background:#e03131"></i>Água pura quente</li><li><i style="background:#1c7ed6"></i>Água pura fria</li>
-        <li><i style="background:#0ca678"></i>Água do mar</li><li><i style="background:#f76707"></i>Água do mar aquecida</li></ul>
+        <li><i style="background:#d6336c"></i>Energia para o datacenter</li><li><i style="background:#4dabf7"></i>Água pura quente (aquecida nas GPUs)</li><li><i style="background:#1c7ed6"></i>Água pura fria</li>
+        <li><i style="background:#0ca678"></i>Água do mar</li><li><i style="background:#2f9e44"></i>Água do mar quente (aquecida na troca de calor e devolvida ao mar)</li></ul>
         <p>Com <b>Animar correntes</b> ligado, a energia pulsa, os LEDs das GPUs piscam e o núcleo do reator brilha.</p></details>
       <div class="empty-hint" id="emptyHint">
         <h2>Comece pelo agente ou pela paleta</h2>
@@ -2298,7 +2299,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.41.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.41.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -26064,7 +26065,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   }
   const isE = s => SF.flowsheet && SF.flowsheet.isEnergyStream(s);
   // cores das correntes pelo significado (exemplo do mega datacenter, 5.39): fontes de energia, água pura quente e fria, água do mar
-  const COR_STR = { nuc: '#8b3fd9', eol: '#2f8fe0', sol: '#e0a100', ond: '#0fa3a0', ele: '#d6336c', quente: '#e03131', fria: '#1c7ed6', mar: '#0ca678', marq: '#f76707' };
+  const COR_STR = { nuc: '#8b3fd9', eol: '#2f8fe0', sol: '#e0a100', ond: '#0fa3a0', ele: '#d6336c', quente: '#4dabf7', fria: '#1c7ed6', mar: '#0ca678', marq: '#2f9e44' };
   const eLabel = (s, res) => { const e = res && res.energy && res.energy[s.id]; return s.name + (e && e.Q != null && isFinite(e.Q) ? ' · ' + potTxt(e.Q) : ''); };
   // potência de uma corrente de energia (W): acima de 10 MW, em MW (sem notação científica)
   const potTxt = Q => (Math.abs(Q) >= 1e8 ? fmt(Q / 1e6, 0) + ' MW' : Math.abs(Q) >= 1e7 ? fmt(Q / 1e6, 1) + ' MW' : fmt(Q / 1000, 1) + ' kW');
@@ -26091,6 +26092,16 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     let h = '<g class="mega-box" transform="translate(' + x0 + ',' + y0 + ')"><rect width="' + W + '" height="' + (18 + li.length * 21) + '" rx="10"/>';
     li.forEach((l, k) => { h += '<text class="mb-' + l[0] + '" x="14" y="' + (26 + k * 21) + '">' + esc(l[1]) + '</text>'; });
     return h + '</g>';
+  }
+  /* setas cruzadas dentro do trocador do mega datacenter (5.41.1): no trocador de placas em contracorrente, a água pura (azul) entra em cima
+     e sai embaixo, e a água do mar (verde) entra embaixo e sai em cima; as setas mostram o caminho de cada uma para o aluno não se perder */
+  function megaSetas(st) {
+    const tc = st.blocks.find(b => b.type === 'hx_plate'); if (!tc) return '';
+    const seta = (x1, y1, x2, y2, k) => '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" class="ms-halo"/>' +
+      '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + COR_STR[k] + '" marker-end="url(#arrS-' + k + ')"/>';
+    return '<g class="mega-setas" transform="translate(' + tc.x + ',' + tc.y + ')"><title>' + esc('Contracorrente: a água pura (azul) entra em cima e sai embaixo; a água do mar (verde) entra embaixo e sai em cima') + '</title>' +
+      '<defs>' + ['quente', 'mar'].map(k => '<marker id="arrS-' + k + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="' + COR_STR[k] + '"/></marker>').join('') + '</defs>' +
+      seta(8, 20, 54, 68, 'quente') + seta(8, 70, 54, 22, 'mar') + '</g>';
   }
   function PFD(svg, opts) {
     this.svg = svg; this.o = opts; this.tx = 20; this.ty = 20; this.s = 1; this.sel = null; this.arm = null; this.drag = null;
@@ -26162,7 +26173,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       });
       h += '</g>';
     });
-    if (st.theme === 'megadc') h += megaBox(st, res);
+    if (st.theme === 'megadc') h += megaSetas(st) + megaBox(st, res);
     if (this.arm && this.arm.cur) { const a = portPos(bmap[this.arm.block], this.arm.port); if (a) h += '<path class="rubber" d="M' + a.x + ' ' + a.y + ' L' + this.arm.cur.x + ' ' + this.arm.cur.y + '"/>'; }
     h += '</g>';
     this.svg.innerHTML = h;
@@ -32370,18 +32381,18 @@ def pfr_transiente(P, nome):
         { id: 'MX', x: 380, y: 460, type: 'mixer', name: 'MIX-102 (retorno da água pura)', params: { P: '' } },
         { id: 'B1', x: 560, y: 460, type: 'pump', name: 'Bomba B-101 (aos racks)', params: { P: 4, eff: 0.85 } },
         { id: 'EB', x: 430, y: 600, type: 'energy', name: 'Energia da bomba (já contada no PUE)', params: { Q: '' } },
-        { id: 'TC', x: 980, y: 300, type: 'hx_plate', name: 'TC-101', params: { spec: 'T saída quente', value: 32, U: 4000, plateArea: 3, dPh: 1, dPc: 0 } },
+        { id: 'TC', x: 1130, y: 300, type: 'hx_plate', name: 'TC-101', params: { spec: 'T saída quente', value: 32, U: 4000, plateArea: 3, dPh: 1, dPc: 0 } },
         { id: 'MAR', x: 790, y: 480, type: 'feed', name: 'Água do mar (captação, 24 °C)', params: { T: 24, P: 2, vf: '', flow: 1000000000, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 1 } } },
-        { id: 'RET', x: 1180, y: 200, type: 'product', name: 'Devolução ao mar (emissário)' }],
+        { id: 'RET', x: 1310, y: 200, type: 'product', name: 'Devolução ao mar (água do mar quente)' }],
       streams: [Object.assign(S('E1', 'UN', 'q_out', 'SE', 'q_in1', 'Nuclear'), { cor: 'nuc' }), Object.assign(S('E2', 'PE', 'q_out', 'SE', 'q_in2', 'Vento'), { cor: 'eol' }),
         Object.assign(S('E3', 'UFV', 'q_out', 'SE', 'q_in3', 'Sol'), { cor: 'sol' }), Object.assign(S('E4', 'UO', 'q_out', 'SE', 'q_in4', 'Ondas'), { cor: 'ond' }),
         Object.assign(S('E5', 'SE', 'q_out', 'DC', 'q_in', 'Energia'), { cor: 'ele' }),
         Object.assign(S('1', 'B1', 'out', 'DC', 'in', 'Água pura 32 °C'), { cor: 'fria', chute: { T: 32, P: 4, flow: 730000000 } }),
-        Object.assign(S('2', 'DC', 'out', 'TC', 'hot_in', '42 °C'), { cor: 'quente', chute: { T: 42, P: 4, flow: 730000000 } }),
+        Object.assign(S('2', 'DC', 'out', 'TC', 'hot_in', 'Água pura 42 °C'), { cor: 'quente', chute: { T: 42, P: 4, flow: 730000000 } }),
         Object.assign(S('3', 'TC', 'hot_out', 'MX', 'in1', 'Retorno 32 °C'), { cor: 'fria', chute: { T: 32, P: 3, flow: 730000000 } }),
         Object.assign(S('6', 'MX', 'out', 'B1', 'in', '32 °C'), { cor: 'fria', chute: { T: 32, P: 3, flow: 730000000 } }),
         Object.assign(S('EB1', 'EB', 'eo', 'B1', 'q_in', 'Bomba'), { cor: 'ele' }), Object.assign(S('4', 'MAR', 'out', 'TC', 'cold_in', 'Mar 24 °C'), { cor: 'mar' }),
-        Object.assign(S('5', 'TC', 'cold_out', 'RET', 'in', 'Mar aquecido'), { cor: 'marq' })] } },
+        Object.assign(S('5', 'TC', 'cold_out', 'RET', 'in', 'Mar quente (aquecido no TC-101)'), { cor: 'marq' })] } },
     { key: 'calorimetro-estrangulamento', title: 'Termodinâmica: válvula de estrangulamento com vapor úmido — calorímetro de estrangulamento (20 bar, título 0,97, expansão a 1 bar com entalpia constante)', fs: {
       name: 'Calorímetro de estrangulamento (vapor úmido)', components: ['water'], model: 'IDEAL',
       blocks: [

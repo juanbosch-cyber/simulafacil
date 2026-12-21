@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Página gerada por tools/validacao/gerar.js (não editar à mão; veja docs/validacao.md) -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073b4c">
+<script>/* tema claro/escuro: a escolha fica salva no navegador e vale para todas as páginas do site.
+   Sem escolha salva, segue o tema do celular ou do computador. Os botões com data-theme-toggle trocam o tema. */
+(function () {
+  var d = document.documentElement, K = 'sf-tema', mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function salvo() { try { var t = localStorage.getItem(K); return t === 'dark' || t === 'light' ? t : null; } catch (e) { return null; } }
+  function sistema() { return mq && mq.matches ? 'dark' : 'light'; }
+  function mostra() {
+    var esc = d.getAttribute('data-theme') === 'dark';
+    var bs = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < bs.length; i++) { bs[i].setAttribute('aria-pressed', esc ? 'true' : 'false'); bs[i].title = esc ? 'Modo escuro ligado: toque para voltar ao claro' : 'Ligar o modo escuro'; }
+  }
+  function aplica(t, guarda) {
+    if (guarda) { try { localStorage.setItem(K, t); } catch (e) {} }
+    if (d.getAttribute('data-theme') === t) { mostra(); return; }
+    d.setAttribute('data-theme', t); mostra();
+    try { window.dispatchEvent(new CustomEvent('sf-tema', { detail: t })); } catch (e) {}
+  }
+  d.setAttribute('data-theme', salvo() || sistema());
+  if (mq) { var muda = function () { if (!salvo()) aplica(sistema()); }; if (mq.addEventListener) mq.addEventListener('change', muda); else if (mq.addListener) mq.addListener(muda); }
+  window.addEventListener('storage', function (e) { if (e.key === K) aplica(salvo() || sistema()); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-theme-toggle]');
+    if (b) aplica(d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
+  document.addEventListener('DOMContentLoaded', mostra);
+})();
+</script>
+<title>Validação do SIMULA FÁCIL IA — comparação com referências independentes</title>
+<meta name="description" content="17 casos de termodinâmica, reatores, calor e destilação comparados com CoolProp (IAPWS-95), chemicals/thermo e soluções analíticas: valor de referência, valor do simulador, desvio e tolerância.">
+<link rel="canonical" href="https://juanbosch-cyber.github.io/simulafacil/validacao.html">
+<link rel="icon" href="icon-192.png">
+<!-- fontes:inicio (gerado por tools/i18n/fontes-locais.js; não editar à mão) -->
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fontes/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fontes/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fontes/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fontes/ibm-plex-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fontes/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fontes/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:800;src:url(fontes/nunito-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:800;src:url(fontes/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:900;src:url(fontes/nunito-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:900;src:url(fontes/nunito-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<!-- fontes:fim -->
+<style>
+:root { --ink: #11262d; --muted: #4d6168; --line: #d6e1e4; --bg: #f3f8f8; --panel: #fff; --deep: #073b4c; --teal: #0a8f8c; --ok: #157a46; --ok-bg: #e3f5ea; --bad: #b3261e; --bad-bg: #fde8e6; --warn-bg: #fff6dc; --warn-line: #e8c55a;
+  --tap: 44px; --fun: "Nunito", "Segoe UI", sans-serif; --body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif; color-scheme: light; }
+:root[data-theme="dark"] { --ink: #e3ecef; --muted: #9db0b7; --line: #2a3a41; --bg: #0f1619; --panel: #162126; --teal: #2fd1c5; --ok: #5fd394; --ok-bg: #12301f; --bad: #ff8a80; --bad-bg: #3a1a18; --warn-bg: #2e2712; --warn-line: #8a7426; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+a { color: var(--teal); }
+.topo { background: linear-gradient(105deg, #073b4c 0%, #0a6f86 55%, #0a8f8c 100%); color: #fff; }
+.topo .barra { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+.topo .volta { color: #fff; text-decoration: none; font: 800 17px var(--fun); min-height: var(--tap); display: inline-flex; align-items: center; margin-right: auto; }
+.theme-btn { display: inline-grid; place-items: center; flex: none; width: var(--tap); height: var(--tap); padding: 0; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; background: rgba(255,255,255,.15); color: #fff; cursor: pointer; }
+.theme-btn:hover { background: rgba(255,255,255,.27); }
+.theme-btn svg { width: 22px; height: 22px; }
+:root[data-theme="dark"] .theme-btn .i-moon, :root:not([data-theme="dark"]) .theme-btn .i-sun { display: none; }
+.topo .capa { max-width: 1080px; margin: 0 auto; padding: 18px 16px 30px; }
+h1 { font: 900 clamp(28px, 5vw, 42px)/1.12 var(--fun); margin: 0 0 10px; letter-spacing: -.01em; }
+.capa p { margin: 0; max-width: 68ch; color: #dff1f2; }
+.placar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.placar div { background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.25); border-radius: 14px; padding: 10px 14px; min-width: 128px; }
+.placar b { display: block; font: 900 26px/1.1 var(--fun); }
+.placar span { font-size: 14px; color: #dff1f2; }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+.metodo { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 26px; }
+.metodo h2, .area h2 { font: 900 22px/1.2 var(--fun); margin: 0 0 10px; }
+.metodo ul { margin: 8px 0 0; padding-left: 20px; } .metodo li { margin: 4px 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+.indice a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; }
+.area { margin: 0 0 30px; scroll-margin-top: 12px; }
+.caso { background: var(--panel); border: 1px solid var(--line); border-left: 5px solid var(--ok); border-radius: 14px; padding: 16px 18px; margin: 0 0 14px; scroll-margin-top: 12px; }
+.caso.c-fora { border-left-color: var(--bad); }
+.caso header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 6px; }
+.caso h3 { font: 800 18px/1.3 var(--fun); margin: 0; flex: 1 1 260px; }
+.cid { font: 800 14px var(--fun); background: var(--deep); color: #fff; border-radius: 8px; padding: 2px 8px; }
+:root[data-theme="dark"] .cid { background: #0a6f86; }
+.caso p { margin: 6px 0; } .ref { color: var(--muted); font-size: 15px; }
+.selo { display: inline-block; border-radius: 99px; padding: 2px 10px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.selo.ok { background: var(--ok-bg); color: var(--ok); } .selo.fora { background: var(--bad-bg); color: var(--bad); }
+.tab { overflow-x: auto; margin: 10px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+tbody th, thead th:first-child { text-align: left; font-weight: 500; }
+tbody tr.fora td, tbody tr.fora th { background: var(--bad-bg); }
+.u { color: var(--muted); font-weight: 400; }
+.analise { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 15px; }
+.erro { color: var(--bad); font-weight: 600; }
+.abrir { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; margin-top: 4px; border-radius: 99px; background: var(--teal); color: #fff; text-decoration: none; font-weight: 600; }
+:root[data-theme="dark"] .abrir { color: #062326; }
+.abrir:hover { filter: brightness(1.08); }
+footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 14px; }
+@media (max-width: 700px) {
+  thead { display: none; }
+  table, tbody, tr, th, td { display: block; width: 100%; }
+  tbody tr { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 8px; overflow: hidden; }
+  tbody th { background: var(--bg); border-bottom: 1px solid var(--line); }
+  tbody td { display: flex; justify-content: space-between; gap: 12px; text-align: right; border-bottom: 1px dashed var(--line); }
+  tbody td:last-child { border-bottom: 0; }
+  tbody td::before { content: attr(data-l); color: var(--muted); text-align: left; }
+  .placar div { flex: 1 1 128px; }
+}
+</style>
+</head>
+<body>
+<div class="topo">
+  <div class="barra"><a class="volta" href="index.html">← SIMULA FÁCIL IA</a><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Modo escuro" title="Ligar o modo escuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.7A8.4 8.4 0 0 1 9.3 3.8a8.4 8.4 0 1 0 10.9 10.9z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M5.2 18.8l1.7-1.7M17.1 6.9l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="capa">
+    <h1>Validação do simulador</h1>
+    <p>Cada caso é um fluxograma pequeno, simulado no SIMULA FÁCIL IA e comparado com um cálculo feito à parte, com bibliotecas científicas abertas ou com a solução analítica. Os desvios acima da tolerância ficam à mostra, com a explicação.</p>
+    <div class="placar">
+      <div><b>17</b><span>casos</span></div>
+      <div><b>33 de 39</b><span>medidas dentro da tolerância</span></div>
+      <div><b>15 de 17</b><span>casos que concordam em tudo</span></div>
+      <div><b>5.44.0</b><span>versão testada, 21/12/2026</span></div>
+    </div>
+  </div>
+</div>
+<main>
+<section class="metodo" aria-labelledby="metodo">
+  <h2 id="metodo">Como foi feito</h2>
+  <ul>
+    <li><b>Simulador:</b> cada fluxograma roda na própria página do simulador, num navegador sem tela, e os valores são lidos dos resultados, como o aluno os vê.</li>
+    <li><b>Referências:</b> água e vapor pela formulação IAPWS-95 (CoolProp 8.1.0); pressões de vapor pelas correlações da biblioteca thermo 0.6.1 (chemicals 1.5.2); reatores pelas soluções analíticas; colunas pelos métodos de livro-texto, programados de novo, sem usar o código do simulador.</li>
+    <li><b>Tolerância:</b> diz quanto um valor pode diferir sem indicar problema. Ela é absoluta (por exemplo ±&nbsp;0,3&nbsp;°C) ou relativa (por exemplo ±&nbsp;0,5&nbsp;%) e considera que as correlações de propriedades do simulador não são as mesmas da referência.</li>
+    <li><b>Reproduzir:</b> os scripts e as instruções estão em <a href="https://github.com/juanbosch-cyber/simulafacil/tree/main/tools/validacao">tools/validacao</a>. A comparação é refeita a cada versão nova.</li>
+  </ul>
+  <p><b>Resultado desta versão:</b> 6 medidas ficaram fora da tolerância. A explicação está no próprio caso.</p>
+</section>
+<ul class="indice"><li><a href="#termodinamica">Termodinâmica</a></li><li><a href="#reatores">Reatores</a></li><li><a href="#calor-e-energia">Calor e energia</a></li><li><a href="#destilacao">Destilação</a></li></ul>
+<section class="area" id="termodinamica" aria-label="Termodinâmica"><h2>Termodinâmica</h2>
+<article class="caso c-ok" id="T1">
+<header><span class="cid">T1</span><h3>Ponto de bolha: benzeno–tolueno (50/50) a 1 atm</h3><span class="selo ok">concorda</span></header>
+<p>Vaso flash com fração vaporizada 0 (líquido saturado), modelo ideal (lei de Raoult).</p>
+<p class="ref"><b>Referência:</b> Lei de Raoult com pressões de vapor da biblioteca chemicals (correlação de Wagner/DIPPR, independentes das do simulador).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Temperatura de bolha <span class="u">(°C)</span></th><td data-l="Referência">92,083</td><td data-l="Simulador">92,112</td><td data-l="Desvio">+0,029 °C</td><td data-l="Tolerância">± 0,30 °C</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiVDEg4oCUIFBvbnRvIGRlIGJvbGhhOiBiZW56ZW5v4oCTdG9sdWVubyAoNTAvNTApIGEgMSBhdG0iLCJjb21wb25lbnRzIjpbImJlbnplbmUiLCJ0b2x1ZW5lIl0sIm1vZGVsIjoiSURFQUwiLCJibG9ja3MiOlt7ImlkIjoiRiIsInR5cGUiOiJmZWVkIiwibmFtZSI6IkFsaW1lbnRhw6fDo28iLCJwYXJhbXMiOnsiVCI6MjUsIlAiOjEuMDEzMjUsInZmIjoiIiwiZmxvdyI6MTAwLCJmbG93VW5pdCI6Imttb2wvaCIsImJhc2lzIjoibW9sYXIiLCJzb2x2ZW50IjoiIiwiY29tcG9zaXRpb24iOnsiYmVuemVuZSI6MC41LCJ0b2x1ZW5lIjowLjV9fX0seyJpZCI6IlYiLCJ0eXBlIjoiZmxhc2giLCJuYW1lIjoiRmxhc2giLCJwYXJhbXMiOnsibW9kZSI6IkZyYcOnw6NvIHZhcG9yaXphZGEiLCJQIjoxLjAxMzI1LCJ2ZiI6MH19LHsiaWQiOiJQViIsInR5cGUiOiJwcm9kdWN0IiwibmFtZSI6IlZhcG9yIiwicGFyYW1zIjp7fX0seyJpZCI6IlBMIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiTMOtcXVpZG8iLCJwYXJhbXMiOnt9fV0sInN0cmVhbXMiOlt7ImlkIjoiUzEiLCJuYW1lIjoiMSIsImZyb20iOiJGIiwiZnJvbVBvcnQiOiJvdXQiLCJ0byI6IlYiLCJ0b1BvcnQiOiJpbiJ9LHsiaWQiOiJTMiIsIm5hbWUiOiIyIiwiZnJvbSI6IlYiLCJmcm9tUG9ydCI6InZhcG9yIiwidG8iOiJQViIsInRvUG9ydCI6ImluIn0seyJpZCI6IlMzIiwibmFtZSI6IjMiLCJmcm9tIjoiViIsImZyb21Qb3J0IjoibGlxdWlkIiwidG8iOiJQTCIsInRvUG9ydCI6ImluIn1dfQ" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="T2">
+<header><span class="cid">T2</span><h3>Ponto de orvalho: benzeno–tolueno (50/50) a 1 atm</h3><span class="selo ok">concorda</span></header>
+<p>Vaso flash com fração vaporizada 1 (vapor saturado), modelo ideal.</p>
+<p class="ref"><b>Referência:</b> Lei de Raoult com pressões de vapor da biblioteca chemicals.</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Temperatura de orvalho <span class="u">(°C)</span></th><td data-l="Referência">98,742</td><td data-l="Simulador">98,773</td><td data-l="Desvio">+0,031 °C</td><td data-l="Tolerância">± 0,30 °C</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiVDIg4oCUIFBvbnRvIGRlIG9ydmFsaG86IGJlbnplbm_igJN0b2x1ZW5vICg1MC81MCkgYSAxIGF0bSIsImNvbXBvbmVudHMiOlsiYmVuemVuZSIsInRvbHVlbmUiXSwibW9kZWwiOiJJREVBTCIsImJsb2NrcyI6W3siaWQiOiJGIiwidHlwZSI6ImZlZWQiLCJuYW1lIjoiQWxpbWVudGHDp8OjbyIsInBhcmFtcyI6eyJUIjoyNSwiUCI6MS4wMTMyNSwidmYiOiIiLCJmbG93IjoxMDAsImZsb3dVbml0Ijoia21vbC9oIiwiYmFzaXMiOiJtb2xhciIsInNvbHZlbnQiOiIiLCJjb21wb3NpdGlvbiI6eyJiZW56ZW5lIjowLjUsInRvbHVlbmUiOjAuNX19fSx7ImlkIjoiViIsInR5cGUiOiJmbGFzaCIsIm5hbWUiOiJGbGFzaCIsInBhcmFtcyI6eyJtb2RlIjoiRnJhw6fDo28gdmFwb3JpemFkYSIsIlAiOjEuMDEzMjUsInZmIjoxfX0seyJpZCI6IlBWIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiVmFwb3IiLCJwYXJhbXMiOnt9fSx7ImlkIjoiUEwiLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJMw61xdWlkbyIsInBhcmFtcyI6e319XSwic3RyZWFtcyI6W3siaWQiOiJTMSIsIm5hbWUiOiIxIiwiZnJvbSI6IkYiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiViIsInRvUG9ydCI6ImluIn0seyJpZCI6IlMyIiwibmFtZSI6IjIiLCJmcm9tIjoiViIsImZyb21Qb3J0IjoidmFwb3IiLCJ0byI6IlBWIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzMiLCJuYW1lIjoiMyIsImZyb20iOiJWIiwiZnJvbVBvcnQiOiJsaXF1aWQiLCJ0byI6IlBMIiwidG9Qb3J0IjoiaW4ifV19" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="T3">
+<header><span class="cid">T3</span><h3>Flash isotérmico: benzeno–tolueno a 95 °C e 1 atm</h3><span class="selo ok">concorda</span></header>
+<p>Vaso flash com T e P informadas; equação de Rachford–Rice.</p>
+<p class="ref"><b>Referência:</b> Rachford–Rice com K = Psat/P (pressões de vapor da biblioteca chemicals).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Fração vaporizada</th><td data-l="Referência">0,4348</td><td data-l="Simulador">0,4305</td><td data-l="Desvio">−0,0042</td><td data-l="Tolerância">± 0,01</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Fração molar de benzeno no vapor</th><td data-l="Referência">0,6254</td><td data-l="Simulador">0,6263</td><td data-l="Desvio">+0,0010</td><td data-l="Tolerância">± 0,005</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Fração molar de benzeno no líquido</th><td data-l="Referência">0,4036</td><td data-l="Simulador">0,4045</td><td data-l="Desvio">+0,0009</td><td data-l="Tolerância">± 0,005</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiVDMg4oCUIEZsYXNoIGlzb3TDqXJtaWNvOiBiZW56ZW5v4oCTdG9sdWVubyBhIDk1IMKwQyBlIDEgYXRtIiwiY29tcG9uZW50cyI6WyJiZW56ZW5lIiwidG9sdWVuZSJdLCJtb2RlbCI6IklERUFMIiwiYmxvY2tzIjpbeyJpZCI6IkYiLCJ0eXBlIjoiZmVlZCIsIm5hbWUiOiJBbGltZW50YcOnw6NvIiwicGFyYW1zIjp7IlQiOjI1LCJQIjoxLjAxMzI1LCJ2ZiI6IiIsImZsb3ciOjEwMCwiZmxvd1VuaXQiOiJrbW9sL2giLCJiYXNpcyI6Im1vbGFyIiwic29sdmVudCI6IiIsImNvbXBvc2l0aW9uIjp7ImJlbnplbmUiOjAuNSwidG9sdWVuZSI6MC41fX19LHsiaWQiOiJWIiwidHlwZSI6ImZsYXNoIiwibmFtZSI6IkZsYXNoIiwicGFyYW1zIjp7Im1vZGUiOiJUIGUgUCIsIlAiOjEuMDEzMjUsIlQiOjk1fX0seyJpZCI6IlBWIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiVmFwb3IiLCJwYXJhbXMiOnt9fSx7ImlkIjoiUEwiLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJMw61xdWlkbyIsInBhcmFtcyI6e319XSwic3RyZWFtcyI6W3siaWQiOiJTMSIsIm5hbWUiOiIxIiwiZnJvbSI6IkYiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiViIsInRvUG9ydCI6ImluIn0seyJpZCI6IlMyIiwibmFtZSI6IjIiLCJmcm9tIjoiViIsImZyb21Qb3J0IjoidmFwb3IiLCJ0byI6IlBWIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzMiLCJuYW1lIjoiMyIsImZyb20iOiJWIiwiZnJvbVBvcnQiOiJsaXF1aWQiLCJ0byI6IlBMIiwidG9Qb3J0IjoiaW4ifV19" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-fora" id="T4">
+<header><span class="cid">T4</span><h3>Água: de 25 °C (líquida) a vapor a 150 °C, a 1 atm</h3><span class="selo fora">desvio acima da tolerância</span></header>
+<p>Aquecedor com 1 kg/s de água pura; inclui o calor sensível do líquido, a vaporização e o superaquecimento.</p>
+<p class="ref"><b>Referência:</b> Entalpias da água pela formulação IAPWS-95 (biblioteca CoolProp).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="fora"><th scope="row">Carga térmica <span class="u">(kW)</span></th><td data-l="Referência">2.671,6</td><td data-l="Simulador">2.711,3</td><td data-l="Desvio">+1,49 %</td><td data-l="Tolerância">± 0,5 %</td><td data-l="Situação" class="sit"><span class="selo fora">✗ fora</span></td></tr>
+</tbody></table></div>
+<div class="analise"><b>Por que difere:</b> No modelo geral (gás ideal + líquido ideal), a entalpia do líquido é a do gás ideal menos o calor de vaporização, corrigido com a temperatura pela regra de Watson (expoente 0,38). Para a água, essa regra faz o calor de vaporização cair depressa demais entre 20 e 100 °C, e o c_p da água líquida sai de 4,6 a 4,8 kJ/(kg·K), em vez de 4,18. Aqui o erro aparece só no aquecimento do líquido (25 → 100 °C, cerca de 10 % a mais) e se dilui no calor de vaporização, que está certo. Quando a água vem de um equipamento que já usa as tabelas de vapor (caldeira, turbina, torre, usina), o simulador usa a IAPWS-IF97 e o valor fica exato, como no caso E2.</div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiVDQg4oCUIMOBZ3VhOiBkZSAyNSDCsEMgKGzDrXF1aWRhKSBhIHZhcG9yIGEgMTUwIMKwQywgYSAxIGF0bSIsImNvbXBvbmVudHMiOlsid2F0ZXIiXSwibW9kZWwiOiJJREVBTCIsImJsb2NrcyI6W3siaWQiOiJGIiwidHlwZSI6ImZlZWQiLCJuYW1lIjoiw4FndWEiLCJwYXJhbXMiOnsiVCI6MjUsIlAiOjEuMDEzMjUsInZmIjoiIiwiZmxvdyI6MSwiZmxvd1VuaXQiOiJrZy9zIiwiYmFzaXMiOiJtb2xhciIsInNvbHZlbnQiOiIiLCJjb21wb3NpdGlvbiI6eyJ3YXRlciI6MX19fSx7ImlkIjoiSCIsInR5cGUiOiJoZWF0ZXIiLCJuYW1lIjoiQXF1ZWNlZG9yIiwicGFyYW1zIjp7Im1vZGUiOiJUZW1wZXJhdHVyYSBkZSBzYcOtZGEiLCJUIjoxNTAsImRQIjowfX0seyJpZCI6IlAiLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJWYXBvciIsInBhcmFtcyI6e319XSwic3RyZWFtcyI6W3siaWQiOiJTMSIsIm5hbWUiOiIxIiwiZnJvbSI6IkYiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiSCIsInRvUG9ydCI6ImluIn0seyJpZCI6IlMyIiwibmFtZSI6IjIiLCJmcm9tIjoiSCIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJQIiwidG9Qb3J0IjoiaW4ifV19" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="T5">
+<header><span class="cid">T5</span><h3>Azeótropo etanol–água a 1 atm (NRTL)</h3><span class="selo ok">concorda</span></header>
+<p>Ponto de bolha da mistura com 89,4 % molar de etanol (composição do azeótropo), modelo NRTL do simulador.</p>
+<p class="ref"><b>Referência:</b> Dado experimental clássico: azeótropo de mínimo a 78,15 °C e 89,4 % molar de etanol (95,6 % em massa), a 101,325 kPa.</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Temperatura de bolha no azeótropo <span class="u">(°C)</span></th><td data-l="Referência">78,150</td><td data-l="Simulador">78,167</td><td data-l="Desvio">+0,017 °C</td><td data-l="Tolerância">± 0,50 °C</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiVDUg4oCUIEF6ZcOzdHJvcG8gZXRhbm9s4oCTw6FndWEgYSAxIGF0bSAoTlJUTCkiLCJjb21wb25lbnRzIjpbImV0aGFub2wiLCJ3YXRlciJdLCJtb2RlbCI6Ik5SVEwiLCJibG9ja3MiOlt7ImlkIjoiRiIsInR5cGUiOiJmZWVkIiwibmFtZSI6IkFsaW1lbnRhw6fDo28iLCJwYXJhbXMiOnsiVCI6MjUsIlAiOjEuMDEzMjUsInZmIjoiIiwiZmxvdyI6MTAwLCJmbG93VW5pdCI6Imttb2wvaCIsImJhc2lzIjoibW9sYXIiLCJzb2x2ZW50IjoiIiwiY29tcG9zaXRpb24iOnsiZXRoYW5vbCI6MC44OTQsIndhdGVyIjowLjEwNn19fSx7ImlkIjoiViIsInR5cGUiOiJmbGFzaCIsIm5hbWUiOiJGbGFzaCIsInBhcmFtcyI6eyJtb2RlIjoiRnJhw6fDo28gdmFwb3JpemFkYSIsInZmIjowLCJQIjoxLjAxMzI1fX0seyJpZCI6IlBWIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiVmFwb3IiLCJwYXJhbXMiOnt9fSx7ImlkIjoiUEwiLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJMw61xdWlkbyIsInBhcmFtcyI6e319XSwic3RyZWFtcyI6W3siaWQiOiJTMSIsIm5hbWUiOiIxIiwiZnJvbSI6IkYiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiViIsInRvUG9ydCI6ImluIn0seyJpZCI6IlMyIiwibmFtZSI6IjIiLCJmcm9tIjoiViIsImZyb21Qb3J0IjoidmFwb3IiLCJ0byI6IlBWIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzMiLCJuYW1lIjoiMyIsImZyb20iOiJWIiwiZnJvbVBvcnQiOiJsaXF1aWQiLCJ0byI6IlBMIiwidG9Qb3J0IjoiaW4ifV19" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="T6">
+<header><span class="cid">T6</span><h3>Calorímetro de estrangulamento: vapor úmido de 20 bar (título 0,97) até 1 bar</h3><span class="selo ok">concorda</span></header>
+<p>Válvula com vapor úmido saturado; a entalpia se conserva e o vapor sai superaquecido.</p>
+<p class="ref"><b>Referência:</b> IAPWS-95 (CoolProp): h(20 bar, x = 0,97) e o estado de saída a 1 bar com a mesma entalpia.</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Entalpia (constante) <span class="u">(kJ/kg)</span></th><td data-l="Referência">2.741,6</td><td data-l="Simulador">2.741,7</td><td data-l="Desvio">+0,00 %</td><td data-l="Tolerância">± 0,2 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Temperatura de saída <span class="u">(°C)</span></th><td data-l="Referência">132,42</td><td data-l="Simulador">132,47</td><td data-l="Desvio">+0,045 °C</td><td data-l="Tolerância">± 0,50 °C</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Entropia de saída <span class="u">(kJ/(kg·K))</span></th><td data-l="Referência">7,530</td><td data-l="Simulador">7,530</td><td data-l="Desvio">+0,0001 kJ/(kg·K)</td><td data-l="Tolerância">± 0,005 kJ/(kg·K)</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html?exemplo=calorimetro-estrangulamento" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+</section>
+<section class="area" id="reatores" aria-label="Reatores"><h2>Reatores</h2>
+<article class="caso c-ok" id="R1">
+<header><span class="cid">R1</span><h3>CSTR isotérmico, 1ª ordem: A → B</h3><span class="selo ok">concorda</span></header>
+<p>V = 1 m³, Q = 2 L/s (τ = 500 s), k = 0,005 s⁻¹, C_A0 = 2 mol/L, regime permanente.</p>
+<p class="ref"><b>Referência:</b> Solução analítica: X = kτ / (1 + kτ).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Conversão de A</th><td data-l="Referência">0,7143</td><td data-l="Simulador">0,7143</td><td data-l="Desvio">+0,0000</td><td data-l="Tolerância">± 0,002</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiUjEg4oCUIENTVFIgaXNvdMOpcm1pY28sIDHCqiBvcmRlbTogQSDihpIgQiIsImNvbXBvbmVudHMiOlsid2F0ZXIiLCJjb21wLUEiLCJjb21wLUIiXSwibW9kZWwiOiJOUlRMIiwiYmxvY2tzIjpbeyJpZCI6IkYiLCJ0eXBlIjoiZmVlZCIsIm5hbWUiOiJBbGltZW50YcOnw6NvIiwicGFyYW1zIjp7IlQiOjI1LCJQIjoxLjUsInZmIjoiIiwiZmxvdyI6MiwiZmxvd1VuaXQiOiJML3MiLCJiYXNpcyI6ImNvbmNlbnRyYcOnw6NvIChtb2wvTCkiLCJzb2x2ZW50Ijoid2F0ZXIiLCJjb21wb3NpdGlvbiI6eyJjb21wLUEiOjJ9fX0seyJpZCI6IlIiLCJ0eXBlIjoiY3N0ciIsIm5hbWUiOiJSZWF0b3IiLCJwYXJhbXMiOnsiViI6MSwibW9kZSI6ImNvbnTDrW51byIsInN0YXJ0IjoicmVnaW1lIHBlcm1hbmVudGUiLCJ0aGVybWFsIjoiaXNvdMOpcm1pY28iLCJUIjoyNSwicmVhY3Rpb25zIjpbeyJzdG9pY2giOnsiY29tcC1BIjotMSwiY29tcC1CIjoxfSwib3JkZXJzIjp7ImNvbXAtQSI6MX0sImsiOjAuMDA1LCJUcmVmIjoyNSwiRWEiOjAsImRIIjowfV19fSx7ImlkIjoiUCIsInR5cGUiOiJwcm9kdWN0IiwibmFtZSI6IlByb2R1dG8iLCJwYXJhbXMiOnt9fV0sInN0cmVhbXMiOlt7ImlkIjoiUzEiLCJuYW1lIjoiMSIsImZyb20iOiJGIiwiZnJvbVBvcnQiOiJvdXQiLCJ0byI6IlIiLCJ0b1BvcnQiOiJpbiJ9LHsiaWQiOiJTMiIsIm5hbWUiOiIyIiwiZnJvbSI6IlIiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiUCIsInRvUG9ydCI6ImluIn1dfQ" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="R2">
+<header><span class="cid">R2</span><h3>CSTR isotérmico, 2ª ordem: 2A → B</h3><span class="selo ok">concorda</span></header>
+<p>τ = 500 s, C_A0 = 2 mol/L; velocidade da reação r = k·C_A² com k = 0,001 L/(mol·s), logo −r_A = 2r = 0,002·C_A².</p>
+<p class="ref"><b>Referência:</b> Solução analítica: k_A·τ·C_A0·(1 − X)² = X, com k_A = 0,002 L/(mol·s).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Conversão de A</th><td data-l="Referência">0,5000</td><td data-l="Simulador">0,5000</td><td data-l="Desvio">−0,0000</td><td data-l="Tolerância">± 0,002</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiUjIg4oCUIENTVFIgaXNvdMOpcm1pY28sIDLCqiBvcmRlbTogMkEg4oaSIEIiLCJjb21wb25lbnRzIjpbIndhdGVyIiwiY29tcC1BIiwiY29tcC1CIl0sIm1vZGVsIjoiTlJUTCIsImJsb2NrcyI6W3siaWQiOiJGIiwidHlwZSI6ImZlZWQiLCJuYW1lIjoiQWxpbWVudGHDp8OjbyIsInBhcmFtcyI6eyJUIjoyNSwiUCI6MS41LCJ2ZiI6IiIsImZsb3ciOjIsImZsb3dVbml0IjoiTC9zIiwiYmFzaXMiOiJjb25jZW50cmHDp8OjbyAobW9sL0wpIiwic29sdmVudCI6IndhdGVyIiwiY29tcG9zaXRpb24iOnsiY29tcC1BIjoyfX19LHsiaWQiOiJSIiwidHlwZSI6ImNzdHIiLCJuYW1lIjoiUmVhdG9yIiwicGFyYW1zIjp7IlYiOjEsIm1vZGUiOiJjb250w61udW8iLCJzdGFydCI6InJlZ2ltZSBwZXJtYW5lbnRlIiwidGhlcm1hbCI6Imlzb3TDqXJtaWNvIiwiVCI6MjUsInJlYWN0aW9ucyI6W3sic3RvaWNoIjp7ImNvbXAtQSI6LTIsImNvbXAtQiI6MX0sIm9yZGVycyI6eyJjb21wLUEiOjJ9LCJrIjowLjAwMSwiVHJlZiI6MjUsIkVhIjowLCJkSCI6MH1dfX0seyJpZCI6IlAiLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJQcm9kdXRvIiwicGFyYW1zIjp7fX1dLCJzdHJlYW1zIjpbeyJpZCI6IlMxIiwibmFtZSI6IjEiLCJmcm9tIjoiRiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJSIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzIiLCJuYW1lIjoiMiIsImZyb20iOiJSIiwiZnJvbVBvcnQiOiJvdXQiLCJ0byI6IlAiLCJ0b1BvcnQiOiJpbiJ9XX0" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="R3">
+<header><span class="cid">R3</span><h3>PFR isotérmico, 1ª ordem: A → B</h3><span class="selo ok">concorda</span></header>
+<p>V = 0,1 m³, Q = 2 L/s (τ = 50 s), k = 0,035 s⁻¹, regime permanente, fase líquida.</p>
+<p class="ref"><b>Referência:</b> Solução analítica: X = 1 − e^(−kτ).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Conversão de A</th><td data-l="Referência">0,8262</td><td data-l="Simulador">0,8262</td><td data-l="Desvio">−0,0000</td><td data-l="Tolerância">± 0,002</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiUjMg4oCUIFBGUiBpc290w6lybWljbywgMcKqIG9yZGVtOiBBIOKGkiBCIiwiY29tcG9uZW50cyI6WyJ3YXRlciIsImNvbXAtQSIsImNvbXAtQiJdLCJtb2RlbCI6Ik5SVEwiLCJibG9ja3MiOlt7ImlkIjoiRiIsInR5cGUiOiJmZWVkIiwibmFtZSI6IkFsaW1lbnRhw6fDo28iLCJwYXJhbXMiOnsiVCI6MjUsIlAiOjEuNSwidmYiOiIiLCJmbG93IjoyLCJmbG93VW5pdCI6IkwvcyIsImJhc2lzIjoiY29uY2VudHJhw6fDo28gKG1vbC9MKSIsInNvbHZlbnQiOiJ3YXRlciIsImNvbXBvc2l0aW9uIjp7ImNvbXAtQSI6NX19fSx7ImlkIjoiUiIsInR5cGUiOiJwZnIiLCJuYW1lIjoiUmVhdG9yIiwicGFyYW1zIjp7IlYiOjAuMSwiRCI6MC4yLCJtb2RlIjoicGVybWFuZW50ZSIsInN0YXJ0IjoicmVnaW1lIHBlcm1hbmVudGUiLCJwaGFzZSI6ImzDrXF1aWRhIiwidGhlcm1hbCI6Imlzb3TDqXJtaWNvIiwiVCI6MjUsImNlbGxzIjo2MCwicmVhY3Rpb25zIjpbeyJzdG9pY2giOnsiY29tcC1BIjotMSwiY29tcC1CIjoxfSwib3JkZXJzIjp7ImNvbXAtQSI6MX0sImsiOjAuMDM1LCJUcmVmIjoyNSwiRWEiOjAsImRIIjowfV19fSx7ImlkIjoiUCIsInR5cGUiOiJwcm9kdWN0IiwibmFtZSI6IlByb2R1dG8iLCJwYXJhbXMiOnt9fV0sInN0cmVhbXMiOlt7ImlkIjoiUzEiLCJuYW1lIjoiMSIsImZyb20iOiJGIiwiZnJvbVBvcnQiOiJvdXQiLCJ0byI6IlIiLCJ0b1BvcnQiOiJpbiJ9LHsiaWQiOiJTMiIsIm5hbWUiOiIyIiwiZnJvbSI6IlIiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiUCIsInRvUG9ydCI6ImluIn1dfQ" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="R4">
+<header><span class="cid">R4</span><h3>PFR isotérmico, 2ª ordem: 2A → B</h3><span class="selo ok">concorda</span></header>
+<p>τ = 50 s, C_A0 = 2 mol/L; r = k·C_A² com k = 0,0025 L/(mol·s), logo −r_A = 2r = 0,005·C_A².</p>
+<p class="ref"><b>Referência:</b> Solução analítica: X = k_A·τ·C_A0 / (1 + k_A·τ·C_A0), com k_A = 0,005 L/(mol·s).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Conversão de A</th><td data-l="Referência">0,3333</td><td data-l="Simulador">0,3333</td><td data-l="Desvio">−0,0000</td><td data-l="Tolerância">± 0,002</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiUjQg4oCUIFBGUiBpc290w6lybWljbywgMsKqIG9yZGVtOiAyQSDihpIgQiIsImNvbXBvbmVudHMiOlsid2F0ZXIiLCJjb21wLUEiLCJjb21wLUIiXSwibW9kZWwiOiJOUlRMIiwiYmxvY2tzIjpbeyJpZCI6IkYiLCJ0eXBlIjoiZmVlZCIsIm5hbWUiOiJBbGltZW50YcOnw6NvIiwicGFyYW1zIjp7IlQiOjI1LCJQIjoxLjUsInZmIjoiIiwiZmxvdyI6MiwiZmxvd1VuaXQiOiJML3MiLCJiYXNpcyI6ImNvbmNlbnRyYcOnw6NvIChtb2wvTCkiLCJzb2x2ZW50Ijoid2F0ZXIiLCJjb21wb3NpdGlvbiI6eyJjb21wLUEiOjJ9fX0seyJpZCI6IlIiLCJ0eXBlIjoicGZyIiwibmFtZSI6IlJlYXRvciIsInBhcmFtcyI6eyJWIjowLjEsIkQiOjAuMiwibW9kZSI6InBlcm1hbmVudGUiLCJzdGFydCI6InJlZ2ltZSBwZXJtYW5lbnRlIiwicGhhc2UiOiJsw61xdWlkYSIsInRoZXJtYWwiOiJpc290w6lybWljbyIsIlQiOjI1LCJjZWxscyI6NjAsInJlYWN0aW9ucyI6W3sic3RvaWNoIjp7ImNvbXAtQSI6LTIsImNvbXAtQiI6MX0sIm9yZGVycyI6eyJjb21wLUEiOjJ9LCJrIjowLjAwMjUsIlRyZWYiOjI1LCJFYSI6MCwiZEgiOjB9XX19LHsiaWQiOiJQIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiUHJvZHV0byIsInBhcmFtcyI6e319XSwic3RyZWFtcyI6W3siaWQiOiJTMSIsIm5hbWUiOiIxIiwiZnJvbSI6IkYiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiUiIsInRvUG9ydCI6ImluIn0seyJpZCI6IlMyIiwibmFtZSI6IjIiLCJmcm9tIjoiUiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJQIiwidG9Qb3J0IjoiaW4ifV19" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="R5">
+<header><span class="cid">R5</span><h3>CSTR com reações em série: A → B → C</h3><span class="selo ok">concorda</span></header>
+<p>τ = 500 s, k₁ = 0,005 s⁻¹, k₂ = 0,002 s⁻¹, C_A0 = 2 mol/L.</p>
+<p class="ref"><b>Referência:</b> Solução analítica: C_A = C_A0/(1 + k₁τ); C_B/C_A = k₁τ/(1 + k₂τ).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Conversão de A</th><td data-l="Referência">0,7143</td><td data-l="Simulador">0,7143</td><td data-l="Desvio">−0,0000</td><td data-l="Tolerância">± 0,002</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Razão molar C_B / C_A na saída</th><td data-l="Referência">1,250</td><td data-l="Simulador">1,250</td><td data-l="Desvio">−0,00 %</td><td data-l="Tolerância">± 0,5 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiUjUg4oCUIENTVFIgY29tIHJlYcOnw7VlcyBlbSBzw6lyaWU6IEEg4oaSIEIg4oaSIEMiLCJjb21wb25lbnRzIjpbIndhdGVyIiwiY29tcC1BIiwiY29tcC1CIiwiY29tcC1DIl0sIm1vZGVsIjoiTlJUTCIsImJsb2NrcyI6W3siaWQiOiJGIiwidHlwZSI6ImZlZWQiLCJuYW1lIjoiQWxpbWVudGHDp8OjbyIsInBhcmFtcyI6eyJUIjoyNSwiUCI6MS41LCJ2ZiI6IiIsImZsb3ciOjIsImZsb3dVbml0IjoiTC9zIiwiYmFzaXMiOiJjb25jZW50cmHDp8OjbyAobW9sL0wpIiwic29sdmVudCI6IndhdGVyIiwiY29tcG9zaXRpb24iOnsiY29tcC1BIjoyfX19LHsiaWQiOiJSIiwidHlwZSI6ImNzdHIiLCJuYW1lIjoiUmVhdG9yIiwicGFyYW1zIjp7IlYiOjEsIm1vZGUiOiJjb250w61udW8iLCJzdGFydCI6InJlZ2ltZSBwZXJtYW5lbnRlIiwidGhlcm1hbCI6Imlzb3TDqXJtaWNvIiwiVCI6MjUsInJlYWN0aW9ucyI6W3sic3RvaWNoIjp7ImNvbXAtQSI6LTEsImNvbXAtQiI6MX0sIm9yZGVycyI6eyJjb21wLUEiOjF9LCJrIjowLjAwNSwiVHJlZiI6MjUsIkVhIjowLCJkSCI6MH0seyJzdG9pY2giOnsiY29tcC1CIjotMSwiY29tcC1DIjoxfSwib3JkZXJzIjp7ImNvbXAtQiI6MX0sImsiOjAuMDAyLCJUcmVmIjoyNSwiRWEiOjAsImRIIjowfV19fSx7ImlkIjoiUCIsInR5cGUiOiJwcm9kdWN0IiwibmFtZSI6IlByb2R1dG8iLCJwYXJhbXMiOnt9fV0sInN0cmVhbXMiOlt7ImlkIjoiUzEiLCJuYW1lIjoiMSIsImZyb20iOiJGIiwiZnJvbVBvcnQiOiJvdXQiLCJ0byI6IlIiLCJ0b1BvcnQiOiJpbiJ9LHsiaWQiOiJTMiIsIm5hbWUiOiIyIiwiZnJvbSI6IlIiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiUCIsInRvUG9ydCI6ImluIn1dfQ" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="R6">
+<header><span class="cid">R6</span><h3>PFR com reações em série: A → B → C</h3><span class="selo ok">concorda</span></header>
+<p>τ = 50 s, k₁ = 0,035 s⁻¹, k₂ = 0,01 s⁻¹, C_A0 = 2 mol/L.</p>
+<p class="ref"><b>Referência:</b> Solução analítica: C_A = C_A0·e^(−k₁τ); C_B = C_A0·k₁/(k₂ − k₁)·(e^(−k₁τ) − e^(−k₂τ)).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Conversão de A</th><td data-l="Referência">0,8262</td><td data-l="Simulador">0,8262</td><td data-l="Desvio">−0,0000</td><td data-l="Tolerância">± 0,002</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Razão molar C_B / C_A na saída</th><td data-l="Referência">3,486</td><td data-l="Simulador">3,486</td><td data-l="Desvio">−0,00 %</td><td data-l="Tolerância">± 1 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiUjYg4oCUIFBGUiBjb20gcmVhw6fDtWVzIGVtIHPDqXJpZTogQSDihpIgQiDihpIgQyIsImNvbXBvbmVudHMiOlsid2F0ZXIiLCJjb21wLUEiLCJjb21wLUIiLCJjb21wLUMiXSwibW9kZWwiOiJOUlRMIiwiYmxvY2tzIjpbeyJpZCI6IkYiLCJ0eXBlIjoiZmVlZCIsIm5hbWUiOiJBbGltZW50YcOnw6NvIiwicGFyYW1zIjp7IlQiOjI1LCJQIjoxLjUsInZmIjoiIiwiZmxvdyI6MiwiZmxvd1VuaXQiOiJML3MiLCJiYXNpcyI6ImNvbmNlbnRyYcOnw6NvIChtb2wvTCkiLCJzb2x2ZW50Ijoid2F0ZXIiLCJjb21wb3NpdGlvbiI6eyJjb21wLUEiOjJ9fX0seyJpZCI6IlIiLCJ0eXBlIjoicGZyIiwibmFtZSI6IlJlYXRvciIsInBhcmFtcyI6eyJWIjowLjEsIkQiOjAuMiwibW9kZSI6InBlcm1hbmVudGUiLCJzdGFydCI6InJlZ2ltZSBwZXJtYW5lbnRlIiwicGhhc2UiOiJsw61xdWlkYSIsInRoZXJtYWwiOiJpc290w6lybWljbyIsIlQiOjI1LCJjZWxscyI6NjAsInJlYWN0aW9ucyI6W3sic3RvaWNoIjp7ImNvbXAtQSI6LTEsImNvbXAtQiI6MX0sIm9yZGVycyI6eyJjb21wLUEiOjF9LCJrIjowLjAzNSwiVHJlZiI6MjUsIkVhIjowLCJkSCI6MH0seyJzdG9pY2giOnsiY29tcC1CIjotMSwiY29tcC1DIjoxfSwib3JkZXJzIjp7ImNvbXAtQiI6MX0sImsiOjAuMDEsIlRyZWYiOjI1LCJFYSI6MCwiZEgiOjB9XX19LHsiaWQiOiJQIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiUHJvZHV0byIsInBhcmFtcyI6e319XSwic3RyZWFtcyI6W3siaWQiOiJTMSIsIm5hbWUiOiIxIiwiZnJvbSI6IkYiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiUiIsInRvUG9ydCI6ImluIn0seyJpZCI6IlMyIiwibmFtZSI6IjIiLCJmcm9tIjoiUiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJQIiwidG9Qb3J0IjoiaW4ifV19" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+</section>
+<section class="area" id="calor-e-energia" aria-label="Calor e energia"><h2>Calor e energia</h2>
+<article class="caso c-ok" id="E1">
+<header><span class="cid">E1</span><h3>Bomba de água: 10 kg/s de 1 atm a 10 bar, eficiência 75 %</h3><span class="selo ok">concorda</span></header>
+<p>Água a 25 °C; potência = ṁ·ΔP/(ρ·η).</p>
+<p class="ref"><b>Referência:</b> Massa específica da água pela IAPWS-95 (CoolProp) e W = ṁ·ΔP/(ρ·η).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Potência da bomba <span class="u">(kW)</span></th><td data-l="Referência">12,018</td><td data-l="Simulador">12,018</td><td data-l="Desvio">+0,00 %</td><td data-l="Tolerância">± 0,5 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiRTEg4oCUIEJvbWJhIGRlIMOhZ3VhOiAxMCBrZy9zIGRlIDEgYXRtIGEgMTAgYmFyLCBlZmljacOqbmNpYSA3NSAlIiwiY29tcG9uZW50cyI6WyJ3YXRlciJdLCJtb2RlbCI6IklERUFMIiwiYmxvY2tzIjpbeyJpZCI6IkYiLCJ0eXBlIjoiZmVlZCIsIm5hbWUiOiLDgWd1YSIsInBhcmFtcyI6eyJUIjoyNSwiUCI6MS4wMTMyNSwidmYiOiIiLCJmbG93IjoxMCwiZmxvd1VuaXQiOiJrZy9zIiwiYmFzaXMiOiJtb2xhciIsInNvbHZlbnQiOiIiLCJjb21wb3NpdGlvbiI6eyJ3YXRlciI6MX19fSx7ImlkIjoiQiIsInR5cGUiOiJwdW1wIiwibmFtZSI6IkJvbWJhIiwicGFyYW1zIjp7IlAiOjEwLCJlZmYiOjAuNzV9fSx7ImlkIjoiUCIsInR5cGUiOiJwcm9kdWN0IiwibmFtZSI6IlNhw61kYSIsInBhcmFtcyI6e319XSwic3RyZWFtcyI6W3siaWQiOiJTMSIsIm5hbWUiOiIxIiwiZnJvbSI6IkYiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiQiIsInRvUG9ydCI6ImluIn0seyJpZCI6IlMyIiwibmFtZSI6IjIiLCJmcm9tIjoiQiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJQIiwidG9Qb3J0IjoiaW4ifV19" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="E2">
+<header><span class="cid">E2</span><h3>Ciclo Rankine simples: 80 bar e 550 °C, condensação a 0,1 bar</h3><span class="selo ok">concorda</span></header>
+<p>Turbina com eficiência isentrópica 0,87, bomba com 0,85, 1 kg/s de vapor (exemplo do simulador).</p>
+<p class="ref"><b>Referência:</b> IAPWS-95 (CoolProp), estado a estado: turbina, condensador (líquido saturado), bomba e caldeira.</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Trabalho da turbina <span class="u">(kW)</span></th><td data-l="Referência">1.168,1</td><td data-l="Simulador">1.168,1</td><td data-l="Desvio">−0,00 %</td><td data-l="Tolerância">± 0,5 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Título na saída da turbina</th><td data-l="Referência">0,9038</td><td data-l="Simulador">0,9038</td><td data-l="Desvio">−0,0000</td><td data-l="Tolerância">± 0,003</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Potência da bomba <span class="u">(kW)</span></th><td data-l="Referência">9,480</td><td data-l="Simulador">9,496</td><td data-l="Desvio">+0,17 %</td><td data-l="Tolerância">± 1 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Calor na caldeira <span class="u">(kW)</span></th><td data-l="Referência">3.320,5</td><td data-l="Simulador">3.320,5</td><td data-l="Desvio">−0,00 %</td><td data-l="Tolerância">± 0,5 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Eficiência térmica do ciclo</th><td data-l="Referência">0,3489</td><td data-l="Simulador">0,3489</td><td data-l="Desvio">−0,0000</td><td data-l="Tolerância">± 0,002</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html?exemplo=ciclo-rankine-simples" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-fora" id="E3">
+<header><span class="cid">E3</span><h3>Trocador casco e tubo (1 passe no casco, 2 nos tubos): água–água</h3><span class="selo fora">desvio acima da tolerância</span></header>
+<p>Quente: 2 kg/s de 90 °C a 50 °C. Fria: 3 kg/s entrando a 20 °C. U = 800 W/(m²·K).</p>
+<p class="ref"><b>Referência:</b> Balanço de energia com entalpias IAPWS-95 (CoolProp), média logarítmica em contracorrente e fator F do trocador 1–2 (Bowman, Mueller e Nagle).</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="fora"><th scope="row">Carga térmica <span class="u">(kW)</span></th><td data-l="Referência">335,27</td><td data-l="Simulador">385,98</td><td data-l="Desvio">+15,12 %</td><td data-l="Tolerância">± 0,5 %</td><td data-l="Situação" class="sit"><span class="selo fora">✗ fora</span></td></tr>
+<tr class="fora"><th scope="row">Temperatura de saída da água fria <span class="u">(°C)</span></th><td data-l="Referência">46,736</td><td data-l="Simulador">47,903</td><td data-l="Desvio">+1,167 °C</td><td data-l="Tolerância">± 0,20 °C</td><td data-l="Situação" class="sit"><span class="selo fora">✗ fora</span></td></tr>
+<tr class="fora"><th scope="row">Média logarítmica (contracorrente) <span class="u">(°C)</span></th><td data-l="Referência">36,228</td><td data-l="Simulador">35,708</td><td data-l="Desvio">−1,44 %</td><td data-l="Tolerância">± 1 %</td><td data-l="Situação" class="sit"><span class="selo fora">✗ fora</span></td></tr>
+<tr class="fora"><th scope="row">Fator de correção F</th><td data-l="Referência">0,8437</td><td data-l="Simulador">0,8302</td><td data-l="Desvio">−0,014</td><td data-l="Tolerância">± 0,01</td><td data-l="Situação" class="sit"><span class="selo fora">✗ fora</span></td></tr>
+<tr class="fora"><th scope="row">Área de troca <span class="u">(m²)</span></th><td data-l="Referência">13,710</td><td data-l="Simulador">16,274</td><td data-l="Desvio">+18,70 %</td><td data-l="Tolerância">± 2 %</td><td data-l="Situação" class="sit"><span class="selo fora">✗ fora</span></td></tr>
+</tbody></table></div>
+<div class="analise"><b>Por que difere:</b> No modelo geral (gás ideal + líquido ideal), a entalpia do líquido é a do gás ideal menos o calor de vaporização, corrigido com a temperatura pela regra de Watson (expoente 0,38). Para a água, essa regra faz o calor de vaporização cair depressa demais entre 20 e 100 °C, e o c_p da água líquida sai de 4,6 a 4,8 kJ/(kg·K), em vez de 4,18. Num trocador só com água líquida, esse erro vai inteiro para a carga térmica (15 % a mais do lado quente, de 50 a 90 °C) e para a temperatura de saída da água fria. A média logarítmica, o fator F e a área dependem dessa temperatura e saem um pouco fora também. Refeitos com as temperaturas que o próprio simulador calculou, os três conferem até a última casa (35,708 °C, F = 0,8302 e 16,274 m²): o método do trocador está certo, e o desvio vem só do c_p da água líquida.</div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiRTMg4oCUIFRyb2NhZG9yIGNhc2NvIGUgdHVibyAoMSBwYXNzZSBubyBjYXNjbywgMiBub3MgdHVib3MpOiDDoWd1YeKAk8OhZ3VhIiwiY29tcG9uZW50cyI6WyJ3YXRlciJdLCJtb2RlbCI6IklERUFMIiwiYmxvY2tzIjpbeyJpZCI6IkZRIiwidHlwZSI6ImZlZWQiLCJuYW1lIjoiw4FndWEgcXVlbnRlIiwicGFyYW1zIjp7IlQiOjkwLCJQIjoyLCJ2ZiI6IiIsImZsb3ciOjIsImZsb3dVbml0Ijoia2cvcyIsImJhc2lzIjoibW9sYXIiLCJzb2x2ZW50IjoiIiwiY29tcG9zaXRpb24iOnsid2F0ZXIiOjF9fX0seyJpZCI6IkZGIiwidHlwZSI6ImZlZWQiLCJuYW1lIjoiw4FndWEgZnJpYSIsInBhcmFtcyI6eyJUIjoyMCwiUCI6MiwidmYiOiIiLCJmbG93IjozLCJmbG93VW5pdCI6ImtnL3MiLCJiYXNpcyI6Im1vbGFyIiwic29sdmVudCI6IiIsImNvbXBvc2l0aW9uIjp7IndhdGVyIjoxfX19LHsiaWQiOiJYIiwidHlwZSI6Imh4X3NoZWxsIiwibmFtZSI6IlRyb2NhZG9yIiwicGFyYW1zIjp7InNwZWMiOiJUIHNhw61kYSBxdWVudGUiLCJ2YWx1ZSI6NTAsIlUiOjgwMCwic2hlbGxQYXNzZXMiOiIxIiwidHViZVBhc3NlcyI6IjIifX0seyJpZCI6IlBRIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiUXVlbnRlIChzYcOtZGEpIiwicGFyYW1zIjp7fX0seyJpZCI6IlBGIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiRnJpYSAoc2HDrWRhKSIsInBhcmFtcyI6e319XSwic3RyZWFtcyI6W3siaWQiOiJTMSIsIm5hbWUiOiIxIiwiZnJvbSI6IkZRIiwiZnJvbVBvcnQiOiJvdXQiLCJ0byI6IlgiLCJ0b1BvcnQiOiJob3RfaW4ifSx7ImlkIjoiUzIiLCJuYW1lIjoiMiIsImZyb20iOiJGRiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJYIiwidG9Qb3J0IjoiY29sZF9pbiJ9LHsiaWQiOiJTMyIsIm5hbWUiOiIzIiwiZnJvbSI6IlgiLCJmcm9tUG9ydCI6ImhvdF9vdXQiLCJ0byI6IlBRIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzQiLCJuYW1lIjoiNCIsImZyb20iOiJYIiwiZnJvbVBvcnQiOiJjb2xkX291dCIsInRvIjoiUEYiLCJ0b1BvcnQiOiJpbiJ9XX0" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+</section>
+<section class="area" id="destilacao" aria-label="Destilação"><h2>Destilação</h2>
+<article class="caso c-ok" id="D1">
+<header><span class="cid">D1</span><h3>Coluna shortcut (FUG): benzeno / tolueno / p-xileno</h3><span class="selo ok">concorda</span></header>
+<p>Alimentação de 100 kmol/h (40/40/20 %) como líquido saturado, recuperações de 99 %, R = 1,3·Rmín, 1 atm (exemplo do simulador).</p>
+<p class="ref"><b>Referência:</b> Implementação independente de Fenske, Underwood, Gilliland (correlação de Molokanov) e Kirkbride, com volatilidades pela lei de Raoult e pressões de vapor da biblioteca chemicals.</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Estágios mínimos (Fenske)</th><td data-l="Referência">10,278</td><td data-l="Simulador">10,277</td><td data-l="Desvio">−0,01 %</td><td data-l="Tolerância">± 3 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Refluxo mínimo (Underwood)</th><td data-l="Referência">1,402</td><td data-l="Simulador">1,402</td><td data-l="Desvio">−0,01 %</td><td data-l="Tolerância">± 3 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Estágios teóricos (Gilliland)</th><td data-l="Referência">21,831</td><td data-l="Simulador">21,830</td><td data-l="Desvio">−0,01 %</td><td data-l="Tolerância">± 3 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Temperatura do topo <span class="u">(°C)</span></th><td data-l="Referência">80,269</td><td data-l="Simulador">80,301</td><td data-l="Desvio">+0,031 °C</td><td data-l="Tolerância">± 0,50 °C</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Temperatura do fundo <span class="u">(°C)</span></th><td data-l="Referência">117,40</td><td data-l="Simulador">117,43</td><td data-l="Desvio">+0,028 °C</td><td data-l="Tolerância">± 0,50 °C</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html?exemplo=fug" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+<article class="caso c-ok" id="D2">
+<header><span class="cid">D2</span><h3>McCabe–Thiele: etanol–água (xF = 0,10; xD = 0,80; xB = 0,01; R = 2,5)</h3><span class="selo ok">concorda</span></header>
+<p>Alimentação de 100 kmol/h como líquido saturado (q = 1), sem pré-aquecedor; equilíbrio por Margules e Antoine com as constantes do bloco.</p>
+<p class="ref"><b>Referência:</b> Construção de McCabe–Thiele refeita à parte, resolvendo o equilíbrio em cada degrau (sem tabela interpolada) com as mesmas constantes de Margules e Antoine.</p>
+<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>
+<tr class="ok"><th scope="row">Refluxo mínimo</th><td data-l="Referência">1,164</td><td data-l="Simulador">1,163</td><td data-l="Desvio">−0,04 %</td><td data-l="Tolerância">± 1 %</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Estágios mínimos (refluxo total)</th><td data-l="Referência">6,825</td><td data-l="Simulador">6,830</td><td data-l="Desvio">+0,0049</td><td data-l="Tolerância">± 0,10</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Estágios necessários com R = 2,5</th><td data-l="Referência">11,494</td><td data-l="Simulador">11,500</td><td data-l="Desvio">+0,0055</td><td data-l="Tolerância">± 0,15</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Temperatura do topo (bolha de xD) <span class="u">(°C)</span></th><td data-l="Referência">78,629</td><td data-l="Simulador">78,630</td><td data-l="Desvio">+0,0013 °C</td><td data-l="Tolerância">± 0,10 °C</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+<tr class="ok"><th scope="row">Temperatura do fundo (bolha de xB) <span class="u">(°C)</span></th><td data-l="Referência">97,464</td><td data-l="Simulador">97,460</td><td data-l="Desvio">−0,0040 °C</td><td data-l="Tolerância">± 0,10 °C</td><td data-l="Situação" class="sit"><span class="selo ok">✓ dentro</span></td></tr>
+</tbody></table></div>
+<a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiRDIg4oCUIE1jQ2FiZeKAk1RoaWVsZTogZXRhbm9s4oCTw6FndWEgKHhGID0gMCwxMDsgeEQgPSAwLDgwOyB4QiA9IDAsMDE7IFIgPSAyLDUpIiwiY29tcG9uZW50cyI6WyJldGhhbm9sIiwid2F0ZXIiXSwibW9kZWwiOiJOUlRMIiwiYmxvY2tzIjpbeyJpZCI6IkYiLCJ0eXBlIjoiZmVlZCIsIm5hbWUiOiJBbGltZW50YcOnw6NvIiwicGFyYW1zIjp7IlQiOiIiLCJQIjoxLjAxMzI1LCJ2ZiI6MCwiZmxvdyI6MTAwLCJmbG93VW5pdCI6Imttb2wvaCIsImJhc2lzIjoibW9sYXIiLCJzb2x2ZW50IjoiIiwiY29tcG9zaXRpb24iOnsiZXRoYW5vbCI6MC4xLCJ3YXRlciI6MC45fX19LHsiaWQiOiJUMSIsInR5cGUiOiJjb2x1bW5fcmVmbHV4IiwibmFtZSI6IkNvbHVuYSIsInBhcmFtcyI6eyJSIjoyLjUsIlFwcmUiOjAsImxrIjoiZXRoYW5vbCIsImhrIjoid2F0ZXIiLCJ4RCI6MC44LCJ4QiI6MC4wMSwicSI6MSwiTiI6MjAsIk5mIjoxMCwidmxlIjoiTWFyZ3VsZXMgKyBBbnRvaW5lIChjb21vIG5vIGPDs2RpZ28gb3JpZ2luYWwpIiwiQTEyIjoxLjYwMjIsIkEyMSI6MC43OTQ3LCJhbnQxIjoiOC4wNDQ5NCAxNTU0LjMgMjIyLjY1IiwiYW50MiI6IjguMDcxMzEgMTczMC42MyAyMzMuNDI2IiwiUCI6MS4wMTMyNX19LHsiaWQiOiJEIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiRGVzdGlsYWRvIiwicGFyYW1zIjp7fX0seyJpZCI6IlciLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJGdW5kbyIsInBhcmFtcyI6e319XSwic3RyZWFtcyI6W3siaWQiOiJTMSIsIm5hbWUiOiIxIiwiZnJvbSI6IkYiLCJmcm9tUG9ydCI6Im91dCIsInRvIjoiVDEiLCJ0b1BvcnQiOiJmZWVkIn0seyJpZCI6IlMyIiwibmFtZSI6IjIiLCJmcm9tIjoiVDEiLCJmcm9tUG9ydCI6ImRpc3RpbGxhdGUiLCJ0byI6IkQiLCJ0b1BvcnQiOiJpbiJ9LHsiaWQiOiJTMyIsIm5hbWUiOiIzIiwiZnJvbSI6IlQxIiwiZnJvbVBvcnQiOiJib3R0b21zIiwidG8iOiJXIiwidG9Qb3J0IjoiaW4ifV19" target="_blank" rel="noopener">Abrir no simulador ↗</a>
+</article>
+</section>
+</main>
+<footer><p>SIMULA FÁCIL IA é uma ferramenta de ensino, sem fins lucrativos. A validação mostra que os métodos estão programados como nos livros; não substitui a verificação de um simulador profissional em projeto industrial. Página gerada em 21/12/2026.</p></footer>
+</body>
+</html>

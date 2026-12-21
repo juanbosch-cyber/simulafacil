@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.44.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.44.1';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -860,7 +860,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 @media (prefers-reduced-motion: reduce) { #pfd .fl { animation: none !important; } }
 /* cor pela temperatura (5.43.0): a cor da linha e da seta vem da temperatura simulada; o texto das etiquetas fica na cor
    do texto, para ler bem também nas cores claras da escala */
-#pfd .tc .str:not(.sel) { stroke-width: 2.8; } #pfd .tc .str-lbl text { fill: var(--ink); } #pfd .tc .energy-lbl { fill: var(--ink) !important; }
+#pfd .tc .str:not(.sel), #pfd .tc .estr:not(.sel) { stroke-width: 2.8; } #pfd .tc .str-lbl text { fill: var(--ink); } #pfd .tc .energy-lbl { fill: var(--ink) !important; }
 .canvas-bar .tc-btn { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid #e2541f; color: #b5400f; background: #fff; border-radius: 99px; padding: 3px 12px; font-weight: 700; cursor: pointer; }
 .canvas-bar .tc-btn:hover { background: #fff1e8; } .canvas-bar .tc-btn .mx-i { width: 15px; height: 15px; flex: none; }
 .canvas-bar .tc-btn[aria-pressed="true"] { background: linear-gradient(90deg, #dbe8fb, #fde2d3); border-color: #c2410c; color: #7c2d12; }
@@ -2198,7 +2198,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.44.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.44.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2375,7 +2375,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.44.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.44.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -7974,7 +7974,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { name: 'Condição atual', x: [Xf], y: [tau], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' }] } });
     const out = {}; let util = feedUtil(fd);
     if (fd.sol) { out.product = solidsStream(th, fd, Ss, Ss * Xf, Tps, fd.Pst); const ha = humidAir(th, fd, Ga, H, E, Tao, fd.Pst, warn); out.exhaust = ha.s; util += ha.util; }
-    return { out, duty: Qh * 1000, massUtil: util, res: decBR(res), warn: decW(warn), plots,
+    return { out, duty: Qh * 1000, eTin: { q_in: Ta }, massUtil: util, res: decBR(res), warn: decW(warn), plots,
       tun: { M: fd.M, Ss, W: fd.W, Xi, Xf, Xc, Xe, Nc, NcIn, Ld, At, Ta, Tao, Tamb, Tps, cps, H, P: P / 1000, v, perp, Tf: fd.Tf, tau, tc: m.tc, tf: m.tf, Ntr, Ga, Hout, Qh } };
   }
 
@@ -9149,7 +9149,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         { name: 'Saturação na pressão do efeito (T − BPR)', x: eff, y: r.Tv, markers: true, dash: 'dot', color: '#8a8f98' }] } },
       { kind: 'bars', title: 'Por efeito: água evaporada (kg/h ÷ 100) e área (m²)', data: { categories: eff.map(i => i + 'º efeito'), xLabel: '', yLabel: '', series: [
         { name: 'Água evaporada (kg/h ÷ 100)', y: r.V.map(v => v / 100), color: '#2563c9' }, { name: 'Área (m²)', y: r.A, color: '#d1302b' }] } }];
-    return { out, res, warn, plots, duty: r.q[0] / 3.6, evap: { r: { S: r.S, V: r.V, T: r.T, Tv: r.Tv, A: r.A, Am: r.Am, x: r.x, dT: r.dT, bpr: r.bpr, it: r.it, economy: r.economy },
+    return { out, res, warn, plots, duty: r.q[0] / 3.6, eTin: { q_in: K2C(STEAM.Tsat(num(p.Ps, 205.5) * 1000)) }, evap: { r: { S: r.S, V: r.V, T: r.T, Tv: r.Tv, A: r.A, Am: r.Am, x: r.x, dT: r.dT, bpr: r.bpr, it: r.it, economy: r.economy },
       F, xF, TF: K2C(s.T), xP: num(p.xP, 0.5), Ps: num(p.Ps, 205.5), PN: num(p.PN, 13.4), U: Us, b1: num(p.b1, 1.78), b2: num(p.b2, 6.22), cp0: num(p.cp0, 4.19), cp1: num(p.cp1, 2.35) } };
   };
 
@@ -10204,11 +10204,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         { k: 'Tempo para secar o lote', v: tl.toFixed(3) + ' h (' + (tl * 60).toFixed(1) + ' min)', u: '' },
         { k: 'Por lote: pó / água evaporada / ar seco', v: (r.Pm * tl).toFixed(2) + ' kg / ' + (r.E * tl).toFixed(2) + ' kg / ' + (r.Ga * tl).toFixed(0) + ' kg', u: '' },
         { k: 'Energia do aquecedor de ar no lote', v: (r.Qh * tl).toFixed(2) + ' kWh (' + (r.Qh * tl * 3.6).toFixed(1) + ' MJ)', u: '' });
-      return { out: {}, duty: r.Qh * 1000, res: decBR(res), warn: decW(warn), plots, spray: { o, bat: { Ml, tl }, r: { Ga: r.Ga, Hout: r.Hout, Qh: r.Qh, E: r.E, Pm: r.Pm, Tas: r.Tas }, d0, rhoF, rhoP, kA, tres, Tw, lw, dTlm, tc, dc, Dch, Hch, Dset, dfin, vHout: r.vHout } };
+      return { out: {}, duty: r.Qh * 1000, eTin: { q_in: o.Tin }, res: decBR(res), warn: decW(warn), plots, spray: { o, bat: { Ml, tl }, r: { Ga: r.Ga, Hout: r.Hout, Qh: r.Qh, E: r.E, Pm: r.Pm, Tas: r.Tas }, d0, rhoF, rhoP, kA, tres, Tw, lw, dTlm, tc, dc, Dch, Hch, Dset, dfin, vHout: r.vHout } };
     }
     const out = {}; let util = feedUtil(fd);
     if (fd.sol) { out.product = solidsStream(th, fd, r.Fs, r.Wp, o.Tp, fd.Pst); const ha = humidAir(th, fd, r.Ga, o.Hin, r.E, o.Tout, fd.Pst, warn); out.exhaust = ha.s; util += ha.util; }
-    return { out, duty: r.Qh * 1000, massUtil: util, res: decBR(res), warn: decW(warn), plots, spray: { o, r: { Ga: r.Ga, Hout: r.Hout, Qh: r.Qh, E: r.E, Pm: r.Pm, Tas: r.Tas }, d0, rhoF, rhoP, kA, tres, Tw, lw, dTlm, tc, dc, Dch, Hch, Dset, dfin, vHout: r.vHout } };
+    return { out, duty: r.Qh * 1000, eTin: { q_in: o.Tin }, massUtil: util, res: decBR(res), warn: decW(warn), plots, spray: { o, r: { Ga: r.Ga, Hout: r.Hout, Qh: r.Qh, E: r.E, Pm: r.Pm, Tas: r.Tas }, d0, rhoF, rhoP, kA, tres, Tw, lw, dTlm, tc, dc, Dch, Hch, Dset, dfin, vHout: r.vHout } };
   };
 
   /* ------------------------------------------------------------------ liofilizador: secagem primária em frascos (modelo de frente de sublimação que recua, Pikal)
@@ -10788,7 +10788,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { name: 'Aquecimento', x: ex, y: hy, color: '#e8a317', width: 3.5 }, { name: 'Resfriamento', x: ex, y: cy, color: col.c, width: 3, dash: 'dash' },
       { name: 'Condição atual', x: [eps], y: [Qh / 1000], mode: 'markers', size: 12, symbol: 'diamond', color: '#111' }] } });
     plots.push({ kind: 'bars', title: 'Calor por seção do pasteurizador', data: { categories: ['Regeneração', 'Aquecimento', 'Resfriamento'], yLabel: 'kW', series: [{ name: 'Calor (kW)', y: [Qreg / 1000, Qh / 1000, Qc / 1000], color: col.T }] } });
-    return { out, duty: Qh, duties: { Qr: Qh, Qc: -Qc }, eports: { q_in: Qh, q_out: Qc }, res: decBR(res), warn: decW(warn), plots,
+    return { out, duty: Qh, duties: { Qr: Qh, Qc: -Qc }, eports: { q_in: Qh, q_out: Qc }, eTin: { q_in: Thw }, res: decBR(res), warn: decW(warn), plots,
       pas: { M, Tin, Tp, th: th_, eps, eps0, Tout, T1, T2, cool, cp, Qreg, Qh, Qc, Thw, dThw, Tcw, dTcw, Ureg, Uh, Uc, Areg, Ah, Ac, rho, Dh, muH, Lh, Vh, vel, Re, tmin, D72, z, nmin, DT, nlog, nfast, F72 } };
   };
 
@@ -10925,7 +10925,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     let out, util = 0;
     if (conn) out = { out: mkStream(th, s.flows, C2K(r.Tfin), s.P) };
     else { const o = procOut(th, [{ port: 'out', kg: { water: M / 3600 }, T: C2K(r.Tfin), what: 'produto (sem corrente na entrada, sai como Água)' }], warn, false); out = o.out; util = o.ok ? M / 3600 : 0; }
-    return { out, massUtil: util, duty: Qv * 1000, duties: { Qr: Qv * 1000, Qc: -Qc * 1000 }, eports: { q_in: Qv * 1000, q_out: Qc * 1000 }, eT: { q_out: Tw + dTw },
+    return { out, massUtil: util, duty: Qv * 1000, duties: { Qr: Qv * 1000, Qc: -Qc * 1000 }, eports: { q_in: Qv * 1000, q_out: Qc * 1000 }, eT: { q_out: Tw + dTw }, eTin: { q_in: Tr },
       res: decBR(res), warn: decW(warn), plots };
   };
 
@@ -17778,7 +17778,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         { name: 'Umidade (%)', x: tm, y: sim.ys.map(y => 100 * y[1] / (1 + y[1] + y[2])), color: '#2563c9', width: 3.5 },
         { name: 'Ácido acético × 10 (%)', x: tm, y: sim.ys.map(y => 1000 * y[2] / (1 + y[1] + y[2])), color: '#7a3db8', width: 3, dash: 'dash' }],
         hlines: [{ y: Xe * 100, name: 'Umidade de equilíbrio (' + br(Xe * 100) + ' %)', color: '#8a8f98' }] } }];
-    return { out, duty: Qq * 1000, massUtil: ex.util, res: decBR(res), warn: decW(warn), plots };
+    return { out, duty: Qq * 1000, eTin: { q_in: Ta }, massUtil: ex.util, res: decBR(res), warn: decW(warn), plots };
   };
 
   /* alcalinizador (processo holandês): liquor + solução de K₂CO₃ a 80–120 °C, depois a água é evaporada
@@ -24543,7 +24543,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
           if (!isEnergyPort(port) || port === 'ei') return;
           const c = inOf[id][port], prev = S[c.id] || {};
           if (prev.spec && b.type !== 'heater' && b.type !== 'column_mt' && b.type !== 'column_reflux' && it === 0) r.warn = (r.warn || []).concat('o valor informado na corrente de energia ' + (c.name || c.id) + ' não é usado: a carga é calculada pelo equipamento');
-          S[c.id] = { energy: true, Q: energyAt(b, r, port), spec: !!prev.spec, T: prev.T, acc: prev.acc };
+          S[c.id] = { energy: true, Q: energyAt(b, r, port), spec: !!prev.spec, T: r.eTin && r.eTin[port] != null ? r.eTin[port] : prev.T, acc: prev.acc };   // eTin (5.44.1): temperatura da utilidade que entra (ar quente, vapor, água quente), em °C
         });
         Object.keys(r.out || {}).forEach(port => {
           const c = outOf[id][port];
@@ -26148,13 +26148,18 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   }
   const isE = s => SF.flowsheet && SF.flowsheet.isEnergyStream(s);
   // cores das correntes pelo significado (exemplo do mega datacenter, 5.39): fontes de energia, água pura quente e fria, água do mar
-  /* cor pela temperatura (5.43.0): 7 faixas do azul (corrente mais fria do fluxograma) ao vermelho (mais quente), sem verde,
+  /* cor pela temperatura (5.43.0; utilidades quentes na 5.44.1): 7 faixas do azul (corrente mais fria do fluxograma) ao vermelho (mais quente), sem verde,
      para quem não distingue verde e vermelho; a escala é relativa ao próprio fluxograma, com a legenda dizendo os extremos */
   const TEMP_COR = ['#1c5fd4', '#2e8ae6', '#22a5c9', '#c99a00', '#ec8a1c', '#e2541f', '#b81d1d'];
+  /* temperatura de uma corrente (K) para a cor: as de material pelo resultado; as de energia que são utilidades com temperatura conhecida
+     (ar quente dos secadores, vapor saturado dos evaporadores e da autoclave, água quente do pasteurizador, vapor que sai de um efeito)
+     pela temperatura que o equipamento informa (eTin na entrada, eT na saída, em °C; 5.44.1); as demais correntes de energia ficam sem temperatura */
+  const eTK = (s, res) => { const e = res && res.energy && res.energy[s.id]; return e && e.T != null && isFinite(e.T) ? e.T + 273.15 : NaN; };
+  const tOf = (s, res) => (isE(s) ? eTK(s, res) : res && res.streams && res.streams[s.id] ? res.streams[s.id].T : NaN);
   function tempScale(st, res) {
     if (!res || !res.streams) return null;
     const Ts = [], add = q => { if (q && isFinite(q.T)) Ts.push(q.T); };
-    st.streams.forEach(x => { if (!(SF.flowsheet && SF.flowsheet.isEnergyStream(x))) add(res.streams[x.id]); });
+    st.streams.forEach(x => { const T = tOf(x, res); if (isFinite(T)) Ts.push(T); });
     (res.extraStreams || []).forEach(x => add(res.streams[x.id]));
     if (!Ts.length) return null;
     const lo = Math.min.apply(null, Ts), hi = Math.max.apply(null, Ts);
@@ -26248,10 +26253,10 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       const p1 = portPos(a, s.fromPort), p2 = portPos(b, s.toPort); if (!p1 || !p2) return;
       const pts = route(p1, p2, st.blocks, portOffset(st, s)), d = pathD(pts), sel = this.sel && this.sel.kind === 'stream' && this.sel.id === s.id;
       const ss = res && res.streams && res.streams[s.id], en = isE(s);
-      const tip = en ? 'Corrente de energia ' + esc(eLabel(s, res)) : ss ? esc(s.name) + ': ' + fmt(ss.T - 273.15, 1) + ' °C, ' + fmt(ss.P / 1e5, 3) + ' bar, ' + fmt(ss.F * 3.6, 3) + ' kmol/h, vf ' + fmt(ss.beta, 3) : esc(s.name);
+      const tip = en ? 'Corrente de energia ' + esc(eLabel(s, res)) + (isFinite(eTK(s, res)) ? ' · ' + fmt(eTK(s, res) - 273.15, 1) + ' °C' : '') : ss ? esc(s.name) + ': ' + fmt(ss.T - 273.15, 1) + ' °C, ' + fmt(ss.P / 1e5, 3) + ' bar, ' + fmt(ss.F * 3.6, 3) + ' kmol/h, vf ' + fmt(ss.beta, 3) : esc(s.name);
       const lab = en ? eLabel(s, res) : String(s.name);
       const cor = COR_STR[s.cor];
-      const tk = TC && !en ? TC.bin(ss && ss.T) : -1, tcor = tk >= 0 ? TEMP_COR[tk] : null, gc = tcor || cor;
+      const tk = TC ? TC.bin(tOf(s, res)) : -1, tcor = tk >= 0 ? TEMP_COR[tk] : null, gc = tcor || cor;
       h += '<g data-stream="' + esc(s.id) + '"' + (gc ? ' class="cor' + (tcor ? ' tc' : '') + '" style="--stream:' + gc + ';--energy:' + gc + ';--energy-ink:' + gc + '"' : '') + '><title>' + tip + '</title><path class="' + (en ? 'estr' : 'str') + (sel ? ' sel' : '') + flow(qOf(s), en ? qE : qM) + '" d="' + d + '" marker-end="url(#' + (tcor ? 'arrT-' + tk : cor ? 'arr-' + s.cor : en ? 'arrE' : 'arr') + ')"/><path class="str-hit" d="' + d + '"/>';
       const m = longestSeg(pts), w = Math.max(22, lab.length * 7 + 10);
       h += '<g class="str-lbl' + (en ? ' e' : '') + '"><rect x="' + (m.x - w / 2) + '" y="' + (m.y - 9) + '" width="' + w + '" height="18" rx="4"/><text x="' + m.x + '" y="' + (m.y + 4) + '">' + esc(lab) + '</text></g></g>';
@@ -26435,10 +26440,10 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     let body = '';
     st.streams.forEach(s => {
       const a = bmap[s.from], b = bmap[s.to]; if (!a || !b) return;
-      const en = isE(s), col = en ? C.energy : C.stream, lab = en ? eLabel(s, res) : String(s.name);
+      const en = isE(s), ek = en && TC ? TC.bin(tOf(s, res)) : -1, col = ek >= 0 ? TEMP_COR[ek] : en ? C.energy : C.stream, lab = en ? eLabel(s, res) : String(s.name);   // utilidade com temperatura: tracejada, na cor da temperatura
       const pts = route(portPos(a, s.fromPort), portPos(b, s.toPort), st.blocks, portOffset(st, s)), m = longestSeg(pts), w = Math.max(24, lab.length * 8 + 12);
-      body += '<path d="' + pathD(pts) + '" fill="none" stroke="' + col + '" stroke-width="2"' + (en ? ' stroke-dasharray="7 4"' : '') + ' marker-end="url(#' + (en ? 'xe' : 'xa') + ')"/>';
-      if (en) { body += '<rect x="' + (m.x - w / 2) + '" y="' + (m.y - 10) + '" width="' + w + '" height="20" rx="10" fill="#fff" stroke="' + col + '"/><text x="' + m.x + '" y="' + (m.y + 5) + '" font-size="13" font-weight="700" fill="' + col + '" text-anchor="middle">' + esc(lab) + '</text>'; return; }
+      body += '<path d="' + pathD(pts) + '" fill="none" stroke="' + col + '" stroke-width="' + (ek >= 0 ? 2.6 : 2) + '"' + (en ? ' stroke-dasharray="7 4"' : '') + ' marker-end="url(#' + (ek >= 0 ? 'xt' + ek : en ? 'xe' : 'xa') + ')"/>';
+      if (en) { body += '<rect x="' + (m.x - w / 2) + '" y="' + (m.y - 10) + '" width="' + w + '" height="20" rx="10" fill="#fff" stroke="' + col + '"/><text x="' + m.x + '" y="' + (m.y + 5) + '" font-size="13" font-weight="700" fill="' + (ek >= 0 ? C.ink : col) + '" text-anchor="middle">' + esc(lab) + '</text>'; return; }
       const tk = corT(res && res.streams && res.streams[s.id]), tc = tk >= 0 ? TEMP_COR[tk] : null;
       if (tc) { body = body.slice(0, body.lastIndexOf('<path')) + '<path d="' + pathD(pts) + '" fill="none" stroke="' + tc + '" stroke-width="2.6" marker-end="url(#xt' + tk + ')"/>'; }
       body += '<rect x="' + (m.x - w / 2) + '" y="' + (m.y - 10) + '" width="' + w + '" height="20" rx="10" fill="#fff" stroke="' + (tc || C.stream) + '"/><text x="' + m.x + '" y="' + (m.y + 5) + '" font-size="13" font-weight="700" fill="' + (tc ? C.ink : C.stream) + '" text-anchor="middle">' + esc(s.name) + '</text>';

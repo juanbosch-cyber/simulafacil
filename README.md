@@ -14,6 +14,19 @@ segurança de instalações reais sem verificação independente.
 
 ## Licença
 
+### Em linguagem simples: uso livre no ensino e na pesquisa
+
+- **Pode usar à vontade, sem pedir autorização:** em aulas, provas, listas de exercícios, trabalhos, TCCs, projetos
+  de extensão e pesquisa, em qualquer escola ou universidade, pública ou privada. O uso é gratuito.
+- **Pode copiar, hospedar e modificar o programa** (por exemplo, numa versão adaptada para a sua disciplina), desde
+  que a versão distribuída continue com o código aberto e sob a mesma licença (GPL-3.0), com o crédito ao autor.
+- **Material para o professor** ([`professor.html`](professor.html), roteiros de aula com gabarito): licença
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Pode copiar, imprimir, traduzir e adaptar,
+  citando a fonte: *SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – https://juanbosch-cyber.github.io/simulafacil/*.
+- **Sem garantia:** os resultados são didáticos (veja o aviso acima e a [página de validação](validacao.html)).
+
+O texto jurídico que vale é o que segue.
+
 Identificador SPDX: **`GPL-3.0-only`** (GNU General Public License, versão 3, sem a cláusula "ou qualquer versão
 posterior"). O texto integral e inalterado da licença está no arquivo [`LICENSE`](LICENSE).
 
@@ -129,6 +142,7 @@ Observações sobre a identificação das versões:
 | Arquivos de configuração do Claude Code | `.claude/` | 4.3 (`9499cf321b0efe1a03fd4046ae89f44adc0e25f0`) | Fora da licença por decisão do autor (01/12/2026). A pasta `.claude/skills/design-taste-frontend` é a *taste-skill*, de terceiros (repositório `Leonxlnx/taste-skill`), uma ferramenta de desenvolvimento que não faz parte do aplicativo. A licença de origem não foi verificada nem copiada para o repositório. |
 | Script soft-SAFT recebido | `softSAFT_Completo.m` | 4.6 (`87b1676ac1847257cf0c478168a471477fd75c68`) | Fora da licença por decisão do autor (01/12/2026). Segundo o próprio cabeçalho e o `LEIA-ME.txt` da 4.6, é um "script MATLAB recebido, conferido e corrigido", e não há registro de quem o escreveu. Em `simulador.html`, segundo o mesmo `LEIA-ME.txt`, a calculadora soft-SAFT só usa os valores numéricos do script como ponto de partida, e a precipitação de fósforo (WWP) trocou a reta por trechos do código recebido por uma curva de Hill. Esses trechos de `simulador.html` ficam cobertos. |
 | `google3336f8d1b1e34009.html` | raiz | 11/11/2026 | Arquivo de verificação gerado pelo Google Search Console. |
+| Roteiros de aula (texto) | `professor.html` e o texto de `tools/professor/roteiros.js` | 5.46.0 | Licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br) (`SPDX: CC-BY-4.0`), mais adequada a material didático, que o professor imprime e adapta. A Free Software Foundation classifica a CC BY 4.0 como compatível com a GPLv3. O código dos scripts em `tools/professor/` segue a GPL-3.0-only. |
 
 ### Componentes de terceiros
 
@@ -137,11 +151,14 @@ Observações sobre a identificação das versões:
 | Banco ChemSep v8.3 (dados de componentes puros e parâmetros de interação), © Harry Kooijman e Ross Taylor, obtido do repositório do DWSIM | embutido em `simulador.html` (de 11/11 a 18/11/2026 também em `chemsep.js`); conversor `chemsep2js.py` | desde `39c51688c341e47c781327380668eb048ab2a6d5` (11/11/2026, antes da 3.0) | Artistic License 2.0 | `LICENCA-CHEMSEP-Artistic-2.0.txt`, desde o mesmo commit, e aviso no próprio banco | Sim. A Free Software Foundation classifica a Artistic License 2.0 como compatível com a GPL. |
 | Biblioteca *chemicals* (dados compilados), © Caleb Bell | `db/*.json` | desde a 3.0 (`64082ebc551c9ca00564045267b29b2c2722eccd`) | MIT | `db/LICENCA-chemicals-MIT.txt` e `db/LEIA-ME.txt` | Sim. |
 | plotly.js 2.35.2, © Plotly, Inc., com dependências empacotadas | `plotly-2.35.2.min.js` | arquivo desde a 4.8 (`f5dc871c57d6ab9826561dcfdc37d6d3a116f4ab`); antes, carregado de `cdn.plot.ly`, sem cópia no repositório | MIT (dependências: MIT e BSD-3-Clause) | Cabeçalho do arquivo (inalterado, idêntico ao do pacote oficial no npm). **Novo nesta versão:** `LICENCA-PLOTLY-MIT.txt` e `plotly-2.35.2.min.js.LICENSE.txt`, copiados sem alteração do pacote `plotly.js@2.35.2` | Sim. |
-| qrcodejs 1.0.0 | carregado de `cdnjs.cloudflare.com` por `index.html` | todas | MIT | Não há cópia no repositório | Sim (e não é distribuído pelo projeto). |
-| Fontes IBM Plex Sans, IBM Plex Mono, IBM Plex Sans Condensed e Nunito | carregadas do Google Fonts | todas | SIL Open Font License 1.1 | Não há cópia no repositório | Sim (e não são distribuídas pelo projeto). |
+| qrcodejs 1.0.0 | `qrcode-1.0.0.min.js` (antes da 5.19.4, carregado de `cdnjs.cloudflare.com`) | arquivo desde a 5.19.4 (`8fc81e1144a118bd98f4a3cd0f6ae4e91e3a29c6`) | MIT | `LICENCA-QRCODEJS-MIT.txt` | Sim. |
+| Fontes IBM Plex Sans, IBM Plex Mono, IBM Plex Sans Condensed (© IBM Corp.) e Nunito (© The Nunito Project Authors), nos arquivos do pacote *@fontsource* | `fontes/*.woff2` (antes da 5.19.4, carregadas do Google Fonts) | arquivos desde a 5.19.4 (`8fc81e1144a118bd98f4a3cd0f6ae4e91e3a29c6`) | SIL Open Font License 1.1 | **Novo na 5.46.0:** `fontes/LICENCA-*-OFL.txt`, copiados sem alteração do pacote *@fontsource* | Sim. |
 | *taste-skill* (`design-taste-frontend`) | `.claude/skills/` | desde a 4.3 | não verificada | nenhum arquivo de licença no repositório | Fora da licença do projeto, por decisão do autor; licença de origem não verificada. |
 
 O plugin *ponytail* só é referenciado em `.claude/settings.json` e não tem cópia no repositório.
+
+As versões de 5.19.4 a 5.45.0 distribuíram as fontes em `fontes/` sem o texto da licença OFL, que deve acompanhá-las.
+Essas versões não foram alteradas; a partir da 5.46.0, os textos acompanham os arquivos.
 
 As versões de 4.8 a 5.18.1 distribuíram `plotly-2.35.2.min.js` com o cabeçalho MIT, mas sem o arquivo de avisos das
 dependências empacotadas, que o próprio cabeçalho menciona. Essas versões não foram alteradas (ver o item 2 da

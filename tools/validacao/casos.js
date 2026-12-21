@@ -1,4 +1,4 @@
-/* Casos de validação do SIMULA FÁCIL IA (versão 5.44.0)
+/* Casos de validação do SIMULA FÁCIL IA (desde a versão 5.44.0)
    Cada caso é um fluxograma pequeno (alimentação → equipamento → produtos) e uma lista de medidas.
    Uma medida diz de onde tirar o valor no simulador (sim) e com que tolerância comparar com a referência
    independente calculada em referencias.py (CoolProp, chemicals/thermo ou solução analítica).
@@ -7,6 +7,7 @@
         { corrente, campo: 'T' (°C) | 'beta' | 'frac' (comp) | 'razao' (comp / comp2) }
         { expr } — conta com outras medidas do mesmo caso (pelo id)
    tol: { abs } na unidade da medida, ou { rel } (fração: 0,005 = 0,5 %)
+   analise (opcional): texto que explica um desvio conhecido; aparece na página quando o caso fica fora da tolerância
 
    Para rodar tudo: tools/validacao/validar.sh (veja docs/validacao.md). */
 'use strict';
@@ -65,8 +66,7 @@ module.exports = [
         { id: 'H', type: 'heater', name: 'Aquecedor', params: { mode: 'Temperatura de saída', T: 150, dP: 0 } },
         { id: 'P', type: 'product', name: 'Vapor', params: {} }],
       streams: [S('S1', 'F', 'out', 'H', 'in', '1'), S('S2', 'H', 'out', 'P', 'in', '2')] },
-    medidas: [{ id: 'Q', nome: 'Carga térmica', unid: 'kW', tol: { rel: 0.005 }, sim: { bloco: 'H', rotulo: '^Carga térmica$' } }],
-    analise: 'No modelo geral (gás ideal + líquido ideal), a entalpia do líquido é a do gás ideal menos o calor de vaporização, corrigido com a temperatura pela regra de Watson (expoente 0,38). Para a água, essa regra faz o calor de vaporização cair depressa demais entre 20 e 100 °C, e o c_p da água líquida sai de 4,6 a 4,8 kJ/(kg·K), em vez de 4,18. Aqui o erro aparece só no aquecimento do líquido (25 → 100 °C, cerca de 10 % a mais) e se dilui no calor de vaporização, que está certo. Quando a água vem de um equipamento que já usa as tabelas de vapor (caldeira, turbina, torre, usina), o simulador usa a IAPWS-IF97 e o valor fica exato, como no caso E2.' },
+    medidas: [{ id: 'Q', nome: 'Carga térmica', unid: 'kW', tol: { rel: 0.005 }, sim: { bloco: 'H', rotulo: '^Carga térmica$' } }] },
   { id: 'T5', area: 'Termodinâmica', titulo: 'Azeótropo etanol–água a 1 atm (NRTL)',
     descricao: 'Ponto de bolha da mistura com 89,4 % molar de etanol (composição do azeótropo), modelo NRTL do simulador.',
     ref: 'Dado experimental clássico: azeótropo de mínimo a 78,15 °C e 89,4 % molar de etanol (95,6 % em massa), a 101,325 kPa.',
@@ -150,8 +150,7 @@ module.exports = [
       { id: 'Tc', nome: 'Temperatura de saída da água fria', unid: '°C', tol: { abs: 0.2 }, sim: { corrente: 'S4', campo: 'T' } },
       { id: 'LMTD', nome: 'Média logarítmica (contracorrente)', unid: '°C', tol: { rel: 0.01 }, sim: { bloco: 'X', rotulo: '^(MLDT|LMTD)' } },
       { id: 'F', nome: 'Fator de correção F', unid: '', tol: { abs: 0.01 }, sim: { bloco: 'X', rotulo: '^(Fator|F )' } },
-      { id: 'A', nome: 'Área de troca', unid: 'm²', tol: { rel: 0.02 }, sim: { bloco: 'X', rotulo: '^Área' } }],
-    analise: 'No modelo geral (gás ideal + líquido ideal), a entalpia do líquido é a do gás ideal menos o calor de vaporização, corrigido com a temperatura pela regra de Watson (expoente 0,38). Para a água, essa regra faz o calor de vaporização cair depressa demais entre 20 e 100 °C, e o c_p da água líquida sai de 4,6 a 4,8 kJ/(kg·K), em vez de 4,18. Num trocador só com água líquida, esse erro vai inteiro para a carga térmica (15 % a mais do lado quente, de 50 a 90 °C) e para a temperatura de saída da água fria. A média logarítmica, o fator F e a área dependem dessa temperatura e saem um pouco fora também. Refeitos com as temperaturas que o próprio simulador calculou, os três conferem até a última casa (35,708 °C, F = 0,8302 e 16,274 m²): o método do trocador está certo, e o desvio vem só do c_p da água líquida.' },
+      { id: 'A', nome: 'Área de troca', unid: 'm²', tol: { rel: 0.02 }, sim: { bloco: 'X', rotulo: '^Área' } }] },
 
   /* ------------------------------------------------------------------ destilação */
   { id: 'D1', area: 'Destilação', titulo: 'Coluna shortcut (FUG): benzeno / tolueno / p-xileno',

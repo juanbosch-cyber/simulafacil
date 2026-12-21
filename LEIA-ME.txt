@@ -1,3 +1,30 @@
+SIMULA FÁCIL IA 5.45.0 – c_p certo da água líquida no modelo geral (21/12/2026)
+================================================================================
+
+Pedido do autor: corrigir o desvio achado pela página de validação (5.44.0), valendo para a água em tudo, inclusive
+nas misturas, e listar os exemplos que mudaram.
+
+- Causa: no modelo geral, a entalpia do líquido é a do gás ideal menos o calor de vaporização, corrigido com a
+  temperatura pela regra de Watson. Para a água, isso dava c_p do líquido de 4,6 a 4,8 kJ/(kg·K) entre 20 e 90 °C
+  (e mais acima de 100 °C), em vez de 4,18.
+- Correção: na água, a entalpia do líquido segue o líquido saturado das equações da IAPWS (as mesmas que o simulador
+  já usava para o vapor d'água saturado), com o calor de vaporização real no ponto de ebulição normal. Vale para a
+  água pura e para as misturas com água em todos os modelos de atividade (Ideal, NRTL, Wilson, UNIQUAC, UNIFAC); as
+  equações de estado (Peng-Robinson, SRK, PC-SAFT) não mudam. Como o vapor do modelo geral é gás ideal, o calor de
+  vaporização numa temperatura fixa difere do real em −0,5 % a 25 °C, +1,2 % a 150 °C e +4 % a 200 °C; acima de
+  300 °C (água líquida só acima de 86 bar) a conta volta aos poucos para a regra de Watson.
+- Página de validação: 39 de 39 medidas dentro da tolerância (eram 33). As explicações dos dois casos que ficavam
+  fora (água até vapor e trocador água–água) saíram.
+- Exemplos: os 126 rodaram antes e depois; nenhum deixou de convergir. Mudaram mais de 1 % (maior mudança):
+  hx (trocador de placas E2: UA 4 232 → 7 342 W/K; E-101: carga 1 271 → 1 058 kW), café solúvel (−14 %), cerveja
+  (−13 %), palmito (−12 %), cachaça (−11 %), refino de açúcar (−11 %), polpa de banana (−10 %), refrigerante (−8 %),
+  laticínio (−7 %), refrigeração (−6 %), pré-aquecimento com corrente de energia (+3,8 °C), coluna McCabe com
+  pré-aquecedor (refervedor 643 → 623 kW), diluição de ácido nítrico (+1,1 °C), CSTR (camisa 187 → 192 kW) e
+  destilação extrativa (−1 %). Outros 6 mudaram entre 0,1 e 1 %.
+- Textos de ajuda atualizados com os números novos (trocador casco e tubo, coluna com pré-aquecedor e corrente de
+  energia, camisa do CSTR); o valor padrão de Q_r da coluna com pré-aquecedor passou de 643 para 623 kW, que reproduz
+  o exemplo. O manual em PDF ainda traz os números antigos do pré-aquecimento (64,7 °C e 643 kW).
+
 SIMULA FÁCIL IA 5.44.1 – Ar quente, vapor e água quente na cor pela temperatura (21/12/2026)
 ============================================================================================
 

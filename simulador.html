@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.44.1';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.45.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -2198,7 +2198,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.44.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.45.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2375,7 +2375,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.44.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.45.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -4374,10 +4374,46 @@ window.SIMULAFACIL_CONFIG = {
     return hPoly(c, T);
   }
   function cpIGcomp(c, T) { if (c.nv || c.solid) return c.cpl; return cpPoly(c, Math.max(TCP_MIN, Math.min(TCP_MAX, T))); }
+  /* ------------------------------------------------------------------ vapor d'água saturado (equações auxiliares da IAPWS, Wagner e Pruss)
+     T em K, p em Pa, entalpias em kJ/kg (referência: líquido no ponto triplo, como nas tabelas de vapor) */
+  const STEAM = (function () {
+    const Tc = 647.096, pc = 22.064e6, rc = 322;
+    const a = [-7.85951783, 1.84408259, -11.7866497, 22.6807411, -15.9618719, 1.80122502];
+    const bb = [1.99274064, 1.09965342, -0.510839303, -1.75493479, -45.5170352, -6.74694450e5];
+    const cc = [-2.03150240, -2.68302940, -5.38626492, -17.2991605, -44.7586581, -63.9201063];
+    const d = [-5.65134998e-8, 2690.66631, 127.287297, -135.003439, 0.981825814], da = -1135.905627715;
+    const psat = T => { const t = 1 - T / Tc; return pc * Math.exp(Tc / T * (a[0] * t + a[1] * Math.pow(t, 1.5) + a[2] * t * t * t + a[3] * Math.pow(t, 3.5) + a[4] * Math.pow(t, 4) + a[5] * Math.pow(t, 7.5))); };
+    const dpdT = T => { const t = 1 - T / Tc, p = psat(T); return -p / T * (Math.log(p / pc) + a[0] + 1.5 * a[1] * Math.sqrt(t) + 3 * a[2] * t * t + 3.5 * a[3] * Math.pow(t, 2.5) + 4 * a[4] * t * t * t + 7.5 * a[5] * Math.pow(t, 6.5)); };
+    const rhoL = T => { const t = 1 - T / Tc; return rc * (1 + bb[0] * Math.pow(t, 1 / 3) + bb[1] * Math.pow(t, 2 / 3) + bb[2] * Math.pow(t, 5 / 3) + bb[3] * Math.pow(t, 16 / 3) + bb[4] * Math.pow(t, 43 / 3) + bb[5] * Math.pow(t, 110 / 3)); };
+    const rhoV = T => { const t = 1 - T / Tc; return rc * Math.exp(cc[0] * Math.pow(t, 2 / 6) + cc[1] * Math.pow(t, 4 / 6) + cc[2] * Math.pow(t, 8 / 6) + cc[3] * Math.pow(t, 18 / 6) + cc[4] * Math.pow(t, 37 / 6) + cc[5] * Math.pow(t, 71 / 6)); };
+    const alpha = T => { const th = T / Tc; return 1000 * (da + d[0] * Math.pow(th, -19) + d[1] * th + d[2] * Math.pow(th, 4.5) + d[3] * Math.pow(th, 5) + d[4] * Math.pow(th, 54.5)); };
+    const hL = T => (alpha(T) + T / rhoL(T) * dpdT(T)) / 1000, hV = T => (alpha(T) + T / rhoV(T) * dpdT(T)) / 1000;
+    const Tsat = p => { let lo = 273.16, hi = 645; for (let k = 0; k < 80; k++) { const m = 0.5 * (lo + hi); if (psat(m) < p) lo = m; else hi = m; } return 0.5 * (lo + hi); };
+    return { psat, Tsat, hL, hV };
+  })();
+  // calor de vaporização pela regra de Watson (expoente 0,38), a partir do valor no ponto de ebulição normal
+  function dHvapWatson(c, T) { return T >= c.tc ? 0 : c.dhv * Math.pow((1 - T / c.tc) / (1 - c.tb / c.tc), 0.38); }
+  /* água (5.45.0): a regra de Watson faz o calor de vaporização da água cair depressa demais entre 0 e 100 °C, e o c_p da água
+     líquida (h_L = h_gás ideal − ΔH_vap) saía de 4,6 a 4,8 kJ/(kg·K), em vez de 4,18 (achado pela página de validação, 5.44.0).
+     Agora o líquido segue a entalpia do líquido saturado da IAPWS (c_p certo) e o ΔH_vap é o real no ponto de ebulição normal.
+     Como o vapor do modelo geral é gás ideal, o ΔH_vap numa temperatura fixa difere do real pela não idealidade do vapor
+     (−0,5 % a 25 °C, +1,2 % a 150 °C, +4 % a 200 °C, +10 % a 250 °C); aquecer água, vaporizar e fazer flash a partir de água
+     quente ficam certos ou mais perto do real que com a regra de Watson. Perto do ponto crítico (de 300 °C até ele) a conta passa
+     aos poucos para a regra de Watson, que vai a zero no ponto crítico. */
+  const H2O_T1 = 573.15, H2O_T2 = 647.0, H2O_TMIN = 273.16, H2O_CP0 = 4.2199;   // K, K, K, kJ/(kg·K) do líquido a 0,01 °C
+  function hLiqH2O(T) {   // kJ/kg, líquido saturado (abaixo de 0,01 °C, líquido super-resfriado com o c_p de 0,01 °C)
+    return T < H2O_TMIN ? STEAM.hL(H2O_TMIN) - H2O_CP0 * (H2O_TMIN - T) : STEAM.hL(Math.min(T, H2O_T2));
+  }
+  function dHvapWater(c, T) {
+    const wat = dHvapWatson(c, T); if (T >= H2O_T2) return wat;
+    const iap = hIGcomp(c, T) - hIGcomp(c, c.tb) + c.dhv - (hLiqH2O(T) - hLiqH2O(c.tb)) * c.mw;   // kJ/kg × g/mol = J/mol
+    if (T <= H2O_T1) return iap;
+    const u = (T - H2O_T1) / (H2O_T2 - H2O_T1), f = u * u * (3 - 2 * u); return (1 - f) * iap + f * wat;   // passagem suave
+  }
   function dHvapComp(c, T) {
     if (c.nv || c.solid) return 0;
-    if (T >= c.tc) return 0;
-    return c.dhv * Math.pow((1 - T / c.tc) / (1 - c.tb / c.tc), 0.38);
+    if (c.id === 'water') return dHvapWater(c, T);
+    return dHvapWatson(c, T);
   }
 
   /* ------------------------------------------------------------------ modelos de atividade (forma genérica) */
@@ -4920,7 +4956,7 @@ window.SIMULAFACIL_CONFIG = {
     return null;
   }
 
-  SF.thermo = { R, T0, PATM, COMPONENTS, COMP, MODELS, Thermo, addComponents, psatComp, hIGcomp, dHvapComp, rachfordRice, pairKey, NRTL_DB, makeUnifac, nrtlGamma, VLE_EXP, vleExp,
+  SF.thermo = { R, T0, PATM, COMPONENTS, COMP, MODELS, Thermo, addComponents, psatComp, hIGcomp, dHvapComp, STEAM, rachfordRice, pairKey, NRTL_DB, makeUnifac, nrtlGamma, VLE_EXP, vleExp,
     FOODS, MIXES, CHOI, choiOkos, foodProps, foodMix, BEBIDAS, BEB_CUSTOM, bebida, rhoHidro, alcVV };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -5737,7 +5773,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'R', label: 'Razão de refluxo R = L0/D', u: '', def: 3.15 },
       { k: 'spec2', label: 'Segunda especificação da coluna', type: 'select', options: ['vazão de destilado D', 'carga do refervedor Q_r'], def: 'vazão de destilado D' },
       { k: 'D', label: 'Vazão de destilado D', u: 'kmol/h', def: 12.4 },
-      { k: 'Qr', label: 'Q_r: calor adicionado no refervedor (se escolhido)', u: 'kW', def: 643 },
+      { k: 'Qr', label: 'Q_r: calor adicionado no refervedor (se escolhido)', u: 'kW', def: 623 },
       { k: 'condenser', label: 'Condensador', type: 'select', options: ['total', 'parcial'], def: 'total' },
       Object.assign({ def: 1.01325 }, P_P)] },
     absorber: { label: 'Absorvedora / esgotadora (Kremser)', cat: 'Colunas', ins: ['gas_in', 'liq_in'], outs: ['gas_out', 'liq_out'], params: [
@@ -9048,23 +9084,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
 
 
   /* ------------------------------------------------------------------ extração L-L em diagrama ternário (Hunter–Nash, frações mássicas) */
-  /* ------------------------------------------------------------------ vapor d'água saturado (equações auxiliares da IAPWS, Wagner e Pruss)
-     T em K, p em Pa, entalpias em kJ/kg (referência: líquido no ponto triplo, como nas tabelas de vapor) */
-  const STEAM = (function () {
-    const Tc = 647.096, pc = 22.064e6, rc = 322;
-    const a = [-7.85951783, 1.84408259, -11.7866497, 22.6807411, -15.9618719, 1.80122502];
-    const bb = [1.99274064, 1.09965342, -0.510839303, -1.75493479, -45.5170352, -6.74694450e5];
-    const cc = [-2.03150240, -2.68302940, -5.38626492, -17.2991605, -44.7586581, -63.9201063];
-    const d = [-5.65134998e-8, 2690.66631, 127.287297, -135.003439, 0.981825814], da = -1135.905627715;
-    const psat = T => { const t = 1 - T / Tc; return pc * Math.exp(Tc / T * (a[0] * t + a[1] * Math.pow(t, 1.5) + a[2] * t * t * t + a[3] * Math.pow(t, 3.5) + a[4] * Math.pow(t, 4) + a[5] * Math.pow(t, 7.5))); };
-    const dpdT = T => { const t = 1 - T / Tc, p = psat(T); return -p / T * (Math.log(p / pc) + a[0] + 1.5 * a[1] * Math.sqrt(t) + 3 * a[2] * t * t + 3.5 * a[3] * Math.pow(t, 2.5) + 4 * a[4] * t * t * t + 7.5 * a[5] * Math.pow(t, 6.5)); };
-    const rhoL = T => { const t = 1 - T / Tc; return rc * (1 + bb[0] * Math.pow(t, 1 / 3) + bb[1] * Math.pow(t, 2 / 3) + bb[2] * Math.pow(t, 5 / 3) + bb[3] * Math.pow(t, 16 / 3) + bb[4] * Math.pow(t, 43 / 3) + bb[5] * Math.pow(t, 110 / 3)); };
-    const rhoV = T => { const t = 1 - T / Tc; return rc * Math.exp(cc[0] * Math.pow(t, 2 / 6) + cc[1] * Math.pow(t, 4 / 6) + cc[2] * Math.pow(t, 8 / 6) + cc[3] * Math.pow(t, 18 / 6) + cc[4] * Math.pow(t, 37 / 6) + cc[5] * Math.pow(t, 71 / 6)); };
-    const alpha = T => { const th = T / Tc; return 1000 * (da + d[0] * Math.pow(th, -19) + d[1] * th + d[2] * Math.pow(th, 4.5) + d[3] * Math.pow(th, 5) + d[4] * Math.pow(th, 54.5)); };
-    const hL = T => (alpha(T) + T / rhoL(T) * dpdT(T)) / 1000, hV = T => (alpha(T) + T / rhoV(T) * dpdT(T)) / 1000;
-    const Tsat = p => { let lo = 273.16, hi = 645; for (let k = 0; k < 80; k++) { const m = 0.5 * (lo + hi); if (psat(m) < p) lo = m; else hi = m; } return 0.5 * (lo + hi); };
-    return { psat, Tsat, hL, hV };
-  })();
+  const STEAM = SF.thermo.STEAM;   // vapor d'água saturado (equações auxiliares da IAPWS): mora no módulo termodinâmico desde a 5.45.0
 
   /* ------------------------------------------------------------------ evaporador de múltiplo efeito, alimentação para a frente (método das áreas iguais)
      o = {F (kg/h), xF, TF (°C), xP, Ps (Pa), PN (Pa), U [W/m²K], b1, b2, cp0, cp1}; temperaturas em °C, entalpias em kJ/kg */
@@ -9176,7 +9196,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     if (Qpre < -1) warn.push('o "pré-aquecedor" está retirando calor (Q_pré < 0): a alimentação chega mais quente que a condição pedida');
     const base = { N: p.N, feedStage: p.feedStage, R: p.R, Dmode: 'Vazão D', D: num(p.D, 12.4), condenser: p.condenser || 'total', P: p.P, dP: 0, sideStage: 0, sideFlow: 0, specType: 'nenhuma' };
     const run = D => IMPL.column(th, { params: Object.assign({}, base, { D }) }, { feed: f });
-    const QrSpec = eR ? eR.Q : (/refervedor/.test(p.spec2 || '') ? num(p.Qr, 643) * 1000 : null);
+    const QrSpec = eR ? eR.Q : (/refervedor/.test(p.spec2 || '') ? num(p.Qr, 623) * 1000 : null);
     let r, D = base.D, specMsg = null;
     if (QrSpec != null) { // procura D que dá a carga do refervedor pedida (secante; Q_r é quase linear em D com R fixo)
       const Fk = f.F / KMOLH, lo = 0.01 * Fk, hi = 0.99 * Fk, g = d => { const rr = run(d); return [rr.duties.Qr - QrSpec, rr]; };
@@ -23816,7 +23836,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     column_mt: { ex: ex('coluna-mccabe-preaquecida', 'Coluna McCabe–Thiele com pré-aquecedor embutido'), p: [
       'É comum colocar um aquecedor (heater) antes da coluna para levar a carga até perto do ponto de bolha. Essa coluna já traz o pré-aquecedor embutido na linha de alimentação: basta informar a carga térmica Q_pré (kW), ou pedir que a carga entre como líquido saturado, ou fixar a temperatura de saída. O calor do refervedor (Q_r) e do condensador (Q_c) é calculado pelos balanços de massa e de energia de cada estágio (equações MESH) e aparece nas Propriedades e no fluxograma, sem nenhum equipamento externo.',
       'A carga aquecida chega à coluna com a condição térmica q = (H_V − h_F)/(H_V − h_L), calculada com as entalpias de orvalho e de bolha da própria carga na pressão da coluna. Para q > 1, o líquido está sub-resfriado; para q = 1, saturado; entre 0 e 1, parcialmente vaporizado. É esse q que define a inclinação da reta q no diagrama de McCabe–Thiele, onde também aparecem a curva de equilíbrio (modelo termodinâmico do fluxograma), as retas de operação, os degraus dos estágios calculados e o refluxo mínimo no ponto de estrangulamento (pinch).',
-      'No exemplo "Coluna McCabe–Thiele com pré-aquecedor embutido", 100 kmol/h de etanol/água (10 % de etanol) a 25 °C recebem Q_pré = 100 kW e entram a 64,7 °C, ainda sub-resfriados (q = 1,049; bolha a 86,3 °C). Com 20 estágios, alimentação no 10, R = 3,15 e D = 12,4 kmol/h, o destilado tem 80,7 % de etanol, o refervedor pede 643 kW e o condensador retira 560 kW: os mesmos números do exemplo com corrente de energia e heater externo, agora com um ícone só. Mude o pré-aquecedor para "aquecer até líquido saturado" (157 kW, q = 1): o refervedor cai para 586 kW, e o calor total adicionado continua em 743 kW.',
+      'No exemplo "Coluna McCabe–Thiele com pré-aquecedor embutido", 100 kmol/h de etanol/água (10 % de etanol) a 25 °C recebem Q_pré = 100 kW e entram a 68,5 °C, ainda sub-resfriados (q = 1,036; bolha a 86,3 °C). Com 20 estágios, alimentação no 10, R = 3,15 e D = 12,4 kmol/h, o destilado tem 80,7 % de etanol, o refervedor pede 623 kW e o condensador retira 560 kW: os mesmos números do exemplo com corrente de energia e heater externo, agora com um ícone só. Mude o pré-aquecedor para "aquecer até líquido saturado" (142 kW, q = 1): o refervedor cai para 581 kW, e o calor total adicionado continua em 723 kW.',
       'A segunda especificação também pode ser a carga do refervedor: escolha "carga do refervedor Q_r" e informe o calor disponível (por exemplo, 700 kW). O programa ajusta a vazão de destilado D até atingir esse Q_r. Assim, as duas correntes de adição de calor da coluna (pré-aquecedor e refervedor) ficam especificadas diretamente nas Propriedades.'] },
     evap_multi: { ex: ex('evaporador-triplo', 'Evaporador de triplo efeito: solução de açúcar'), p: [
       'Um evaporador concentra uma solução fervendo parte do solvente, quase sempre a água. No múltiplo efeito, o vapor gerado em um corpo de evaporação é usado para aquecer o corpo seguinte, que trabalha a uma pressão menor (vácuo crescente) para que a solução ferva a uma temperatura mais baixa. Assim, cada quilo de vapor de caldeira evapora aproximadamente N quilos de água. Na alimentação para a frente, a solução e o vapor seguem no mesmo sentido, e a queda de pressão leva a solução de um efeito ao outro sem bombas.',
@@ -23826,7 +23846,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     energy: { ex: ex('energia-coluna', 'Pré-aquecimento com corrente de energia + destilação etanol/água'), p: [
       'Uma corrente de energia representa calor ou trabalho trocado entre o processo e o exterior, sem matéria. No SIMULA FÁCIL IA, ela é a caixa amarela com um raio, ligada por uma linha tracejada às portas de energia dos equipamentos (os círculos amarelos): entrada no aquecedor, na bomba, no compressor e no refervedor; saída no resfriador e no condensador.',
       'Ela tem dois usos. Com um valor informado em kW e ligada a um aquecedor, essa passa a ser a carga do aquecedor, e a temperatura de saída resulta do balanço de energia Q = F·(h_saída − h_entrada). Sem valor informado, ela apenas mostra o calor calculado pelo equipamento, como Qc e Qr de uma coluna. O valor é positivo no sentido da seta, e o balanço global fecha somando todas as correntes de matéria e de energia.',
-      'No exemplo "Pré-aquecimento com corrente de energia", 100 kmol/h de etanol/água (10 % de etanol) a 25 °C recebem E1 = 100 kW e saem a 64,7 °C, ainda como líquido subresfriado. A coluna, com 20 estágios e R = 3,15, retira 560 kW no condensador e pede 643 kW no refervedor. Se a alimentação chegasse no ponto de bolha (86,3 °C, com 157 kW de pré-aquecimento), o refervedor cairia para 586 kW; sem pré-aquecimento, subiria para 743 kW. O calor total fornecido é sempre 743 kW: o pré-aquecedor apenas tira carga do refervedor e permite usar uma fonte de calor mais barata, como vapor de baixa pressão ou integração energética.'] },
+      'No exemplo "Pré-aquecimento com corrente de energia", 100 kmol/h de etanol/água (10 % de etanol) a 25 °C recebem E1 = 100 kW e saem a 68,5 °C, ainda como líquido subresfriado. A coluna, com 20 estágios e R = 3,15, retira 560 kW no condensador e pede 623 kW no refervedor. Se a alimentação chegasse no ponto de bolha (86,3 °C, com 142 kW de pré-aquecimento), o refervedor cairia para 581 kW; sem pré-aquecimento, subiria para 723 kW. O calor total fornecido é sempre 723 kW: o pré-aquecedor apenas tira carga do refervedor e permite usar uma fonte de calor mais barata, como vapor de baixa pressão ou integração energética.'] },
     heater: { ex: ex('flash', 'Flash com reciclo (benzeno/tolueno)'), p: [
       'O aquecedor muda a temperatura de uma corrente fornecendo calor. O balanço de energia em regime permanente diz que a carga térmica é a variação de entalpia da corrente, Q = F·(h_saída − h_entrada), incluindo o calor latente quando há mudança de fase. A especificação pode ser a temperatura de saída, a carga térmica ou a fração vaporizada desejada.',
       'A entalpia da mistura é calculada a partir das capacidades caloríficas de gás ideal e dos calores de vaporização de cada componente. Quando a corrente atravessa o ponto de bolha, uma pequena variação de temperatura exige grande quantidade de calor, porque parte do líquido vaporiza; por isso a curva T × Q de um aquecedor com vaporização tem um "patamar" inclinado.',
@@ -23843,7 +23863,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     hx_shell: { ex: ex('hx', 'Trocadores de calor casco e tubo + placas'), p: [
       'Num trocador casco e tubo, um fluido escoa por dentro dos tubos e o outro pelo casco, e o calor atravessa a parede dos tubos. O projeto combina dois balanços de energia (o calor perdido pelo fluido quente é o ganho pelo frio) com a equação de projeto Q = U·A·F·ΔT_ml, em que ΔT_ml é a média logarítmica das diferenças de temperatura nas extremidades e U é o coeficiente global de troca térmica.',
       'Quando há mais de um passe nos tubos, o escoamento não é contracorrente puro e a força motriz efetiva é menor: o fator de correção F, sempre menor que 1, corrige o ΔT_ml. Se F fica abaixo de cerca de 0,75, o trocador é ineficiente e convém usar cascos em série; o simulador calcula esse número de cascos e a área necessária.',
-      'No exemplo "Trocadores de calor casco e tubo + placas", o E-101 resfria 10 000 kg/h de condensado de 150 °C para 60 °C aquecendo 15 000 kg/h de mosto de 20 °C a cerca de 87 °C. A carga é de 1 271 kW, o ΔT_ml vale 50,8 °C, F = 0,89 com 2 cascos em série, e a área resulta em cerca de 35 m² para U = 800 W/(m²·K). O gráfico T × Q mostra a aproximação mínima de 40 °C.'] },
+      'No exemplo "Trocadores de calor casco e tubo + placas", o E-101 resfria 10 000 kg/h de condensado de 150 °C para 60 °C aquecendo 15 000 kg/h de mosto de 20 °C a cerca de 82 °C. A carga é de 1 058 kW, o ΔT_ml vale 52,8 °C, F = 0,91 com 2 cascos em série, e a área resulta em cerca de 28 m² para U = 800 W/(m²·K). O gráfico T × Q mostra a aproximação mínima de 40 °C.'] },
     hx_plate: { ex: ex('hx', 'Trocadores de calor casco e tubo + placas'), p: [
       'O trocador de placas é formado por placas corrugadas prensadas, com os fluidos escoando em canais alternados. As corrugações geram alta turbulência com pequena perda de carga, o que produz coeficientes globais muito maiores que os do casco e tubo, frequentemente acima de 3 000 W/(m²·K), e permite trocadores compactos.',
       'Como o escoamento é praticamente contracorrente puro, o fator de correção é F = 1 e a aproximação de temperaturas pode chegar a poucos graus. A limitação é a pressão e a temperatura de operação, restritas pelas juntas de vedação, e a dificuldade com fluidos muito sujos ou com sólidos.',
@@ -31692,7 +31712,7 @@ def pfr_transiente(P, nome):
       name: 'Coluna com pré-aquecedor embutido', components: ['ethanol', 'water'], model: 'NRTL',
       blocks: [
         { id: 'F', type: 'feed', name: 'Alimentação a 25 °C', params: { T: 25, P: 1.01325, vf: '', flow: 100, flowUnit: 'kmol/h', basis: 'molar', composition: { ethanol: 0.10, water: 0.90 } } },
-        { id: 'T1', type: 'column_mt', name: 'DC-02', params: { pre: 'carga térmica Q_pré informada', Qpre: 100, Tpre: 80, N: 20, feedStage: 10, R: 3.15, spec2: 'vazão de destilado D', D: 12.4, Qr: 643, condenser: 'total', P: 1.01325 } },
+        { id: 'T1', type: 'column_mt', name: 'DC-02', params: { pre: 'carga térmica Q_pré informada', Qpre: 100, Tpre: 80, N: 20, feedStage: 10, R: 3.15, spec2: 'vazão de destilado D', D: 12.4, Qr: 623, condenser: 'total', P: 1.01325 } },
         { id: 'D', type: 'product', name: 'Destilado D' }, { id: 'W', type: 'product', name: 'Fundo W' }],
       streams: [S('1', 'F', 'out', 'T1', 'feed', '1'), S('2', 'T1', 'distillate', 'D', 'in', 'D'), S('3', 'T1', 'bottoms', 'W', 'in', 'W')] } },
     { key: 'bomba-afogada', title: 'Projeto de bombeamento: bomba afogada, válvulas (retenção, gaveta), aço × PVC, curvas H–Q e NPSH', fs: {
@@ -36027,7 +36047,7 @@ def pfr_transiente(P, nome):
       ['Regime', '<b>permanente</b> resolve os balanços algébricos (dC/dt = 0); <b>transiente</b> integra as EDOs de massa e energia no tempo, com alimentação contínua; <b>batelada</b> é o tanque fechado, sem entrada nem saída.'],
       ['Energia', '<b>isotérmico</b>: T fixa, e o programa calcula o calor para mantê-la; <b>adiabático</b>: sem troca de calor, a temperatura muda com o calor de reação ΔH; <b>camisa</b>: troca com a camisa, Q = UA·(Tj − T).'],
       ['Temperatura (°C)', 'temperatura de operação no modo isotérmico e temperatura inicial do tanque no transiente.'],
-      ['UA da camisa (W/K) e temperatura da camisa (°C)', 'produto do coeficiente global pela área de troca e temperatura do fluido da camisa; usados só no modo camisa. No exemplo, UA = 20 000 W/K e Tj = 25 °C retiram cerca de 187 kW e o reator estabiliza em 34,4 °C.'],
+      ['UA da camisa (W/K) e temperatura da camisa (°C)', 'produto do coeficiente global pela área de troca e temperatura do fluido da camisa; usados só no modo camisa. No exemplo, UA = 20 000 W/K e Tj = 25 °C retiram cerca de 192 kW e o reator estabiliza em 34,6 °C.'],
       ['Tempo de simulação (s)', 'duração do transiente. Use várias vezes τ para ver o estado estacionário: no exemplo, 3 000 s = 6τ.'],
       ['Conteúdo inicial', '<b>solvente puro</b>: o tanque começa só com o solvente (partida do reator); <b>igual à alimentação</b>: começa com a composição da entrada.']] },
     pfr: { ex: 'PFR transiente (v₀ = 2 L/s, CA0 = 5 mol/L, k = 0,035 s⁻¹)', items: [
@@ -36490,11 +36510,11 @@ def pfr_transiente(P, nome):
       ['Custos de equipamento (R$/ano)', 'custo anualizado de um estágio (20 000 para uma coluna com 100 kmol/h de vapor; cresce com √V porque o diâmetro aumenta) e dos trocadores (100 por kW de refervedor e condensador). O custo total anual = energia + equipamento tem um mínimo: o refluxo ótimo.']] },
     column_mt: { ex: 'Coluna McCabe–Thiele com pré-aquecedor embutido', items: [
       ['Pré-aquecedor da alimentação', '<b>carga térmica Q_pré</b>: informa o calor adicionado à carga (100 kW no exemplo); <b>aquecer até líquido saturado</b>: o programa calcula o calor para q = 1; <b>temperatura de saída</b>: aquece até a temperatura informada; <b>sem pré-aquecimento</b>: a carga entra como chega.'],
-      ['Q_pré (kW)', 'calor adicionado à carga no pré-aquecedor embutido. Substitui o heater externo e a corrente de energia: 100 kW levam a carga de 25 °C a 64,7 °C.'],
+      ['Q_pré (kW)', 'calor adicionado à carga no pré-aquecedor embutido. Substitui o heater externo e a corrente de energia: 100 kW levam a carga de 25 °C a 68,5 °C.'],
       ['Nº de estágios e estágio da alimentação', '20 estágios teóricos (o 1 é o condensador e o 20 é o refervedor) e a carga no estágio 10.'],
       ['Razão de refluxo R', 'L₀/D = 3,15; define a inclinação R/(R + 1) da reta de operação da retificação no McCabe–Thiele.'],
       ['Segunda especificação', '<b>vazão de destilado D</b> (12,4 kmol/h) ou <b>carga do refervedor Q_r</b>: informe o calor adicionado no refervedor, e o programa calcula o D correspondente.'],
-      ['Q_r (kW)', 'calor adicionado no refervedor, usado quando a segunda especificação é a carga do refervedor (643 kW reproduz o exemplo).'],
+      ['Q_r (kW)', 'calor adicionado no refervedor, usado quando a segunda especificação é a carga do refervedor (623 kW reproduz o exemplo).'],
       ['Condensador e pressão', 'condensador total (destilado líquido) e pressão de 1,01325 bar em toda a coluna.']] }
   };
   function fieldHelpHTML(type) {

@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.42.1';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.42.2';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -2166,7 +2166,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.42.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.42.2</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2231,7 +2231,7 @@ body.kb .m-fab-ex { display: none; }
       <details class="mega-leg" id="megaLeg" hidden><summary>Cores das correntes</summary><ul>
         <li><i style="background:#8b3fd9"></i>Nuclear</li><li><i style="background:#2f8fe0"></i>Vento</li><li><i style="background:#e0a100"></i>Sol</li><li><i style="background:#0fa3a0"></i>Ondas</li>
         <li><i style="background:#d6336c"></i>Energia para o datacenter</li><li><i style="background:#4dabf7"></i>Água pura quente (aquecida nas GPUs)</li><li><i style="background:#1c7ed6"></i>Água pura fria</li>
-        <li><i style="background:#0ca678"></i>Água do mar</li><li><i style="background:#2f9e44"></i>Água do mar quente (aquecida na troca de calor e devolvida ao mar)</li></ul>
+        <li><i style="background:#0ca678"></i>Água do mar</li><li><i style="background:#2f9e44"></i>Água do mar aquecida (na troca de calor com a água pura) e devolvida ao mar</li></ul>
         <p>Com <b>Animar correntes</b> ligado, a energia pulsa, os LEDs das GPUs piscam e o núcleo do reator brilha.</p></details>
       <div class="empty-hint" id="emptyHint">
         <h2>Comece pelo agente ou pela paleta</h2>
@@ -2334,7 +2334,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.42.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.42.2</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -26004,6 +26004,13 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
 
   const isCol = t => t === 'column' || t === 'column_short';
   function nameX(b) { return isCol(b.type) ? 27 : IC.G[b.type].w / 2; }
+  /* extensão horizontal do nome do equipamento (5.42.2): centrado no ícone ou, nas colunas, terminando em x = 50.
+     cc = largura média de uma letra; serve para a margem da imagem e do ajuste à tela não cortar nomes longos */
+  function nameSpan(b, cc) {
+    const w = String(b.name || b.id).length * cc; if (!IC.G[b.type]) return [b.x, b.x];
+    if (isCol(b.type)) return [b.x + 50 - w, b.x + 50];
+    const c = b.x + nameX(b); return [c - w / 2, c + w / 2];
+  }
   function portPos(b, port) { const g = IC.G[b.type]; const p = g && g.ports[port]; if (!p) return null; return { x: b.x + p.x, y: b.y + p.y, dir: p.dir }; }
 
   function route(a, b, blocks, off) {
@@ -26240,7 +26247,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   PFD.prototype.fit = function (minS) {
     const st = this.o.getState(); if (!st.blocks.length && !(st.notes || []).length) { this.tx = 20; this.ty = 20; this.s = 1; this.render(); return; }
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    st.blocks.forEach(b => { const g = IC.G[b.type]; x0 = Math.min(x0, b.x - 30); y0 = Math.min(y0, b.y - 50); x1 = Math.max(x1, b.x + g.w + 110); y1 = Math.max(y1, b.y + g.h + 70); });
+    st.blocks.forEach(b => { const g = IC.G[b.type], L = nameSpan(b, 6.6); x0 = Math.min(x0, b.x - 30, L[0] - 10); y0 = Math.min(y0, b.y - 50); x1 = Math.max(x1, b.x + g.w + 110, L[1] + 10); y1 = Math.max(y1, b.y + g.h + 70); });
     (st.notes || []).forEach(n => { const B = noteBox(n); x0 = Math.min(x0, n.x - 20); y0 = Math.min(y0, n.y - 20); x1 = Math.max(x1, n.x + B.W + 20); y1 = Math.max(y1, n.y + B.H + 20); });
     const r = this.svg.getBoundingClientRect(), W = r.width || 800, H = r.height || 500;
     this.s = Math.max(minS > 0 ? minS : 0.3, Math.min(1.4, Math.min(W / (x1 - x0), H / (y1 - y0))));
@@ -26351,6 +26358,19 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     st.streams.forEach(s => { const a = bmap[s.from], b = bmap[s.to]; if (!a || !b) return; route(portPos(a, s.fromPort), portPos(b, s.toPort), st.blocks, portOffset(st, s)).forEach(p => { y1 = Math.max(y1, p[1] + 30); }); });
     const notas = (st.notes || []).filter(n => String(n.text || '').trim());
     notas.forEach(n => { const B = noteBox(n); x0 = Math.min(x0, n.x - 30); y0 = Math.min(y0, n.y - 30); x1 = Math.max(x1, n.x + B.W + 30); y1 = Math.max(y1, n.y + B.H + 30); });
+    // textos que passam do ícone (5.42.2): nomes longos, etiquetas das correntes, saídas soltas e cargas de energia
+    st.blocks.forEach(b => { const L = nameSpan(b, 8.2); x0 = Math.min(x0, L[0] - 12); x1 = Math.max(x1, L[1] + 12); });
+    st.streams.forEach(s => {
+      const a = bmap[s.from], b = bmap[s.to]; if (!a || !b) return; const p1 = portPos(a, s.fromPort), p2 = portPos(b, s.toPort); if (!p1 || !p2) return;
+      const lab = isE(s) ? eLabel(s, res) : String(s.name), m = longestSeg(route(p1, p2, st.blocks, portOffset(st, s))), w = Math.max(24, lab.length * 8 + 12);
+      x0 = Math.min(x0, m.x - w / 2 - 10); x1 = Math.max(x1, m.x + w / 2 + 10);
+    });
+    if (res && res.extraStreams) res.extraStreams.forEach(x => { const b = bmap[x.from]; if (!b) return; const p = portPos(b, x.fromPort); if (!p) return; const ex = p.x + p.dir[0] * 50;
+      x1 = Math.max(x1, ex + 5 + String(x.name).length * 8.2 + 12); x0 = Math.min(x0, ex - 12); });
+    if (res && res.blocks) st.blocks.forEach(b => energyMarks(b, res.blocks[b.id], st.streams).forEach(m => {
+      if (m.Q == null || !isFinite(m.Q)) return; const w = (m.label + ' = ' + potTxt(m.Q)).length * 7.6;
+      if (m.left) x0 = Math.min(x0, m.x - 7 - w - 10); else x1 = Math.max(x1, m.x + 7 + w + 10);
+    }));
     if (x0 > x1) { x0 = 0; y0 = 0; x1 = 600; y1 = 200; }
     const W0 = x1 - x0, titleH = 56;
     let body = '';
@@ -26380,14 +26400,15 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         B.li.map((l, k) => '<text x="14" y="' + (26 + k * 21) + '" font-size="' + (k ? 13 : 15) + '" font-weight="' + (k ? 600 : 700) + '" fill="' + (k ? C.ink : '#8b3fd9') + '">' + esc(l) + '</text>').join('') + '</g>';
     });
     // tabela de correntes
-    let table = '', tH = 0;
+    let table = '', tH = 0, tW = 0;
     if (res && res.streams) {
       const th = res.th, list = st.streams.map(s => ({ name: s.name, s: res.streams[s.id] })).concat((res.extraStreams || []).map(x => ({ name: x.name, s: res.streams[x.id] }))).filter(r => r.s);
       const rows = [['Temperatura (°C)', r => fmt(r.T - 273.15, 2)], ['Pressão (bar)', r => fmt(r.P / 1e5, 3)], ['Fração vaporizada', r => fmt(r.beta, 3)], ['Vazão molar (kmol/h)', r => fmt(r.F * 3.6, 3)], ['Vazão mássica (kg/h)', r => fmt(r.mass * 3600, 1)]]
         .concat(th.ids.map((id, i) => ['x ' + th.c[i].name, r => fmt(r.z[i], 4)]));
-      const per = Math.max(3, Math.floor((Math.max(W0, 900) - 230) / 112)), colW = 112, labW = 230, rowH = 20;
+      const colW = Math.max(112, Math.ceil(Math.max.apply(null, list.map(r => String(r.name).length)) * 7.4 + 18));   // coluna da largura do nome mais longo (5.42.2): os nomes não se sobrepõem
+      const per = Math.max(3, Math.floor((Math.max(W0, 900) - 230 - 32) / colW)), labW = 230, rowH = 20;   // - 32: recuo de 16 px da tabela dos dois lados
       for (let g0 = 0; g0 < list.length; g0 += per) {
-        const grp = list.slice(g0, g0 + per), top = tH;
+        const grp = list.slice(g0, g0 + per), top = tH; tW = Math.max(tW, labW + grp.length * colW);
         table += '<rect x="0" y="' + top + '" width="' + (labW + grp.length * colW) + '" height="' + rowH + '" fill="#e8eef0"/>';
         table += '<text x="8" y="' + (top + 14) + '" font-size="12.5" font-weight="700" fill="' + C.ink + '">Corrente</text>';
         grp.forEach((r, k) => { table += '<text x="' + (labW + k * colW + colW - 8) + '" y="' + (top + 14) + '" font-size="12.5" font-weight="700" fill="' + C.stream + '" text-anchor="end">' + esc(r.name) + '</text>'; });
@@ -26400,14 +26421,18 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         tH += rowH * (rows.length + 1) + 16;
       }
     }
-    const W = Math.max(W0, 900), H = titleH + (y1 - y0) + tH + 60;
+    const W = Math.max(W0, 900, String(opts.title || '').length * 10.6 + 40, tW + 32);
+    // aviso de uso (5.42.2): em fluxogramas estreitos não cabe numa linha e quebra em duas, perto do meio
+    const aviso = (SF.CREDITS && SF.CREDITS.noticeLine) || '', avL = [];
+    if (aviso.length * 6.2 > W - 32) { let k = aviso.lastIndexOf(' ', Math.ceil(aviso.length / 2)); if (k < 1) k = Math.ceil(aviso.length / 2); avL.push(aviso.slice(0, k), aviso.slice(k + 1)); } else avL.push(aviso);
+    const H = titleH + (y1 - y0) + tH + 46 + avL.length * 14;
     const date = new Date().toLocaleString(sfLocale());
     return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" font-family="Arial, Helvetica, sans-serif">' +
       '<defs><marker id="xa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + C.stream + '"/></marker><marker id="xe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + C.energy + '"/></marker></defs>' +
       '<rect width="100%" height="100%" fill="#ffffff"/>' +
       '<text x="16" y="28" font-size="20" font-weight="700" fill="' + C.ink + '">' + esc(opts.title || 'Fluxograma do processo') + '</text>' +
       '<text x="16" y="47" font-size="12.5" fill="' + C.muted + '">SIMULA FÁCIL IA · modelo ' + esc(opts.model || '') + ' · ' + esc(date) + '</text>' +
-      '<text x="16" y="' + (H - 26) + '" font-size="11.5" fill="#b4352a">' + esc((SF.CREDITS && SF.CREDITS.noticeLine) || '') + '</text>' +   // aviso de uso
+      avL.map((l, k) => '<text x="16" y="' + (H - 26 - (avL.length - 1 - k) * 14) + '" font-size="11.5" fill="#b4352a">' + esc(l) + '</text>').join('') +   // aviso de uso
       '<text x="16" y="' + (H - 10) + '" font-size="11.5" fill="' + C.muted + '">' + esc((SF.CREDITS && SF.CREDITS.short) || '') + '</text>' +
       '<g transform="translate(' + (-x0) + ',' + (titleH - y0) + ')">' + body + '</g>' +
       '<g transform="translate(16,' + (titleH + (y1 - y0) + 10) + ')">' + table + '</g></svg>';
@@ -32462,7 +32487,7 @@ def pfr_transiente(P, nome):
         { id: 'EB', x: 430, y: 600, type: 'energy', name: 'Energia da bomba (já contada no PUE)', params: { Q: '' } },
         { id: 'TC', x: 1130, y: 300, type: 'hx_plate', name: 'TC-101', params: { spec: 'T saída quente', value: 32, U: 4000, plateArea: 3, dPh: 1, dPc: 0 } },
         { id: 'MAR', x: 790, y: 480, type: 'feed', name: 'Água do mar (captação, 24 °C)', params: { T: 24, P: 2, vf: '', flow: 1000000000, flowUnit: 'kg/h', basis: 'mássica', composition: { water: 1 } } },
-        { id: 'RET', x: 1310, y: 200, type: 'product', name: 'Devolução ao mar (água do mar quente)' }],
+        { id: 'RET', x: 1310, y: 200, type: 'product', name: 'Devolução ao mar (água do mar aquecida)' }],
       streams: [Object.assign(S('E1', 'UN', 'q_out', 'SE', 'q_in1', 'Nuclear'), { cor: 'nuc' }), Object.assign(S('E2', 'PE', 'q_out', 'SE', 'q_in2', 'Vento'), { cor: 'eol' }),
         Object.assign(S('E3', 'UFV', 'q_out', 'SE', 'q_in3', 'Sol'), { cor: 'sol' }), Object.assign(S('E4', 'UO', 'q_out', 'SE', 'q_in4', 'Ondas'), { cor: 'ond' }),
         Object.assign(S('E5', 'SE', 'q_out', 'DC', 'q_in', 'Energia'), { cor: 'ele' }),
@@ -32470,8 +32495,8 @@ def pfr_transiente(P, nome):
         Object.assign(S('2', 'DC', 'out', 'TC', 'hot_in', 'Água pura 42 °C'), { cor: 'quente', chute: { T: 42, P: 4, flow: 730000000 } }),
         Object.assign(S('3', 'TC', 'hot_out', 'MX', 'in1', 'Retorno 32 °C'), { cor: 'fria', chute: { T: 32, P: 3, flow: 730000000 } }),
         Object.assign(S('6', 'MX', 'out', 'B1', 'in', '32 °C'), { cor: 'fria', chute: { T: 32, P: 3, flow: 730000000 } }),
-        Object.assign(S('EB1', 'EB', 'eo', 'B1', 'q_in', 'Bomba'), { cor: 'ele' }), Object.assign(S('4', 'MAR', 'out', 'TC', 'cold_in', 'Mar 24 °C'), { cor: 'mar' }),
-        Object.assign(S('5', 'TC', 'cold_out', 'RET', 'in', 'Mar quente (aquecido no TC-101)'), { cor: 'marq' })] } },
+        Object.assign(S('EB1', 'EB', 'eo', 'B1', 'q_in', 'Bomba'), { cor: 'ele' }), Object.assign(S('4', 'MAR', 'out', 'TC', 'cold_in', 'Água do mar 24 °C'), { cor: 'mar' }),
+        Object.assign(S('5', 'TC', 'cold_out', 'RET', 'in', 'Água do mar aquecida a 31 °C'), { cor: 'marq' })] } },
     { key: 'calorimetro-estrangulamento', title: 'Termodinâmica: válvula de estrangulamento com vapor úmido — calorímetro de estrangulamento (20 bar, título 0,97, expansão a 1 bar com entalpia constante)', fs: {
       name: 'Calorímetro de estrangulamento (vapor úmido)', components: ['water'], model: 'IDEAL',
       blocks: [

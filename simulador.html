@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.46.5';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.47.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1759,6 +1759,14 @@ body:not(.mobile) .work { min-height: 700px; }
 .ck-res tfoot td { font-size: 13px; color: var(--muted); white-space: normal; }
 @media (max-width: 1280px) { .ck { grid-template-columns: minmax(0, 1fr); } }
 /* versão 5.29: janela da carta psicrométrica (reaproveita a grade e as caixas da cinética) */
+/* barra deslizante junto de cada gráfico (5.47.0) */
+#chartsEco { margin: 0 12px 4px; } #chartsEco[hidden] { display: none; }
+.sl-eco { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 6px 0 2px; padding: 6px 8px; border: 1px dashed var(--line); border-radius: 8px; background: var(--panel-2); }
+.sl-eco select { flex: 1 1 180px; min-width: 0; max-width: 100%; font-size: 13px; }
+.sl-eco input[type=range] { flex: 3 1 160px; min-width: 120px; margin: 0; height: 28px; accent-color: #2563c9; cursor: pointer; padding: 0; border: 0; background: transparent; }
+.sl-eco output { flex: 0 0 auto; min-width: 64px; text-align: right; font: 13px var(--mono); color: #2563c9; }
+body.mobile .sl-eco select { min-height: var(--tap); font-size: 16px; }
+body.mobile .sl-eco input[type=range] { height: var(--tap); }
 .ps-sl { padding: 6px 0; border-bottom: 1px solid var(--panel-2); }
 .ps-sl > label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; }
 .ps-sl-in { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 10px; align-items: center; }
@@ -2198,7 +2206,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.46.5</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.47.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2375,7 +2383,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.46.5</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.47.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -37120,6 +37128,90 @@ def pfr_transiente(P, nome):
     };
   }
 
+  /* ------------------------------------------------------------------ barra deslizante junto de cada gráfico (5.47.0)
+     Pedido do autor: nas janelas com barras deslizantes (metalurgia da panela, ajustes de adsorção e de secagem,
+     cinética, carta psicrométrica, ouro...), as barras ficam longe dos gráficos e, ao mexer nelas, o gráfico sai da tela.
+     Embaixo de cada gráfico da janela entra uma cópia da barra: escolhe-se o parâmetro na lista e a cópia move a barra
+     original (os mesmos eventos input/change), que recalcula tudo como antes. A cópia segue a última barra mexida. */
+  const ECO = { obs: null, sel: null, raf: 0, cobs: null, craf: 0 };
+  function ecoOrig(src) { return src ? [...src.querySelectorAll('input[type=range]')].filter(r => !r.closest('.sl-eco')) : []; }
+  function ecoNome(r) {
+    const box = r.closest('.ps-sl, .fw-sl, .ck-sl-row, .field-range');
+    const lb = (r.id && document.querySelector('label[for="' + r.id + '"]')) || (box && box.querySelector('label'));
+    let t = '';
+    if (lb) { const c = lb.cloneNode(true); c.querySelectorAll('.lad-out, output, .rng-val').forEach(x => x.remove()); t = c.textContent.trim(); }
+    t = t || r.getAttribute('aria-label') || 'Parâmetro';
+    return t.replace(/\(barra deslizante\)/, '').replace(/:\s*[-−]?[\d.,]+\s*$/, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  }
+  function ecoChave(r, i) { return r.id || ('#' + i); }
+  function ecoFmt(v) { const x = +v; return isFinite(x) ? x.toLocaleString(document.documentElement.lang || 'pt-BR', { maximumSignificantDigits: 4 }) : '—'; }
+  function ecoPega(src, ch) { return ecoOrig(src).find((r, i) => ecoChave(r, i) === ch) || null; }
+  // atualiza a lista, os limites e o valor de cada cópia (e), a partir das barras originais (src)
+  function ecoSync(e, src, selKey) {
+    const rs = ecoOrig(src), sel = e.querySelector('select'), rg = e.querySelector('input'), out = e.querySelector('output');
+    if (!rs.length) return;
+    const opts = rs.map((r, i) => ecoChave(r, i) + '\u0001' + ecoNome(r)).join('\u0002');
+    if (e.dataset.opts !== opts) { e.dataset.opts = opts; sel.innerHTML = rs.map((r, i) => '<option value="' + esc(ecoChave(r, i)) + '">' + esc(ecoNome(r)) + '</option>').join(''); }
+    const ch = ECO[selKey] && rs.some((r, i) => ecoChave(r, i) === ECO[selKey]) ? ECO[selKey] : ecoChave(rs[0], 0);
+    sel.value = ch; sel.hidden = rs.length < 2 && false;
+    const o = ecoPega(src, ch); if (!o) return;
+    rg.min = o.min; rg.max = o.max; rg.step = o.step || 'any'; rg.disabled = o.disabled;
+    if (document.activeElement !== rg) rg.value = o.value;
+    out.textContent = ecoFmt(o.value);
+  }
+  function ecoNovo(src, selKey, depois) {
+    const e = document.createElement('div'); e.className = 'sl-eco'; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Barra deslizante junto do gráfico');
+    e.innerHTML = '<select aria-label="Parâmetro da barra deslizante"></select><input type="range" class="sl-eco-r" aria-label="Valor do parâmetro (barra deslizante)"><output></output>';
+    const sel = e.firstChild, rg = sel.nextSibling, S = typeof src === 'function' ? src : () => src;
+    sel.onchange = () => { ECO[selKey] = sel.value; depois(); };
+    rg.oninput = () => { const o = ecoPega(S(), sel.value); if (!o) return; ECO[selKey] = sel.value; o.value = rg.value; o.dispatchEvent(new Event('input', { bubbles: true })); depois(); };
+    rg.onchange = () => { const o = ecoPega(S(), sel.value); if (o) o.dispatchEvent(new Event('change', { bubbles: true })); depois(); };
+    return e;
+  }
+  // janelas de ferramentas: uma cópia embaixo de cada gráfico
+  function ecoScan() {
+    ECO.raf = 0;
+    const root = $('#modalBody'); if (!root || $('#modal').hidden) return;
+    const rs = ecoOrig(root);
+    root.querySelectorAll('.sl-eco').forEach(e => { const pv = e.previousElementSibling; if (!rs.length || !pv || !pv.classList.contains('js-plotly-plot')) e.remove(); });
+    if (!rs.length) return;
+    root.querySelectorAll('.js-plotly-plot').forEach(pl => {
+      if (pl.nextElementSibling && pl.nextElementSibling.classList.contains('sl-eco')) return;
+      pl.after(ecoNovo(root, 'sel', () => { if (!ECO.raf) ECO.raf = requestAnimationFrame(ecoScan); }));
+    });
+    root.querySelectorAll('.sl-eco').forEach(e => ecoSync(e, root, 'sel'));
+  }
+  const ecoSoEco = muts => muts.every(m => (m.target.closest && m.target.closest('.sl-eco')) || [...m.addedNodes, ...m.removedNodes].every(n => n.nodeType === 1 && n.classList && n.classList.contains('sl-eco')));
+  function ecoLiga() {
+    const root = $('#modalBody'); if (!root || ECO.obs) return;
+    const pede = () => { if (!ECO.raf) ECO.raf = requestAnimationFrame(ecoScan); };
+    ECO.obs = new MutationObserver(muts => { if (!ecoSoEco(muts)) pede(); });
+    ECO.obs.observe(root, { childList: true, subtree: true });
+    const segue = ev => { const t = ev.target; if (t.matches && t.matches('input[type=range]') && !t.closest('.sl-eco')) { const i = ecoOrig(root).indexOf(t); if (i >= 0) ECO.sel = ecoChave(t, i); } pede(); };
+    root.addEventListener('input', segue, true); root.addEventListener('change', segue, true);
+  }
+  // área de gráficos do fluxograma: uma cópia fixa logo abaixo do título "Gráficos", com as barras do equipamento
+  // escolhido (as do painel Propriedades), que continua à vista ao rolar os gráficos, com eles maximizados e no celular.
+  function ecoCharts() {
+    ECO.craf = 0;
+    const head = document.querySelector('#drawer .drawer-head'); if (!head) return;
+    let e = $('#chartsEco');
+    const src = $('#propsBody'), rs = ecoOrig(src);
+    const mesmo = pfd && pfd.sel && pfd.sel.kind === 'block' && pfd.sel.id === chartTarget && $('#charts').querySelector('.js-plotly-plot');
+    if (!rs.length || !mesmo) { if (e) e.hidden = true; return; }
+    if (!e) { e = ecoNovo(() => $('#propsBody'), 'csel', () => { if (!ECO.craf) ECO.craf = requestAnimationFrame(ecoCharts); }); e.id = 'chartsEco'; head.after(e); }
+    e.hidden = false; ecoSync(e, src, 'csel');
+  }
+  function ecoLigaCharts() {
+    if (ECO.cobs) return;
+    const pede = () => { if (!ECO.craf) ECO.craf = requestAnimationFrame(ecoCharts); };
+    ECO.cobs = new MutationObserver(muts => { if (!ecoSoEco(muts)) pede(); });
+    ['#propsBody', '#charts'].forEach(q => { const el = $(q); if (el) ECO.cobs.observe(el, { childList: true, subtree: true }); });
+    const pb = $('#propsBody');
+    if (pb) { const segue = ev => { const t = ev.target; if (t.matches && t.matches('input[type=range]')) { const i = ecoOrig(pb).indexOf(t); if (i >= 0) ECO.csel = ecoChave(t, i); } pede(); }; pb.addEventListener('input', segue, true); pb.addEventListener('change', segue, true); }
+    pede();
+  }
+
   /* ------------------------------------------------------------------ fluxograma final (relatório) */
   let modalOpener = null;
   function openModal(title, bodyHTML, actions) {
@@ -37132,6 +37224,7 @@ def pfr_transiente(P, nome):
     (actions || []).forEach(x => { const b = document.createElement('button'); b.textContent = x.label; if (x.primary) b.className = 'primary'; b.onclick = x.fn; a.appendChild(b); });
     if ($('#modal').hidden) modalOpener = document.activeElement;
     $('#modal').hidden = false; setTimeout(() => $('#modalClose').focus(), 30);
+    ECO.sel = null; ecoLiga(); requestAnimationFrame(ecoScan);
   }
   // fecha a janela e devolve o foco a quem a abriu
   function closeModal() {
@@ -38999,6 +39092,7 @@ def pfr_transiente(P, nome):
   })();
 
   /* ------------------------------------------------------------------ API para o agente */
+  ecoLigaCharts();   // cópia da barra deslizante na área de gráficos (5.47.0)
   SF.app = {
     getState: () => state, getResults: () => results,
     load: (fs, keep) => loadFlowsheet(fs, keep),

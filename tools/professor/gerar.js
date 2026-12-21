@@ -11,7 +11,7 @@ const FONTES = pega(/<!-- fontes:inicio[\s\S]*?<!-- fontes:fim -->/, 'o bloco da
 const TEMA = pega(/<script>\/\* tema claro\/escuro[\s\S]*?<\/script>/, 'o script do tema');
 const BOTAO_TEMA = pega(/<button type="button" class="theme-btn"[\s\S]*?<\/button>/, 'o botão de tema').replace(' id="themeBtn"', '');
 const SITE = 'https://juanbosch-cyber.github.io/simulafacil/';
-const CREDITO = 'SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – ' + SITE + 'professor.html';
+const CREDITO = 'SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – DOI 10.5281/zenodo.25498399 – ' + SITE + 'professor.html';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const br = (v, c) => (isFinite(v) ? v.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c }).replace('-', '−') : '—');

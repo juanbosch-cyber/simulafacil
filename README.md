@@ -1,5 +1,7 @@
 # SIMULA FÁCIL IA
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25498399.svg)](https://doi.org/10.5281/zenodo.25498399)
+
 Simulador de processos químicos, bioprocessos, alimentos, nuclear, de minas e metalurgia, gratuito e no navegador,
 para uso acadêmico e de ensino de Engenharia Química.
 
@@ -11,6 +13,20 @@ para uso acadêmico e de ensino de Engenharia Química.
 
 O programa é fornecido sem garantia. Os resultados são didáticos: não os use para projetar, operar ou avaliar a
 segurança de instalações reais sem verificação independente.
+
+## Como citar
+
+DOI (vale para todas as versões; o Zenodo arquiva cada release do GitHub com um DOI próprio):
+[10.5281/zenodo.25498399](https://doi.org/10.5281/zenodo.25498399).
+
+**ABNT:** BOSCH NETO, J. C. **SIMULA FÁCIL IA**: simulador de processos químicos para o ensino de Engenharia Química.
+São João del-Rei: UFSJ, 2026. Software. DOI: 10.5281/zenodo.25498399. Disponível em: https://juanbosch-cyber.github.io/simulafacil/.
+Acesso em: dia mês ano.
+
+**APA:** Bosch Neto, J. C. (2026). *SIMULA FÁCIL IA: simulador de processos químicos para o ensino de Engenharia
+Química* [Software]. Zenodo. https://doi.org/10.5281/zenodo.25498399
+
+O botão "Cite this repository" do GitHub (arquivo [`CITATION.cff`](CITATION.cff)) dá a citação em outros formatos.
 
 ## Licença
 

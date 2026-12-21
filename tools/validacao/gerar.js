@@ -163,7 +163,7 @@ footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; color: var(--m
 <ul class="indice">${AREAS.map(a => '<li><a href="#' + ancora(a) + '">' + esc(a) + '</a></li>').join('')}</ul>
 ${AREAS.map(a => '<section class="area" id="' + ancora(a) + '" aria-label="' + esc(a) + '"><h2>' + esc(a) + '</h2>\n' + cartoes[a].join('\n') + '\n</section>').join('\n')}
 </main>
-<footer><p>SIMULA FÁCIL IA é uma ferramenta de ensino, sem fins lucrativos. A validação mostra que os métodos estão programados como nos livros; não substitui a verificação de um simulador profissional em projeto industrial. Página gerada em ${dataBr}.</p></footer>
+<footer><p>Como citar o simulador: DOI <a href="https://doi.org/10.5281/zenodo.25498399">10.5281/zenodo.25498399</a> (Zenodo). SIMULA FÁCIL IA é uma ferramenta de ensino, sem fins lucrativos. A validação mostra que os métodos estão programados como nos livros; não substitui a verificação de um simulador profissional em projeto industrial. Página gerada em ${dataBr}.</p></footer>
 </body>
 </html>
 `;

@@ -1,3 +1,27 @@
+SIMULA FÁCIL IA 5.44.0 – Página de validação (21/12/2026)
+==========================================================
+
+Pedido do autor: uma página de validação, para outros professores confiarem nos resultados. Referências escolhidas:
+bibliotecas científicas abertas e soluções analíticas; áreas: termodinâmica, reatores, calor e energia, destilação.
+
+- validacao.html (nova): 17 casos e 39 medidas, cada uma com o valor de referência, o valor do simulador, o desvio, a
+  tolerância e a situação, e o botão "Abrir no simulador". Temas claro e escuro; no celular, a tabela vira cartões.
+  - Termodinâmica: pontos de bolha e de orvalho e flash de benzeno–tolueno (lei de Raoult com as pressões de vapor da
+    biblioteca thermo), água de 25 °C até vapor a 150 °C e calorímetro de estrangulamento (IAPWS-95, CoolProp),
+    azeótropo etanol–água pelo NRTL (dado experimental, 78,15 °C).
+  - Reatores: CSTR e PFR isotérmicos de 1ª e 2ª ordem e em série (A → B → C), pelas soluções analíticas.
+  - Calor e energia: bomba de água, ciclo Rankine simples e trocador casco e tubo 1–2 (IAPWS-95, fator F de Bowman).
+  - Destilação: shortcut Fenske–Underwood–Gilliland e McCabe–Thiele etanol–água, programados de novo.
+- Resultado desta versão: 33 de 39 medidas dentro da tolerância. As 6 fora vêm de uma só causa, explicada na página:
+  no modelo geral, a entalpia da água líquida vem do calor de vaporização corrigido pela regra de Watson, que dá c_p de
+  4,6 a 4,8 kJ/(kg·K) em vez de 4,18 (trocador água–água: carga 15 % maior; água até vapor: 1,5 %). O método do
+  trocador confere com as temperaturas do próprio simulador. O cálculo não foi mudado: o autor decide a correção.
+- simulador.html: abre um fluxograma pronto pelo link simulador.html#fluxograma=... (usado pela página de validação);
+  o projeto aberto antes fica no Desfazer. O "Sobre" ganhou a seção Validação, com o link.
+- index.html: entrou a novidade 5.44 e saiu a 5.36 (continuam 6); link "Validação" no rodapé. zh/index.html: link
+  no rodapé. sitemap.xml: a página nova.
+- tools/validacao/ e docs/validacao.md: os scripts que refazem a comparação a cada versão (validar.sh).
+
 SIMULA FÁCIL IA 5.43.0 – Cor pela temperatura nas correntes (21/12/2026)
 ==========================================================================
 

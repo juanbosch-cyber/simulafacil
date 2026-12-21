@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.42.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.42.1';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -2035,6 +2035,17 @@ body.mobile .canvas-bar .nota-btn .mx-t { display: none; } body.mobile .canvas-b
 .nota-txt { width: 100%; box-sizing: border-box; min-height: 160px; resize: vertical; font: 15px/1.45 var(--font); padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-md, 8px); background: var(--panel); color: var(--ink); }
 body.mobile .nota-txt { font-size: 16px; }
 .nota-lbl { display: block; font-weight: 700; margin: 8px 0 4px; }
+/* painel flutuante de escrita da caixa de texto, só com o fluxograma maximizado (5.42.1): o painel lateral fica atrás da tela cheia.
+   Fica no alto, para o teclado do celular não cobrir o campo */
+.nota-flut { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 16px)); box-sizing: border-box; z-index: 20;
+  background: var(--panel); color: var(--ink); border: 2px solid #8b3fd9; border-radius: 12px; padding: 10px 12px 12px; box-shadow: 0 8px 28px rgba(0,0,0,.22); }
+.nota-flut[hidden] { display: none; }
+.nota-flut .nf-tit { font: 700 15px var(--font-cond); color: #8b3fd9; margin: 0 0 2px; } .nota-flut .nf-dica { margin: 0 0 6px; }
+.nota-flut .nota-txt { min-height: 110px; max-height: 40vh; }
+.nota-flut .nf-acoes { display: flex; justify-content: flex-end; margin-top: 8px; } .nota-flut .nf-acoes button { min-height: 40px; padding: 0 22px; }
+body.mobile .nota-flut .nf-acoes button { min-height: var(--tap); }
+:root[data-theme="dark"] .nota-flut { border-color: #a77bf0; } :root[data-theme="dark"] .nota-flut .nf-tit { color: #c39bff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nota-flut { border-color: #a77bf0; } :root:not([data-theme="light"]) .nota-flut .nf-tit { color: #c39bff; } }
 @keyframes sfBorda { 0%, 100% { stroke: #8b3fd9; } 50% { stroke: #d6336c; } }
 .mega-leg { position: absolute; right: 10px; top: 10px; z-index: 5; max-width: 260px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; font-size: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
 .mega-leg summary { cursor: pointer; font-weight: 700; min-height: 28px; display: flex; align-items: center; }
@@ -2155,7 +2166,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.42.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.42.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2211,6 +2222,12 @@ body.kb .m-fab-ex { display: none; }
     </div>
     <div class="canvas-wrap" id="canvasWrap">
       <svg id="pfd" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fluxograma do processo"></svg>
+      <div class="nota-flut" id="notaFlut" role="dialog" aria-labelledby="notaFlutTit" hidden>
+        <p class="nf-tit" id="notaFlutTit">Caixa de texto</p>
+        <p class="small muted nf-dica">A primeira linha vira o título. Use Enter para mudar de linha.</p>
+        <textarea id="noteTextF" class="nota-txt" rows="5" maxlength="3000" translate="no" aria-labelledby="notaFlutTit"></textarea>
+        <div class="nf-acoes"><button type="button" id="notaFlutOk" class="primary">Concluir</button></div>
+      </div>
       <details class="mega-leg" id="megaLeg" hidden><summary>Cores das correntes</summary><ul>
         <li><i style="background:#8b3fd9"></i>Nuclear</li><li><i style="background:#2f8fe0"></i>Vento</li><li><i style="background:#e0a100"></i>Sol</li><li><i style="background:#0fa3a0"></i>Ondas</li>
         <li><i style="background:#d6336c"></i>Energia para o datacenter</li><li><i style="background:#4dabf7"></i>Água pura quente (aquecida nas GPUs)</li><li><i style="background:#1c7ed6"></i>Água pura fria</li>
@@ -2317,7 +2334,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.42.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.42.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -35355,13 +35372,34 @@ def pfr_transiente(P, nome):
     $('#emptyHint').hidden = true; notesChanged(); pfd.select({ kind: 'note', id }); openNoteEditor(true);
     return id;
   }
+  /* painel flutuante (5.42.1): com o fluxograma maximizado, o painel lateral fica escondido atrás da tela cheia;
+     o texto é escrito num painel por cima do fluxograma, que fecha no botão Concluir */
+  let notaFlutId = null, notaFlutUndo = false;
+  function showNoteFloat(selectAll) {
+    const sel = pfd.sel, n = sel && sel.kind === 'note' && (state.notes || []).find(x => x.id === sel.id); if (!n) return;
+    notaFlutId = n.id; notaFlutUndo = false;
+    const ta = $('#noteTextF'); ta.value = n.text; $('#notaFlut').hidden = false;
+    setTimeout(() => { ta.focus(); if (selectAll) ta.select(); }, 80);
+  }
+  function hideNoteFloat() {
+    if ($('#notaFlut').hidden) return;
+    $('#notaFlut').hidden = true; notaFlutId = null; notaFlutUndo = false;
+    if (pfd.sel && pfd.sel.kind === 'note') renderProps();   // o painel lateral mostra o texto novo
+  }
+  $('#noteTextF').addEventListener('input', () => {
+    const n = (state.notes || []).find(x => x.id === notaFlutId); if (!n) { hideNoteFloat(); return; }
+    if (!notaFlutUndo) { pushUndo(); notaFlutUndo = true; }
+    n.text = $('#noteTextF').value; notesChanged();
+  });
+  $('#notaFlutOk').onclick = hideNoteFloat;
   function openNoteEditor(selectAll) {
+    if (flowMax) { showNoteFloat(selectAll); return; }
     if (SF.mobile) setMView('props');
     setTimeout(() => { const t = $('#noteText'); if (!t) return; t.focus(); if (selectAll) t.select(); }, 80);
   }
   function deleteSelected() {
     const sel = pfd.sel; if (!sel) return; pushUndo();
-    if (sel.kind === 'note') { state.notes = (state.notes || []).filter(n => n.id !== sel.id); pfd.sel = null; notesChanged(); renderProps(); updateSelBar(); return; }
+    if (sel.kind === 'note') { state.notes = (state.notes || []).filter(n => n.id !== sel.id); pfd.sel = null; if (notaFlutId === sel.id) hideNoteFloat(); notesChanged(); renderProps(); updateSelBar(); return; }
     if (sel.kind === 'block') { state.blocks = state.blocks.filter(b => b.id !== sel.id); state.streams = state.streams.filter(s => s.from !== sel.id && s.to !== sel.id); }
     else state.streams = state.streams.filter(s => s.id !== sel.id);
     pfd.sel = null; afterChange(true); renderProps();
@@ -36597,6 +36635,7 @@ def pfr_transiente(P, nome):
     on = !!on; if (on === !!flowMax) return;
     if (on && chartsMax) setChartsMax(false);
     flowMax = on; document.body.classList.toggle('flow-max', on);
+    if (!on && typeof hideNoteFloat === 'function') hideNoteFloat();
     const b = $('#pfdMax'); if (b) { b.querySelector('.mx-t').textContent = on ? 'Restaurar' : 'Maximizar'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Restaurar a tela normal' : 'Maximizar o fluxograma');
       b.title = on ? 'Voltar à tela normal (Esc)' : 'Maximizar o fluxograma em tela cheia (duplo clique na barra também) · Esc volta'; }
     setTimeout(() => { pfd.render(); window.dispatchEvent(new Event('resize')); pfd.fit(on ? 0.08 : undefined); }, 60);   // maximizado: reduz o quanto for preciso para caber tudo

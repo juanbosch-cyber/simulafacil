@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: CC-BY-4.0 (texto dos roteiros; o código do site segue a GPL-3.0-only, veja README.md) -->
+<!-- Página gerada por tools/professor/gerar.js (não editar à mão; veja docs/professor.md) -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073b4c">
+<script>/* tema claro/escuro: a escolha fica salva no navegador e vale para todas as páginas do site.
+   Sem escolha salva, segue o tema do celular ou do computador. Os botões com data-theme-toggle trocam o tema. */
+(function () {
+  var d = document.documentElement, K = 'sf-tema', mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function salvo() { try { var t = localStorage.getItem(K); return t === 'dark' || t === 'light' ? t : null; } catch (e) { return null; } }
+  function sistema() { return mq && mq.matches ? 'dark' : 'light'; }
+  function mostra() {
+    var esc = d.getAttribute('data-theme') === 'dark';
+    var bs = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < bs.length; i++) { bs[i].setAttribute('aria-pressed', esc ? 'true' : 'false'); bs[i].title = esc ? 'Modo escuro ligado: toque para voltar ao claro' : 'Ligar o modo escuro'; }
+  }
+  function aplica(t, guarda) {
+    if (guarda) { try { localStorage.setItem(K, t); } catch (e) {} }
+    if (d.getAttribute('data-theme') === t) { mostra(); return; }
+    d.setAttribute('data-theme', t); mostra();
+    try { window.dispatchEvent(new CustomEvent('sf-tema', { detail: t })); } catch (e) {}
+  }
+  d.setAttribute('data-theme', salvo() || sistema());
+  if (mq) { var muda = function () { if (!salvo()) aplica(sistema()); }; if (mq.addEventListener) mq.addEventListener('change', muda); else if (mq.addListener) mq.addListener(muda); }
+  window.addEventListener('storage', function (e) { if (e.key === K) aplica(salvo() || sistema()); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-theme-toggle]');
+    if (b) aplica(d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
+  document.addEventListener('DOMContentLoaded', mostra);
+})();
+</script>
+<title>Para o professor — roteiros de aula do SIMULA FÁCIL IA</title>
+<meta name="description" content="8 roteiros de aula prontos para imprimir, com gabarito: termodinâmica, reatores, trocadores de calor e destilação no SIMULA FÁCIL IA. Uso livre no ensino (CC BY 4.0).">
+<link rel="canonical" href="https://juanbosch-cyber.github.io/simulafacil/professor.html">
+<link rel="icon" href="icon-192.png">
+<!-- fontes:inicio (gerado por tools/i18n/fontes-locais.js; não editar à mão) -->
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fontes/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fontes/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fontes/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fontes/ibm-plex-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fontes/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fontes/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:800;src:url(fontes/nunito-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:800;src:url(fontes/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:900;src:url(fontes/nunito-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:900;src:url(fontes/nunito-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<!-- fontes:fim -->
+<style>
+:root { --ink: #11262d; --muted: #4d6168; --line: #d6e1e4; --bg: #f3f8f8; --panel: #fff; --deep: #073b4c; --teal: #0a8f8c; --sun: #ffc93c; --gab: #fff6dc; --gab-line: #e8c55a;
+  --tap: 44px; --fun: "Nunito", "Segoe UI", sans-serif; --body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif; color-scheme: light; }
+:root[data-theme="dark"] { --ink: #e3ecef; --muted: #9db0b7; --line: #2a3a41; --bg: #0f1619; --panel: #162126; --teal: #2fd1c5; --gab: #2e2712; --gab-line: #8a7426; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+a { color: var(--teal); }
+.topo { background: linear-gradient(105deg, #073b4c 0%, #0a6f86 55%, #0a8f8c 100%); color: #fff; }
+.topo .barra { max-width: 1000px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 12px; }
+.topo .volta { color: #fff; text-decoration: none; font: 800 17px var(--fun); min-height: var(--tap); display: inline-flex; align-items: center; margin-right: auto; }
+.theme-btn { display: inline-grid; place-items: center; flex: none; width: var(--tap); height: var(--tap); padding: 0; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; background: rgba(255,255,255,.15); color: #fff; cursor: pointer; }
+.theme-btn:hover { background: rgba(255,255,255,.27); }
+.theme-btn svg { width: 22px; height: 22px; }
+:root[data-theme="dark"] .theme-btn .i-moon, :root:not([data-theme="dark"]) .theme-btn .i-sun { display: none; }
+.topo .capa { max-width: 1000px; margin: 0 auto; padding: 18px 16px 30px; }
+h1 { font: 900 clamp(28px, 5vw, 42px)/1.12 var(--fun); margin: 0 0 10px; }
+.capa p { margin: 0 0 8px; max-width: 70ch; color: #dff1f2; }
+main { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+.caixa { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-bottom: 22px; }
+.caixa h2, .tema h2 { font: 900 22px/1.2 var(--fun); margin: 0 0 10px; }
+.caixa ul { margin: 6px 0 0; padding-left: 20px; } .caixa li { margin: 4px 0; }
+.indice { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+.indice a { display: flex; align-items: center; gap: 8px; min-height: var(--tap); padding: 8px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 500; line-height: 1.3; }
+.indice b { font: 800 14px var(--fun); background: var(--deep); color: #fff; border-radius: 7px; padding: 1px 7px; flex: none; }
+:root[data-theme="dark"] .indice b, :root[data-theme="dark"] .rid { background: #0a6f86; }
+.tema { margin: 0 0 30px; scroll-margin-top: 12px; }
+.roteiro { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin: 0 0 16px; scroll-margin-top: 12px; }
+.roteiro header { display: flex; align-items: flex-start; gap: 10px; }
+.roteiro h3 { font: 800 20px/1.3 var(--fun); margin: 0; }
+.roteiro h4 { font: 800 16px var(--fun); margin: 16px 0 4px; color: var(--teal); }
+.rid { font: 800 14px var(--fun); background: var(--deep); color: #fff; border-radius: 8px; padding: 3px 8px; margin-top: 2px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 15px; margin: 6px 0 0; }
+.roteiro ul, .roteiro ol { margin: 4px 0; padding-left: 22px; } .roteiro li { margin: 5px 0; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+.abrir, .imprimir { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; border-radius: 99px; font: 600 16px var(--body); text-decoration: none; cursor: pointer; }
+.abrir { background: var(--teal); color: #fff; border: 0; }
+:root[data-theme="dark"] .abrir { color: #062326; }
+.imprimir { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.abrir:hover { filter: brightness(1.08); } .imprimir:hover { background: var(--bg); }
+.gab { background: var(--gab); border: 1px solid var(--gab-line); border-radius: 12px; padding: 0 14px; margin-top: 14px; }
+.gab summary { cursor: pointer; font-weight: 600; min-height: var(--tap); display: flex; align-items: center; }
+.gab ol { padding-bottom: 10px; }
+.so-papel { display: none; }
+.licenca { font-size: 15px; overflow-wrap: anywhere; }
+footer, .credito { overflow-wrap: anywhere; }
+footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 14px; }
+@media print {
+  @page { size: A4; margin: 15mm 14mm 16mm; }
+  :root, :root[data-theme="dark"] { --ink: #000; --muted: #333; --line: #999; --bg: #fff; --panel: #fff; --teal: #000; color-scheme: light; }
+  body { font-size: 11.5pt; line-height: 1.4; background: #fff; }
+  .topo, .caixa, .indice, .tema > h2, .nao-papel, footer { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .tema { margin: 0; }
+  .roteiro { border: 0; border-radius: 0; padding: 0; margin: 0; break-after: page; }
+  .roteiro:last-of-type { break-after: auto; }
+  body[data-imprimir] .roteiro:not(.alvo), body[data-imprimir] .tema:not(.tem-alvo) { display: none; }
+  .so-papel { display: block; }
+  .cab-aluno { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 10.5pt; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #999; }
+  .roteiro h4 { color: #000; break-after: avoid; }
+  .perg li { break-inside: avoid; }
+  .linhas { height: 22mm; border-bottom: 1px dotted #999; margin-bottom: 4mm; }
+  .credito { font-size: 8.5pt; color: #333; border-top: 1px solid #999; padding-top: 3px; margin: 10px 0 0; break-before: avoid; }
+  .cab-aluno small { flex-basis: 100%; font-size: 8pt; color: #333; }
+  body[data-imprimir] .roteiro.alvo { break-after: auto; }
+  .rid { background: #000; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="topo">
+  <div class="barra"><a class="volta" href="index.html">← SIMULA FÁCIL IA</a><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Modo escuro" title="Ligar o modo escuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.7A8.4 8.4 0 0 1 9.3 3.8a8.4 8.4 0 1 0 10.9 10.9z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M5.2 18.8l1.7-1.7M17.1 6.9l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="capa">
+    <h1>Para o professor</h1>
+    <p>8 roteiros de aula prontos, para turmas de graduação: objetivos, passo a passo no simulador, perguntas e gabarito. Cada roteiro imprime em folhas A4 para o aluno, com espaço para as respostas; o gabarito não sai na impressão.</p>
+    <p>Os números do gabarito vêm do próprio simulador (versão 5.46.0, 21/12/2026) e são refeitos a cada versão nova.</p>
+  </div>
+</div>
+<main>
+<section class="caixa licenca" aria-labelledby="uso">
+  <h2 id="uso">Uso livre no ensino</h2>
+  <ul>
+    <li><b>O simulador</b> é gratuito e de código aberto (licença GPL-3.0): use em aulas, provas, trabalhos, projetos e pesquisa, em qualquer instituição, sem pedir autorização.</li>
+    <li><b>Estes roteiros</b> estão sob a licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">CC BY 4.0</a>: copie, imprima, traduza e adapte à sua turma, citando a fonte: <i>SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – https://juanbosch-cyber.github.io/simulafacil/professor.html</i>.</li>
+    <li>Os resultados foram conferidos com referências independentes na <a href="validacao.html">página de validação</a>. Detalhes da licença no <a href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a">README do projeto</a>.</li>
+  </ul>
+  <div class="acoes"><button type="button" class="imprimir" data-imprimir="">🖨 Imprimir todos os roteiros</button></div>
+</section>
+<ul class="indice"><li><a href="#T1"><b>T1</b>Equilíbrio líquido–vapor: ponto de bolha, ponto de orvalho e flash</a></li><li><a href="#T2"><b>T2</b>Ciclo de Rankine: eficiência térmica e efeito da turbina e do condensador</a></li><li><a href="#R1"><b>R1</b>CSTR × PFR: conversão e volume para uma reação de 1ª ordem</a></li><li><a href="#R2"><b>R2</b>Reações em série no PFR: o tamanho certo para o produto intermediário</a></li><li><a href="#E1"><b>E1</b>Trocador casco e tubo: balanço, MLDT, fator F e área</a></li><li><a href="#E2"><b>E2</b>Pré-aquecimento da carga de uma coluna com corrente de energia</a></li><li><a href="#D1"><b>D1</b>McCabe–Thiele: refluxo mínimo e número de estágios na coluna etanol–água</a></li><li><a href="#D2"><b>D2</b>Coluna multicomponente pelo método shortcut (Fenske–Underwood–Gilliland)</a></li></ul>
+<section class="tema" id="termodinamica" aria-label="Termodinâmica"><h2>Termodinâmica</h2>
+<article class="roteiro" id="T1">
+<div class="so-papel cab-aluno"><span>Nome: ______________________________________</span><span>Turma: __________</span><span>Data: ___/___/____</span><small>SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</small></div>
+<header><span class="rid">T1</span><h3>Equilíbrio líquido–vapor: ponto de bolha, ponto de orvalho e flash</h3></header>
+<p class="meta"><span>⏱ 50 min</span><span>📚 Termodinâmica II, Operações Unitárias</span></p>
+<h4>Objetivos</h4><ul><li>Localizar os pontos de bolha e de orvalho de uma mistura binária ideal.</li><li>Resolver um flash isotérmico e conferir a regra da alavanca.</li><li>Ver o efeito da pressão sobre o equilíbrio.</li></ul>
+<h4>Conceitos</h4><p>Mistura ideal de benzeno e tolueno (lei de Raoult: y·P = x·Psat). Entre a temperatura de bolha e a de orvalho, a mistura se separa em vapor, mais rico no componente mais volátil (o benzeno), e líquido.</p>
+<div class="acoes nao-papel"><a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiRmxhc2ggYmVuemVub-KAk3RvbHVlbm8iLCJjb21wb25lbnRzIjpbImJlbnplbmUiLCJ0b2x1ZW5lIl0sIm1vZGVsIjoiSURFQUwiLCJibG9ja3MiOlt7ImlkIjoiRiIsInR5cGUiOiJmZWVkIiwibmFtZSI6IkJlbnplbm_igJN0b2x1ZW5vIDUwLzUwIiwicGFyYW1zIjp7IlQiOjI1LCJQIjoxLjAxMzI1LCJ2ZiI6IiIsImZsb3ciOjEwMCwiZmxvd1VuaXQiOiJrbW9sL2giLCJiYXNpcyI6Im1vbGFyIiwic29sdmVudCI6IiIsImNvbXBvc2l0aW9uIjp7ImJlbnplbmUiOjAuNSwidG9sdWVuZSI6MC41fX19LHsiaWQiOiJWIiwidHlwZSI6ImZsYXNoIiwibmFtZSI6IlZhc28gZmxhc2ggVi0xMDEiLCJwYXJhbXMiOnsibW9kZSI6IlQgZSBQIiwiVCI6OTUsIlAiOjEuMDEzMjUsInZmIjowLjV9fSx7ImlkIjoiUFYiLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJWYXBvciIsInBhcmFtcyI6e319LHsiaWQiOiJQTCIsInR5cGUiOiJwcm9kdWN0IiwibmFtZSI6IkzDrXF1aWRvIiwicGFyYW1zIjp7fX1dLCJzdHJlYW1zIjpbeyJpZCI6IlMxIiwibmFtZSI6IjEiLCJmcm9tIjoiRiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJWIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzIiLCJuYW1lIjoiVmFwb3IiLCJmcm9tIjoiViIsImZyb21Qb3J0IjoidmFwb3IiLCJ0byI6IlBWIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzMiLCJuYW1lIjoiTMOtcXVpZG8iLCJmcm9tIjoiViIsImZyb21Qb3J0IjoibGlxdWlkIiwidG8iOiJQTCIsInRvUG9ydCI6ImluIn1dfQ" target="_blank" rel="noopener">Abrir o flash no simulador ↗</a><button type="button" class="imprimir" data-imprimir="T1">🖨 Imprimir este roteiro</button></div>
+<h4>Passo a passo no simulador</h4><ol><li>Abra o flash no simulador. A alimentação tem 100 kmol/h de benzeno–tolueno 50/50 e o vaso V-101 está a 95 °C e 1 atm. Clique em Simular.</li><li>Clique no vaso V-101 e veja nos resultados a fração vaporizada; clique nas correntes Vapor e Líquido para ver as composições.</li><li>No V-101, troque a especificação para &quot;Fração vaporizada&quot; e use 0 (líquido saturado): a temperatura calculada é a de bolha. Depois use 1 (vapor saturado): é a de orvalho.</li><li>Volte para fração vaporizada 0 e mude a pressão do vaso para 2,0265 bar (2 atm).</li></ol>
+<h4>Perguntas</h4><ol class="perg"><li>Quais são as temperaturas de bolha e de orvalho da mistura 50/50 a 1 atm? Entre elas, o que acontece com a mistura?<div class="so-papel linhas"></div></li><li>A 95 °C e 1 atm, que fração da alimentação vaporiza? Quais as frações de benzeno no vapor e no líquido? Por que são diferentes?<div class="so-papel linhas"></div></li><li>Confira à mão a regra da alavanca: β = (z − x)/(y − x), com z = 0,5.<div class="so-papel linhas"></div></li><li>Com o vaso a 2 atm, qual é a nova temperatura de bolha? Explique o sentido da mudança.<div class="so-papel linhas"></div></li></ol>
+<details class="gab nao-papel"><summary>Gabarito para o professor (valores do simulador 5.46.0)</summary><ol><li>Bolha: 92,1 °C. Orvalho: 98,8 °C. Entre as duas, há vapor e líquido em equilíbrio, e a temperatura sobe à medida que a mistura vaporiza.</li><li>β = 0,431; y(benzeno) = 0,626; x(benzeno) = 0,404. O benzeno é mais volátil (tem maior pressão de vapor), por isso se concentra no vapor.</li><li>(0,5 − 0,404)/(0,626 − 0,404) = 0,431, igual à fração vaporizada do simulador.</li><li>117,5 °C. Com P maior, é preciso temperatura maior para que a soma x·Psat alcance P (as pressões de vapor crescem com T).</li></ol></details>
+<p class="so-papel credito">SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</p>
+</article>
+<article class="roteiro" id="T2">
+<div class="so-papel cab-aluno"><span>Nome: ______________________________________</span><span>Turma: __________</span><span>Data: ___/___/____</span><small>SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</small></div>
+<header><span class="rid">T2</span><h3>Ciclo de Rankine: eficiência térmica e efeito da turbina e do condensador</h3></header>
+<p class="meta"><span>⏱ 100 min</span><span>📚 Termodinâmica I e II</span></p>
+<h4>Objetivos</h4><ul><li>Calcular trabalho, calor e eficiência de um ciclo de Rankine simples.</li><li>Ver o efeito da eficiência isentrópica da turbina.</li><li>Ver o efeito da pressão de condensação.</li></ul>
+<h4>Conceitos</h4><p>Vapor a 80 bar e 550 °C expande numa turbina até 0,1 bar, condensa até líquido saturado, é bombeado a 80 bar e volta a ser aquecido na caldeira. Eficiência térmica: η = (Ẇ_turbina − Ẇ_bomba)/Q̇_caldeira. Propriedades da água pelas tabelas de vapor (IAPWS-IF97).</p>
+<div class="acoes nao-papel"><a class="abrir" href="simulador.html?exemplo=ciclo-rankine-simples" target="_blank" rel="noopener">Abrir o ciclo de Rankine no simulador ↗</a><button type="button" class="imprimir" data-imprimir="T2">🖨 Imprimir este roteiro</button></div>
+<h4>Passo a passo no simulador</h4><ol><li>Abra o ciclo de Rankine no simulador e clique em Simular. A vazão de vapor é 1 kg/s.</li><li>Clique na turbina TB-101: os resultados trazem a tabela do ciclo (potências, calores e eficiência) e o diagrama T–s.</li><li>Mude a eficiência isentrópica da turbina de 0,87 para 1 e simule de novo. Anote e volte para 0,87.</li><li>Mude a pressão de saída da turbina (pressão do condensador) de 0,1 para 0,2 bar e simule de novo.</li></ol>
+<h4>Perguntas</h4><ol class="perg"><li>Quais são a potência da turbina, a potência da bomba e o calor fornecido na caldeira? Calcule a eficiência térmica e compare com o simulador.<div class="so-papel linhas"></div></li><li>Qual a razão de trabalho reverso Ẇ_b/Ẇ_t? Por que ela é tão pequena num ciclo a vapor?<div class="so-papel linhas"></div></li><li>Qual o título do vapor na saída da turbina real? E com a turbina ideal (eficiência 1), qual o título e a eficiência do ciclo?<div class="so-papel linhas"></div></li><li>Com o condensador a 0,2 bar, qual a eficiência? Por que ela cai?<div class="so-papel linhas"></div></li></ol>
+<details class="gab nao-papel"><summary>Gabarito para o professor (valores do simulador 5.46.0)</summary><ol><li>Ẇ_t = 1.168,1 kW; Ẇ_b = 9,50 kW; Q̇ = 3.320,5 kW. η = (1.168,1 − 9,50)/3.320,5 = 34,9 %.</li><li>0,0081. A bomba comprime líquido, de volume específico cerca de mil vezes menor que o do vapor, e o trabalho de compressão é ∫v·dP.</li><li>Real: título 0,904. Ideal: título 0,831 e η = 40,2 %. As perdas da turbina reduzem o trabalho e deixam o vapor de saída mais seco (o atrito aquece o vapor).</li><li>η = 33,2 % (era 34,9 %). A temperatura de condensação sobe (rejeita-se calor a temperatura mais alta), e a turbina tem menos queda de entalpia para aproveitar.</li></ol></details>
+<p class="so-papel credito">SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</p>
+</article>
+</section>
+<section class="tema" id="reatores" aria-label="Reatores"><h2>Reatores</h2>
+<article class="roteiro" id="R1">
+<div class="so-papel cab-aluno"><span>Nome: ______________________________________</span><span>Turma: __________</span><span>Data: ___/___/____</span><small>SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</small></div>
+<header><span class="rid">R1</span><h3>CSTR × PFR: conversão e volume para uma reação de 1ª ordem</h3></header>
+<p class="meta"><span>⏱ 50 min</span><span>📚 Cálculo de Reatores I</span></p>
+<h4>Objetivos</h4><ul><li>Comparar CSTR e PFR com o mesmo tempo espacial.</li><li>Conferir as equações de projeto de 1ª ordem.</li><li>Dimensionar o volume para 90 % de conversão.</li></ul>
+<h4>Conceitos</h4><p>Reação A → B em fase líquida, −r_A = k·C_A com k = 0,01 s⁻¹, vazão de 2 L/s e C_A0 = 2 mol/L. Tempo espacial τ = V/Q. CSTR: X = kτ/(1 + kτ). PFR: X = 1 − e^(−kτ).</p>
+<div class="acoes nao-papel"><a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiQ1NUUiwgMcKqIG9yZGVtIiwiY29tcG9uZW50cyI6WyJ3YXRlciIsImNvbXAtQSIsImNvbXAtQiJdLCJtb2RlbCI6Ik5SVEwiLCJibG9ja3MiOlt7ImlkIjoiRiIsInR5cGUiOiJmZWVkIiwibmFtZSI6IkFsaW1lbnRhw6fDo28gKDIgTC9zLCBDX0EwID0gMiBtb2wvTCkiLCJwYXJhbXMiOnsiVCI6MjUsIlAiOjEuNSwidmYiOiIiLCJmbG93IjoyLCJmbG93VW5pdCI6IkwvcyIsImJhc2lzIjoiY29uY2VudHJhw6fDo28gKG1vbC9MKSIsInNvbHZlbnQiOiJ3YXRlciIsImNvbXBvc2l0aW9uIjp7ImNvbXAtQSI6Mn19fSx7ImlkIjoiUiIsInR5cGUiOiJjc3RyIiwibmFtZSI6IkNTVFIgUi0xMDEiLCJwYXJhbXMiOnsiViI6MC4yLCJtb2RlIjoiY29udMOtbnVvIiwic3RhcnQiOiJyZWdpbWUgcGVybWFuZW50ZSIsInRoZXJtYWwiOiJpc290w6lybWljbyIsIlQiOjI1LCJyZWFjdGlvbnMiOlt7InN0b2ljaCI6eyJjb21wLUEiOi0xLCJjb21wLUIiOjF9LCJvcmRlcnMiOnsiY29tcC1BIjoxfSwiayI6MC4wMSwiVHJlZiI6MjUsIkVhIjowLCJkSCI6MH1dfX0seyJpZCI6IlAiLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJQcm9kdXRvIiwicGFyYW1zIjp7fX1dLCJzdHJlYW1zIjpbeyJpZCI6IlMxIiwibmFtZSI6IjEiLCJmcm9tIjoiRiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJSIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzIiLCJuYW1lIjoiMiIsImZyb20iOiJSIiwiZnJvbVBvcnQiOiJvdXQiLCJ0byI6IlAiLCJ0b1BvcnQiOiJpbiJ9XX0" target="_blank" rel="noopener">Abrir o CSTR ↗</a><a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiUEZSLCAxwqogb3JkZW0iLCJjb21wb25lbnRzIjpbIndhdGVyIiwiY29tcC1BIiwiY29tcC1CIl0sIm1vZGVsIjoiTlJUTCIsImJsb2NrcyI6W3siaWQiOiJGIiwidHlwZSI6ImZlZWQiLCJuYW1lIjoiQWxpbWVudGHDp8OjbyAoMiBML3MsIENfQTAgPSAyIG1vbC9MKSIsInBhcmFtcyI6eyJUIjoyNSwiUCI6MS41LCJ2ZiI6IiIsImZsb3ciOjIsImZsb3dVbml0IjoiTC9zIiwiYmFzaXMiOiJjb25jZW50cmHDp8OjbyAobW9sL0wpIiwic29sdmVudCI6IndhdGVyIiwiY29tcG9zaXRpb24iOnsiY29tcC1BIjoyfX19LHsiaWQiOiJSIiwidHlwZSI6InBmciIsIm5hbWUiOiJQRlIgUi0xMDIiLCJwYXJhbXMiOnsiViI6MC4yLCJEIjowLjIsIm1vZGUiOiJwZXJtYW5lbnRlIiwic3RhcnQiOiJyZWdpbWUgcGVybWFuZW50ZSIsInBoYXNlIjoibMOtcXVpZGEiLCJ0aGVybWFsIjoiaXNvdMOpcm1pY28iLCJUIjoyNSwiY2VsbHMiOjYwLCJyZWFjdGlvbnMiOlt7InN0b2ljaCI6eyJjb21wLUEiOi0xLCJjb21wLUIiOjF9LCJvcmRlcnMiOnsiY29tcC1BIjoxfSwiayI6MC4wMSwiVHJlZiI6MjUsIkVhIjowLCJkSCI6MH1dfX0seyJpZCI6IlAiLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJQcm9kdXRvIiwicGFyYW1zIjp7fX1dLCJzdHJlYW1zIjpbeyJpZCI6IlMxIiwibmFtZSI6IjEiLCJmcm9tIjoiRiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJSIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzIiLCJuYW1lIjoiMiIsImZyb20iOiJSIiwiZnJvbVBvcnQiOiJvdXQiLCJ0byI6IlAiLCJ0b1BvcnQiOiJpbiJ9XX0" target="_blank" rel="noopener">Abrir o PFR ↗</a><button type="button" class="imprimir" data-imprimir="R1">🖨 Imprimir este roteiro</button></div>
+<h4>Passo a passo no simulador</h4><ol><li>Abra o CSTR (V = 0,2 m³) e clique em Simular. Leia a conversão de A nos resultados do reator.</li><li>Abra o PFR (também V = 0,2 m³) e faça o mesmo.</li><li>No CSTR, mude o volume para 1,8 m³; no PFR, para 0,4605 m³. Simule os dois.</li></ol>
+<h4>Perguntas</h4><ol class="perg"><li>Qual o tempo espacial dos dois reatores? Quais as conversões no CSTR e no PFR?<div class="so-papel linhas"></div></li><li>Confira as duas conversões com as equações de projeto.<div class="so-papel linhas"></div></li><li>Calcule à mão o volume de cada reator para 90 % de conversão e confira no simulador.<div class="so-papel linhas"></div></li><li>Por que o PFR converte mais com o mesmo volume, para esta reação?<div class="so-papel linhas"></div></li></ol>
+<details class="gab nao-papel"><summary>Gabarito para o professor (valores do simulador 5.46.0)</summary><ol><li>τ = 0,2 m³ / 0,002 m³/s = 100 s nos dois. CSTR: X = 0,500; PFR: X = 0,632.</li><li>CSTR: 1·100·0,01/(1 + 1) = 0,500. PFR: 1 − e^(−1) = 0,632. Os valores do simulador batem.</li><li>CSTR: τ = X/[k(1 − X)] = 900 s, V = 1,8 m³ (simulador: X = 0,900). PFR: τ = −ln(1 − X)/k = 230,3 s, V = 0,4605 m³ (simulador: X = 0,900). O CSTR precisa de quase 4 vezes o volume.</li><li>No CSTR todo o volume opera na concentração de saída, a mais baixa; no PFR a concentração cai aos poucos, e a velocidade média (k·C_A) é maior. Para ordem positiva, o PFR sempre ganha.</li></ol></details>
+<p class="so-papel credito">SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</p>
+</article>
+<article class="roteiro" id="R2">
+<div class="so-papel cab-aluno"><span>Nome: ______________________________________</span><span>Turma: __________</span><span>Data: ___/___/____</span><small>SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</small></div>
+<header><span class="rid">R2</span><h3>Reações em série no PFR: o tamanho certo para o produto intermediário</h3></header>
+<p class="meta"><span>⏱ 100 min</span><span>📚 Cálculo de Reatores I e II</span></p>
+<h4>Objetivos</h4><ul><li>Ver o rendimento do intermediário B passar por um máximo.</li><li>Calcular o tempo espacial ótimo de reações em série.</li><li>Discutir seletividade × conversão.</li></ul>
+<h4>Conceitos</h4><p>Reações A → B → C, de 1ª ordem, com k₁ = 0,035 s⁻¹ e k₂ = 0,01 s⁻¹, em PFR isotérmico com 2 L/s. Rendimento de B: C_B/C_A0 = k₁/(k₂ − k₁)·(e^(−k₁τ) − e^(−k₂τ)). O máximo fica em τ_ótimo = ln(k₂/k₁)/(k₂ − k₁).</p>
+<div class="acoes nao-papel"><a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiUEZSLCBBIOKGkiBCIOKGkiBDIiwiY29tcG9uZW50cyI6WyJ3YXRlciIsImNvbXAtQSIsImNvbXAtQiIsImNvbXAtQyJdLCJtb2RlbCI6Ik5SVEwiLCJibG9ja3MiOlt7ImlkIjoiRiIsInR5cGUiOiJmZWVkIiwibmFtZSI6IkFsaW1lbnRhw6fDo28gKDIgTC9zLCBDX0EwID0gMiBtb2wvTCkiLCJwYXJhbXMiOnsiVCI6MjUsIlAiOjEuNSwidmYiOiIiLCJmbG93IjoyLCJmbG93VW5pdCI6IkwvcyIsImJhc2lzIjoiY29uY2VudHJhw6fDo28gKG1vbC9MKSIsInNvbHZlbnQiOiJ3YXRlciIsImNvbXBvc2l0aW9uIjp7ImNvbXAtQSI6Mn19fSx7ImlkIjoiUiIsInR5cGUiOiJwZnIiLCJuYW1lIjoiUEZSIFItMTAyIiwicGFyYW1zIjp7IlYiOjAuMSwiRCI6MC4yLCJtb2RlIjoicGVybWFuZW50ZSIsInN0YXJ0IjoicmVnaW1lIHBlcm1hbmVudGUiLCJwaGFzZSI6ImzDrXF1aWRhIiwidGhlcm1hbCI6Imlzb3TDqXJtaWNvIiwiVCI6MjUsImNlbGxzIjo2MCwicmVhY3Rpb25zIjpbeyJzdG9pY2giOnsiY29tcC1BIjotMSwiY29tcC1CIjoxfSwib3JkZXJzIjp7ImNvbXAtQSI6MX0sImsiOjAuMDM1LCJUcmVmIjoyNSwiRWEiOjAsImRIIjowfSx7InN0b2ljaCI6eyJjb21wLUIiOi0xLCJjb21wLUMiOjF9LCJvcmRlcnMiOnsiY29tcC1CIjoxfSwiayI6MC4wMSwiVHJlZiI6MjUsIkVhIjowLCJkSCI6MH1dfX0seyJpZCI6IlAiLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJQcm9kdXRvIiwicGFyYW1zIjp7fX1dLCJzdHJlYW1zIjpbeyJpZCI6IlMxIiwibmFtZSI6IjEiLCJmcm9tIjoiRiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJSIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzIiLCJuYW1lIjoiMiIsImZyb20iOiJSIiwiZnJvbVBvcnQiOiJvdXQiLCJ0byI6IlAiLCJ0b1BvcnQiOiJpbiJ9XX0" target="_blank" rel="noopener">Abrir o PFR com reações em série ↗</a><button type="button" class="imprimir" data-imprimir="R2">🖨 Imprimir este roteiro</button></div>
+<h4>Passo a passo no simulador</h4><ol><li>Abra o PFR com reações em série (V = 0,1 m³) e clique em Simular.</li><li>Clique na corrente de saída: o rendimento de B é a fração de B dividida pela soma das frações de A, B e C (a água fica de fora).</li><li>Repita com V = 0,025; 0,05; 0,2 e 0,4 m³ e monte a tabela τ × rendimento de B.</li></ol>
+<h4>Perguntas</h4><ol class="perg"><li>Monte a tabela de rendimento de B (C_B/C_A0) para τ = 12,5; 25; 50; 100 e 200 s.<div class="so-papel linhas"></div></li><li>Calcule à mão o tempo espacial ótimo e o rendimento máximo de B. Qual volume de reator isso dá?<div class="so-papel linhas"></div></li><li>Com V = 0,4 m³, a conversão de A é maior ou menor que com 0,1 m³? E o rendimento de B? O que isso ensina sobre o objetivo do reator?<div class="so-papel linhas"></div></li></ol>
+<details class="gab nao-papel"><summary>Gabarito para o professor (valores do simulador 5.46.0)</summary><ol><li>τ = 12,5 s: 0,332; 25 s: 0,507; 50 s: 0,606; 100 s: 0,473; 200 s: 0,188.</li><li>τ_ótimo = ln(0,01/0,035)/(0,01 − 0,035) = 50,1 s, V = 0,1 m³. Rendimento máximo = (k₁/k₂)^(k₂/(k₂ − k₁)) = 3,5^(−0,4) = 0,606, que confere com 0,606 no simulador.</li><li>Conversão: 0,999 contra 0,826; rendimento de B: 0,188 contra 0,606. Reator grande demais converte mais A, mas transforma o produto B em C: quando B é o produto, o critério é o rendimento, não a conversão.</li></ol></details>
+<p class="so-papel credito">SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</p>
+</article>
+</section>
+<section class="tema" id="trocadores-e-energia" aria-label="Trocadores e energia"><h2>Trocadores e energia</h2>
+<article class="roteiro" id="E1">
+<div class="so-papel cab-aluno"><span>Nome: ______________________________________</span><span>Turma: __________</span><span>Data: ___/___/____</span><small>SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</small></div>
+<header><span class="rid">E1</span><h3>Trocador casco e tubo: balanço, MLDT, fator F e área</h3></header>
+<p class="meta"><span>⏱ 100 min</span><span>📚 Transferência de Calor, Operações Unitárias</span></p>
+<h4>Objetivos</h4><ul><li>Fazer o balanço de energia de um trocador água–água.</li><li>Calcular a média logarítmica e o fator de correção F.</li><li>Ver como cascos em série e o coeficiente U mudam a área.</li></ul>
+<h4>Conceitos</h4><p>Água quente (2 kg/s) esfria de 90 para 50 °C aquecendo água fria (3 kg/s, 20 °C) num trocador 1–2 (1 passe no casco, 2 nos tubos), com U = 800 W/(m²·K). Q = U·A·F·ΔT_ml, com ΔT_ml calculada em contracorrente e F &lt; 1 corrigindo o escoamento misto.</p>
+<div class="acoes nao-papel"><a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiVHJvY2Fkb3IgY2FzY28gZSB0dWJvIMOhZ3Vh4oCTw6FndWEiLCJjb21wb25lbnRzIjpbIndhdGVyIl0sIm1vZGVsIjoiSURFQUwiLCJibG9ja3MiOlt7ImlkIjoiRlEiLCJ0eXBlIjoiZmVlZCIsIm5hbWUiOiLDgWd1YSBxdWVudGUgKDIga2cvcywgOTAgwrBDKSIsInBhcmFtcyI6eyJUIjo5MCwiUCI6MiwidmYiOiIiLCJmbG93IjoyLCJmbG93VW5pdCI6ImtnL3MiLCJiYXNpcyI6Im1vbGFyIiwic29sdmVudCI6IiIsImNvbXBvc2l0aW9uIjp7IndhdGVyIjoxfX19LHsiaWQiOiJGRiIsInR5cGUiOiJmZWVkIiwibmFtZSI6IsOBZ3VhIGZyaWEgKDMga2cvcywgMjAgwrBDKSIsInBhcmFtcyI6eyJUIjoyMCwiUCI6MiwidmYiOiIiLCJmbG93IjozLCJmbG93VW5pdCI6ImtnL3MiLCJiYXNpcyI6Im1vbGFyIiwic29sdmVudCI6IiIsImNvbXBvc2l0aW9uIjp7IndhdGVyIjoxfX19LHsiaWQiOiJYIiwidHlwZSI6Imh4X3NoZWxsIiwibmFtZSI6IlRyb2NhZG9yIEUtMTAxIiwicGFyYW1zIjp7InNwZWMiOiJUIHNhw61kYSBxdWVudGUiLCJ2YWx1ZSI6NTAsIlUiOjgwMCwic2hlbGxQYXNzZXMiOiIxIiwidHViZVBhc3NlcyI6IjIifX0seyJpZCI6IlBRIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiUXVlbnRlIChzYcOtZGEpIiwicGFyYW1zIjp7fX0seyJpZCI6IlBGIiwidHlwZSI6InByb2R1Y3QiLCJuYW1lIjoiRnJpYSAoc2HDrWRhKSIsInBhcmFtcyI6e319XSwic3RyZWFtcyI6W3siaWQiOiJTMSIsIm5hbWUiOiIxIiwiZnJvbSI6IkZRIiwiZnJvbVBvcnQiOiJvdXQiLCJ0byI6IlgiLCJ0b1BvcnQiOiJob3RfaW4ifSx7ImlkIjoiUzIiLCJuYW1lIjoiMiIsImZyb20iOiJGRiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJYIiwidG9Qb3J0IjoiY29sZF9pbiJ9LHsiaWQiOiJTMyIsIm5hbWUiOiIzIiwiZnJvbSI6IlgiLCJmcm9tUG9ydCI6ImhvdF9vdXQiLCJ0byI6IlBRIiwidG9Qb3J0IjoiaW4ifSx7ImlkIjoiUzQiLCJuYW1lIjoiNCIsImZyb20iOiJYIiwiZnJvbVBvcnQiOiJjb2xkX291dCIsInRvIjoiUEYiLCJ0b1BvcnQiOiJpbiJ9XX0" target="_blank" rel="noopener">Abrir o trocador no simulador ↗</a><button type="button" class="imprimir" data-imprimir="E1">🖨 Imprimir este roteiro</button></div>
+<h4>Passo a passo no simulador</h4><ol><li>Abra o trocador no simulador e clique em Simular. Clique no trocador E-101 para ver os resultados e o gráfico T × Q.</li><li>Mude &quot;Passes no casco&quot; de 1 para 2 (dois cascos em série) e simule. Volte para 1.</li><li>Mude o coeficiente global U de 800 para 1600 W/(m²·K) e simule.</li></ol>
+<h4>Perguntas</h4><ol class="perg"><li>Qual a carga térmica e a temperatura de saída da água fria? Confira com Q = ṁ·c_p·ΔT nos dois lados (c_p ≈ 4,18 kJ/(kg·K)).<div class="so-papel linhas"></div></li><li>Calcule a média logarítmica em contracorrente e compare com o simulador. Qual o fator F e por que ele é menor que 1?<div class="so-papel linhas"></div></li><li>Qual a área de troca? Confira com A = Q/(U·F·ΔT_ml).<div class="so-papel linhas"></div></li><li>Com dois cascos em série, o que acontece com F e com a área? E com U dobrado?<div class="so-papel linhas"></div></li></ol>
+<details class="gab nao-papel"><summary>Gabarito para o professor (valores do simulador 5.46.0)</summary><ol><li>Q = 335,4 kW; água fria sai a 46,7 °C. Lado quente: 2·4,18·40 ≈ 334 kW; lado frio: 3·4,18·(46,7 − 20) ≈ 335,4 kW.</li><li>ΔT₁ = 90 − 46,7, ΔT₂ = 50 − 20 = 30 °C; ΔT_ml = 36,2 °C. F = 0,844: no trocador 1–2, um dos passes nos tubos anda no mesmo sentido do casco, e a força motriz média fica menor que em contracorrente pura.</li><li>A = 13,7 m² = 335,4·1000/(800·0,844·36,2).</li><li>Dois cascos: F = 0,965 e A = 12,0 m² (o arranjo se aproxima da contracorrente). U = 1600: A = 6,9 m², a metade, porque A é inversamente proporcional a U.</li></ol></details>
+<p class="so-papel credito">SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</p>
+</article>
+<article class="roteiro" id="E2">
+<div class="so-papel cab-aluno"><span>Nome: ______________________________________</span><span>Turma: __________</span><span>Data: ___/___/____</span><small>SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</small></div>
+<header><span class="rid">E2</span><h3>Pré-aquecimento da carga de uma coluna com corrente de energia</h3></header>
+<p class="meta"><span>⏱ 50 min</span><span>📚 Operações Unitárias, Integração Energética</span></p>
+<h4>Objetivos</h4><ul><li>Usar uma corrente de energia para levar calor a um aquecedor.</li><li>Ver para onde vai o calor do pré-aquecimento numa coluna.</li><li>Discutir por que pré-aquecer compensa.</li></ul>
+<h4>Conceitos</h4><p>A carga de uma coluna etanol–água (100 kmol/h, 10 % de etanol, 25 °C) recebe 100 kW num pré-aquecedor ligado a uma corrente de energia E1. A coluna tem 20 estágios, R = 3,15 e D = 12,4 kmol/h. O ponto de bolha da carga é 86,3 °C.</p>
+<div class="acoes nao-papel"><a class="abrir" href="simulador.html?exemplo=energia-coluna" target="_blank" rel="noopener">Abrir o exemplo no simulador ↗</a><button type="button" class="imprimir" data-imprimir="E2">🖨 Imprimir este roteiro</button></div>
+<h4>Passo a passo no simulador</h4><ol><li>Abra o exemplo e clique em Simular. Clique no aquecedor HT-1 e na coluna DC-01 para ver os resultados.</li><li>Clique na corrente de energia E1 e mude Q para 50 kW; simule. Depois use 0 kW e simule de novo.</li></ol>
+<h4>Perguntas</h4><ol class="perg"><li>Com 100 kW, a que temperatura a carga entra na coluna? Ela entra como líquido saturado?<div class="so-papel linhas"></div></li><li>Anote a carga do refervedor com 0, 50 e 100 kW de pré-aquecimento. Some ao calor do pré-aquecedor. O que você observa?<div class="so-papel linhas"></div></li><li>Se o total não muda, por que pré-aquecer a carga?<div class="so-papel linhas"></div></li></ol>
+<details class="gab nao-papel"><summary>Gabarito para o professor (valores do simulador 5.46.0)</summary><ol><li>68,5 °C, abaixo do ponto de bolha (86,3 °C): entra como líquido sub-resfriado (q &gt; 1).</li><li>0 kW: Q_r = 723 kW. 50 kW: 673 kW (total 723 kW). 100 kW: 623 kW (total 723 kW). A soma fica constante: o calor do pré-aquecedor só substitui o do refervedor, porque o destilado e o fundo não mudam.</li><li>Porque o pré-aquecedor trabalha abaixo de 86 °C e pode usar uma fonte de calor mais barata (vapor de baixa pressão, condensado quente ou calor recuperado de outra corrente), enquanto o refervedor, a 100 °C, precisa de vapor mais quente.</li></ol></details>
+<p class="so-papel credito">SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</p>
+</article>
+</section>
+<section class="tema" id="destilacao" aria-label="Destilação"><h2>Destilação</h2>
+<article class="roteiro" id="D1">
+<div class="so-papel cab-aluno"><span>Nome: ______________________________________</span><span>Turma: __________</span><span>Data: ___/___/____</span><small>SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</small></div>
+<header><span class="rid">D1</span><h3>McCabe–Thiele: refluxo mínimo e número de estágios na coluna etanol–água</h3></header>
+<p class="meta"><span>⏱ 100 min</span><span>📚 Operações Unitárias III (Transferência de Massa)</span></p>
+<h4>Objetivos</h4><ul><li>Ler na construção de McCabe–Thiele o refluxo mínimo e os estágios mínimos.</li><li>Ver como o número de estágios cai com o refluxo.</li><li>Entender o ponto de pinça tangente do etanol–água.</li></ul>
+<h4>Conceitos</h4><p>Coluna binária com alimentação de 100 kmol/h a 10 % de etanol, como líquido saturado (q = 1), destilado com 80 % e fundo com 1 % de etanol. O equilíbrio vem de Margules + Antoine. Refluxo total dá os estágios mínimos; refluxo mínimo dá infinitos estágios.</p>
+<div class="acoes nao-papel"><a class="abrir" href="simulador.html#fluxograma=eyJuYW1lIjoiTWNDYWJl4oCTVGhpZWxlIGV0YW5vbOKAk8OhZ3VhIiwiY29tcG9uZW50cyI6WyJldGhhbm9sIiwid2F0ZXIiXSwibW9kZWwiOiJOUlRMIiwiYmxvY2tzIjpbeyJpZCI6IkYiLCJ0eXBlIjoiZmVlZCIsIm5hbWUiOiJBbGltZW50YcOnw6NvICgxMCAlIGRlIGV0YW5vbCkiLCJwYXJhbXMiOnsiVCI6IiIsIlAiOjEuMDEzMjUsInZmIjowLCJmbG93IjoxMDAsImZsb3dVbml0Ijoia21vbC9oIiwiYmFzaXMiOiJtb2xhciIsInNvbHZlbnQiOiIiLCJjb21wb3NpdGlvbiI6eyJldGhhbm9sIjowLjEsIndhdGVyIjowLjl9fX0seyJpZCI6IlQxIiwidHlwZSI6ImNvbHVtbl9yZWZsdXgiLCJuYW1lIjoiQ29sdW5hIFQtMTAxIiwicGFyYW1zIjp7IlIiOjIuNSwiUXByZSI6MCwibGsiOiJldGhhbm9sIiwiaGsiOiJ3YXRlciIsInhEIjowLjgsInhCIjowLjAxLCJxIjoxLCJOIjoyMCwiTmYiOjEwLCJ2bGUiOiJNYXJndWxlcyArIEFudG9pbmUgKGNvbW8gbm8gY8OzZGlnbyBvcmlnaW5hbCkiLCJBMTIiOjEuNjAyMiwiQTIxIjowLjc5NDcsImFudDEiOiI4LjA0NDk0IDE1NTQuMyAyMjIuNjUiLCJhbnQyIjoiOC4wNzEzMSAxNzMwLjYzIDIzMy40MjYiLCJQIjoxLjAxMzI1fX0seyJpZCI6IkQiLCJ0eXBlIjoicHJvZHVjdCIsIm5hbWUiOiJEZXN0aWxhZG8iLCJwYXJhbXMiOnt9fSx7ImlkIjoiVyIsInR5cGUiOiJwcm9kdWN0IiwibmFtZSI6IkZ1bmRvIiwicGFyYW1zIjp7fX1dLCJzdHJlYW1zIjpbeyJpZCI6IlMxIiwibmFtZSI6IjEiLCJmcm9tIjoiRiIsImZyb21Qb3J0Ijoib3V0IiwidG8iOiJUMSIsInRvUG9ydCI6ImZlZWQifSx7ImlkIjoiUzIiLCJuYW1lIjoiRCIsImZyb20iOiJUMSIsImZyb21Qb3J0IjoiZGlzdGlsbGF0ZSIsInRvIjoiRCIsInRvUG9ydCI6ImluIn0seyJpZCI6IlMzIiwibmFtZSI6IlciLCJmcm9tIjoiVDEiLCJmcm9tUG9ydCI6ImJvdHRvbXMiLCJ0byI6IlciLCJ0b1BvcnQiOiJpbiJ9XX0" target="_blank" rel="noopener">Abrir a coluna no simulador ↗</a><button type="button" class="imprimir" data-imprimir="D1">🖨 Imprimir este roteiro</button></div>
+<h4>Passo a passo no simulador</h4><ol><li>Abra a coluna no simulador e clique em Simular. Clique na coluna T-101: os resultados trazem o diagrama de McCabe–Thiele.</li><li>Leia o refluxo mínimo, os estágios mínimos e os estágios necessários com R = 2,5.</li><li>Mude a razão de refluxo para 1,5 e depois para 4, simulando a cada vez.</li></ol>
+<h4>Perguntas</h4><ol class="perg"><li>Quais o refluxo mínimo e os estágios mínimos? Quanto vale R/Rmín no projeto com R = 2,5?<div class="so-papel linhas"></div></li><li>No diagrama, onde a reta de operação toca a curva de equilíbrio no refluxo mínimo? Por que não é na alimentação?<div class="so-papel linhas"></div></li><li>Monte a tabela R × estágios necessários (R = 1,5; 2,5; 4). Que compromisso de custo ela mostra?<div class="so-papel linhas"></div></li><li>Quais as temperaturas do topo e do fundo? O fundo tem 99 % de água: por que ele não ferve a 100 °C?<div class="so-papel linhas"></div></li></ol>
+<details class="gab nao-papel"><summary>Gabarito para o professor (valores do simulador 5.46.0)</summary><ol><li>Rmín = 1,163; estágios mínimos (refluxo total) = 6,83; R/Rmín = 2,15.</li><li>A curva do etanol–água é côncava para cima perto do azeótropo: a reta de retificação encosta na curva entre a alimentação e o destilado (pinça tangente), antes de chegar à linha q.</li><li>R = 1,5: 19,88; R = 2,5: 11,50; R = 4: 9,17 estágios. Mais refluxo exige menos estágios (coluna mais baixa) e mais vapor no refervedor (energia). O ótimo costuma ficar em R = 1,2 a 1,5·Rmín.</li><li>Topo: 78,6 °C; fundo: 97,5 °C. O etanol é muito mais volátil que a água e, na mistura, ainda tem atividade alta (coeficiente de atividade grande a diluição infinita): 1 % dele já baixa o ponto de bolha em cerca de 2,5 °C.</li></ol></details>
+<p class="so-papel credito">SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</p>
+</article>
+<article class="roteiro" id="D2">
+<div class="so-papel cab-aluno"><span>Nome: ______________________________________</span><span>Turma: __________</span><span>Data: ___/___/____</span><small>SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</small></div>
+<header><span class="rid">D2</span><h3>Coluna multicomponente pelo método shortcut (Fenske–Underwood–Gilliland)</h3></header>
+<p class="meta"><span>⏱ 50 min</span><span>📚 Operações Unitárias III, Projeto</span></p>
+<h4>Objetivos</h4><ul><li>Usar o método shortcut para pré-dimensionar uma coluna BTX.</li><li>Ver o efeito da especificação de recuperação.</li><li>Relacionar R/Rmín e o número de estágios (Gilliland).</li></ul>
+<h4>Conceitos</h4><p>Alimentação de 100 kmol/h de benzeno, tolueno e p-xileno (40/40/20) como líquido saturado, a 1 atm. Chave leve: benzeno; chave pesada: tolueno; recuperações de 99 %. Fenske dá Nmín, Underwood dá Rmín, Gilliland dá N para R = 1,3·Rmín e Kirkbride dá o estágio de alimentação.</p>
+<div class="acoes nao-papel"><a class="abrir" href="simulador.html?exemplo=fug" target="_blank" rel="noopener">Abrir a coluna BTX no simulador ↗</a><button type="button" class="imprimir" data-imprimir="D2">🖨 Imprimir este roteiro</button></div>
+<h4>Passo a passo no simulador</h4><ol><li>Abra a coluna BTX e clique em Simular. Clique na coluna T-101 para ver os resultados.</li><li>Mude as duas recuperações (chave leve e chave pesada) de 0,99 para 0,999 e simule. Volte para 0,99.</li><li>Mude R/Rmín de 1,3 para 1,5 e simule.</li></ol>
+<h4>Perguntas</h4><ol class="perg"><li>Quais os valores de Nmín, Rmín, N e do estágio de alimentação? Qual a volatilidade relativa benzeno/tolueno usada?<div class="so-papel linhas"></div></li><li>Confira a equação de Fenske: Nmín = ln[(d/b)_LK·(b/d)_HK]/ln α.<div class="so-papel linhas"></div></li><li>Com recuperações de 99,9 %, quanto aumentam Nmín e N? Comente o custo de especificações apertadas.<div class="so-papel linhas"></div></li><li>Com R = 1,5·Rmín, quantos estágios? Por que a curva de Gilliland mostra ganhos cada vez menores?<div class="so-papel linhas"></div></li></ol>
+<details class="gab nao-papel"><summary>Gabarito para o professor (valores do simulador 5.46.0)</summary><ol><li>Nmín = 10,28; Rmín = 1,402; N = 21,8; alimentação no estágio 11 (contado do topo); α = 2,445.</li><li>Com 99 % de recuperação, (d/b)_LK = (b/d)_HK = 99: Nmín = ln(99·99)/ln(2,445) = 10,28.</li><li>Nmín = 15,45 (era 10,28) e N = 32,2 (era 21,8). Cada &quot;9&quot; a mais na recuperação acrescenta estágios, quase na mesma proporção de Fenske.</li><li>N = 19,1 (era 21,8 com 1,3·Rmín). Perto de Rmín, um pouco mais de refluxo derruba muito o número de estágios; longe dele, o ganho é pequeno e o custo de energia continua subindo.</li></ol></details>
+<p class="so-papel credito">SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html</p>
+</article>
+</section>
+</main>
+<footer><p>SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – CC BY 4.0 – https://juanbosch-cyber.github.io/simulafacil/professor.html. Página gerada em 21/12/2026. Sugestões de roteiros: <a href="https://github.com/juanbosch-cyber/simulafacil/issues">relate no GitHub</a>.</p></footer>
+<script>
+/* imprimir um roteiro só (ou todos): marca o alvo, imprime e desmarca */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-imprimir]'); if (!b) return;
+  var id = b.getAttribute('data-imprimir'), alvo = id && document.getElementById(id);
+  document.querySelectorAll('.alvo, .tem-alvo').forEach(function (x) { x.classList.remove('alvo', 'tem-alvo'); });
+  if (alvo) { alvo.classList.add('alvo'); alvo.parentNode.classList.add('tem-alvo'); document.body.setAttribute('data-imprimir', id); }
+  else document.body.removeAttribute('data-imprimir');
+  window.print();
+});
+window.addEventListener('afterprint', function () { document.body.removeAttribute('data-imprimir'); });
+</script>
+</body>
+</html>

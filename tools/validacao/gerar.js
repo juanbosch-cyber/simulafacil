@@ -48,7 +48,7 @@ for (const c of CASOS) {
     '<p>' + esc(c.descricao) + '</p>\n<p class="ref"><b>Referência:</b> ' + esc(c.ref) + '</p>\n' +
     (s.erro ? '<p class="erro">O simulador não terminou este caso: ' + esc(s.erro) + '</p>\n' : '') +
     '<div class="tab"><table><thead><tr><th scope="col">Medida</th><th scope="col">Referência</th><th scope="col">Simulador</th><th scope="col">Desvio</th><th scope="col">Tolerância</th><th scope="col">Situação</th></tr></thead><tbody>\n' + linhas + '\n</tbody></table></div>\n' +
-    (c.analise ? '<div class="analise"><b>Por que difere:</b> ' + esc(c.analise) + '</div>\n' : '') +
+    (c.analise && !okCaso ? '<div class="analise"><b>Por que difere:</b> ' + esc(c.analise) + '</div>\n' : '') +
     '<a class="abrir" href="' + link + '" target="_blank" rel="noopener">Abrir no simulador ↗</a>\n</article>';
   if (!cartoes[c.area]) { cartoes[c.area] = []; AREAS.push(c.area); }
   cartoes[c.area].push(h);

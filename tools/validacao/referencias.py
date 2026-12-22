@@ -48,6 +48,8 @@ x = z[0] / (1 + beta * (K[0] - 1))
 R['T3'] = {'beta': beta, 'x': x, 'y': K[0] * x}
 R['T4'] = {'Q': (water('H', T=150 + 273.15, P=ATM) - water('H', T=25 + 273.15, P=ATM)) / 1000}   # 1 kg/s → kW
 R['T5'] = {'T': 78.15}   # azeótropo etanol–água a 101,325 kPa (dado experimental)
+R['T7'] = {'T': 78.15, 'y': 0.894}   # o mesmo azeótropo, com o UNIQUAC
+R['T8'] = {'Q': 1000 / 3600 * (PropsSI('H', 'T', 343.15, 'P', ATM, 'Ethanol') - PropsSI('H', 'T', 298.15, 'P', ATM, 'Ethanol')) / 1000}   # kW
 h = water('H', P=20e5, Q=0.97)
 R['T6'] = {'h': h / 1000, 'T2': C(water('T', P=1e5, H=h)), 's2': water('S', P=1e5, H=h) / 1000}
 

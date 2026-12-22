@@ -1,3 +1,22 @@
+SIMULA FÁCIL IA 5.48.0 – Correções de cálculo e avisos (22/12/2026)
+===================================================================
+
+Pedido do autor: corrigir os cinco pontos achados na avaliação do programa.
+
+- UNIQUAC: os parâmetros do ChemSep/DECHEMA agora usam os r e q clássicos (hidroxila com 0,53 e 0,584), com que foram
+  ajustados. Antes entravam os do UNIFAC, e o azeótropo etanol-água não aparecia; agora sai em x = 0,878 e 78,1 °C.
+  Nos 173 pares que também têm NRTL, a diferença mediana de ln γ entre os dois modelos caiu de 0,066 para 0,017.
+- Calor para aquecer líquidos: o c_p de 264 líquidos vem de dados medidos (biblioteca "chemicals"). Antes saía da regra
+  de Watson e errava, por exemplo, +37 % no metanol e +24 % no etanol. Vale para os modelos de atividade (Ideal, NRTL,
+  Wilson, UNIQUAC, UNIFAC). Compostos sem dado e os do banco ampliado (ids "x-...") continuam com Watson.
+  Mudam um pouco alguns exemplos com etanol e outros solventes; textos e gabarito do professor foram refeitos.
+- Valores impossíveis: temperatura no zero absoluto ou abaixo, pressão absoluta zero ou negativa, vazão negativa e
+  composição negativa agora param a simulação com uma mensagem que diz o que corrigir.
+- Peng-Robinson e SRK: aviso quando há água ou álcool com outro líquido e kij = 0, com a sugestão de usar NRTL ou UNIQUAC.
+- Refino do açúcar: a água e o sal da coluna de resina entram no balanço global, que agora fecha. O par água/CO2 deixa de
+  receber o aviso de "assumido ideal": o programa já usa a lei de Henry.
+- Validação: dois casos novos (azeótropo com UNIQUAC e aquecimento de etanol); 19 casos, 42 de 42 medidas na tolerância.
+
 SIMULA FÁCIL IA 5.47.0 – Barra deslizante junto de cada gráfico (21/12/2026)
 ============================================================================
 

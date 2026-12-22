@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.48.1';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.48.2';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -2206,7 +2206,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.48.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.48.2</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2383,7 +2383,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.48.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.48.2</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -26257,14 +26257,18 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const stT = (id, port, para) => { const c = st.streams.find(s => (para ? s.to === id && s.toPort === port : s.from === id && s.fromPort === port)), z = c && res.streams && res.streams[c.id]; return z && isFinite(z.T) ? z.T - 273.15 : NaN; };
     const tc = st.blocks.find(b => b.type === 'hx_plate' || b.type === 'hx_shell'), tC = v => (isFinite(v) ? nf(v, 1) : '?');
     const nRe = un ? +un.params.N || 1 : 0, sIn = stT(dcB.id, 'in', 1), sOut = stT(dcB.id, 'out'), mIn = tc ? stT(tc.id, 'cold_in', 1) : NaN, mOut = tc ? stT(tc.id, 'cold_out') : NaN;
-    const x0 = un ? un.x + 420 : dcB.x, y0 = un ? un.y - 30 : dcB.y - 220, W = 400, li = [
+    const x0 = un ? un.x + 420 : dcB.x, W = 400, li = [
       ['t', 'Descrição do sistema'], ['n', 'Energia de ' + nf(nRe, 0) + ' reatores PWR, do vento, do sol e das ondas'],
       ['n', 'Água pura em circuito fechado (com bomba): ' + tC(sIn) + ' → ' + tC(sOut) + ' °C'], ['n', 'Água do mar no trocador: ' + tC(mIn) + ' → ' + tC(mOut) + ' °C'], ['b', 'Consumo médio: ' + nf(P, 0) + ' MW (' + nf(P / 1000, 2) + ' GW)'],
       ['n', 'Angra 1 + 2, em operação (1 990 MW): ' + pc(R.angra12, 0) + ' % (' + nf(P / R.angra12, 1) + ' vezes)'], ['n', 'Se Angra 3 for concluída (3 395 MW): ' + pc(R.angra12 + R.angra3, 0) + ' %'],
       ['n', 'Itaipu (14 000 MW): ' + pc(R.itaipu, 0) + ' %'], ['n', 'Consumo médio do Brasil (cerca de 80 GW): ' + pc(R.brasil, 1) + ' %'],
       ['a', D.mar ? 'Água doce no resfriamento: zero (água do mar)' : 'Água doce na torre: ' + nf(D.aguaT, 0) + ' m³/dia'],
-      ['a', (D.mar ? 'Com torre, gastaria a água de ' : 'A água de ') + nf(D.hab / 1e6, 2) + ' milhões de pessoas']];
-    let h = '<g class="mega-box" transform="translate(' + x0 + ',' + y0 + ')"><rect width="' + W + '" height="' + (18 + li.length * 21) + '" rx="10"/>';
+    ];
+    // por que o mar e não uma torre: a evaporação da torre gastaria muita água doce (uma frase em três linhas)
+    if (D.mar) li.push(['a', 'Com uma torre de resfriamento, o consumo de água doce'], ['a', 'equivaleria ao abastecimento de ' + nf(D.hab / 1e6, 1) + ' milhões de pessoas,'], ['a', 'devido à alta taxa de evaporação na torre.']);
+    else li.push(['a', 'A água de ' + nf(D.hab / 1e6, 2) + ' milhões de pessoas']);
+    const H = 18 + li.length * 21, y0 = un ? un.y + 219 - H : dcB.y + 29 - H;   // cresce para cima: a base fica acima da subestação e do datacenter
+    let h = '<g class="mega-box" transform="translate(' + x0 + ',' + y0 + ')"><rect width="' + W + '" height="' + H + '" rx="10"/>';
     li.forEach((l, k) => { h += '<text class="mb-' + l[0] + '" x="14" y="' + (26 + k * 21) + '">' + esc(l[1]) + '</text>'; });
     return h + '</g>';
   }
@@ -26386,6 +26390,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     st.blocks.forEach(b => { const g = IC.G[b.type], L = nameSpan(b, 6.6); x0 = Math.min(x0, b.x - 30, L[0] - 10); y0 = Math.min(y0, b.y - 50); x1 = Math.max(x1, b.x + g.w + 110, L[1] + 10); y1 = Math.max(y1, b.y + g.h + 70); });
     (st.notes || []).forEach(n => { const B = noteBox(n); x0 = Math.min(x0, n.x - 20); y0 = Math.min(y0, n.y - 20); x1 = Math.max(x1, n.x + B.W + 20); y1 = Math.max(y1, n.y + B.H + 20); });
+    if (st.theme === 'megadc') { const un = st.blocks.find(b => b.type === 'nuclear_plant'); if (un) y0 = Math.min(y0, un.y - 84); }   // o quadro do mega datacenter passa do topo dos blocos
     const r = this.svg.getBoundingClientRect(), W = r.width || 800, H = r.height || 500;
     this.s = Math.max(minS > 0 ? minS : 0.3, Math.min(1.4, Math.min(W / (x1 - x0), H / (y1 - y0))));
     this.tx = (W - (x1 - x0) * this.s) / 2 - x0 * this.s; this.ty = (H - (y1 - y0) * this.s) / 2 - y0 * this.s;

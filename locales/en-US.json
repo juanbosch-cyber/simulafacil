@@ -247,6 +247,7 @@
    "oxigenio": "γ, oxygen"
   },
   "CB_CTL": {
+   "entradaDoArEDo": "Air and fuel inlet",
    "t1Estequiometrica": "1 = stoichiometric"
   },
   "CB_NOME": {
@@ -302,7 +303,7 @@
    "aBECDe": "",
    "aCDoLicorPobre": "",
    "aDissolucaoDasFerroligasEsfria": "dissolving the ferroalloys cools the bath; the block shows the final temperature, the liquidus and the heating needed in the ladle furnace. The argon sets the stirring power and the mixing time.",
-   "aDosProdutosDe600": "that of the products, from 600 to 3000 K; it is an input, not the calculated flame temperature.",
+   "aDosProdutosDe600": "that of the products, from 600 to 3000 K, set on the slider, or the adiabatic flame temperature, calculated from the inlet temperature of the air and fuel.",
    "aMesmaDoArtigoDe": "",
    "aMesmaDoArtigoMax": "",
    "aMesmaPolpaDoFiltro": "",
@@ -1451,7 +1452,9 @@
    "novoProcesso": "New process"
   },
   "cbHTML": {
+   "adiabaticaDeChamaCalculada": "Adiabatic flame (calculated)",
    "as22EspeciesNoPonto": "The 22 species at the current point",
+   "chamaDasMisturasGasolinaEtanol": "🔥 Flame of the gasoline/ethanol blends",
    "combustivelEscolhaNaListaOu": "<0>Fuel</0>: choose from the list or type the C, H, O and N atoms of the formula. Decimal numbers are accepted, as in the minimum formulas of blends.",
    "comoLerAFigura": "How to read the figure",
    "compararMisturasGasolinaEtanol": "Compare gasoline/ethanol blends",
@@ -1459,6 +1462,7 @@
    "distribuicaoDasEspecies": "Species distribution",
    "eixoHorizontal": "Horizontal axis",
    "equilibrioSupoeTempoDeSobra": "<0>Equilibrium</0>: assumes plenty of time to react. In a real engine, NO and CO freeze during expansion and leave above the cold equilibrium value.",
+   "escolhidaNaBarra": "Set on the slider",
    "especiesNoGrafico": "Species in the chart",
    "etanolNaGasolinaOVolume": "<0>Ethanol in gasoline</0>: each volume is converted to moles using density (gasoline 0.692 and ethanol 0.789 kg/L) and molar mass; the C, H and O atoms are the average weighted by the ethanol mole fraction x: C = 8 − 6x, H = 18 − 12x, O = x. Brazilian gasoline has 32 % ethanol (E32, since August 2026), and the law allows 22 to 35 %. See the effect in the chart with ethanol on the horizontal axis.",
    "figura51DaTese": "Thesis Figure 5.1 (1300 K, 50 atm)",
@@ -1467,23 +1471,30 @@
    "origemTeseDeDoutoradoDo": "<0>Origin</0>: doctoral thesis of Prof. Juan Canellas Bosch Neto, Simulação de emissões de misturas gasolina/etanol em motores de combustão interna, UFMG, 2012, supervised by Prof. José Eduardo Mautone Barros.",
    "pertoDePhi1O": "<0>Near PHI = 1</0>: O₂ plunges and CO and H₂ rise by many orders of magnitude, like the pH jump in a titration.",
    "phiAbaixoDe1Sobra": "<0>PHI</0>: below 1, there is excess air (lean mixture); above 1, there is excess fuel (rich mixture).",
-   "tabela51DaTese": "Thesis Table 5.1 × GASEQ (1500 K)"
+   "tabela51DaTese": "Thesis Table 5.1 × GASEQ (1500 K)",
+   "temperaturaDeChama": "Flame temperature",
+   "temperaturaDeChamaAQue": "<0>Flame temperature</0>: the one the products reach if all the heat of combustion stays in them, at constant pressure and with dissociation. In an engine, hotter inlet air represents the already compressed mixture."
   },
   "cbOpen": {
    "especiesQuimicasNaCombustao": "{{v0}} — Chemical species in combustion"
   },
   "cbPlots": {
    "aLinhaTracejadaVermelhaE": "The red dashed line is the current point. Move the sliders to see the curves change.",
+   "asCincoMisturasSaoComparadas": "The five blends are compared at the same temperature, pressure and PHI.",
+   "cadaMisturaEstaNaSua": "Each blend is at its own flame temperature, with the same inlet, pressure and PHI.",
    "circulosPontosLidosNaFigura": "Circles: points read from thesis Figure 5.1, which the curves reproduce at 1300 K and 50 atm.",
-   "e32EAGasolinaCom": "E32 is gasoline with 32 % ethanol by volume. The five blends are compared at the same temperature, pressure and PHI.",
+   "e32EAGasolinaCom": "E32 is gasoline with 32 % ethanol by volume. {{v0}}",
    "emRelacaoAGasolinaPura": "Relative to pure gasoline (%)",
    "ppm": "{{v0}} (ppm)",
-   "t100EAGasolinaPura": "100 % is pure gasoline (iso-octane) at the same temperature, pressure and PHI. In an engine, ethanol also changes the flame temperature, an effect not included here."
+   "t100EAGasolinaPura": "100 % is pure gasoline (iso-octane) at the same temperature, pressure and PHI. In an engine, ethanol also changes the flame temperature, an effect included if the flame temperature is chosen.",
+   "t100EAGasolinaPura2": "100 % is pure gasoline (iso-octane). Each blend is at its own flame temperature.",
+   "temperaturaDeChamaK": "Flame temperature (K)"
   },
   "cbRun": {
-   "coNoPpm": "CO {{v0}} % · NO {{v1}} ppm",
+   "coNoPpm": "{{v0}}CO {{v1}} % · NO {{v2}} ppm",
+   "entalpiaDoCombustivelEstimadaChama": "· estimated fuel enthalpy (flame error of about ± 30 K)",
    "gaseqTese": "GASEQ (thesis)",
-   "kgDeArPorKg": "{{v0}} · {{v1}} kg of air per kg of fuel at PHI = 1{{v2}}",
+   "kgDeArPorKg": "{{v0}} · {{v1}} kg of air per kg of fuel at PHI = 1{{v2}}{{v3}}",
    "mediaPonderadaEmMolDe": "· weighted average: {{v0}} mol % ethanol",
    "misturaEstequiometrica": "✔ Stoichiometric mixture.",
    "misturaPobreSobraOxigenio": "✔ Lean mixture: excess oxygen.",
@@ -1492,7 +1503,8 @@
   "cbSummary": {
    "abrirAPrevisaoDeEspecies": "🔥 Open the species prediction (sliders and figure)",
    "coNoPpm": "CO = {{v0}} % · NO = {{v1}} ppm",
-   "tKPAtmPhi": "T = {{v0}} K · P = {{v1}} atm · PHI = {{v2}}"
+   "kPAtmPhi": "{{v0}} = {{v1}} K · P = {{v2}} atm · PHI = {{v3}}",
+   "tDeChama": "Flame T"
   },
   "chemKinSummary": {
    "abrirAJanelaDoBloco": "🧪 Open the kinetics block window (reactions, k sliders and charts)",
@@ -13723,7 +13735,7 @@
    "novoNa537Determinacao": "<0>🌡️</0> <1>New in 5.37:</1> drying kinetic parameters for any dryer: mass or moisture × time, dry-basis moisture, drying rate, critical moisture, nine thin-layer models (Page, modified Page, Midilli, Henderson and Pabis…) on sliders, effective diffusivity by Fick's law (slab, cylinder or sphere) and activation energy by Arrhenius with curves at several temperatures, and the batch or continuous dryer (time, area, outlet air and energy) <2>→</2>",
    "novoNa538Polpa": "<0>New in 5.38:</0> concentrated banana pulp in a complete line: preheating to 85 °C against browning, double-effect vacuum evaporator from 25 % to 40 % solids, acidification with citric acid, tubular pasteurization at 95 °C with laminar flow of the viscous purée and cooling for aseptic filling <1>→</1>",
    "novoNa539Mega": "<0>New in 5.39:</0> 10 GW mega AI datacenter (about 4.6 times Angra 1 + 2) with 8 PWR reactors, wind, sun and waves, cooled by seawater in a secondary loop, without using fresh water; with a cooling tower, the consumption would equal the water supply of 2.3 million people, due to the high evaporation rate in the tower <1>→</1>",
-   "novoNa550Previsao": "<0>🔥</0> <1>New in 5.50:</1> prediction of 22 chemical species in fuel combustion, with the formula in C, H, O and N, gasoline and ethanol blends, and temperature, pressure and PHI sliders <2>→</2>",
+   "novoNa551Temperatura": "<0>🔥</0> <1>New in 5.51:</1> adiabatic flame temperature in fuel combustion, with the prediction of 22 chemical species and the comparison of gasoline and ethanol blends <2>→</2>",
    "pularParaOConteudo": "Skip to content",
    "simulaFacilIaVersao5": "",
    "title": "For academic and teaching use · version in testing (read the notice)",
@@ -17011,6 +17023,7 @@
    "sulfidezNaSNaohNa": "Sulfidity Na₂S/(NaOH + Na₂S)"
   },
   "cbWarn": {
+   "aChamaFicouForaDa": "the flame fell outside the 1000 to 4000 K range of the calculation",
    "abaixoDe1000KAs": "below 1000 K the reactions become slow and the real composition freezes: use the equilibrium only as a reference",
    "misturaMuitoRicaAFormacao": "very rich mixture: soot formation is not checked above 1500 K",
    "nestasCondicoesFormariaCarbonoSolido": "under these conditions solid carbon (soot) would form, which the 22-species model does not include",
@@ -17730,6 +17743,7 @@
    "produtosPorMolDeAr": "Products per mole of air",
    "razaoCombustivelArPhi": "Fuel/air ratio PHI",
    "relacaoArCombustivelEstequiometrica": "Stoichiometric air/fuel ratio",
+   "temperaturaAdiabaticaDeChama": "Adiabatic flame temperature",
    "temperaturaDosProdutos": "Temperature of the products"
   },
   "compileReactions": {

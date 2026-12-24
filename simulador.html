@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.50.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.51.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1787,6 +1787,7 @@ body.mobile .ps-sl-in input[type=range] { height: var(--tap); }
 body.mobile .ps-layers .ck-chk { min-height: var(--tap); }
 body.mobile .ps-res td.ps-eq { min-width: 180px; }
 /* versão 5.49: janela do equilíbrio iônico (pH), com as classes da carta psicrométrica */
+.cb .ps-sl[hidden] { display: none; }
 .cb-at { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 8px 0 4px; }
 .cb-at input { width: 100%; }
 @media (max-width: 480px) { .cb-at { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2214,7 +2215,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.50.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.51.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2391,7 +2392,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.50.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.51.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -17093,15 +17094,63 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     });
   }
   const cbSolve = (P, T, phi, a) => cbMarch(P, [T], phi, a)[0];
-  const CB_LIM = { T: [600, 3000], P: [1, 100], phi: [0.6, 2], e: [0, 100] }, CB_ALIM = [[0.1, 40], [0.1, 90], [0, 20], [0, 10]];
-  const cbPreset = () => ({ fuel: 'gasolina', a: [8, 18, 0, 0], T: 1300, P: 50, phi: 1.1, e: 32, x: 'phi', g: 'todas', cmp: '' });
+  /* versão 5.51: temperatura adiabática de chama, a pressão constante. Entalpias (coeficientes da NASA) da GRI-Mech 3.0, faixa alta
+     (T ≥ 1000 K) para as 22 espécies e faixa baixa para o O2 e o N2 do ar; combustível como vapor. h/R em K. */
+  const CB_NASA = [[3.85746029, 0.00441437026, -2.21481404e-06, 5.23490188e-10, -4.72084164e-14, -48759.166],
+    [3.03399249, 0.00217691804, -1.64072518e-07, -9.7041987e-11, 1.68200992e-14, -30004.2971],
+    [2.92664, 0.0014879768, -5.68476e-07, 1.0097038e-10, -6.753351e-15, -922.7977],
+    [3.28253784, 0.00148308754, -7.57966669e-07, 2.09470555e-10, -2.16717794e-14, -1088.45772],
+    [2.71518561, 0.00206252743, -9.98825771e-07, 2.30053008e-10, -2.03647716e-14, -14151.8724],
+    [3.3372792, -4.94024731e-05, 4.99456778e-07, -1.79566394e-10, 2.00255376e-14, -950.158922],
+    [2.50000001, -2.30842973e-11, 1.61561948e-14, -4.73515235e-18, 4.98197357e-22, 25473.6599],
+    [2.56942078, -8.59741137e-05, 4.19484589e-08, -1.00177799e-11, 1.22833691e-15, 29217.5791],
+    [3.09288767, 0.000548429716, 1.26505228e-07, -8.79461556e-11, 1.17412376e-14, 3858.657],
+    [3.2606056, 0.0011911043, -4.2917048e-07, 6.9457669e-11, -4.0336099e-15, 9920.9746],
+    [0.074851495, 0.0133909467, -5.73285809e-06, 1.22292535e-09, -1.0181523e-13, -9468.34459],
+    [2.6344521, 0.005666256, -1.7278676e-06, 2.3867161e-10, -1.2578786e-14, -6544.6958],
+    [3.8022392, 0.0031464228, -1.0632185e-06, 1.6619757e-10, -9.799757e-15, 14407.292],
+    [1.76069008, 0.00920000082, -4.42258813e-06, 1.00641212e-09, -8.8385564e-14, -13995.8323],
+    [2.28571772, 0.00723990037, -2.98714348e-06, 5.95684644e-10, -4.67154394e-14, 16775.5843],
+    [4.8230729, 0.0026270251, -9.5850874e-07, 1.6000712e-10, -9.7752303e-15, 8073.4048],
+    [4.8847542, 0.0021723956, -8.2806906e-07, 1.574751e-10, -1.0510895e-14, 2316.4983],
+    [4.0172109, 0.00223982013, -6.3365815e-07, 1.1424637e-10, -1.07908535e-14, 111.856713],
+    [2.4159429, 0.00017489065, -1.1902369e-07, 3.0226245e-11, -2.0360982e-15, 56133.773],
+    [2.8347421, 0.0032073082, -9.3390804e-07, 1.3702953e-10, -7.9206144e-15, 22171.957],
+    [2.77217438, 0.00495695526, -2.48445613e-06, 5.89161778e-10, -5.33508711e-14, 4011.91815],
+    [3.7459805, 4.3450775e-05, 2.9705984e-07, -6.8651806e-11, 4.4134173e-15, 51536.188]];
+  const CB_LO = { O2: [3.78245636, -0.00299673416, 9.84730201e-6, -9.68129509e-9, 3.24372837e-12, -1063.94356], N2: [3.298677, 0.0014082404, -3.963222e-6, 5.641515e-9, -2.444854e-12, -1020.8999] };
+  const cbHR = (q, T) => q[5] + T * (q[0] + T * (q[1] / 2 + T * (q[2] / 3 + T * (q[3] / 4 + T * q[4] / 5))));
+  // entalpia do vapor a 298 K (kJ/mol) e cp a 300 e 700 K (kJ/kg.K), dos polinômios da NASA (nitrometano: cp estimado)
+  const CB_HF = { gasolina: [-224.01, 1.66, 3.26], etanol: [-234.95, 1.42, 2.59], metanol: [-200.94, 1.38, 2.31], metano: [-74.6, 2.23, 3.66], propano: [-104.68, 1.68, 3.25], tolueno: [50.17, 1.13, 2.36], nitro: [-74.3, 0.95, 1.6] };
+  const cbMass = a => 12.011 * a[0] + 1.008 * a[1] + 15.999 * a[2] + 14.007 * a[3];
+  // h do combustível em kJ/mol a T0; est = true quando a entalpia de formação é estimada pelo O2 consumido (408 kJ/mol de O2, mais 57 por átomo de O)
+  function cbFuelH(a, T0) {
+    const one = (q, b) => q[0] + cbMass(b) / 1000 * (T0 - 298.15) * (q[1] + (q[2] - q[1]) * ((T0 + 298.15) / 2 - 300) / 400);
+    const k = Object.keys(CB_HF).find(f => CB_FUEL[f].a.every((v, i) => v === a[i])); if (k) return { h: one(CB_HF[k], a), est: false };
+    const x = a[2]; if (!a[3] && x < 1 && Math.abs(a[0] - 8 + 6 * x) < 1e-9 && Math.abs(a[1] - 18 + 12 * x) < 1e-9) return { h: (1 - x) * one(CB_HF.gasolina, CB_FUEL.gasolina.a) + x * one(CB_HF.etanol, CB_FUEL.etanol.a), est: false };
+    return { h: one([408 * (a[0] + a[1] / 4 - x / 2) + 57 * x - 393.51 * a[0] - 120.91 * a[1], 1.6, 3], a), est: true };
+  }
+  function cbFlame(P, phi, a, T0) {
+    const e = phi * 0.21 / (a[0] + a[1] / 4 - a[2] / 2), H = e * cbFuelH(a, T0).h / 0.0083144626 + 0.21 * cbHR(CB_LO.O2, T0) + 0.79 * cbHR(CB_LO.N2, T0);
+    const f = r => r.N * r.y.reduce((s, y, i) => s + y * cbHR(CB_NASA[i], r.T), 0) - H;
+    let r = cbMarch(P, [2200], phi, a)[0], g = f(r), lo = 1000, hi = 4000, s = 6, tot = r.tot;   // s = dH/dT por R; secante protegida pelo intervalo
+    for (let k = 0; k < 40 && r.ok && Math.abs(g) > 0.02; k++) {
+      if (g > 0) hi = r.T; else lo = r.T;
+      let T = r.T - g / s; if (!(T > lo && T < hi)) T = (lo + hi) / 2; if (hi - lo < 0.01) break;
+      T = Math.max(r.T - 250, Math.min(r.T + 250, T));
+      const n = Object.assign({ T }, cbNewton(P, T, phi, a, r.z)), gn = f(n); s = Math.max(1, (gn - g) / (T - r.T)); tot += n.it; r = n; g = gn;
+    }
+    r.tot = tot; if (Math.abs(g) > 1) r.lim = true; return r;
+  }
+  const CB_LIM = { T: [600, 3000], P: [1, 100], phi: [0.6, 2], e: [0, 100], T0: [298, 900] }, CB_ALIM = [[0.1, 40], [0.1, 90], [0, 20], [0, 10]];
+  const cbPreset = () => ({ fuel: 'gasolina', a: [8, 18, 0, 0], T: 1300, P: 50, phi: 1.1, e: 32, x: 'phi', g: 'todas', cmp: '', ad: false, T0: 298 });
   function cbNorm(p) {
     const m = Object.assign(cbPreset(), p && typeof p === 'object' ? p : {});
     for (const k in CB_LIM) { const v = +m[k]; m[k] = isFinite(v) ? Math.min(CB_LIM[k][1], Math.max(CB_LIM[k][0], v)) : cbPreset()[k]; }
     if (!CB_FUEL[m.fuel]) m.fuel = 'gasolina';
     const q = m.fuel === 'mistura' ? cbMix(m.e) : CB_FUEL[m.fuel].a || (Array.isArray(m.a) ? m.a : []); m.a = CB_ALIM.map((L, i) => { const v = +q[i]; return isFinite(v) ? Math.min(L[1], Math.max(L[0], v)) : cbPreset().a[i]; });
     m.a[2] = Math.min(m.a[2], Math.floor(190 * (m.a[0] + m.a[1] / 4)) / 100);   // o combustível precisa consumir algum O2 do ar
-    if (m.x !== 'T' && (m.x !== 'e' || m.fuel !== 'mistura')) m.x = 'phi'; if (!CB_GRP[m.g]) m.g = 'todas'; if (m.x === 'e' || !CB_CMP.includes(+m.cmp) || m.cmp === '') m.cmp = '';
+    if (m.x !== 'T' && (m.x !== 'e' || m.fuel !== 'mistura')) m.x = 'phi'; if (!CB_GRP[m.g]) m.g = 'todas'; m.ad = !!m.ad; if (m.ad && m.x === 'T') m.x = 'phi'; if (m.x === 'e' || m.cmp === '' || (m.cmp === 'T' ? !m.ad : !CB_CMP.includes(+m.cmp))) m.cmp = '';
     return m;
   }
   const CB_CMP = [4, 0, 9, 16, 15, 5, 13, 8, 11, 12], CB_EE = [0, 32, 50, 80, 100];   // espécies e misturas da comparação
@@ -17109,12 +17158,13 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     polu: { nome: 'Poluentes e nitrogenados', s: [4, 9, 16, 15, 11, 12, 13, 10] }, radic: { nome: 'Radicais e átomos', s: [6, 7, 8, 17, 18, 19, 20, 21, 14] } };
   const CB_COR = ['#7a7a7a', '#17a2b8', '#2f6fed', '#e02b20', '#e000d0', '#c9b400', '#19b32b', '#ff7fb5', '#8a2be2', '#1f4fd8', '#00b8d4', '#8c8c8c', '#e05a4a', '#ff9800', '#9a7350', '#4caf50', '#a0a0a0', '#8d5a5a', '#9ccc3c', '#26a69a', '#ab47bc', '#d4b106'];
   // curvas de todas as espécies ao variar PHI (malha fina em volta de 1) ou T
+  const cbAt = (m, phi, a) => (m.ad ? cbFlame(m.P, phi, a, m.T0) : cbSolve(m.P, m.T, phi, a));   // com a T da barra ou com a chama adiabática
   function cbCurves(m) {
-    const a = m.a;
+    const a = m.a, sai = (x, r) => ({ x, T: r.map(o => (o.ok && !o.lim ? o.T : null)), y: CB_SP.map((s, i) => r.map(o => (o.ok ? o.y[i] : null))) });
     if (m.x === 'T') { const T = []; for (let t = 600; t <= 3000; t += 50) T.push(t); const f = T.filter(t => t < 2000).reverse(), q = T.filter(t => t >= 2000), r = cbMarch(m.P, f, m.phi, a).reverse().concat(cbMarch(m.P, q, m.phi, a)); return { x: T, y: CB_SP.map((s, i) => r.map(o => (o.ok ? o.y[i] : null))) }; }
-    if (m.x === 'e') { const x = Array.from({ length: 21 }, (q, i) => 5 * i), r = x.map(e => cbMarch(m.P, [m.T], m.phi, cbMix(e))[0]); return { x, y: CB_SP.map((s, i) => r.map(o => (o.ok ? o.y[i] : null))) }; }
+    if (m.x === 'e') { const x = Array.from({ length: 21 }, (q, i) => 5 * i), r = x.map(e => cbAt(m, m.phi, cbMix(e))); return sai(x, r); }
     const x = []; for (let k = 60; k <= 200; k += k >= 80 && k < 120 ? 1 : 4) if (k !== 100) x.push(k / 100); [0.995, 0.998, 0.999, 0.9995, 0.9999, 1, 1.0001, 1.0005, 1.001, 1.002, 1.005].forEach(v => x.push(v)); x.sort((p, q) => p - q);
-    const r = x.map(v => cbMarch(m.P, [m.T], v, a)[0]); return { x, y: CB_SP.map((s, i) => r.map(o => (o.ok ? o.y[i] : null))) };
+    return sai(x, x.map(v => cbAt(m, v, a)));
   }
   // atividade do grafite por 2 CO = C + CO2 (acima de 1 formaria fuligem); os Cp do banco valem até cerca de 1500 K
   function cbSoot(P, T, y) {
@@ -17123,10 +17173,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     return Math.exp((2 * g1 - g2) / (G.R * T)) * y[4] * y[4] * P / y[0];
   }
   function cbWarn(m, r) {
-    const w = [], aC = cbSoot(m.P, m.T, r.y);
+    const w = [], T = r.T, aC = cbSoot(m.P, T, r.y);
     if (!r.ok) w.push('o cálculo não convergiu neste ponto');
     if (aC == null && m.phi > 1.5) w.push('mistura muito rica: a formação de fuligem não é verificada acima de 1500 K');
-    if (m.T < 1000) w.push('abaixo de 1000 K as reações ficam lentas e a composição real congela: use o equilíbrio só como referência');
+    if (r.lim) w.push('a chama ficou fora da faixa de 1000 a 4000 K do cálculo');
+    else if (T < 1000) w.push('abaixo de 1000 K as reações ficam lentas e a composição real congela: use o equilíbrio só como referência');
     if (aC != null && aC >= 1) w.push('nestas condições formaria carbono sólido (fuligem), que o modelo de 22 espécies não inclui');
     return w;
   }
@@ -17135,15 +17186,15 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     [1.19, { 3: -14.54, 9: -10.3, 8: -8.8, 6: -7.53, 11: -4.6, 10: -5.78, 12: -6.8, 15: -13.66, 16: -18.3, 17: -17.3, 21: -15.76, 7: -14.85, 20: -9.64, 19: -10.42, 13: -7.2, 4: -1.35, 5: -1.48, 18: -16.73 }]];
   // Tabela 5.1 da tese: frações do GASEQ para o iso-octano a 1500 K, 50 atm e PHI = 1 (na ordem de CB_SP; o CH3 não está na tabela)
   const CB_GASEQ = [0.12493, 0.14056, 0.73446, 1.2e-5, 2.46e-5, 1.07e-5, 8.12e-9, 1.97e-9, 3.11e-6, 9.68e-6, 2.36e-21, 9.58e-11, 4.81e-16, 1.08e-14, null, 3.58e-9, 2.65e-9, 4.81e-10, 7.33e-15, 1.59e-13, 1.52e-14, 2.7e-21];
-  const cbIso = m => m.a[0] === 8 && m.a[1] === 18 && !m.a[2] && !m.a[3], cbIsGaseq = m => cbIso(m) && Math.abs(m.T - 1500) < 0.5 && Math.abs(m.P - 50) < 0.05 && m.phi === 1;
+  const cbIso = m => m.a[0] === 8 && m.a[1] === 18 && !m.a[2] && !m.a[3], cbIsGaseq = m => !m.ad && cbIso(m) && Math.abs(m.T - 1500) < 0.5 && Math.abs(m.P - 50) < 0.05 && m.phi === 1;
   const cbStoic = a => (a[0] + a[1] / 4 - a[2] / 2) / 0.21 * 28.85 / (12.011 * a[0] + 1.008 * a[1] + 15.999 * a[2] + 14.007 * a[3]);   // kg de ar por kg de combustível em PHI = 1
   const cbForm = b => b.map((v, i) => { const n = Math.round(v * 100) / 100; return n ? 'CHON'[i] + (n === 1 ? '' : String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]).replace('.', ',')) : ''; }).join('');
-  const cbIsTese = m => cbIso(m) && m.x === 'phi' && Math.abs(m.T - 1300) < 1 && Math.abs(m.P - 50) < 0.5;
-  SF.comb = { SP: CB_SP, CMP: CB_CMP, EE: CB_EE, mix: cbMix, FUEL: CB_FUEL, LIM: CB_LIM, GRP: CB_GRP, COR: CB_COR, TESE: CB_TESE, isTese: cbIsTese, preset: cbPreset, norm: cbNorm, ALIM: CB_ALIM, GASEQ: CB_GASEQ, isGaseq: cbIsGaseq, stoic: cbStoic, form: cbForm, solve: m => cbSolve(m.P, m.T, m.phi, m.a), curves: cbCurves, warn: cbWarn, soot: cbSoot };
+  const cbIsTese = m => !m.ad && cbIso(m) && m.x === 'phi' && Math.abs(m.T - 1300) < 1 && Math.abs(m.P - 50) < 0.5;
+  SF.comb = { SP: CB_SP, CMP: CB_CMP, EE: CB_EE, mix: cbMix, FUEL: CB_FUEL, LIM: CB_LIM, GRP: CB_GRP, COR: CB_COR, TESE: CB_TESE, isTese: cbIsTese, preset: cbPreset, norm: cbNorm, ALIM: CB_ALIM, GASEQ: CB_GASEQ, isGaseq: cbIsGaseq, stoic: cbStoic, form: cbForm, fuelH: cbFuelH, solve: m => cbAt(m, m.phi, m.a), curves: cbCurves, warn: cbWarn, soot: cbSoot };
 
   IMPL.comb_eq = function (th, b) {
     const m = cbNorm(b.params && b.params.comb), r = SF.comb.solve(m), f = ckFmt, c = cbCurves(m);
-    const res = [{ k: 'Fórmula do combustível', v: cbForm(m.a), u: '' }, { k: 'Relação ar/combustível estequiométrica', v: f(cbStoic(m.a)), u: 'kg/kg' }, { k: 'Temperatura dos produtos', v: f(m.T), u: 'K' }, { k: 'Pressão', v: f(m.P), u: 'atm' }, { k: 'Razão combustível/ar PHI', v: f(m.phi), u: '' },
+    const res = [{ k: 'Fórmula do combustível', v: cbForm(m.a), u: '' }, { k: 'Relação ar/combustível estequiométrica', v: f(cbStoic(m.a)), u: 'kg/kg' }, { k: m.ad ? 'Temperatura adiabática de chama' : 'Temperatura dos produtos', v: f(r.T), u: 'K' }, { k: 'Pressão', v: f(m.P), u: 'atm' }, { k: 'Razão combustível/ar PHI', v: f(m.phi), u: '' },
       { k: 'Produtos por mol de ar', v: f(r.N), u: 'mol' }].concat(CB_SP.map((s, i) => ({ k: 'Fração molar de ' + s, v: r.y[i].toExponential(3), u: '' })));
     const g = CB_GRP[m.g].s, plots = [{ kind: 'curves', title: 'Espécies no equilíbrio da combustão', data: { xLabel: m.x === 'T' ? 'Temperatura (K)' : m.x === 'e' ? 'Etanol na gasolina (% em volume)' : 'Razão combustível/ar PHI', yLabel: 'log₁₀ da fração molar', xRange: m.x === 'T' ? [600, 3000] : m.x === 'e' ? [0, 100] : [0.6, 2], yRange: [-20, 0],
       series: g.map(i => ({ name: CB_SP[i], x: c.x, y: c.y[i].map(v => (v > 1e-20 ? Math.log10(v) : null)), color: CB_COR[i], width: 2 })) } }];
@@ -23175,6 +23226,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
           eq(sub(y, 'H₂O') + ' = ' + sub(K, '5') + '√' + P + ' ' + sub(y, 'H₂') + '√' + sub(y, 'O₂') + ',&nbsp; ' + sub(y, 'CO₂') + ' = ' + sub(K, '6') + '√' + P + ' ' + sub(y, 'CO') + '√' + sub(y, 'O₂') + ',&nbsp; ' + sub(y, 'NO') + ' = ' + sub(K, '4') + '√(' + sub(y, 'N₂') + sub(y, 'O₂') + ')', 'exemplos: cada espécie sai de O₂, H₂, N₂ e CO'),
           eq(N + ' ' + sum('i') + sub(i('n'), 'Ci') + sub(y, 'i') + ' = ε ' + f + ' α,&nbsp; ' + N + ' ' + sum('i') + sub(i('n'), 'Hi') + sub(y, 'i') + ' = ε ' + f + ' β,&nbsp; ' + N + ' ' + sum('i') + sub(i('n'), 'Ni') + sub(y, 'i') + ' = ε ' + f + ' δ + 1,58', 'balanços de carbono, hidrogênio e nitrogênio por mol de ar'),
           eq(N + ' ' + sum('i') + '(' + sub(i('n'), 'Oi') + ' − 2' + sub(i('n'), 'Ci') + ' − ' + sub(i('n'), 'Hi') + '/2) ' + sub(y, 'i') + ' = 0,42 (1 − ' + f + ')', 'balanço de oxirredução, no lugar do balanço de oxigênio'),
+          eq('ε ' + f + ' ' + sub(i('h'), 'comb') + ' + 0,21 ' + sub(i('h'), 'O₂') + ' + 0,79 ' + sub(i('h'), 'N₂') + ' = ' + N + ' ' + sum('i') + sub(y, 'i') + sub(i('h'), 'i') + '(' + T + ')', 'balanço de energia da chama adiabática a pressão constante (opcional): reagentes na entrada e produtos em T'),
           eq(sum('i') + sub(y, 'i') + ' = 1,&nbsp; ε = ' + fr('0,21', 'α + β/4 − γ/2'), 'soma das frações e mols de combustível por mol de ar na mistura estequiométrica')],
         sym: [[y, 'fração molar'], [N, 'mols de produtos por mol de ar'], [f, 'razão combustível/ar relativa à estequiométrica'], ['α, β, γ, δ', 'átomos de C, H, O e N na fórmula do combustível'], [sub(K, 'P'), 'constante de equilíbrio']],
         note: 'As incógnitas são os logaritmos de O₂, H₂, N₂, CO e N. Assim nenhuma fração fica negativa e o sistema, mal condicionado na forma original, passa a ser bem condicionado. O cálculo parte de 2000 K e segue em passos até a temperatura pedida, sem estimativas iniciais. Gás ideal, sem carbono sólido.'
@@ -24509,6 +24561,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'Quando um combustível queima, os produtos não são só CO₂ e água. A alta temperatura, parte deles se dissocia e aparecem CO, H₂, radicais (OH, H, O) e óxidos de nitrogênio. Este bloco prevê a composição de equilíbrio com 22 espécies, dadas a fórmula do combustível (átomos de C, H, O e N), a temperatura, a pressão e a razão combustível/ar PHI.',
       'O modelo vem da tese de doutorado do Prof. Juan Canellas Bosch Neto (UFMG, 2012), orientada pelo Prof. José Eduardo Mautone Barros, sobre emissões de misturas de gasolina e etanol em motores. São 18 relações de equilíbrio, os balanços de carbono, hidrogênio, oxigênio e nitrogênio e a soma das frações molares.',
       'O sistema é muito sensível: perto de PHI = 1, a fração de O₂ cai muitas ordens de grandeza com uma mudança mínima na mistura, sobretudo a frio. Na forma original, o método de Newton precisa de boas estimativas iniciais. Aqui as incógnitas são logaritmos e a temperatura avança em passos, o que resolve toda a faixa de 600 a 3000 K.',
+      'A temperatura dos produtos pode ser digitada ou calculada como temperatura adiabática de chama: toda a energia liberada aquece os produtos, a pressão constante, já com a dissociação. As entalpias são da GRI-Mech 3.0, e o combustível entra como vapor.',
       'O equilíbrio mostra o limite termodinâmico. Num motor, os gases esfriam depressa na expansão e as reações do NO e do CO congelam: o escapamento tem mais NO e CO que o equilíbrio na temperatura de saída.'] },
     psychro_chart: { ex: ex('carta-psicrometrica-ar-condicionado', 'Carta psicrométrica: ar-condicionado (resfriamento e desumidificação)'), p: [
       'A carta psicrométrica reúne num só gráfico as propriedades do ar úmido: temperatura de bulbo seco, umidade absoluta, umidade relativa, bulbo úmido, ponto de orvalho, entalpia e volume específico. Como o ar úmido tem dois graus de liberdade numa pressão fixa, duas propriedades independentes marcam um ponto, e todas as outras são lidas nele.',
@@ -36803,7 +36856,7 @@ def pfr_transiente(P, nome):
       ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir a figura das 22 espécies com as barras de temperatura, pressão e PHI.'],
       ['Combustível', 'escolha na lista ou digite os átomos de C, H, O e N; por exemplo, etanol: C 2, H 6, O 1, N 0.'],
       ['Etanol na gasolina', 'de 0 a 100 % em volume; calcula a fórmula média da mistura (E32 = 32 %).'],
-      ['Temperatura', 'a dos produtos, de 600 a 3000 K; é um dado de entrada, não a temperatura de chama calculada.'],
+      ['Temperatura', 'a dos produtos, de 600 a 3000 K, digitada na barra, ou a temperatura adiabática de chama, calculada a partir da temperatura de entrada do ar e do combustível.'],
       ['PHI', 'razão combustível/ar dividida pela estequiométrica, de 0,6 (pobre) a 2 (rica).']] },
     ionic_eq: { ex: 'Salmoura de azeitona: ácido lático 0,1, soda 0,06, NaCl 1 e sorbato 0,004 mol/L', items: [
       ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir o cálculo de pH com as barras deslizantes, as espécies e os gráficos.'],
@@ -37571,7 +37624,7 @@ def pfr_transiente(P, nome):
      Embaixo de cada gráfico da janela entra uma cópia da barra: escolhe-se o parâmetro na lista e a cópia move a barra
      original (os mesmos eventos input/change), que recalcula tudo como antes. A cópia segue a última barra mexida. */
   const ECO = { obs: null, sel: null, raf: 0, cobs: null, craf: 0 };
-  function ecoOrig(src) { return src ? [...src.querySelectorAll('input[type=range]')].filter(r => !r.closest('.sl-eco')) : []; }
+  function ecoOrig(src) { return src ? [...src.querySelectorAll('input[type=range]')].filter(r => !r.closest('.sl-eco, .ps-sl[hidden]')) : []; }
   function ecoNome(r) {
     const box = r.closest('.ps-sl, .fw-sl, .ck-sl-row, .field-range');
     const lb = (r.id && document.querySelector('label[for="' + r.id + '"]')) || (box && box.querySelector('label'));
@@ -38349,7 +38402,7 @@ def pfr_transiente(P, nome):
   let cbWin = null;   // { id, m, dirty, undo, raf, ck, c }
   const CB_AN = [['C', 'α, carbono'], ['H', 'β, hidrogênio'], ['O', 'γ, oxigênio'], ['N', 'δ, nitrogênio']];
   const CB_NOME = ['dióxido de carbono', 'água', 'nitrogênio', 'oxigênio', 'monóxido de carbono', 'hidrogênio', 'hidrogênio atômico', 'oxigênio atômico', 'radical hidroxila', 'óxido nítrico', 'metano', 'amônia', 'ácido cianídrico', 'formaldeído (formol)', 'radical metila', 'óxido nitroso', 'dióxido de nitrogênio', 'radical hidroperoxila', 'nitrogênio atômico', 'radical amino', 'radical formila', 'radical ciano'];
-  const CB_CTL = [['T', 'Temperatura dos produtos', 'K', 10], ['P', 'Pressão', 'atm', 1], ['phi', 'Razão combustível/ar PHI', '1 = estequiométrica', 0.01], ['e', 'Etanol na gasolina', '% em volume', 1]];
+  const CB_CTL = [['T', 'Temperatura dos produtos', 'K', 10], ['P', 'Pressão', 'atm', 1], ['phi', 'Razão combustível/ar PHI', '1 = estequiométrica', 0.01], ['e', 'Etanol na gasolina', '% em volume', 1], ['T0', 'Entrada do ar e do combustível', 'K', 1]];
   function cbHTML(m) {
     const op = (o, v) => Object.keys(o).map(k => '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + o[k].nome + '</option>').join('');
     return '<div class="ck ps cb">' +
@@ -38357,21 +38410,23 @@ def pfr_transiente(P, nome):
         '<div class="ps-o1"><p class="ph-big" id="cbBig" role="status"></p><p class="ck-st" id="cbStatus"></p>' +
           '<div class="ck-f"><label for="cbFuel">Combustível</label><select id="cbFuel">' + op(CB.FUEL, m.fuel) + '</select></div>' +
           '<div class="cb-at">' + CB_AN.map(([s, n], i) => '<div><label for="cbA' + i + '"><b>' + s + '</b> <span class="ck-sub">' + n + '</span></label><input id="cbA' + i + '" type="number" min="' + CB.ALIM[i][0] + '" max="' + CB.ALIM[i][1] + '" step="any" inputmode="decimal" value="' + psyN(m.a[i]) + '"></div>').join('') + '</div><p class="ck-note" id="cbForm"></p>' +
-          CB_CTL.map(([k, nome, u, st]) => '<div class="ps-sl"><label for="cbN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in">' +
+          '<div class="ck-f"><label for="cbAd">Temperatura dos produtos</label><select id="cbAd"><option value="">Escolhida na barra</option><option value="1"' + (m.ad ? ' selected' : '') + '>Adiabática de chama (calculada)</option></select></div>' +
+          CB_CTL.map(([k, nome, u, st]) => '<div class="ps-sl"' + ((m.ad ? k === 'T' : k === 'T0') ? ' hidden' : '') + '><label for="cbN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in">' +
             '<input id="cbS' + k + '" type="range" min="' + CB.LIM[k][0] + '" max="' + CB.LIM[k][1] + '" step="' + st + '" value="' + m[k] + '" aria-label="' + nome + ' (barra deslizante)">' +
             '<input id="cbN' + k + '" type="number" min="' + CB.LIM[k][0] + '" max="' + CB.LIM[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div></div>').join('') +
-          '<div class="ck-btns"><button type="button" id="cbTese">Figura 5.1 da tese (1300 K, 50 atm)</button><button type="button" id="cbGas">Tabela 5.1 da tese × GASEQ (1500 K)</button></div></div>' +
+          '<div class="ck-btns"><button type="button" id="cbTese">Figura 5.1 da tese (1300 K, 50 atm)</button><button type="button" id="cbGas">Tabela 5.1 da tese × GASEQ (1500 K)</button><button type="button" id="cbCh">🔥 Chama das misturas gasolina/etanol</button></div></div>' +
         '<div class="ck-box ps-o4"><h3>As 22 espécies no ponto atual</h3><div class="ck-tw"><table class="grid ps-res" id="cbRes"></table></div></div>' +
       '</div>' +
       '<div class="ck-right">' +
         '<div class="ck-box ps-o2"><h3>Distribuição das espécies</h3><div class="ck-f"><label for="cbX">Eixo horizontal</label><select id="cbX"><option value="phi"' + (m.x === 'phi' ? ' selected' : '') + '>Razão combustível/ar PHI</option><option value="T"' + (m.x === 'T' ? ' selected' : '') + '>Temperatura (K)</option><option value="e"' + (m.x === 'e' ? ' selected' : '') + '>Etanol na gasolina (% em volume)</option></select></div>' +
           '<div class="ck-f"><label for="cbG">Espécies no gráfico</label><select id="cbG">' + op(CB.GRP, m.g) + '</select></div>' +
-          '<div class="ck-f"><label for="cbC">Comparar misturas gasolina/etanol</label><select id="cbC"><option value="">Não comparar</option>' + CB.CMP.map(i => '<option value="' + i + '"' + (String(i) === String(m.cmp) ? ' selected' : '') + '>' + CB.SP[i] + ' (' + CB_NOME[i] + ')</option>').join('') + '</select></div><div id="cbP1" class="ck-plot"></div><p class="ck-note" id="cbNote"></p></div>' +
+          '<div class="ck-f"><label for="cbC">Comparar misturas gasolina/etanol</label><select id="cbC"><option value="">Não comparar</option><option value="T"' + (m.cmp === 'T' ? ' selected' : '') + '>Temperatura de chama</option>' + CB.CMP.map(i => '<option value="' + i + '"' + (String(i) === String(m.cmp) ? ' selected' : '') + '>' + CB.SP[i] + ' (' + CB_NOME[i] + ')</option>').join('') + '</select></div><div id="cbP1" class="ck-plot"></div><p class="ck-note" id="cbNote"></p></div>' +
         '<div class="ck-box ps-o3"><h3>Composição no ponto atual</h3><div id="cbP2" class="ck-plot"></div></div>' +
         '<div class="ck-box ps-o5"><h3>Como ler a figura</h3><ul class="ps-how">' +
           '<li><b>PHI</b>: abaixo de 1, sobra ar (mistura pobre); acima de 1, sobra combustível (mistura rica).</li>' +
           '<li><b>Perto de PHI = 1</b>: o O₂ despenca e o CO e o H₂ sobem muitas ordens de grandeza, como o salto do pH numa titulação.</li>' +
           '<li><b>NO</b>: aumenta com a temperatura e com o ar em excesso.</li>' +
+          '<li><b>Temperatura de chama</b>: a que os produtos atingem se todo o calor da queima ficar neles, a pressão constante e com a dissociação. No motor, ar mais quente na entrada representa a mistura já comprimida.</li>' +
           '<li><b>Equilíbrio</b>: supõe tempo de sobra para reagir. No motor real, o NO e o CO congelam na expansão e saem acima do valor de equilíbrio a frio.</li>' +
           '<li><b>Combustível</b>: escolha na lista ou digite os átomos de C, H, O e N da fórmula. Valem números decimais, como nas fórmulas mínimas das misturas.</li>' +
           '<li><b>Etanol na gasolina</b>: o volume de cada um vira mol pela densidade (gasolina 0,692 e etanol 0,789 kg/L) e pela massa molar; os átomos de C, H e O são a média ponderada pela fração molar x de etanol: C = 8 − 6x, H = 18 − 12x, O = x. A gasolina brasileira tem 32 % de etanol (E32, desde agosto de 2026), e a lei permite de 22 a 35 %. Veja o efeito no gráfico com o etanol no eixo horizontal.</li>' +
@@ -38411,35 +38466,38 @@ def pfr_transiente(P, nome):
     });
     $('#cbFuel').onchange = e => { m.fuel = e.target.value; Object.assign(m, CB.norm(m)); putA(); cbCommit(); cbRun(); };
     CB_AN.forEach((q, i) => { $('#cbA' + i).onchange = e => { const v = psyNum(e.target.value); if (v != null) { m.fuel = 'outro'; m.a = m.a.slice(); m.a[i] = v; Object.assign(m, CB.norm(m)); } putA(); cbCommit(); cbRun(); }; });
-    $('#cbC').onchange = e => { m.cmp = e.target.value; if (m.cmp !== '' && m.x === 'e') { m.x = 'phi'; $('#cbX').value = 'phi'; } cbCommit(); cbRun(); };
+    const putAd = () => { $('#cbAd').value = m.ad ? '1' : ''; $('#cbX').value = m.x; $('#cbX option[value="T"]').disabled = m.ad; $('#cbC').value = m.cmp; $('#cbST').closest('.ps-sl').hidden = m.ad; $('#cbST0').closest('.ps-sl').hidden = !m.ad; };
+    putAd();
+    $('#cbAd').onchange = e => { m.ad = !!e.target.value; Object.assign(m, CB.norm(m)); putAd(); cbCommit(); cbRun(); };
+    $('#cbC').onchange = e => { m.cmp = e.target.value; if (m.cmp === 'T') { m.ad = true; if (m.x !== 'phi') m.x = 'phi'; putAd(); } if (m.cmp !== '' && m.x === 'e') { m.x = 'phi'; $('#cbX').value = 'phi'; } cbCommit(); cbRun(); };
     [['cbX', 'x'], ['cbG', 'g']].forEach(([id, k]) => { $('#' + id).onchange = e => { m[k] = e.target.value; if (m.x === 'e' && k === 'x') { m.fuel = 'mistura'; if (m.g === 'todas') { m.g = 'princ'; $('#cbG').value = 'princ'; } Object.assign(m, CB.norm(m)); putA(); } if (k === 'g' || m.x === 'e') { m.cmp = ''; $('#cbC').value = ''; } cbCommit(); cbRun(); }; });
-    const pronto = o => { Object.assign(m, CB.preset(), o); putA(); $('#cbC').value = ''; $('#cbX').value = m.x; $('#cbG').value = m.g; CB_CTL.forEach(([k]) => put(k)); cbCommit(); cbRun(); };
-    $('#cbTese').onclick = () => pronto({}); $('#cbGas').onclick = () => pronto({ T: 1500, phi: 1 });
+    const pronto = o => { Object.assign(m, CB.preset(), o); putA(); putAd(); $('#cbX').value = m.x; $('#cbG').value = m.g; CB_CTL.forEach(([k]) => put(k)); cbCommit(); cbRun(); };
+    $('#cbTese').onclick = () => pronto({}); $('#cbGas').onclick = () => pronto({ T: 1500, phi: 1 }); $('#cbCh').onclick = () => pronto({ fuel: 'mistura', a: CB.mix(32), ad: true, T0: 700, phi: 1, cmp: 'T' });
   }
   function cbRun() {
     const w = cbWin; if (!w || !$('#cbRes')) return;
     const m = w.m, r = CB.solve(m), warn = CB.warn(m, r), st = $('#cbStatus');
-    $('#cbBig').textContent = 'CO ' + phG(100 * r.y[4]) + ' % · NO ' + phG(1e6 * r.y[9]) + ' ppm';
+    $('#cbBig').textContent = (m.ad ? 'T = ' + psyF(r.T, 0) + ' K · ' : '') + 'CO ' + phG(100 * r.y[4]) + ' % · NO ' + phG(1e6 * r.y[9]) + ' ppm';
     st.className = 'ck-st ' + (warn.length ? 'warn' : 'ok');
     if (warn.length) st.innerHTML = '⚠ ' + warn.map(x => '<span>' + esc(x) + '</span>').join('; ') + '.';
     else st.textContent = m.phi < 1 ? '✔ Mistura pobre: sobra oxigênio.' : m.phi > 1 ? '✔ Mistura rica: falta oxigênio.' : '✔ Mistura estequiométrica.';
-    $('#cbForm').textContent = CB.form(m.a) + ' · ' + phG(CB.stoic(m.a)) + ' kg de ar por kg de combustível em PHI = 1' + (m.fuel === 'mistura' ? ' · média ponderada: ' + psyF(100 * m.a[2], 1) + ' % em mol de etanol' : '');
+    $('#cbForm').textContent = CB.form(m.a) + ' · ' + phG(CB.stoic(m.a)) + ' kg de ar por kg de combustível em PHI = 1' + (m.fuel === 'mistura' ? ' · média ponderada: ' + psyF(100 * m.a[2], 1) + ' % em mol de etanol' : '') + (m.ad && CB.fuelH(m.a, 298).est ? ' · entalpia do combustível estimada (chama com erro de cerca de ± 30 K)' : '');
     const gs = CB.isGaseq(m);
     $('#cbRes').innerHTML = '<thead><tr><th>Espécie</th><th class="num">Fração molar</th><th class="num">' + (gs ? 'GASEQ (tese)' : 'ppm') + '</th></tr></thead><tbody>' + CB.SP.map((s, i) => '<tr><td>' + s + ' <span class="ck-sub">' + CB_NOME[i] + '</span></td><td class="num"><b>' + phG(r.y[i]) + '</b></td><td class="num">' + (!gs ? phG(1e6 * r.y[i]) : CB.GASEQ[i] == null ? '–' : phG(CB.GASEQ[i])) + '</td></tr>').join('') + '</tbody>';
     cbPlots(w, m, r);
   }
   function cbPlots(w, m, r) {
     if (!window.Plotly) { $('#cbP1').innerHTML = '<p class="chart-empty">Biblioteca de gráficos não carregou.</p>'; return; }
-    const cmp = m.cmp !== '', ck = [cmp, m.x === 'e' || cmp ? '' : m.a, m.P, m.x, m.x === 'T' ? '' : m.T, m.x === 'phi' ? '' : m.phi].join('|'); if (w.ck !== ck) { w.c = cmp ? CB.EE.map(e => CB.curves(Object.assign({}, m, { a: CB.mix(e) }))) : CB.curves(m); w.ck = ck; }   // mover o eixo da figura só desloca a linha
+    const cmp = m.cmp !== '', ck = [cmp, m.x === 'e' || cmp ? '' : m.a, m.P, m.x, m.ad, m.ad ? m.T0 : m.x === 'T' ? '' : m.T, m.x === 'phi' ? '' : m.phi].join('|'); if (w.ck !== ck) { w.c = cmp ? CB.EE.map(e => CB.curves(Object.assign({}, m, { a: CB.mix(e) }))) : CB.curves(m); w.ck = ck; }   // mover o eixo da figura só desloca a linha
     const dark = document.documentElement.dataset.theme === 'dark', ink = (getComputedStyle(document.documentElement).getPropertyValue('--ink') || '').trim() || (dark ? '#e8edf3' : '#1b2330'), grid = dark ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.08)', red = dark ? '#ff6b6b' : '#d1302b', mob = SF.mobile;
     const G = CB.GRP[m.g].s, c = w.c, eT = m.x === 'T', eE = m.x === 'e', X = eT ? m.T : eE ? m.e : m.phi, tese = !cmp && CB.isTese(m), dsh = ['solid', 'dash', 'dot', 'dashdot'];
     const draw = (id, tr, lay) => { const el = $('#' + id); el.style.height = lay.height + 'px'; Plotly.react(el, tr, Object.assign({ paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { color: ink, size: mob ? 11 : 13 }, separators: sfSepDec() + ' ', dragmode: false, hovermode: 'closest' }, lay), { responsive: true, displaylogo: false, displayModeBar: false }).then(() => { if (el._fullLayout && Math.abs(el.clientWidth - el._fullLayout.width) > 2) Plotly.Plots.resize(el); }); };
     const ylog = { type: 'log', range: [-20, 0.2], dtick: mob ? 4 : 2, exponentformat: 'power', gridcolor: grid, fixedrange: true };
-    const tr = cmp ? CB.EE.map((e, k) => ({ type: 'scatter', mode: 'lines', name: 'E' + e, x: c[k].x, y: c[k].y[m.cmp].map(v => (v == null ? null : 1e6 * v)), line: { color: ['#2f6fed', '#19b32b', '#d9a400', '#e000d0', '#e05a4a'][k], width: 2.4, dash: dsh[k % 4] } })) : G.map((i, k) => ({ type: 'scatter', mode: 'lines', name: CB.SP[i], x: c.x, y: eE ? c.y[i].map(v => (v == null ? null : 100 * v / c.y[i][0])) : c.y[i], line: { color: CB.COR[i], width: 2.2, dash: dsh[k % 4] } }));
+    const tr = cmp ? CB.EE.map((e, k) => ({ type: 'scatter', mode: 'lines', name: 'E' + e, x: c[k].x, y: m.cmp === 'T' ? c[k].T : c[k].y[m.cmp].map(v => (v == null ? null : 1e6 * v)), line: { color: ['#2f6fed', '#19b32b', '#d9a400', '#e000d0', '#e05a4a'][k], width: 2.4, dash: dsh[k % 4] } })) : G.map((i, k) => ({ type: 'scatter', mode: 'lines', name: CB.SP[i], x: c.x, y: eE ? c.y[i].map(v => (v == null ? null : 100 * v / c.y[i][0])) : c.y[i], line: { color: CB.COR[i], width: 2.2, dash: dsh[k % 4] } }));
     if (tese) CB.TESE.forEach(([x, q]) => { const s = Object.keys(q).filter(i => G.includes(+i)); tr.push({ type: 'scatter', mode: 'markers', showlegend: false, x: s.map(() => x), y: s.map(i => Math.pow(10, q[i])), marker: { size: 8, color: s.map(i => CB.COR[i]), line: { color: ink, width: 1.4 } }, text: s.map(i => CB.SP[i]), hoverinfo: 'text', cliponaxis: false }); });
-    draw('cbP1', tr, { height: mob ? 560 : 640, margin: { l: 56, r: 14, t: 10, b: 46 }, legend: { orientation: 'h', y: -0.16 }, xaxis: { title: { text: phTx(eT ? 'Temperatura (K)' : eE ? 'Etanol na gasolina (% em volume)' : 'Razão combustível/ar PHI') }, range: eT ? [600, 3000] : eE ? [0, 100] : tese ? [0.8, 1.2] : [0.6, 2], gridcolor: grid, zeroline: false, fixedrange: true }, yaxis: cmp ? { title: { text: CB.SP[m.cmp] + ' (ppm)' }, rangemode: 'tozero', gridcolor: grid, zeroline: false, fixedrange: true, exponentformat: Math.max(...tr.map(t => Math.max(...t.y))) > 1 ? 'none' : 'power' } : eE ? { title: { text: phTx('Em relação à gasolina pura (%)') }, gridcolor: grid, zeroline: false, fixedrange: true } : Object.assign({ title: { text: phTx('Fração molar') } }, ylog),
+    draw('cbP1', tr, { height: mob ? 560 : 640, margin: { l: 56, r: 14, t: 10, b: 46 }, legend: { orientation: 'h', y: -0.16 }, xaxis: { title: { text: phTx(eT ? 'Temperatura (K)' : eE ? 'Etanol na gasolina (% em volume)' : 'Razão combustível/ar PHI') }, range: eT ? [600, 3000] : eE ? [0, 100] : tese ? [0.8, 1.2] : [0.6, 2], gridcolor: grid, zeroline: false, fixedrange: true }, yaxis: cmp ? { title: { text: m.cmp === 'T' ? phTx('Temperatura de chama (K)') : CB.SP[m.cmp] + ' (ppm)' }, rangemode: m.cmp === 'T' ? 'normal' : 'tozero', gridcolor: grid, zeroline: false, fixedrange: true, exponentformat: Math.max(...tr.map(t => Math.max(...t.y))) > 1 ? 'none' : 'power' } : eE ? { title: { text: phTx('Em relação à gasolina pura (%)') }, gridcolor: grid, zeroline: false, fixedrange: true } : Object.assign({ title: { text: phTx('Fração molar') } }, ylog),
       shapes: [{ type: 'line', x0: X, x1: X, y0: 0, y1: 1, yref: 'paper', line: { color: red, width: 2, dash: 'dash' } }] });
-    $('#cbNote').textContent = cmp ? 'E32 é a gasolina com 32 % de etanol em volume. As cinco misturas são comparadas com a mesma temperatura, pressão e PHI.' : tese ? 'Círculos: pontos lidos na Figura 5.1 da tese, que as curvas reproduzem a 1300 K e 50 atm.' : eE ? '100 % é a gasolina pura (iso-octano), com a mesma temperatura, pressão e PHI. No motor, o etanol também muda a temperatura da chama, efeito que não entra aqui.' : 'A linha tracejada vermelha é o ponto atual. Mova as barras para ver as curvas mudarem.';
+    $('#cbNote').textContent = cmp ? 'E32 é a gasolina com 32 % de etanol em volume. ' + (m.ad ? 'Cada mistura está na sua própria temperatura de chama, com a mesma entrada, pressão e PHI.' : 'As cinco misturas são comparadas com a mesma temperatura, pressão e PHI.') : tese ? 'Círculos: pontos lidos na Figura 5.1 da tese, que as curvas reproduzem a 1300 K e 50 atm.' : eE && m.ad ? '100 % é a gasolina pura (iso-octano). Cada mistura está na sua própria temperatura de chama.' : eE ? '100 % é a gasolina pura (iso-octano), com a mesma temperatura, pressão e PHI. No motor, o etanol também muda a temperatura da chama, efeito que entra se a temperatura for a de chama.' : 'A linha tracejada vermelha é o ponto atual. Mova as barras para ver as curvas mudarem.';
     const I = G.slice().reverse();
     draw('cbP2', [{ type: 'bar', orientation: 'h', y: I.map(i => CB.SP[i]), x: I.map(i => Math.max(r.y[i], 1e-30)), marker: { color: I.map(i => CB.COR[i]) }, hovertemplate: '%{y}: %{x:.3e}<extra></extra>' }], { height: 60 + 22 * I.length, margin: { l: 56, r: 14, t: 6, b: 44 }, bargap: 0.3, showlegend: false, xaxis: Object.assign({ title: { text: phTx('Fração molar') } }, ylog, { dtick: 4 }), yaxis: { fixedrange: true, dtick: 1 } });
   }
@@ -38447,7 +38505,7 @@ def pfr_transiente(P, nome):
     if (!CB) return '';
     const m = CB.norm(b.params.comb), r = CB.solve(m);
     return '<button type="button" class="primary ck-open" data-cbopen="1">🔥 Abrir a previsão de espécies (barras e figura)</button>' +
-      '<ul class="ck-sum"><li>' + CB.form(m.a) + '</li><li>T = ' + psyF(m.T, 0) + ' K · P = ' + phG(m.P) + ' atm · PHI = ' + psyF(m.phi, 2) + '</li><li>CO = ' + phG(100 * r.y[4]) + ' % · NO = ' + phG(1e6 * r.y[9]) + ' ppm</li></ul>';
+      '<ul class="ck-sum"><li>' + CB.form(m.a) + '</li><li>' + (m.ad ? 'T de chama' : 'T') + ' = ' + psyF(r.T, 0) + ' K · P = ' + phG(m.P) + ' atm · PHI = ' + psyF(m.phi, 2) + '</li><li>CO = ' + phG(100 * r.y[4]) + ' % · NO = ' + phG(1e6 * r.y[9]) + ' ppm</li></ul>';
   }
 
   /* ------------------------------------------------------------------ versão 5.30: janela da metalurgia da panela

@@ -247,6 +247,7 @@
    "oxigenio": "γ，氧"
   },
   "CB_CTL": {
+   "entradaDoArEDo": "空气和燃料的入口",
    "t1Estequiometrica": "1 = 化学计量"
   },
   "CB_NOME": {
@@ -302,7 +303,7 @@
    "aBECDe": "",
    "aCDoLicorPobre": "",
    "aDissolucaoDasFerroligasEsfria": "铁合金溶解会使钢液降温；本模块给出终点温度、液相线温度和钢包精炼炉所需的加热量。氩气决定搅拌功率和混匀时间。",
-   "aDosProdutosDe600": "燃烧产物的温度，600 至 3000 K；它是输入数据，不是计算出的火焰温度。",
+   "aDosProdutosDe600": "燃烧产物的温度：用滑块选择 600 至 3000 K，或根据空气和燃料的入口温度计算绝热火焰温度。",
    "aMesmaDoArtigoDe": "",
    "aMesmaDoArtigoMax": "",
    "aMesmaPolpaDoFiltro": "",
@@ -1451,7 +1452,9 @@
    "novoProcesso": "新工艺"
   },
   "cbHTML": {
+   "adiabaticaDeChamaCalculada": "绝热火焰温度（计算）",
    "as22EspeciesNoPonto": "当前点的 22 种物质",
+   "chamaDasMisturasGasolinaEtanol": "🔥 汽油/乙醇混合物的火焰",
    "combustivelEscolhaNaListaOu": "<0>燃料</0>：从列表中选择，或输入分子式中 C、H、O、N 的原子数。可用小数，如混合物的最简式。",
    "comoLerAFigura": "如何读图",
    "compararMisturasGasolinaEtanol": "比较汽油/乙醇混合物",
@@ -1459,6 +1462,7 @@
    "distribuicaoDasEspecies": "物质分布",
    "eixoHorizontal": "横轴",
    "equilibrioSupoeTempoDeSobra": "<0>平衡</0>：假设反应时间充足。在实际发动机中，NO 和 CO 在膨胀过程中冻结，排出浓度高于低温平衡值。",
+   "escolhidaNaBarra": "用滑块选择",
    "especiesNoGrafico": "图中的物质",
    "etanolNaGasolinaOVolume": "<0>汽油中的乙醇</0>：各组分体积按密度（汽油 0.692、乙醇 0.789 kg/L）和摩尔质量换算为摩尔数；C、H、O 原子数按乙醇摩尔分数 x 加权平均：C = 8 − 6x，H = 18 − 12x，O = x。巴西汽油含 32 % 乙醇（E32，自 2026 年 8 月起），法律允许 22 至 35 %。将横轴设为乙醇即可查看其影响。",
    "figura51DaTese": "论文图 5.1（1300 K，50 atm）",
@@ -1467,23 +1471,30 @@
    "origemTeseDeDoutoradoDo": "<0>来源</0>：Juan Canellas Bosch Neto 教授的博士论文 Simulação de emissões de misturas gasolina/etanol em motores de combustão interna，UFMG，2012 年，导师 José Eduardo Mautone Barros 教授。",
    "pertoDePhi1O": "<0>PHI = 1 附近</0>：O₂ 骤降，CO 和 H₂ 上升许多数量级，类似滴定中的 pH 突跃。",
    "phiAbaixoDe1Sobra": "<0>PHI</0>：小于 1 时空气过量（贫燃）；大于 1 时燃料过量（富燃）。",
-   "tabela51DaTese": "论文表 5.1 × GASEQ（1500 K）"
+   "tabela51DaTese": "论文表 5.1 × GASEQ（1500 K）",
+   "temperaturaDeChama": "火焰温度",
+   "temperaturaDeChamaAQue": "<0>火焰温度</0>：燃烧热全部留在产物中时产物达到的温度，恒压并考虑离解。在发动机中，较高的入口温度代表已压缩的混合气。"
   },
   "cbOpen": {
    "especiesQuimicasNaCombustao": "{{v0}} — 燃烧中的化学物质"
   },
   "cbPlots": {
    "aLinhaTracejadaVermelhaE": "红色虚线为当前点。移动滑块可查看曲线变化。",
+   "asCincoMisturasSaoComparadas": "五种混合物在相同温度、压力和 PHI 下比较。",
+   "cadaMisturaEstaNaSua": "每种混合物处于各自的火焰温度，入口温度、压力和 PHI 相同。",
    "circulosPontosLidosNaFigura": "圆点：从论文图 5.1 读取的数据，曲线在 1300 K、50 atm 下与之吻合。",
-   "e32EAGasolinaCom": "E32 是含 32 %（体积）乙醇的汽油。五种混合物在相同温度、压力和 PHI 下比较。",
+   "e32EAGasolinaCom": "E32 是含 32 %（体积）乙醇的汽油。{{v0}}",
    "emRelacaoAGasolinaPura": "相对于纯汽油（%）",
    "ppm": "{{v0}}（ppm）",
-   "t100EAGasolinaPura": "100 % 为纯汽油（异辛烷），温度、压力和 PHI 相同。在发动机中，乙醇还会改变火焰温度，此处未考虑。"
+   "t100EAGasolinaPura": "100 % 为纯汽油（异辛烷），温度、压力和 PHI 相同。在发动机中，乙醇还会改变火焰温度；选择火焰温度时会考虑此影响。",
+   "t100EAGasolinaPura2": "100 % 为纯汽油（异辛烷）。每种混合物处于各自的火焰温度。",
+   "temperaturaDeChamaK": "火焰温度 (K)"
   },
   "cbRun": {
-   "coNoPpm": "CO {{v0}} % · NO {{v1}} ppm",
+   "coNoPpm": "{{v0}}CO {{v1}} % · NO {{v2}} ppm",
+   "entalpiaDoCombustivelEstimadaChama": "· 燃料焓为估算值（火焰温度误差约 ± 30 K）",
    "gaseqTese": "GASEQ（论文）",
-   "kgDeArPorKg": "{{v0}} · PHI = 1 时每 kg 燃料需 {{v1}} kg 空气{{v2}}",
+   "kgDeArPorKg": "{{v0}} · PHI = 1 时每 kg 燃料需 {{v1}} kg 空气{{v2}}{{v3}}",
    "mediaPonderadaEmMolDe": "· 加权平均：乙醇摩尔分数 {{v0}} %",
    "misturaEstequiometrica": "✔ 化学计量混合物。",
    "misturaPobreSobraOxigenio": "✔ 贫燃混合物：氧气过量。",
@@ -1492,7 +1503,8 @@
   "cbSummary": {
    "abrirAPrevisaoDeEspecies": "🔥 打开物质组成预测（滑块和图）",
    "coNoPpm": "CO = {{v0}} % · NO = {{v1}} ppm",
-   "tKPAtmPhi": "T = {{v0}} K · P = {{v1}} atm · PHI = {{v2}}"
+   "kPAtmPhi": "{{v0}} = {{v1}} K · P = {{v2}} atm · PHI = {{v3}}",
+   "tDeChama": "火焰温度 T"
   },
   "chemKinSummary": {
    "abrirAJanelaDoBloco": "🧪 打开动力学模块窗口（反应、k 滑块和图表）",
@@ -13723,7 +13735,7 @@
    "novoNa537Determinacao": "<0>🌡️</0> <1>5.37 新增：</1>适用于任何干燥器的干燥动力学参数测定：质量或含水率 × 时间、干基含水率、干燥速率、临界含水率、九种薄层模型（Page、修正 Page、Midilli、Henderson-Pabis…）滑动条调节，菲克定律有效扩散系数（平板、圆柱或球体）及多温度曲线的 Arrhenius 活化能，以及间歇或连续干燥器（时间、面积、出口空气和能耗） <2>→</2>",
    "novoNa538Polpa": "<0>5.38 新增：</0>浓缩香蕉浆完整生产线：85 °C 预热防止褐变，双效真空蒸发器将固形物从 25 % 浓缩到 40 %，柠檬酸酸化，95 °C 管式巴氏杀菌（黏稠果浆在保温管内为层流），并在无菌灌装前冷却 <1>→</1>",
    "novoNa539Mega": "<0>5.39 新增：</0>10 GW 超大型 AI 数据中心（约为 Angra 1 + 2 的 4.6 倍），配 8 台压水堆、风能、太阳能和波浪能，用海水在二回路中冷却，不消耗淡水；若使用冷却塔，因蒸发率很高，耗水量将相当于 2.3 百万人的供水量 <1>→</1>",
-   "novoNa550Previsao": "<0>🔥</0> <1>5.50 新功能：</1>燃料燃烧中 22 种化学物质的预测，可输入 C、H、O、N 分子式和汽油乙醇混合物，并用滑块调节温度、压力和 PHI <2>→</2>",
+   "novoNa551Temperatura": "<0>🔥</0> <1>5.51 新功能：</1>燃料燃烧的绝热火焰温度，附 22 种化学物质的预测和汽油乙醇混合物的比较 <2>→</2>",
    "pularParaOConteudo": "跳到正文",
    "simulaFacilIaVersao5": "",
    "title": "仅供学术和教学使用 · 测试阶段版本（阅读说明）",
@@ -17009,6 +17021,7 @@
    "sulfidezNaSNaohNa": "硫化度 Na₂S/(NaOH + Na₂S)"
   },
   "cbWarn": {
+   "aChamaFicouForaDa": "火焰温度超出计算范围 1000 至 4000 K",
    "abaixoDe1000KAs": "低于 1000 K 时反应变慢，实际组成会冻结：平衡结果仅供参考",
    "misturaMuitoRicaAFormacao": "混合物过富：高于 1500 K 时不检查碳烟生成",
    "nestasCondicoesFormariaCarbonoSolido": "在此条件下会生成固体碳（碳烟），22 种物质的模型未包含",
@@ -17728,6 +17741,7 @@
    "produtosPorMolDeAr": "每摩尔空气的产物",
    "razaoCombustivelArPhi": "燃料/空气比 PHI",
    "relacaoArCombustivelEstequiometrica": "化学计量空燃比",
+   "temperaturaAdiabaticaDeChama": "绝热火焰温度",
    "temperaturaDosProdutos": "产物温度"
   },
   "compileReactions": {

@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.48.3';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.49.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1786,6 +1786,11 @@ body.mobile .ps-sl-in { grid-template-columns: minmax(0, 1fr) 96px; }
 body.mobile .ps-sl-in input[type=range] { height: var(--tap); }
 body.mobile .ps-layers .ck-chk { min-height: var(--tap); }
 body.mobile .ps-res td.ps-eq { min-width: 180px; }
+/* versão 5.49: janela do equilíbrio iônico (pH), com as classes da carta psicrométrica */
+.ph-big { margin: 0 0 4px; font: 700 30px/1.2 var(--mono); }
+.ph-row { padding-bottom: 8px; }
+.ph-row select { width: 100%; min-width: 0; margin: 4px 0; }
+.ph .ph-on td { background: var(--accent-weak); }
 /* versão 5.36: janelas de ajuste de adsorção e de cinética de secagem (reaproveitam a grade e as caixas da cinética) */
 .fw-sl { display: grid; grid-template-columns: 52px minmax(0, 1fr) 104px minmax(56px, auto) 104px; gap: 8px; align-items: center; min-height: 36px; border-bottom: 1px solid var(--panel-2); }
 .fw-sl label { font: 700 13px var(--mono); overflow-wrap: anywhere; }
@@ -2206,7 +2211,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.48.3</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.49.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2383,7 +2388,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.48.3</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.49.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -6137,6 +6142,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'span', label: 'Faixa do gráfico de temperatura (±)', u: 'K', def: 300 }] },
     chem_kinetics: { label: 'Cinética química: análise gráfica de reações (6 EDOs de A a F, k em barras deslizantes; contínuo ou batelada)', cat: 'Reatores', ins: [], outs: [], params: [
       { k: 'kin', label: 'Reações, constantes k, ordens r, C0, Cf, F/V e tempo final (na janela do bloco)', type: 'chemkin', get def() { return ckPreset(); } }] },
+    ionic_eq: { label: 'Equilíbrio iônico: cálculo de pH multicomponente (até 4 compostos em mol/L, com barras deslizantes, conservantes e efeito do sal)', cat: 'Equilíbrio químico', ins: [], outs: [], params: [
+      { k: 'ion', label: 'Compostos, concentrações e modelo de atividade (na janela do bloco)', type: 'ionph', get def() { return phPreset(); } }] },
     psychro_chart: { label: 'Carta psicrométrica didática: estado do ar úmido por qualquer par de entradas, barras deslizantes e processos (aquecimento, resfriamento, umidificação e mistura)', cat: 'Secagem e cristalização', ins: [], outs: [], params: [
       { k: 'psy', label: 'Estado do ar, processo, pressão e vazão (na janela do bloco)', type: 'psychro', get def() { return psyPreset(); } }] },
     ads_fit: { label: 'Ajuste de modelos de adsorção: isotermas (Langmuir, Freundlich, Sips…), cinética em batelada e curva de ruptura em coluna (Thomas, Yoon-Nelson…), com barras deslizantes', cat: 'Adsorção e difusão', ins: [], outs: [], params: [
@@ -16843,6 +16850,166 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     return { out: {}, res: decBR(decK(res)), warn: decW(warn), plots, massUtil: 0 };
   };
 
+  /* ================================================================== versão 5.49: equilíbrio iônico, pH de misturas com até 4 compostos
+     Com as concentrações totais conhecidas, os balanços de massa entram no balanço de carga e sobra uma equação em h = a(H+):
+       F(h) = [H+] − [OH−] + Σ_k z_k·C_k (íons fortes) + Σ_j C_j·Σ_n α_jn(h)·z_jn = 0
+     Para coeficientes de atividade fixos, F cresce sempre com h (dF/d ln h = [H+] + [OH−] + Σ C_j·var(n_j) > 0): a raiz é única.
+     Newton em ln h com a derivada analítica, protegido por bisseção entre pH −2 e 16, converge de qualquer partida, mesmo no salto
+     da curva de titulação. Os γ são atualizados por substituição sucessiva em volta desse cálculo (força iônica I).
+     Referências: J. N. Butler, Ionic Equilibrium (1998); pKa a 25 °C do CRC Handbook; SIT: Guggenheim e Scatchard, com os
+     coeficientes ε da revisão da NEA/OCDE. mol/L é tratado como mol/kg de água; γ das espécies neutras = 1. */
+  // sistemas ácido-base: pK (25 °C, I = 0), carga da forma mais protonada e espécies, da mais protonada à menos protonada
+  const PH_SYS = {
+    acet: { pK: [4.756], z: 0, sp: ['CH₃COOH', 'CH₃COO⁻'] }, lact: { pK: [3.86], z: 0, sp: ['HLac', 'Lac⁻'] },
+    citr: { pK: [3.13, 4.76, 6.40], z: 0, sp: ['H₃Cit', 'H₂Cit⁻', 'HCit²⁻', 'Cit³⁻'] }, mali: { pK: [3.40, 5.11], z: 0, sp: ['H₂Mal', 'HMal⁻', 'Mal²⁻'] },
+    tart: { pK: [2.98, 4.34], z: 0, sp: ['H₂Tar', 'HTar⁻', 'Tar²⁻'] }, asco: { pK: [4.04, 11.7], z: 0, sp: ['H₂Asc', 'HAsc⁻', 'Asc²⁻'] },
+    benz: { pK: [4.204], z: 0, sp: ['HBz', 'Bz⁻'], cons: 122.12, sol: 0.028 }, sorb: { pK: [4.76], z: 0, sp: ['HSorb', 'Sorb⁻'], cons: 112.13, sol: 0.014 },
+    prop: { pK: [4.87], z: 0, sp: ['HProp', 'Prop⁻'], cons: 74.08 }, sulf: { pK: [1.85, 7.2], z: 0, sp: ['SO₂(aq)', 'HSO₃⁻', 'SO₃²⁻'], cons: 64.06 },
+    fosf: { pK: [2.16, 7.21, 12.32], z: 0, sp: ['H₃PO₄', 'H₂PO₄⁻', 'HPO₄²⁻', 'PO₄³⁻'] }, carb: { pK: [6.35, 10.33], z: 0, sp: ['CO₂(aq)', 'HCO₃⁻', 'CO₃²⁻'] },
+    amon: { pK: [9.25], z: 1, sp: ['NH₄⁺', 'NH₃'] }, sfat: { pK: [1.99], z: -1, sp: ['HSO₄⁻', 'SO₄²⁻'] }
+  };
+  // composto adicionado: nome, fórmula, massa molar, limite da barra (mol/L), sistema ácido-base [sistema, mol/mol] e íons fortes
+  const PH_CMP = {
+    acetico: { nome: 'Ácido acético (vinagre)', f: 'CH₃COOH', M: 60.05, max: 1, s: ['acet', 1] },
+    latico: { nome: 'Ácido lático', f: 'C₃H₆O₃', M: 90.08, max: 0.5, s: ['lact', 1] },
+    citrico: { nome: 'Ácido cítrico', f: 'C₆H₈O₇', M: 192.12, max: 0.2, s: ['citr', 1] },
+    malico: { nome: 'Ácido málico', f: 'C₄H₆O₅', M: 134.09, max: 0.2, s: ['mali', 1] },
+    tartarico: { nome: 'Ácido tartárico', f: 'C₄H₆O₆', M: 150.09, max: 0.2, s: ['tart', 1] },
+    ascorbico: { nome: 'Ácido ascórbico (vitamina C)', f: 'C₆H₈O₆', M: 176.12, max: 0.05, s: ['asco', 1] },
+    fosforico: { nome: 'Ácido fosfórico', f: 'H₃PO₄', M: 98.0, max: 0.2, s: ['fosf', 1] },
+    cloridrico: { nome: 'Ácido clorídrico', f: 'HCl', M: 36.46, max: 0.5, i: { 'Cl⁻': 1 } },
+    sulfurico: { nome: 'Ácido sulfúrico', f: 'H₂SO₄', M: 98.08, max: 0.2, s: ['sfat', 1] },
+    benzoato: { nome: 'Benzoato de sódio (conservante)', f: 'NaC₇H₅O₂', M: 144.10, max: 0.02, s: ['benz', 1], i: { 'Na⁺': 1 } },
+    sorbato: { nome: 'Sorbato de potássio (conservante)', f: 'KC₆H₇O₂', M: 150.22, max: 0.02, s: ['sorb', 1], i: { 'K⁺': 1 } },
+    propionato: { nome: 'Propionato de sódio (conservante)', f: 'NaC₃H₅O₂', M: 96.06, max: 0.05, s: ['prop', 1], i: { 'Na⁺': 1 } },
+    metabissulfito: { nome: 'Metabissulfito de sódio (conservante)', f: 'Na₂S₂O₅', M: 190.11, max: 0.01, s: ['sulf', 2], i: { 'Na⁺': 2 } },
+    nacl: { nome: 'Cloreto de sódio (sal)', f: 'NaCl', M: 58.44, max: 3, i: { 'Na⁺': 1, 'Cl⁻': 1 } },
+    kcl: { nome: 'Cloreto de potássio', f: 'KCl', M: 74.55, max: 2, i: { 'K⁺': 1, 'Cl⁻': 1 } },
+    cacl2: { nome: 'Cloreto de cálcio (firmeza)', f: 'CaCl₂', M: 110.98, max: 0.2, i: { 'Ca²⁺': 1, 'Cl⁻': 2 } },
+    naoh: { nome: 'Hidróxido de sódio (soda)', f: 'NaOH', M: 40.0, max: 0.5, i: { 'Na⁺': 1 } },
+    acetatona: { nome: 'Acetato de sódio', f: 'NaCH₃COO', M: 82.03, max: 0.5, s: ['acet', 1], i: { 'Na⁺': 1 } },
+    lactatona: { nome: 'Lactato de sódio', f: 'NaC₃H₅O₃', M: 112.06, max: 0.5, s: ['lact', 1], i: { 'Na⁺': 1 } },
+    citratona: { nome: 'Citrato trissódico', f: 'Na₃C₆H₅O₇', M: 258.07, max: 0.2, s: ['citr', 1], i: { 'Na⁺': 3 } },
+    nah2po4: { nome: 'Fosfato monossódico', f: 'NaH₂PO₄', M: 119.98, max: 0.2, s: ['fosf', 1], i: { 'Na⁺': 1 } },
+    na2hpo4: { nome: 'Fosfato dissódico', f: 'Na₂HPO₄', M: 141.96, max: 0.2, s: ['fosf', 1], i: { 'Na⁺': 2 } },
+    nahco3: { nome: 'Bicarbonato de sódio', f: 'NaHCO₃', M: 84.01, max: 0.5, s: ['carb', 1], i: { 'Na⁺': 1 } },
+    na2co3: { nome: 'Carbonato de sódio', f: 'Na₂CO₃', M: 105.99, max: 0.5, s: ['carb', 1], i: { 'Na⁺': 2 } },
+    amonia: { nome: 'Amônia', f: 'NH₃', M: 17.03, max: 0.5, s: ['amon', 1] },
+    nh4cl: { nome: 'Cloreto de amônio', f: 'NH₄Cl', M: 53.49, max: 0.5, s: ['amon', 1], i: { 'Cl⁻': 1 } }
+  };
+  const PH_Z = { 'Na⁺': 1, 'K⁺': 1, 'Ca²⁺': 2, 'Cl⁻': -1 };
+  // tamanho do íon å (Å, Kielland, 1937) para Debye-Hückel estendido; os demais, 4,5
+  const PH_A = { 'H⁺': 9, 'OH⁻': 3.5, 'Na⁺': 4.25, 'K⁺': 3, 'Ca²⁺': 6, 'Cl⁻': 3, 'NH₄⁺': 2.5, 'Bz⁻': 6, 'H₂Cit⁻': 3.5, 'Cit³⁻': 5, 'H₂PO₄⁻': 4.25, 'HPO₄²⁻': 4, 'PO₄³⁻': 4, 'SO₄²⁻': 4, 'HCO₃⁻': 4.25 };
+  // SIT: ε do ânion com Na+ (kg/mol; NEA/OCDE). Sem valor tabelado (lactato, sorbato...): 0,05 (−1) e −0,05 (−2), estimados
+  const PH_E = { 'Cl⁻': 0.03, 'OH⁻': 0.04, 'CH₃COO⁻': 0.08, 'HCO₃⁻': 0, 'CO₃²⁻': -0.08, 'H₂PO₄⁻': -0.08, 'HPO₄²⁻': -0.15, 'PO₄³⁻': -0.25, 'HSO₄⁻': -0.01, 'SO₄²⁻': -0.12, 'SO₃²⁻': -0.08, 'H₂Cit⁻': -0.05, 'HCit²⁻': -0.04, 'Cit³⁻': -0.076 };
+  const PH_EC = { 'H⁺': 0.12, 'K⁺': 0, 'Ca²⁺': 0.14, 'NH₄⁺': -0.01 };   // cátion com Cl−
+  const phEps = (c, a, za) => a === 'Cl⁻' && c in PH_EC ? PH_EC[c] : c === 'H⁺' ? 0.12 : a in PH_E ? PH_E[a] : za === -1 ? 0.05 : -0.05;
+  const PH_MOD = { sit: 'SIT (Debye-Hückel + interação específica)', davies: 'Davies', ext: 'Debye-Hückel estendido', lim: 'Debye-Hückel, lei limite', ideal: 'Ideal (γ = 1)' };
+  const PH_IMAX = { sit: 3.5, davies: 0.5, ext: 0.1, lim: 0.005, ideal: 0.001 };   // força iônica até onde o modelo é aceito (mol/L)
+  const PH_KW = 13.995, PH_ADH = 0.509, PH_BDH = 0.3286;
+  // γ de cada espécie iônica: sp = { nome: { z, c } }
+  function phGamma(mod, sp, I) {
+    const g = {}, r = Math.sqrt(I);
+    for (const k in sp) {
+      const z = sp[k].z; let l = 0;
+      if (z && mod === 'lim') l = -PH_ADH * z * z * r;
+      else if (z && mod === 'ext') l = -PH_ADH * z * z * r / (1 + PH_BDH * (PH_A[k] || 4.5) * r);
+      else if (z && mod === 'davies') l = -PH_ADH * z * z * (r / (1 + r) - 0.3 * I);
+      else if (z && mod === 'sit') {
+        l = -PH_ADH * z * z * r / (1 + 1.5 * r);
+        for (const q in sp) if (sp[q].z * z < 0) l += (z > 0 ? phEps(k, q, sp[q].z) : phEps(q, k, z)) * sp[q].c;
+      }
+      g[k] = Math.pow(10, l);
+    }
+    return g;
+  }
+  // c: [{ id, C }] com C em mol/L; mod: modelo de γ
+  function phSolve(c, mod) {
+    const sys = {}, ion = {};
+    c.forEach(q => { const d = PH_CMP[q.id]; if (!d || !(q.C > 0)) return; if (d.s) sys[d.s[0]] = (sys[d.s[0]] || 0) + d.s[1] * q.C; for (const k in d.i || {}) ion[k] = (ion[k] || 0) + d.i[k] * q.C; });
+    const sp = { 'H⁺': { z: 1, c: 1e-7 }, 'OH⁻': { z: -1, c: 1e-7 } };
+    let qF = 0; for (const k in ion) { sp[k] = { z: PH_Z[k], c: ion[k] }; qF += PH_Z[k] * ion[k]; }
+    for (const j in sys) PH_SYS[j].sp.forEach((k, n) => { sp[k] = { z: PH_SYS[j].z - n, c: 0, s: j, C: sys[j] }; });
+    let g = {}; for (const k in sp) g[k] = 1;
+    // balanço de carga e derivada em ln h, com γ fixos; grava as concentrações quando pedido
+    const F = (pH, save) => {
+      const h = Math.pow(10, -pH), H = h / g['H⁺'], O = Math.pow(10, pH - PH_KW) / g['OH⁻'];
+      let f = H - O + qF, d = H + O;
+      if (save) { sp['H⁺'].c = H; sp['OH⁻'].c = O; }
+      for (const j in sys) {
+        const S = PH_SYS[j], L = [0]; S.pK.forEach((pK, n) => { L.push(L[n] + pH - pK + Math.log10(g[S.sp[n]] / g[S.sp[n + 1]])); });
+        const mx = Math.max(...L), w = L.map(x => Math.pow(10, x - mx)), sw = w.reduce((a, b) => a + b, 0);
+        let m = 0, m2 = 0; w.forEach((x, n) => { m += n * x / sw; m2 += n * n * x / sw; if (save) sp[S.sp[n]].c = sys[j] * x / sw; });
+        f += sys[j] * (S.z - m); d += sys[j] * (m2 - m * m);
+      }
+      return { f, d };
+    };
+    let pH = 7, I = 0, it = 0, ext = 0, ok = false;
+    for (; ext < 200 && !ok; ext++) {
+      let a = -2, b = 16, p = pH;   // F(a) > 0 > F(b)
+      for (let k = 0; k < 100; k++) {
+        const r = F(p); it++; if (r.f > 0) a = p; else b = p;
+        let q = p + r.f / (r.d * Math.LN10); if (!(q > a && q < b)) q = (a + b) / 2;
+        const e = Math.abs(q - p); p = q; if (e < 1e-10) break;
+      }
+      F(p, true); I = 0; for (const k in sp) I += 0.5 * sp[k].z * sp[k].z * sp[k].c;
+      const g2 = phGamma(mod, sp, I); let e = Math.abs(p - pH);
+      for (const k in sp) { const n = Math.sqrt(g[k] * g2[k]); e = Math.max(e, Math.abs(g2[k] / g[k] - 1)); g[k] = ext ? n : g2[k]; }   // média geométrica: amortece a troca de γ
+      pH = p; ok = e < 1e-8;
+    }
+    const r = F(pH, true);
+    for (const k in sp) sp[k].g = g[k];
+    return { pH, I, sp, sys, ok, it, ext, res: r.f, beta: Math.LN10 * r.d, F: p => F(p).f, alfa: p => { const o = {}; F(p, true); for (const k in sp) if (sp[k].s) o[k] = sp[k].c / sp[k].C; F(pH, true); return o; } };
+  }
+  // misturas prontas: [composto, mol/L]
+  const PH_MIX = {
+    azeitona: { nome: 'Salmoura de azeitona fermentada (com soda residual e sorbato)', c: [['latico', 0.1], ['naoh', 0.06], ['nacl', 1], ['sorbato', 0.004]] },
+    picles: { nome: 'Conserva em vinagre: ácido acético, sal e benzoato', c: [['acetico', 0.2], ['nacl', 0.5], ['benzoato', 0.005]] },
+    palmito: { nome: 'Salmoura ácida de palmito: ácido cítrico e sal', c: [['citrico', 0.03], ['nacl', 0.5]] },
+    bebida: { nome: 'Bebida: ácido cítrico, citrato e benzoato', c: [['citrico', 0.012], ['citratona', 0.003], ['benzoato', 0.002]] },
+    titula: { nome: 'Titulação do ácido acético com soda', c: [['acetico', 0.1], ['naoh', 0.05]] },
+    fosfato: { nome: 'Tampão fosfato 0,025 + 0,025 mol/L (padrão de pH 6,865)', c: [['nah2po4', 0.025], ['na2hpo4', 0.025]] }
+  };
+  const phMix = k => { const c = PH_MIX[k].c.map(q => ({ id: q[0], C: q[1] })); while (c.length < 4) c.push({ id: '', C: 0 }); return c; };
+  function phPreset() { return { c: phMix('azeitona'), mod: 'sit', x: 1 }; }
+  function phNorm(p) {
+    const d = phPreset(), q = p && typeof p === 'object' ? p : d, c = (Array.isArray(q.c) ? q.c : d.c).slice(0, 4).map(o => ({ id: o && PH_CMP[o.id] ? o.id : '', C: Math.min(10, Math.max(0, +(o && o.C) || 0)) }));
+    while (c.length < 4) c.push({ id: '', C: 0 });
+    return { c, mod: PH_MOD[q.mod] ? q.mod : 'sit', x: Math.min(3, Math.max(0, Math.round(+q.x) || 0)) };
+  }
+  const phAn = r => Object.keys(r.sp).filter(k => r.sp[k].z < 0 && r.sp[k].s && !(k in PH_E) && r.sp[k].c > 1e-6);   // ânions com ε estimado
+  function phWarn(m, r) {
+    const w = [], f = ckFmt, L = PH_IMAX[m.mod];
+    if (!r.ok) w.push('o cálculo não convergiu: confira as concentrações');
+    if (m.mod !== 'ideal' && r.I > L) w.push(m.mod === 'sit' ? 'a força iônica passa de 3,5 mol/L, o limite do SIT: seria preciso o modelo de Pitzer' : 'a força iônica (' + f(r.I) + ' mol/L) passa do limite deste modelo (' + f(L) + ' mol/L): use o SIT');
+    if (m.mod === 'ideal' && r.I > 0.01) w.push('com esta força iônica, o cálculo ideal (γ = 1) erra o pH: compare com o SIT');
+    for (const j in r.sys) { const S = PH_SYS[j], k = S.sp[0]; if (S.sol && r.sp[k].c > S.sol) w.push('a forma não dissociada ' + k + ' passa da solubilidade em água: parte do conservante precipita'); }
+    if (r.sp['CO₂(aq)'] && r.sp['CO₂(aq)'].c > 0.034) w.push('o CO₂ passa da saturação a 1 atm: o gás escapa e o pH real fica maior');
+    if (r.sp['Ca²⁺'] && ['fosf', 'carb', 'citr', 'sfat', 'tart', 'sulf'].some(j => r.sys[j])) w.push('o cálculo não inclui os sais pouco solúveis nem os complexos de cálcio');
+    return w;
+  }
+  // pH ao variar a concentração do composto i de 0 a max
+  function phSweep(m, i, max, mod, n) {
+    const x = [], y = [], c = m.c.map(q => Object.assign({}, q));
+    for (let k = 0; k <= n; k++) { c[i].C = max * k / n; x.push(c[i].C); y.push(phSolve(c, mod).pH); }
+    return { x, y };
+  }
+  const phVar = m => (m.c[m.x].id ? m.x : Math.max(0, m.c.findIndex(q => q.id)));   // composto do eixo horizontal
+  SF.ph = { CMP: PH_CMP, SYS: PH_SYS, MOD: PH_MOD, IMAX: PH_IMAX, MIX: PH_MIX, mix: phMix, preset: phPreset, norm: phNorm, solve: phSolve, warn: phWarn, sweep: phSweep, vary: phVar, est: phAn };
+
+  IMPL.ionic_eq = function (th, b) {
+    const m = phNorm(b.params && b.params.ion), r = phSolve(m.c, m.mod), f = ckFmt, on = m.c.filter(q => q.id && q.C > 0);
+    const res = [{ k: 'pH da mistura a 25 °C', v: r.pH.toFixed(2), u: '' }, { k: 'Modelo de coeficiente de atividade', v: PH_MOD[m.mod], u: '' }, { k: 'Força iônica', v: f(r.I), u: 'mol/L' },
+      { k: 'Capacidade tamponante β', v: f(r.beta), u: 'mol/L por unidade de pH' }];
+    on.forEach(q => res.push({ k: PH_CMP[q.id].nome, v: f(q.C) + ' mol/L (' + f(q.C * PH_CMP[q.id].M) + ' g/L)', u: '' }));
+    const i = phVar(m), plots = [];
+    if (m.c[i].id) {
+      const mx = Math.max(PH_CMP[m.c[i].id].max, m.c[i].C), s = phSweep(m, i, mx, m.mod, 120);
+      plots.push({ kind: 'curves', title: 'pH ao variar a concentração de um composto', data: { xLabel: PH_CMP[m.c[i].id].nome + ' (mol/L)', yLabel: 'pH', xRange: [0, mx], series: [{ name: 'pH', x: s.x, y: s.y, color: '#2563c9', width: 3 }, { name: 'Mistura atual', x: [m.c[i].C], y: [r.pH], color: '#d1302b', width: 0, markers: true }] } });
+    }
+    return { out: {}, res: decBR(decK(res)), warn: decW(phWarn(m, r)), plots, massUtil: 0 };
+  };
+
   /* ================================================================== versão 5.36: ajuste de modelos de adsorção e de cinética de secagem
      Dois blocos com janela própria, como a cinética química: o aluno cola os dados, escolhe o modelo e move as barras deslizantes
      dos parâmetros; o programa ajusta todos os modelos por mínimos quadrados não lineares (Levenberg-Marquardt, com os parâmetros
@@ -22846,6 +23013,20 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         note: 'O simulador lê as equações químicas digitadas, monta a matriz ν e as 6 EDOs e mostra o texto delas, como o programa MATLAB do bloco. As EDOs são integradas pelo método de Dormand-Prince (RK45 adaptativo), com Euler implícito se o sistema for rígido; o estado estacionário de cada F/V vem do método de Newton, com continuação a partir de F/V alto. Concentrações negativas, por erro numérico, são tratadas como zero nas velocidades.'
       };
     },
+    ionic_eq: () => {
+      const H = '[H⁺]', C = i('C'), al = i('α'), z = i('z'), I = i('I'), g = i('γ');
+      return {
+        name: 'Equilíbrio iônico: balanços de massa e de carga com constantes de dissociação e coeficientes de atividade',
+        eqs: [eq(H + ' − [OH⁻] + ' + sum('k') + sub(z, 'k') + sub(C, 'k') + ' + ' + sum('j') + sub(C, 'j') + sum('n') + sub(al, 'jn') + sub(z, 'jn') + ' = 0', 'balanço de carga: íons fortes (k) e sistemas ácido-base (j)'),
+          eq(sub(i('K'), 'a,n') + ' = ' + fr(sub(i('a'), 'H⁺') + sub(g, 'n') + '[' + sub('H', 'N−n') + 'A]', sub(g, 'n−1') + '[' + sub('H', 'N−n+1') + 'A]') + ',&nbsp; ' + sub(i('K'), 'b') + ' = ' + sub(i('K'), 'w') + '/' + sub(i('K'), 'a') + ',&nbsp; ' + sub(i('K'), 'w') + ' = ' + sub(i('a'), 'H⁺') + sub(i('a'), 'OH⁻'), 'relações de equilíbrio em atividades'),
+          eq(sub(C, 'j') + ' = ' + sum('n') + '[' + sub('H', 'N−n') + 'A],&nbsp; ' + I + ' = ½ ' + sum('i') + sub(C, 'i') + sup(sub(z, 'i'), '2'), 'balanço de massa de cada ácido ou base e força iônica'),
+          eq('log ' + sub(g, 'i') + ' = −' + fr('0,509 ' + sup(sub(z, 'i'), '2') + '√' + I, '1 + 1,5√' + I) + ' + ' + sum('k') + sub(i('ε'), 'ik') + sub(i('m'), 'k'), 'SIT: Debye-Hückel mais a interação específica com os íons de carga oposta'),
+          eq('log ' + sub(g, 'i') + ' = −0,509 ' + sup(sub(z, 'i'), '2') + '(' + fr('√' + I, '1 + √' + I) + ' − 0,3' + I + ')', 'Davies, até cerca de 0,5 mol/L'),
+          eq('pH = −log ' + sub(i('a'), 'H⁺') + ',&nbsp; β = 2,303 (' + H + ' + [OH⁻] + ' + sum('j') + sub(C, 'j') + ' var(' + sub(i('n'), 'j') + '))', 'pH e capacidade tamponante')],
+        sym: [[sub(al, 'jn'), 'fração do sistema j na espécie que perdeu n prótons'], [z, 'carga da espécie'], [g, 'coeficiente de atividade'], [I, 'força iônica (mol/L)'], [i('ε'), 'coeficiente de interação específica (kg/mol)'], [i('β'), 'capacidade tamponante (mol/L por unidade de pH)']],
+        note: 'Os balanços de massa entram no balanço de carga e sobra uma só equação em pH, sempre decrescente: a raiz é única. Newton com derivada analítica, protegido por bisseção entre pH −2 e 16, converge de qualquer partida. Os coeficientes de atividade são refeitos até a força iônica parar de mudar. Só a 25 °C; mol/L é tratado como mol/kg de água e as espécies neutras têm γ = 1.'
+      };
+    },
     psychro_chart: () => {
       const W = i('W'), Tb = sub(i('T'), 'bs'), Tu = sub(i('T'), 'bu'), pv = sub(i('p'), 'v'), pws = sub(i('p'), 'ws'), P = i('P'), h = i('h'), v = i('v');
       return {
@@ -24166,6 +24347,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'Aba 2, difusividade e energia de ativação: com curvas MR × t (ou X × t) em várias temperaturas, uma coluna por temperatura, o programa calcula a difusividade efetiva pela 2ª lei de Fick em placa (fatia com uma ou duas faces expostas), cilindro ou esfera, pela série completa (ajuste não linear, com IC de 95 %) e pela inclinação de ln MR × t. A energia de ativação e o fator D0 saem da reta de Arrhenius ln Deff × 1/T e do ajuste global de todas as curvas, que é o que as barras deslizantes movem; também sai a Ea pela constante k de Page.',
       'Aba 3, secador em batelada ou contínuo: com a umidade do produto na entrada e na saída (base úmida), a temperatura, a umidade relativa, a vazão e a velocidade do ar, a área das bandejas ou a vazão de produto e a espessura da fatia, o programa calcula a taxa constante pelo coeficiente de convecção (a superfície fica no bulbo úmido), o tempo de secagem pelos períodos de taxa constante e decrescente e pelo modelo ajustado (corrigido pela espessura), a área de esteira, o ar de saída pela carta psicrométrica e a energia do aquecedor.',
       'Os modelos são comparados por R², R² ajustado, RMSE, χ² reduzido, AICc e o desvio relativo médio P (%), como nos artigos de secagem. Os dados do exemplo são ilustrativos, gerados para a aula.'] },
+    ionic_eq: { ex: ex('ph-salmoura-azeitona', 'Equilíbrio iônico: pH da salmoura de azeitona com ácido lático, soda, sal e sorbato'), p: [
+      'O pH de uma mistura de ácidos fracos, bases e sais sai de três conjuntos de equações: as constantes de dissociação, o balanço de massa de cada ácido ou base e o balanço de carga (a solução é neutra). O método segue James N. Butler, autor de Ionic Equilibrium.',
+      'No bloco, o aluno escolhe até quatro compostos, com a concentração em mol/L nas barras deslizantes ou digitada, e vê na hora o pH, as espécies presentes, a capacidade tamponante e a curva de pH ao variar um dos compostos. Com soda no eixo horizontal, essa curva é a de titulação.',
+      'O sal muda o pH porque altera a atividade dos íons. A equação de Debye-Hückel só vale em soluções diluídas (até cerca de 0,1 mol/L na forma estendida) e a de Davies, até cerca de 0,5 mol/L. A salmoura de azeitona tem cerca de 1 mol/L de NaCl: por isso o modelo padrão é o SIT, que soma a interação específica entre os íons e vale até cerca de 3,5 mol/L. A janela mostra os cinco modelos lado a lado.',
+      'Nas conservas, o pH decide a segurança (abaixo de 4,6, o Clostridium botulinum não cresce) e a força do conservante: benzoato e sorbato agem na forma não dissociada, que aumenta quando o pH cai. O alimento tem tampões próprios que não entram no cálculo: o pH da conserva tem de ser medido.'] },
     psychro_chart: { ex: ex('carta-psicrometrica-ar-condicionado', 'Carta psicrométrica: ar-condicionado (resfriamento e desumidificação)'), p: [
       'A carta psicrométrica reúne num só gráfico as propriedades do ar úmido: temperatura de bulbo seco, umidade absoluta, umidade relativa, bulbo úmido, ponto de orvalho, entalpia e volume específico. Como o ar úmido tem dois graus de liberdade numa pressão fixa, duas propriedades independentes marcam um ponto, e todas as outras são lidas nele.',
       'Neste bloco, o aluno escolhe o par de entradas (bulbo seco e umidade relativa, bulbo seco e bulbo úmido, ponto de orvalho, umidade absoluta, entalpia…), move as barras deslizantes ou digita os valores, ou clica na carta. O ponto e as linhas guia até os eixos se movem na hora, e a tabela mostra cada propriedade com a fórmula usada.',
@@ -24954,7 +25140,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     reactor_kinetics: { w: 150, h: 110, ports: {} },
     reactor_shutdown: { w: 150, h: 110, ports: {} },
     chem_kinetics: { w: 150, h: 110, ports: {} },
-    psychro_chart: { w: 150, h: 110, ports: {} },
+    psychro_chart: { w: 150, h: 110, ports: {} }, ionic_eq: { w: 150, h: 110, ports: {} },
     ads_fit: { w: 150, h: 110, ports: {} },
     dry_fit: { w: 150, h: 110, ports: {} },
     ladle_met: { w: 150, h: 110, ports: {} },
@@ -26043,6 +26229,10 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       L([[14, 69], [24, 46], [36, 34], [50, 32], [68, 38], [92, 48], [136, 58]], 'hot'),
       L([[14, 70], [36, 66], [62, 54], [90, 40], [136, 26]], 'lnd'),
       T(75, 87, 'A + 2B → C'), L([[26, 98], [132, 98]], 'cold'), C(96, 98, 4.5, 'bodyb'), T(15, 102, 'k')],
+    ionic_eq: () => [ // equilíbrio iônico: béquer com eletrodo de pH e a sigmoide da titulação com o ponto da mistura
+      R(4, 4, 142, 102, 8, 'bodyw'), L([[14, 34], [14, 84], [54, 84], [54, 34]]), L([[14, 54], [54, 54]], 'cold'), R(30, 14, 8, 52, 3), C(34, 68, 5, 'enb'),
+      C(22, 66, 2.4, 'bodyb'), C(46, 72, 2.4, 'bodyb'), C(24, 77, 2.4, 'bodyb'),
+      L([[66, 84], [138, 84]]), L([[66, 84], [66, 14]]), L([[68, 74], [82, 68], [96, 63], [101, 54], [103, 36], [108, 27], [122, 23], [136, 21]], 'hot'), C(102, 45, 4, 'enb'), T(75, 99, 'pH · Ka · I')],
     psychro_chart: () => [ // carta psicrométrica: curvas de UR saindo do canto, a de saturação forte, retas de bulbo úmido e o ponto do ar
       R(4, 4, 142, 102, 8, 'bodyw'), L([[14, 88], [136, 88]]), L([[136, 88], [136, 10]]),
       L([[14, 86], [40, 80], [62, 70], [80, 56], [96, 38], [108, 18]], 'cold'),
@@ -32348,6 +32538,11 @@ def pfr_transiente(P, nome):
       name: 'Cinética de secagem: fatias de maçã', components: ['water'], model: 'IDEAL', fixedLayout: true,
       blocks: [{ id: 'CSE-101', x: 80, y: 80, type: 'dry_fit', name: 'CSE-101 Fatias de maçã a 60 °C', params: { dry: SF.dry.preset() } }],
       streams: [] } },
+    // equilíbrio iônico: pH multicomponente (versão 5.49)
+    { key: 'ph-salmoura-azeitona', title: 'Equilíbrio iônico: pH da salmoura de azeitona — ácido lático, soda residual, 1 mol/L de sal e sorbato (até 4 compostos em barras deslizantes)', fs: {
+      name: 'Equilíbrio iônico: salmoura de azeitona', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [{ id: 'PH-101', x: 80, y: 80, type: 'ionic_eq', name: 'PH-101 Salmoura de azeitona', params: { ion: SF.ph.preset() } }],
+      streams: [] } },
     // carta psicrométrica didática (versão 5.29)
     { key: 'carta-psicrometrica-ar-condicionado', title: 'Carta psicrométrica: ar-condicionado — ar a 32 °C e 60 % resfriado na serpentina até 13 °C (desumidificação, calor sensível e latente)', fs: {
       name: 'Carta psicrométrica: ar-condicionado', components: ['water'], model: 'IDEAL', fixedLayout: true,
@@ -34607,6 +34802,10 @@ def pfr_transiente(P, nome):
     R(190, 80, 110, 130, 'cx-m', 4) + R(196, 86, 98, 118, 'cx-c', 3) + rep(5, j => R(204, 98 + j * 21, 82, 4, 'cx-s')) + R(232, 42, 20, 40, 'cx-m', 2) +
     fl([[70, 204], [180, 146]], 'cx-fq') + fl([[200, 190], [200, 100], [240, 90]], 'cx-fq') +
     nota(66, 54, 92, 80, 'Sol') + nota(110, 182, 100, 226, 'Coletor solar de ar') + nota(140, 148, 150, 112, 'Cobertura de vidro') + nota(246, 120, 312, 150, 'Câmara de bandejas') + nota(252, 60, 280, 54, 'Chaminé'));
+  D.ionic_eq = { b: [], s: () =>
+    graf(170, 18, 206, 176, [[u => 0.12 + 0.12 * u + 0.6 / (1 + Math.exp(-34 * (u - 0.55))), 'cx-c1']], [[0.55, 0.486]], [[0.55, 0.486, 0.55, 0, 'cx-k2s'], [0.55, 0.486, 0, 0.486, 'cx-k2s']]) +
+    R(30, 80, 100, 110, 'cx-m', 6) + R(36, 110, 88, 74, 'cx-c', 4) + R(74, 30, 12, 120, 'cx-m', 5) + C(80, 156, 9, 'cx-q') +
+    nota(80, 50, 60, 20, 'Eletrodo de pH') + nota(52, 140, 70, 222, 'Solução com até 4 compostos') + nota(284, 108, 320, 150, 'pH da mistura') + nota(300, 60, 250, 30, 'Salto da curva') };
   D.psychro_chart = { b: [], s: () =>
     graf(150, 18, 226, 176, [[u => 0.06 + 0.9 * Math.pow(u, 2.1), 'cx-c2'], [u => 0.04 + 0.45 * Math.pow(u, 2.1), 'cx-c3'], [u => 0.02 + 0.22 * Math.pow(u, 2.1), 'cx-c3']], [[0.62, 0.3]],
       [[0.25, 0.8, 0.7, 0.05, 'cx-k2o'], [0.45, 0.85, 0.92, 0.1, 'cx-k2o'], [0.62, 0.3, 0.62, 0, 'cx-k2s'], [0.62, 0.3, 1, 0.3, 'cx-k2s']]) +
@@ -35400,7 +35599,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { nuclear_plant: 'UN', wave_farm: 'UO', power_bus: 'SE', ads_fit: 'ADS', dry_fit: 'CSE', psychro_chart: 'CP', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
+  const PREFIX = { nuclear_plant: 'UN', wave_farm: 'UO', power_bus: 'SE', ads_fit: 'ADS', dry_fit: 'CSE', psychro_chart: 'CP', ionic_eq: 'PH', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -35510,8 +35709,8 @@ def pfr_transiente(P, nome):
     onChange: kind => { if (kind === 'move') { persist(); return; } afterChange(false); }, onBeforeMove: pushUndo,
     onConnect: (a, ap, b, bp) => { pushUndo(); connect(a, ap, b, bp); afterChange(true); },
     onInvalid: msg => toast(msg),
-    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') { if (!fwWin) fwOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } if (blockType(id) === 'gold_cil') { if (!auWin) auOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
-    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if ((blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') && !fwWin) fwOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); if (blockType(id) === 'gold_cil' && !auWin) auOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
+    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ionic_eq') { if (!phWin) phOpen(id); return; } if (blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') { if (!fwWin) fwOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } if (blockType(id) === 'gold_cil') { if (!auWin) auOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
+    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if (blockType(id) === 'ionic_eq' && !phWin) phOpen(id); if ((blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') && !fwWin) fwOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); if (blockType(id) === 'gold_cil' && !auWin) auOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
     onDropType: (t, x, y) => addBlock(t, x, y),
     onTempScale: TC => paintTempLeg(TC),
     onOpenNote: id => { if (!(pfd.sel && pfd.sel.kind === 'note' && pfd.sel.id === id)) pfd.select({ kind: 'note', id }); openNoteEditor(false); }
@@ -35536,6 +35735,7 @@ def pfr_transiente(P, nome):
     state.blocks.push({ id, type, name: id, x: Math.round(x / 10) * 10, y: Math.round(y / 10) * 10, params: defaultParams(type) });
     afterChange(true); pfd.select({ kind: 'block', id });
     if (type === 'chem_kinetics') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a janela do bloco cinético', 4200);
+    if (type === 'ionic_eq') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir o cálculo de pH', 4200);
     if (type === 'psychro_chart') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a carta psicrométrica', 4200);
     if (type === 'ads_fit') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a janela de ajuste de adsorção', 4200);
     if (type === 'dry_fit') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a janela de cinética de secagem', 4200);
@@ -35808,6 +36008,7 @@ def pfr_transiente(P, nome):
     el.querySelectorAll('[data-open-example]').forEach(btn => { btn.onclick = () => { const exm = SF.examples.find(x => x.key === btn.dataset.openExample); if (!exm) return; loadFlowsheet(exm.fs); runSimulation(true); chocOpen(exm); toast('Exemplo carregado: ' + exm.title); if (SF.mobile) setMView('flow'); }; });
     bindFields(b);
     el.querySelectorAll('[data-ckopen]').forEach(bt => { bt.onclick = () => ckOpen(b.id); });
+    el.querySelectorAll('[data-phopen]').forEach(bt => { bt.onclick = () => phOpen(b.id); });
     el.querySelectorAll('[data-psopen]').forEach(bt => { bt.onclick = () => psyOpen(b.id); });
     el.querySelectorAll('[data-fwopen]').forEach(bt => { bt.onclick = () => fwOpen(b.id); });
     el.querySelectorAll('[data-ladopen]').forEach(bt => { bt.onclick = () => ladOpen(b.id); });
@@ -35844,6 +36045,7 @@ def pfr_transiente(P, nome):
     if (f.type === 'chemkin') return chemKinSummary(b);
     if (f.type === 'ladle') return ladSummary(b);
     if (f.type === 'gold') return auSummary(b);
+    if (f.type === 'ionph') return phSummary(b);
     if (f.type === 'psychro') return psySummary(b);
     if (f.type === 'adsfit') return fwSummary(b, 'ads');
     if (f.type === 'dryfit') return fwSummary(b, 'dry');   // ajuste de adsorção e de secagem: resumo e botão da janela   // carta psicrométrica: resumo e botão da janela   // cinética química: resumo e botão da janela do bloco
@@ -36424,6 +36626,10 @@ def pfr_transiente(P, nome):
       ['Dados', 't (min) e a massa (g), X (base seca), U (% base úmida) ou MR; a umidade inicial em base úmida, Xe, a área e a espessura da amostra.'],
       ['Difusividade e Ea', 'uma coluna de MR (ou X) por temperatura, com a temperatura em °C no cabeçalho (t 50 60 70); geometria (placa, cilindro ou esfera), espessura ou diâmetro e faces expostas. Barras: Deff na temperatura média e Ea.'],
       ['Secador', 'batelada (área das bandejas) ou contínuo (vazão de produto); temperatura, umidade relativa, vazão e velocidade do ar.']] },
+    ionic_eq: { ex: 'Salmoura de azeitona: ácido lático 0,1, soda 0,06, NaCl 1 e sorbato 0,004 mol/L', items: [
+      ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir o cálculo de pH com as barras deslizantes, as espécies e os gráficos.'],
+      ['Compostos', 'até quatro, em mol/L do composto adicionado na solução final; há misturas prontas de conservas, bebida, tampão e titulação.'],
+      ['Coeficiente de atividade', 'SIT para salmouras; Davies até 0,5 mol/L; Debye-Hückel estendido até 0,1 mol/L; a lei limite e o ideal só para comparar.']] },
     psychro_chart: { ex: 'Ar a 25 °C e 50 % no nível do mar, pré-setado no bloco', items: [
       ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir a carta com as barras deslizantes, a tabela de propriedades e os processos.'],
       ['Entradas', 'escolha o par: bulbo seco + UR, bulbo seco + bulbo úmido, bulbo seco + orvalho, bulbo seco + W, bulbo seco + h, h + UR ou bulbo úmido + UR. Também dá para clicar na carta.'],
@@ -37269,6 +37475,7 @@ def pfr_transiente(P, nome):
   function openModal(title, bodyHTML, actions) {
     if (ckWin) ckClose();
     if (psyWin) psyClose();
+    if (phWin) phClose();
     if (fwWin) fwClose();
     if (ladWin) ladClose();
     if (auWin) auClose();
@@ -37283,6 +37490,7 @@ def pfr_transiente(P, nome):
     if ($('#modal').hidden) return;
     if (ckWin) ckClose();
     if (psyWin) psyClose();
+    if (phWin) phClose();
     if (fwWin) fwClose();
     if (ladWin) ladClose();
     if (auWin) auClose();
@@ -37827,6 +38035,129 @@ def pfr_transiente(P, nome):
     return '<button type="button" class="primary ck-open" data-psopen="1">💧 Abrir a carta psicrométrica (barras, gráfico e processos)</button>' +
       '<ul class="ck-sum"><li>Tbs = ' + psyF(s.T, 1) + ' °C · UR = ' + psyF(s.UR, 1) + ' % · Tbu = ' + psyF(s.Tbu, 1) + ' °C</li><li>W = ' + psyF(1000 * s.W, 2) + ' g/kg · h = ' + psyF(s.h, 1) + ' kJ/kg · P = ' + psyF(m.P, 2) + ' kPa</li></ul>' +
       '<p class="small muted">Processo: ' + PS.PROC[m.proc.type] + '</p>';
+  }
+
+  /* ------------------------------------------------------------------ versão 5.49: janela do equilíbrio iônico (pH multicomponente)
+     Abre ao clicar no ícone. À esquerda: até 4 compostos com barra deslizante e campo numérico, o modelo de atividade, o pH, a
+     comparação dos modelos e as espécies. À direita: pH × concentração, distribuição das espécies e balanço de carga. */
+  const PH = SF.ph;
+  let phWin = null;   // { id, m, dirty, undo, raf }
+  const phG = v => isFinite(v) ? (v !== 0 && (Math.abs(v) < 1e-3 || Math.abs(v) >= 1e5) ? v.toExponential(2).replace(/e([+-])(\d+)/, (t, g, n) => '·10' + (g === '-' ? '⁻' : '') + [...n].map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')) : String(+v.toPrecision(3))).replace('.', sfSepDec()) : '—';
+  const phTx = x => (window.sfI18n ? sfI18n.tx(x) : x);
+  const phTop = q => { const d = PH.CMP[q.id]; return d ? Math.max(d.max, q.C) : 1; };
+  const phStep = mx => Math.pow(10, Math.floor(Math.log10(mx) + 1e-9) - 2);
+  function phRow(q, i) {
+    const d = PH.CMP[q.id], mx = phTop(q), off = d ? '' : ' disabled', n = i + 1;
+    return '<div class="ps-sl ph-row"><label for="phN' + i + '"><span>' + (d ? d.nome : 'Composto ' + n) + '</span> <span class="ck-sub">(mol/L)</span></label>' +
+      '<select id="phS' + i + '" aria-label="Composto ' + n + '"><option value="">— nenhum —</option>' + Object.keys(PH.CMP).map(k => '<option value="' + k + '"' + (k === q.id ? ' selected' : '') + '>' + PH.CMP[k].nome + '</option>').join('') + '</select>' +
+      '<div class="ps-sl-in"><input id="phR' + i + '" type="range" min="0" max="' + mx + '" step="' + phStep(mx) + '" value="' + q.C + '" aria-label="Concentração (barra deslizante)"' + off + '>' +
+      '<input id="phN' + i + '" type="number" min="0" max="10" step="any" inputmode="decimal" value="' + psyN(q.C) + '"' + off + '></div><div class="ck-sub" id="phM' + i + '"></div></div>';
+  }
+  const phOpts = m => m.c.map((q, i) => (q.id ? '<option value="' + i + '"' + (i === PH.vary(m) ? ' selected' : '') + '>' + PH.CMP[q.id].nome + '</option>' : '')).join('');
+  function phHTML(m) {
+    return '<div class="ck ps ph">' +
+      '<div class="ck-left">' +
+        '<div class="ps-o1"><p class="ph-big" id="phBig" role="status"></p><p class="ck-st" id="phStatus"></p>' +
+          '<div class="ck-f"><label for="phMix">Mistura pronta</label><select id="phMix"><option value="">escolher…</option>' + Object.keys(PH.MIX).map(k => '<option value="' + k + '">' + PH.MIX[k].nome + '</option>').join('') + '</select></div>' +
+          '<div id="phRows">' + m.c.map(phRow).join('') + '</div>' +
+          '<div class="ck-f"><label for="phMod">Coeficiente de atividade γ</label><select id="phMod">' + Object.keys(PH.MOD).map(k => '<option value="' + k + '"' + (k === m.mod ? ' selected' : '') + '>' + PH.MOD[k] + '</option>').join('') + '</select></div></div>' +
+        '<div class="ck-box ps-o3"><h3>O sal e a não idealidade</h3><div class="ck-tw"><table class="grid ps-res" id="phCmp"></table></div><p class="ck-note">I máx. é a força iônica até onde cada modelo é aceito. Debye-Hückel só vale em soluções diluídas. Numa salmoura, com cerca de 1 mol/L de NaCl, o SIT soma à equação de Debye-Hückel a interação de cada íon com o Na⁺ e o Cl⁻.</p></div>' +
+        '<div class="ck-box ps-o4"><h3>Resultados</h3><div class="ck-tw"><table class="grid ps-res" id="phRes"></table></div></div>' +
+        '<div class="ck-box ps-o4"><h3>Espécies no equilíbrio</h3><div class="ck-tw"><table class="grid ps-res" id="phSp"></table></div><p class="ck-note" id="phEst"></p></div>' +
+      '</div>' +
+      '<div class="ck-right">' +
+        '<div class="ck-box ps-o2"><h3>pH ao variar um composto</h3><div class="ck-f"><label for="phX">Composto do eixo horizontal</label><select id="phX">' + phOpts(m) + '</select></div><div id="phP1" class="ck-plot"></div></div>' +
+        '<div class="ck-box ps-o3"><h3>Distribuição das espécies com o pH</h3><div id="phP2" class="ck-plot"></div></div>' +
+        '<div class="ck-box ps-o4"><h3>Balanço de carga: uma só raiz</h3><div id="phP3" class="ck-plot"></div><p class="ck-note">A soma das cargas sempre cai quando o pH sobe, então só cruza o zero uma vez. Por isso o método de Newton, protegido por bisseção, converge de qualquer partida, mesmo no salto da curva de titulação.</p></div>' +
+        '<div class="ck-box ps-o5"><h3>O que o cálculo considera</h3><ul class="ps-how">' +
+          '<li><b>Constantes</b>: pKa a 25 °C e diluição infinita (CRC Handbook). Para as bases, Kb = Kw/Ka.</li>' +
+          '<li><b>pH</b>: é −log da atividade do H⁺, a grandeza que o pHmetro estima, e não da concentração.</li>' +
+          '<li><b>Conservantes</b>: benzoato, sorbato e propionato agem na forma não dissociada, que aumenta quando o pH cai.</li>' +
+          '<li><b>Alimento de verdade</b>: a azeitona e o palmito têm ácidos e tampões próprios, que não entram aqui. Use o valor como estimativa e meça o pH da conserva com pHmetro; o limite de segurança é 4,6.</li>' +
+          '<li><b>Referência</b>: James N. Butler, Ionic Equilibrium: Solubility and pH Calculations (1998).</li></ul></div>' +
+      '</div></div>';
+  }
+  function phOpen(id) {
+    const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'ionic_eq' || !PH) return;
+    const m = PH.norm(b.params.ion);
+    openModal(b.name + ' — Equilíbrio iônico: pH multicomponente', phHTML(m), []);
+    $('#modal .modal-card').classList.add('ck-card');
+    phWin = { id, m, dirty: false, undo: false, raf: 0 };
+    phBind(); phRun();
+  }
+  function phCommit() {
+    const w = phWin, b = w && state.blocks.find(x => x.id === w.id); if (!b) return;
+    if (!w.undo) { pushUndo(); w.undo = true; }
+    b.params.ion = JSON.parse(JSON.stringify(w.m)); w.dirty = true; persist();
+  }
+  function phClose() {
+    const w = phWin; phWin = null; if (!w) return;
+    cancelAnimationFrame(w.raf);
+    ['phP1', 'phP2', 'phP3'].forEach(k => { const d = document.getElementById(k); if (d && window.Plotly) Plotly.purge(d); });
+    $('#modal .modal-card').classList.remove('ck-card');
+    if (w.dirty) { afterChange(false); renderProps(); setTimeout(() => runSimulation(true), 0); }
+  }
+  const phLater = () => { const w = phWin; if (!w) return; cancelAnimationFrame(w.raf); w.raf = requestAnimationFrame(phRun); };
+  function phRedo() {   // refaz as linhas dos compostos (troca de composto ou de mistura)
+    $('#phRows').innerHTML = phWin.m.c.map(phRow).join(''); $('#phX').innerHTML = phOpts(phWin.m); phBindRows(); phCommit(); phRun();
+  }
+  function phBindRows() {
+    phWin.m.c.forEach((q, i) => {
+      const s = $('#phR' + i), n = $('#phN' + i);
+      $('#phS' + i).onchange = e => { q.id = e.target.value; q.C = q.id ? Math.min(q.C || PH.CMP[q.id].max / 5, PH.CMP[q.id].max) : 0; phRedo(); $('#phS' + i).focus(); };
+      s.oninput = () => { q.C = +s.value; n.value = psyN(q.C); phLater(); };
+      s.onchange = phCommit;
+      n.onchange = () => { const v = psyNum(n.value); if (v != null) q.C = Math.min(10, Math.max(0, v)); n.value = psyN(q.C); const mx = phTop(q); s.max = mx; s.step = phStep(mx); s.value = q.C; phCommit(); phRun(); };
+    });
+  }
+  function phBind() {
+    phBindRows();
+    $('#phMix').onchange = e => { if (!e.target.value) return; phWin.m.c = PH.mix(e.target.value); phWin.m.x = e.target.value === 'azeitona' || e.target.value === 'titula' ? 1 : 0; phRedo(); };
+    $('#phMod').onchange = e => { phWin.m.mod = e.target.value; phCommit(); phRun(); };
+    $('#phX').onchange = e => { phWin.m.x = +e.target.value; phCommit(); phRun(); };
+  }
+  function phRun() {
+    const w = phWin; if (!w || !$('#phRes')) return;
+    const m = w.m, r = PH.solve(m.c, m.mod), warn = PH.warn(m, r), st = $('#phStatus'), tr = a => '<tr>' + a.join('') + '</tr>', td = x => '<td>' + x + '</td>', num = x => '<td class="num"><b>' + x + '</b></td>';
+    $('#phBig').textContent = 'pH = ' + psyF(r.pH, 2);
+    st.className = 'ck-st ' + (warn.length ? 'warn' : 'ok');
+    if (warn.length) st.innerHTML = '⚠ ' + warn.map(x => '<span>' + esc(x) + '</span>').join('; ') + '.';
+    else st.textContent = '✔ Força iônica dentro da faixa do modelo.';
+    m.c.forEach((q, i) => { const d = PH.CMP[q.id]; $('#phM' + i).textContent = d ? d.f + ' · ' + phG(q.C * d.M) + ' g/L' : ''; });
+    $('#phCmp').innerHTML = '<thead><tr><th>Modelo</th><th class="num">pH</th><th class="num">I máx. (mol/L)</th><th>Faixa</th></tr></thead><tbody>' + Object.keys(PH.MOD).map(k => {
+      const q = PH.solve(m.c, k); return '<tr' + (k === m.mod ? ' class="ph-on"' : '') + '>' + td(PH.MOD[k]) + num(psyF(q.pH, 2)) + '<td class="num">' + phG(PH.IMAX[k]) + '</td>' + td(q.I <= PH.IMAX[k] ? '✔ vale' : '✗ não vale') + '</tr>'; }).join('') + '</tbody>';
+    const H = r.sp['H⁺'], rows = [['pH (atividade do H⁺)', psyF(r.pH, 3), '—'], ['Concentração de H⁺', phG(H.c), 'mol/L'], ['−log da concentração de H⁺', psyF(-Math.log10(H.c), 3), '—'], ['Força iônica I', phG(r.I), 'mol/L'], ['Capacidade tamponante β', phG(r.beta), 'mol/L por pH']];
+    for (const j in r.sys) { const S = PH.SYS[j], q = r.sp[S.sp[0]]; if (S.cons) rows.push(['Conservante ativo (não dissociado): ' + S.sp[0], phG(100 * q.c / q.C) + ' % (' + phG(1000 * q.c * S.cons) + ')', 'mg/L']); }
+    rows.push(['Limite de pH 4,6 das conservas', r.pH <= 4.6 ? 'abaixo de 4,6' : 'acima de 4,6', '—'], ['Avaliações do balanço de carga (Newton)', String(r.it), '—']);
+    $('#phRes').innerHTML = '<thead><tr><th>Grandeza</th><th class="num">Valor</th><th>Unidade</th></tr></thead><tbody>' + rows.map(a => tr([td(a[0]), num(a[1]), td(a[2])])).join('') + '</tbody>';
+    $('#phSp').innerHTML = '<thead><tr><th>Espécie</th><th class="num">mol/L</th><th class="num">Fração (%)</th><th class="num">γ</th></tr></thead><tbody>' + Object.keys(r.sp).map(k => { const q = r.sp[k]; return tr([td(k), num(phG(q.c)), '<td class="num">' + (q.s ? phG(100 * q.c / q.C) : '—') + '</td>', '<td class="num">' + psyF(q.g, 3) + '</td>']); }).join('') + '</tbody>';
+    const es = m.mod === 'sit' ? PH.est(r) : [];
+    $('#phEst').textContent = es.length ? 'Coeficiente do SIT estimado, por falta de valor tabelado, para: ' + es.join(', ') + '.' : '';
+    phPlots(m, r);
+  }
+  function phPlots(m, r) {
+    if (!window.Plotly) { $('#phP1').innerHTML = '<p class="chart-empty">Biblioteca de gráficos não carregou.</p>'; return; }
+    const dark = document.documentElement.dataset.theme === 'dark', ink = (getComputedStyle(document.documentElement).getPropertyValue('--ink') || '').trim() || (dark ? '#e8edf3' : '#1b2330'), grid = dark ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.08)';
+    const cor = dark ? ['#6aa1ff', '#f0a85a', '#4fc28a', '#b79cff', '#ff8fb0', '#5fd0d8', '#d6c25a', '#c0a080'] : ['#2563c9', '#c46a00', '#1f8a5b', '#7a4fd0', '#b8336a', '#0f7f8a', '#8a7400', '#7a5a3a'], red = dark ? '#ff6b6b' : '#d1302b', mob = SF.mobile, ht = mob ? 320 : 340;
+    const ax = (t, o) => Object.assign({ title: { text: t }, gridcolor: grid, zeroline: false, fixedrange: true }, o);
+    const draw = (id, tr, x, y, sh) => { const el = $('#' + id); el.style.height = ht + 'px'; Plotly.react(el, tr, { height: ht, margin: { l: 56, r: 14, t: 10, b: 46 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { color: ink, size: mob ? 11 : 13 }, legend: { orientation: 'h', y: -0.34 }, xaxis: x, yaxis: y, shapes: sh || [], separators: sfSepDec() + ' ', dragmode: false, hovermode: 'closest' }, { responsive: true, displaylogo: false, displayModeBar: false }).then(() => { if (el._fullLayout && Math.abs(el.clientWidth - el._fullLayout.width) > 2) Plotly.Plots.resize(el); }); };
+    const lin = (n, x, y, color, dash) => ({ type: 'scatter', mode: 'lines', name: phTx(n), x, y, line: { color, width: 2.4, dash } });
+    const pt = (x, y) => ({ type: 'scatter', mode: 'markers', name: phTx('Mistura atual'), x: [x], y: [y], marker: { size: 12, color: red, line: { color: '#fff', width: 2 } } });
+    const vl = [{ type: 'line', x0: r.pH, x1: r.pH, y0: 0, y1: 1, yref: 'paper', line: { color: red, width: 1.6, dash: 'dash' } }];
+    const i = PH.vary(m), q = m.c[i], n = q.id ? 120 : 1, mx = phTop(q), a = PH.sweep(m, i, mx, m.mod, n), tr1 = [lin(PH.MOD[m.mod], a.x, a.y, cor[0])];
+    if (m.mod !== 'ideal') { const b = PH.sweep(m, i, mx, 'ideal', n); tr1.push(lin(PH.MOD.ideal, b.x, b.y, cor[1], 'dash')); }
+    const nome = q.id ? PH.CMP[q.id].nome : 'Composto 1';
+    draw('phP1', tr1.concat(pt(q.C, r.pH)), ax(phTx(nome) + ' (mol/L)', { range: [0, mx] }), ax('pH'));
+    const xs = [], al = {}, fs = []; for (let k = 0; k <= 140; k++) { const p = k / 10, o = r.alfa(p); xs.push(p); fs.push(r.F(p)); for (const s in o) (al[s] = al[s] || []).push(100 * o[s]); }
+    draw('phP2', Object.keys(al).map((s, k) => lin(s, xs, al[s], cor[k % cor.length], k >= cor.length ? 'dot' : undefined)), ax('pH', { range: [0, 14], dtick: 2 }), ax(phTx('Fração da espécie (%)'), { range: [0, 102] }), vl);
+    const lim = 1.3 * Math.max(1e-6, ...fs.slice(30, 111).map(Math.abs));
+    draw('phP3', [lin('Soma das cargas', xs, fs, cor[0]), pt(r.pH, 0)], ax('pH', { range: [0, 14], dtick: 2 }), ax(phTx('Soma das cargas (mol/L)'), { range: [-lim, lim], zeroline: true, zerolinecolor: ink }), vl);
+  }
+  function phSummary(b) {
+    if (!PH) return '';
+    const m = PH.norm(b.params.ion), r = PH.solve(m.c, m.mod);
+    return '<button type="button" class="primary ck-open" data-phopen="1">🧪 Abrir o cálculo de pH (barras, espécies e gráficos)</button>' +
+      '<ul class="ck-sum"><li>pH = ' + psyF(r.pH, 2) + ' · I = ' + phG(r.I) + ' mol/L</li>' + m.c.filter(q => q.id).map(q => '<li><span>' + PH.CMP[q.id].nome + '</span>: ' + phG(q.C) + ' mol/L</li>').join('') + '</ul>';
   }
 
   /* ------------------------------------------------------------------ versão 5.30: janela da metalurgia da panela
@@ -38845,7 +39176,7 @@ def pfr_transiente(P, nome):
     { id: 'sep', chip: 'Separação', name: 'Flash, extração, absorção e adsorção', keys: 'flash lle ell-ternario leach gas adsorcao-mn co2-liquido-ionico metanol-agua-pcsaft metanol-agua-softsaft r410a-liquido-ionico-softsaft' },
     { id: 'reat', chip: 'Reatores', name: 'Reatores, cinética e controle', keys: 'cstr pfr pid-cstr cinetica-van-de-vusse-bequette cinetica-serie-ajuste-k cinetica-paralela-seletividade cinetica-van-de-vusse-calor gibbs-reforma nox-oxidacao embalagem-o2' },
     { id: 'bio', chip: 'Bioprocessos', name: 'Bioprocessos', keys: 'biorreatores-tosetto biorreator-tosetto-um biorreatores-dois-serie biorreator-monod biorreator-verhulst biodiesel-transesterificacao biodigestor-rural biodigestor-granja-suinos' },
-    { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate polpa-banana-concentrada palmito-conserva' },
+    { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate polpa-banana-concentrada palmito-conserva ph-salmoura-azeitona' },
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'cinetica-secagem-maca carta-psicrometrica-ar-condicionado carta-psicrometrica-secagem-altitude secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
     { id: 'termo', chip: 'Termodinâmica', name: 'Termodinâmica: ciclos e processos com água', keys: 'ciclo-rankine-simples calorimetro-estrangulamento' },
     { id: 'ener', chip: 'Energia e frio', name: 'Calor, bombeamento, vapor e refrigeração', keys: 'hx bomba-afogada gerador-vapor-cavaco cogeracao-biomassa eolica-x-solar itaipu fontes-1000-mw datacenter-ia-eolica mega-datacenter-nuclear-mar refrig cag-shopping-torre r407c-evaporador' },
@@ -39302,7 +39633,7 @@ def pfr_transiente(P, nome):
   if (exUrl) setTimeout(() => {   // exemplo pedido na URL; a carta psicrométrica e a cinética abrem já com a janela do bloco
     loadExample(exUrl);
     const b = exUrl.fs.blocks.length === 1 && exUrl.fs.blocks[0];
-    if (b && (b.type === 'psychro_chart' || b.type === 'chem_kinetics' || b.type === 'ladle_met' || b.type === 'gold_cil' || b.type === 'ads_fit' || b.type === 'dry_fit')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'ads_fit' || b.type === 'dry_fit' ? fwOpen : b.type === 'psychro_chart' ? psyOpen : b.type === 'ladle_met' ? ladOpen : b.type === 'gold_cil' ? auOpen : ckOpen)(b.id); }, 600);
+    if (b && (b.type === 'psychro_chart' || b.type === 'ionic_eq' || b.type === 'chem_kinetics' || b.type === 'ladle_met' || b.type === 'gold_cil' || b.type === 'ads_fit' || b.type === 'dry_fit')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'ads_fit' || b.type === 'dry_fit' ? fwOpen : b.type === 'psychro_chart' ? psyOpen : b.type === 'ionic_eq' ? phOpen : b.type === 'ladle_met' ? ladOpen : b.type === 'gold_cil' ? auOpen : ckOpen)(b.id); }, 600);
   }, 0);
 })();
 

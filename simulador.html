@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.52.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.52.1';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -2224,7 +2224,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.52.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.52.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2401,7 +2401,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.52.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.52.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -6159,7 +6159,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'ion', label: 'Compostos, concentrações e modelo de atividade (na janela do bloco)', type: 'ionph', get def() { return phPreset(); } }] },
     comb_eq: { label: 'Previsão de espécies químicas na combustão de combustíveis (equilíbrio de 22 espécies, com barras de temperatura, pressão e PHI)', cat: 'Equilíbrio químico', ins: [], outs: [], params: [
       { k: 'comb', label: 'Fórmula do combustível (C, H, O, N), temperatura, pressão e PHI (na janela do bloco)', type: 'combeq', get def() { return cbPreset(); } }] },
-    otto_no: { label: 'Motor Otto: equilíbrio químico e cinética de Zeldovich do NO por ângulo do virabrequim (pistão animado, com barras de rotação, PHI e etanol)', cat: 'Equilíbrio químico', ins: [], outs: [], params: [
+    otto_no: { label: 'MOTOR OTTO – Acoplamento cinética química e equilíbrio químico (NO por ângulo do virabrequim, pistão animado, com barras de rotação, PHI e etanol)', cat: 'Equilíbrio químico', ins: [], outs: [], params: [
       { k: 'motor', label: 'Ângulo, rotação, PHI, etanol e temperatura (na janela do bloco)', type: 'ottono', get def() { return moPreset(); } }] },
     psychro_chart: { label: 'Carta psicrométrica didática: estado do ar úmido por qualquer par de entradas, barras deslizantes e processos (aquecimento, resfriamento, umidificação e mistura)', cat: 'Secagem e cristalização', ins: [], outs: [], params: [
       { k: 'psy', label: 'Estado do ar, processo, pressão e vazão (na janela do bloco)', type: 'psychro', get def() { return psyPreset(); } }] },
@@ -24661,7 +24661,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'O sistema é muito sensível: perto de PHI = 1, a fração de O₂ cai muitas ordens de grandeza com uma mudança mínima na mistura, sobretudo a frio. Na forma original, o método de Newton precisa de boas estimativas iniciais. Aqui as incógnitas são logaritmos e a temperatura avança em passos, o que resolve toda a faixa de 600 a 3000 K.',
       'A temperatura dos produtos pode ser digitada ou calculada como temperatura adiabática de chama: toda a energia liberada aquece os produtos, a pressão constante, já com a dissociação. As entalpias são da GRI-Mech 3.0, e o combustível entra como vapor.',
       'O equilíbrio mostra o limite termodinâmico. Num motor, os gases esfriam depressa na expansão e as reações do NO e do CO congelam: o escapamento tem mais NO e CO que o equilíbrio na temperatura de saída.'] },
-    otto_no: { ex: ex('motor-otto-no-zeldovich', 'Motor Otto: NO por ângulo do virabrequim a 2250 rpm e 60 N·m, com os pontos da tese'), p: [
+    otto_no: { ex: ex('motor-otto-no-zeldovich', 'MOTOR OTTO – Acoplamento cinética química e equilíbrio químico: NO por ângulo do virabrequim a 2250 rpm e 60 N·m, com os pontos da tese'), p: [
       'No motor, a temperatura e a pressão mudam em milésimos de segundo. O equilíbrio químico responde na hora, mas a formação do NO é lenta: ele se atrasa na subida da temperatura e, quando o gás esfria na expansão, para de reagir. Diz-se que o NO congela.',
       'Este bloco vem da segunda parte da tese de doutorado do Prof. Juan Canellas Bosch Neto (UFMG, 2012), orientada pelo Prof. José Eduardo Mautone Barros, que acopla o equilíbrio de 22 espécies com a cinética química ao longo do ângulo do virabrequim.',
       'A figura compara quatro cálculos: o equilíbrio na temperatura média, o acoplamento da tese na temperatura de frente de chama e o mecanismo de Zeldovich nas duas temperaturas. O equilíbrio na temperatura média quase zera o NO no escapamento, o que não acontece na prática.',
@@ -32871,8 +32871,8 @@ def pfr_transiente(P, nome):
       blocks: [{ id: 'CB-101', x: 80, y: 80, type: 'comb_eq', name: 'CB-101 Combustão da gasolina', params: { comb: SF.comb.preset() } }],
       streams: [] } },
     // motor Otto: equilíbrio e cinética do NO (versão 5.52)
-    { key: 'motor-otto-no-zeldovich', title: 'Motor Otto animado: NO por ângulo do virabrequim, com equilíbrio, cinética de Zeldovich e o acoplamento da tese (barras de rotação, PHI e etanol)', fs: {
-      name: 'Motor Otto: equilíbrio e cinética do NO', components: ['water'], model: 'IDEAL', fixedLayout: true,
+    { key: 'motor-otto-no-zeldovich', title: 'MOTOR OTTO – Acoplamento cinética química e equilíbrio químico: NO por ângulo do virabrequim, com pistão animado (barras de rotação, PHI e etanol)', fs: {
+      name: 'MOTOR OTTO – Acoplamento cinética química e equilíbrio químico', components: ['water'], model: 'IDEAL', fixedLayout: true,
       blocks: [{ id: 'MO-101', x: 80, y: 80, type: 'otto_no', name: 'MO-101 Motor Otto', params: { motor: SF.motor.preset() } }],
       streams: [] } },
     // carta psicrométrica didática (versão 5.29)
@@ -38673,7 +38673,7 @@ def pfr_transiente(P, nome):
   function moOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'otto_no' || !MO) return;
     const m = MO.norm(b.params.motor);
-    openModal(b.name + ' — Equilíbrio e cinética do NO', moHTML(m), []);
+    openModal(b.name + ' — Acoplamento cinética química e equilíbrio químico', moHTML(m), []);
     $('#modal .modal-card').classList.add('ck-card');
     moWin = { id, m, dirty: false, undo: false, raf: 0, anim: 0 };
     moBind(); moRun();

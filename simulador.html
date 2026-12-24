@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.53.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.53.1';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -2226,7 +2226,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.53.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.53.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2403,7 +2403,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.53.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.53.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -17255,10 +17255,10 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     return o;
   }
   /* versão 5.53: hidrocarbonetos não queimados pelo crevice (tese, seção 4.1.4). Volume do anel pela Eq. 4.121. A mistura presa está à
-     pressão do cilindro e à temperatura da parede (450 K, adotada). A tese tira a vazão total do consumo medido, com uma regressão que
+     pressão do cilindro e à temperatura da parede (450 K no início, na barra). A tese tira a vazão total do consumo medido, com uma regressão que
      não publica; aqui a massa no cilindro sai de P V = m R T no pico de pressão, com as próprias curvas da tese. Cilindro do Fire
      1.4 (72 x 84 mm, taxa 10,35); biela de 129 mm e medidas da folga adotadas. */
-  const MO_G = { D: 72, S: 84, L: 129, rc: 10.35, Tw: 450 };
+  const MO_G = { D: 72, S: 84, L: 129, rc: 10.35 };
   function moVol(x) {   // volume do cilindro (cm3)
     const a = x * Math.PI / 180, r = MO_G.S / 2, A = Math.PI / 4 * MO_G.D * MO_G.D;
     return A * (MO_G.S / (MO_G.rc - 1) + r + MO_G.L - r * Math.cos(a) - Math.sqrt(MO_G.L * MO_G.L - Math.pow(r * Math.sin(a), 2))) / 1000;
@@ -17267,12 +17267,12 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const f = moPT(m, 2).f, i = s.P.indexOf(Math.max(...s.P)), V = Math.PI * m.h / 4 * (MO_G.D * MO_G.D - Math.pow(MO_G.D - 2 * m.c, 2)) / 1000;
     const Mc = 12.011 * f[0] + 1.008 * f[1] + 15.999 * f[2], AF = (f[0] + f[1] / 4 - f[2] / 2) / 0.21 * 28.85 / Mc / m.phi;
     const M = (AF + 1) / (AF / 28.85 + 1 / (90 - 0.44 * m.e)), carga = 1000 * s.P[i] * moVol(s.x[i]) * 29 / (82.057 * s.T[i]);   // mg por cilindro
-    const presa = s.P.map(P => 1000 * P * V * M / (82.057 * MO_G.Tw)), sai = presa[i] / (1 + AF) * (1 - m.ox / 100);
+    const presa = s.P.map(P => 1000 * P * V * M / (82.057 * m.Tw)), sai = presa[i] / (1 + AF) * (1 - m.ox / 100);
     return { V, AF, carga, presa, i, pct: 100 * presa[i] / carga, comb: presa[i] / (1 + AF), ppm: 1e6 * sai / carga, c1: 1e6 * sai / carga * 29 / Mc };
   }
   const moHCe = m => MO_CV.map(q => { const k = Object.assign({}, m, { e: q[0], md: 'media' }), s = { x: [], P: [], T: [] }; for (let x = 2; x <= 30; x += 0.25) { const p = moPT(k, x); s.x.push(x); s.P.push(p.P); s.T.push(p.T); } const h = moHC(k, s); return [q[0], h.ppm, h.c1]; });
-  const MO_LIM = { h: [2, 10], c: [0.1, 0.6], ox: [0, 95], x: [2, 70], rpm: [800, 6000], phi: [0.7, 1.3], e: [0, 100], dT: [-200, 300] };
-  const moPreset = () => ({ x: 20, rpm: 2250, phi: 0.95, e: 0, dT: 0, k: 'rec', v: 'no', h: 5, c: 0.25, ox: 75 });
+  const MO_LIM = { h: [2, 10], c: [0.1, 0.6], ox: [0, 95], Tw: [350, 600], x: [2, 70], rpm: [800, 6000], phi: [0.7, 1.3], e: [0, 100], dT: [-200, 300] };
+  const moPreset = () => ({ x: 20, rpm: 2250, phi: 0.95, e: 0, dT: 0, k: 'rec', v: 'no', h: 5, c: 0.25, ox: 75, Tw: 450 });
   function moNorm(o) {
     const d = moPreset(), m = Object.assign({}, d, o && typeof o === 'object' ? o : {});
     Object.keys(MO_LIM).forEach(k => { const v = Number(m[k]); m[k] = isFinite(v) && m[k] !== '' && m[k] != null ? Math.min(MO_LIM[k][1], Math.max(MO_LIM[k][0], v)) : d[k]; });
@@ -37007,7 +37007,7 @@ def pfr_transiente(P, nome):
       ['Rotação e PHI', 'rotação de 800 a 6000 rpm e PHI de 0,7 (pobre) a 1,3 (rica); as curvas de temperatura e pressão continuam as de 2250 rpm e 60 N·m.'],
       ['Etanol', 'de 0 (gasolina C) a 100 % de etanol adicionado.'],
       ['Ajuste da temperatura', 'soma ou subtrai kelvins das duas curvas, para ver quanto o NO depende da temperatura.'],
-      ['Crevice', 'nos gráficos de hidrocarbonetos aparecem três barras: a altura até o primeiro anel, a folga entre o pistão e o cilindro e a fração oxidada depois de sair da folga.']] },
+      ['Crevice', 'nos gráficos de hidrocarbonetos aparecem quatro barras: a altura até o primeiro anel, a folga entre o pistão e o cilindro, a temperatura da parede e a fração oxidada depois de sair da folga.']] },
     ionic_eq: { ex: 'Salmoura de azeitona: ácido lático 0,1, soda 0,06, NaCl 1 e sorbato 0,004 mol/L', items: [
       ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir o cálculo de pH com as barras deslizantes, as espécies e os gráficos.'],
       ['Compostos', 'até quatro, em mol/L do composto adicionado na solução final; há misturas prontas de conservas, bebida, tampão e titulação.'],
@@ -38666,8 +38666,8 @@ def pfr_transiente(P, nome):
   const MO = SF.motor;
   let moWin = null;   // { id, m, dirty, undo, raf, anim, ck, s, ek, et }
   const MO_CTL = [['x', 'Ângulo do virabrequim', 'graus depois do ponto morto superior', 0.5], ['rpm', 'Rotação', 'rpm', 50], ['phi', 'Razão combustível/ar PHI', '1 = estequiométrica', 0.01], ['e', 'Etanol na gasolina', '%; 0 = gasolina C', 1], ['dT', 'Ajuste da temperatura do gás', 'K a mais ou a menos', 5],
-    ['h', 'Altura até o primeiro anel', 'mm', 0.1], ['c', 'Folga entre o pistão e o cilindro', 'mm', 0.01], ['ox', 'Oxidado depois de sair da folga', '%', 1]];
-  const MO_CRV = ['h', 'c', 'ox'], moIsHC = m => m.v === 'hc' || m.v === 'he';
+    ['h', 'Altura até o primeiro anel', 'mm', 0.1], ['c', 'Folga entre o pistão e o cilindro', 'mm', 0.01], ['Tw', 'Temperatura da parede na folga', 'K', 5], ['ox', 'Oxidado depois de sair da folga', '%', 1]];
+  const MO_CRV = ['h', 'c', 'Tw', 'ox'], moIsHC = m => m.v === 'hc' || m.v === 'he';
   function moHTML(m) {
     const op = (o, v) => o.map(q => '<option value="' + q[0] + '"' + (q[0] === v ? ' selected' : '') + '>' + q[1] + '</option>').join('');
     return '<div class="ck ps mo">' +
@@ -38691,7 +38691,7 @@ def pfr_transiente(P, nome):
           '<li><b>Zeldovich</b>: O + N₂ ⇆ NO + N, N + O₂ ⇆ NO + O e N + OH ⇆ NO + H. A primeira reação é lenta: o NO se atrasa na subida e congela quando o gás esfria. O equilíbrio fornece O, OH, O₂ e N₂ a cada ângulo.</li>' +
           '<li><b>Acoplamento da tese</b>: soma a derivada do equilíbrio com a da cinética (Equação 4.89), na temperatura de frente de chama. Como o cálculo parte do equilíbrio, a parcela cinética se anula, e a curva segue o equilíbrio na temperatura de chama.</li>' +
           '<li><b>Crevice</b>: a folga entre o pistão, o primeiro anel e o cilindro. Na compressão, a mistura entra nela e escapa da chama; quando a pressão cai, volta ao cilindro e queima só em parte. É a fonte de hidrocarbonetos que o equilíbrio e a cinética não explicam.</li>' +
-          '<li><b>Medidas do crevice</b>: a tese não informa a altura e a folga; os valores iniciais são típicos. A fração oxidada depois (75 %) foi ajustada à curva da tese para a gasolina C. Mova as barras para ver o efeito.</li>' +
+          '<li><b>Medidas do crevice</b>: a tese não informa a altura, a folga nem a temperatura da parede; os valores iniciais são usuais. Folga maior ou parede mais fria prendem mais mistura. A fração oxidada depois (75 %) foi ajustada à curva da tese para a gasolina C. Mova as barras para ver o efeito.</li>' +
           '<li><b>Rotação</b>: mais rotação, menos tempo para reagir e menos NO.</li>' +
           '<li><b>Temperaturas</b>: a de frente de chama continua alta depois do pico; a média cai com a expansão e a troca de calor. O gás real tem zonas entre as duas. A tese dá a curva média só para a gasolina C; nas outras misturas ela segue a mesma forma.</li>' +
           '<li><b>Etanol</b>: 0 % é a gasolina C (E25). Entre as cinco misturas da tese (0, 30, 50, 80 e 100 %), os valores são interpolados.</li>' +

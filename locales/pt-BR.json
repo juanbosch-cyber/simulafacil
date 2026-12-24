@@ -485,6 +485,7 @@
    "cozimento": "Cozimento",
    "cpIiEComBlaine": "CP II-E com Blaine de 3 800 cm²/g (P80 ≈ 33 µm); W_i de 14 kWh/t (clínquer), 22 (escória) e 9 (gesso e fíler); água pulverizada para não passar de 110 °C.",
    "cremeCom37BarraDeslizante": "creme com 37 % (barra deslizante) e desnatado com 0,03 %; 0,05 % da alimentação sai como lodo.",
+   "crevice": "Crevice",
    "cristalizadorContinuoMsmpr": "Cristalizador contínuo MSMPR",
    "cstrTransienteComCamisa": "CSTR transiente com camisa",
    "curvaDaBomba": "Curva da bomba",
@@ -789,6 +790,7 @@
    "nivelDaDescargaZD": "Nível da descarga z_d (m)",
    "nivelDaSuccaoZS": "Nível da sucção z_s (m)",
    "noBreaksDe971": "no-breaks de 97 %, 1,5 % de perdas em transformadores e cabos, 2 % de auxiliares e 2 % do calor nos ventiladores da torre e nas bombas de condensação.",
+   "nosGraficosDeHidrocarbonetosAparecem": "nos gráficos de hidrocarbonetos aparecem três barras: a altura até o primeiro anel, a folga entre o pistão e o cilindro e a fração oxidada depois de sair da folga.",
    "nosModelosIndianoEChines": "nos modelos indiano e chinês a carga deve ter de 6 a 10 % de sólidos totais; esterco de bovinos com 1 kg de água por kg dá cerca de 7 %. A cama de frango é mais seca e pede mais água. A segunda entrada recebe uma corrente de água.",
    "nucleo": "Núcleo",
    "numeroDeReatoresEVolumes": "Número de reatores e volumes",
@@ -1225,9 +1227,12 @@
   },
   "MO_CTL": {
    "ajusteDaTemperaturaDoGas": "Ajuste da temperatura do gás",
+   "alturaAteOPrimeiroAnel": "Altura até o primeiro anel",
    "anguloDoVirabrequim": "Ângulo do virabrequim",
+   "folgaEntreOPistaoE": "Folga entre o pistão e o cilindro",
    "grausDepoisDoPontoMorto": "graus depois do ponto morto superior",
    "kAMaisOuA": "K a mais ou a menos",
+   "oxidadoDepoisDeSairDa": "Oxidado depois de sair da folga",
    "t0GasolinaC": "%; 0 = gasolina C"
   },
   "addBlock": {
@@ -2049,6 +2054,7 @@
    "acoplamentoDaTeseSomaA": "<0>Acoplamento da tese</0>: soma a derivada do equilíbrio com a da cinética (Equação 4.89), na temperatura de frente de chama. Como o cálculo parte do equilíbrio, a parcela cinética se anula, e a curva segue o equilíbrio na temperatura de chama.",
    "coPorAnguloDoVirabrequim": "CO por ângulo do virabrequim",
    "constantesDeZeldovich": "Constantes de Zeldovich",
+   "creviceAFolgaEntreO": "<0>Crevice</0>: a folga entre o pistão, o primeiro anel e o cilindro. Na compressão, a mistura entra nela e escapa da chama; quando a pressão cai, volta ao cilindro e queima só em parte. É a fonte de hidrocarbonetos que o equilíbrio e a cinética não explicam.",
    "equilibrioCineticaEAcoplamento": "Equilíbrio, cinética e acoplamento",
    "equilibrioONoQueExistiria": "<0>Equilíbrio</0>: o NO que existiria se houvesse tempo de sobra em cada ângulo. Na temperatura média, ele quase some no fim da expansão, o que não acontece no motor.",
    "etanol0EAGasolina": "<0>Etanol</0>: 0 % é a gasolina C (E25). Entre as cinco misturas da tese (0, 30, 50, 80 e 100 %), os valores são interpolados.",
@@ -2056,6 +2062,9 @@
    "grafico": "Gráfico",
    "hansonESalimianK1": "Hanson e Salimian (k₁ = 1,8·10¹⁴)",
    "heywoodUsadasNaTeseK": "Heywood, usadas na tese (k₁ = 7,6·10¹³)",
+   "hidrocarbonetosPorTeorDeEtanol": "Hidrocarbonetos por teor de etanol",
+   "hidrocarbonetosPresosNoCrevice": "Hidrocarbonetos presos no crevice",
+   "medidasDoCreviceATese": "<0>Medidas do crevice</0>: a tese não informa a altura e a folga; os valores iniciais são típicos. A fração oxidada depois (75 %) foi ajustada à curva da tese para a gasolina C. Mova as barras para ver o efeito.",
    "noFimDaExpansao70": "No fim da expansão (70°)",
    "noFinalPorTeorDe": "NO final por teor de etanol",
    "noPorAnguloDoVirabrequim": "NO por ângulo do virabrequim",
@@ -2073,26 +2082,45 @@
   "moPaint": {
    "co": "CO {{v0}} %",
    "equilibrioNaTemperaturaMedia": "Equilíbrio na temperatura média",
+   "hcPpm": "HC {{v0}} ppm",
    "kAtmMs": "{{v0}} · {{v1}}° · {{v2}} K · {{v3}} atm · {{v4}} ms",
    "noPpm": "NO {{v0}} ppm",
+   "presoNaFolgaMgPor": "Preso na folga: {{v0}} mg por cilindro ({{v1}} % da carga) · {{v2}}° · {{v3}} atm",
    "zeldovichNaTemperaturaMedia": "Zeldovich na temperatura média"
   },
   "moPlots": {
    "aLinhaTracejadaVermelhaE": "A linha tracejada vermelha é o ângulo atual. Mova as barras para ver as curvas mudarem.",
+   "aMisturaEntraNaFolga": "A mistura entra na folga enquanto a pressão sobe e volta ao cilindro quando ela cai, já depois da chama.",
+   "cargaDoCilindro": "Carga do cilindro (%)",
    "circulosPontosLidosNaFigura": "Círculos: pontos lidos na Figura 5.7 da tese.",
    "circulosPontosLidosNaFigura2": "Círculos: pontos lidos na Figura 5.8 da tese, para o acoplamento e o equilíbrio.",
    "co": "CO (%)",
+   "creviceComoCarbonoC": "Crevice, como carbono (C₁)",
+   "creviceEmMassaEq4": "Crevice, em massa (Eq. 4.124)",
+   "devolvidoAoCilindroDaCarga": "Devolvido ao cilindro (% da carga)",
    "equilibrioTemperaturaDeChama": "Equilíbrio, temperatura de chama",
    "etanolNaGasolina": "Etanol na gasolina (%)",
    "figuraDaTese": "Figura da tese",
+   "hcPpm": "HC (ppm)",
    "medidoPorMelo20122250": "Medido por Melo (2012), 2250 rpm e 60 N·m",
+   "medidoPorMelo20123875": "Medido por Melo (2012), 3875 rpm e 60 N·m",
+   "modeloDaTese3875Rpm": "Modelo da tese, 3875 rpm e 60 N·m",
+   "presoNaFolgaDaCarga": "Preso na folga (% da carga)",
    "pressaoAtm": "Pressão (atm)",
+   "quadradosECirculosFigura5": "Quadrados e círculos: Figura 5.19 da tese, a 3875 rpm; as curvas usam a pressão medida a 2250 rpm. Em massa, os HC sobem com o etanol porque ele exige mais combustível para o mesmo ar; contados como carbono, caem.",
    "quadradosNoMedidoPorMelo": "Quadrados: NO medido por Melo (2012) no motor, lido na Figura 5.17 da tese. As curvas são o NO a 70° em cada cálculo.",
    "temperaturaMediaK": "Temperatura média (K)"
   },
   "moRun": {
    "calculo": "Cálculo",
-   "nasCondicoesDoEnsaioDa": "✔ Nas condições do ensaio da tese, o NO congela perto de {{v0}}° na temperatura média."
+   "cargaPresaNoCrevice": "Carga presa no crevice (%)",
+   "combustivelPresoPorCicloMg": "Combustível preso por ciclo (mg)",
+   "creviceNoPicoDePressao": "Crevice no pico de pressão",
+   "hcNoEscapamentoComoCarbono": "HC no escapamento, como carbono (ppm C₁)",
+   "hcNoEscapamentoEmMassa": "HC no escapamento, em massa (ppm, Eq. 4.124)",
+   "nasCondicoesDoEnsaioDa": "✔ Nas condições do ensaio da tese, o NO congela perto de {{v0}}° na temperatura média.",
+   "relacaoArCombustivelKgKg": "Relação ar/combustível (kg/kg)",
+   "volumeDoCrevicePorCilindro": "Volume do crevice por cilindro (cm³)"
   },
   "moSummary": {
    "abrirOMotorOttoPistao": "🏎️ Abrir o motor Otto (pistão, barras e figura)",
@@ -13828,9 +13856,9 @@
    "novoNa537Determinacao": "<0>🌡️</0> <1>Novo na 5.37:</1> determinação de parâmetros cinéticos de secagem para qualquer secador: massa ou umidade × tempo, umidade em base seca, taxa de secagem, umidade crítica, nove modelos de camada fina (Page, Page modificado, Midilli, Henderson e Pabis…) em barras deslizantes, difusividade efetiva pela lei de Fick (placa, cilindro ou esfera) e energia de ativação por Arrhenius com curvas em várias temperaturas, e o secador em batelada ou contínuo (tempo, área, ar de saída e energia) <2>→</2>",
    "novoNa538Polpa": "<0>Novo na 5.38:</0> polpa de banana concentrada em linha completa: pré-aquecimento a 85 °C contra o escurecimento, evaporador de duplo efeito a vácuo de 25 % a 40 % de sólidos, acidificação com ácido cítrico, pasteurização tubular a 95 °C com escoamento laminar do purê viscoso e resfriamento para o envase asséptico <1>→</1>",
    "novoNa539Mega": "<0>Novo na 5.39:</0> mega datacenter de IA de 10 GW (cerca de 4,6 vezes Angra 1 + 2) com 8 reatores PWR, vento, sol e ondas, resfriado pela água do mar num circuito secundário, sem gastar água doce; com uma torre de resfriamento, o consumo equivaleria ao abastecimento de 2,3 milhões de pessoas, devido à alta taxa de evaporação na torre <1>→</1>",
-   "novoNa552Motor": "<0>🏎️</0> <1>Novo na 5.52:</1> motor Otto animado, com o equilíbrio químico e a cinética do NO por ângulo do virabrequim, para misturas de gasolina e etanol <2>→</2>",
+   "novoNa553Motor": "<0>🏎️</0> <1>Novo na 5.53:</1> motor Otto animado, com equilíbrio químico, cinética do NO e hidrocarbonetos do crevice, para misturas de gasolina e etanol <2>→</2>",
    "pularParaOConteudo": "Pular para o conteúdo",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSÃO 5.52.1</0><1><2>EM TESTES</2></1><3>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSÃO 5.53.0</0><1><2>EM TESTES</2></1><3>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</3>",
    "title": "Uso acadêmico e de ensino · versão em fase de testes (ler o aviso)",
    "tutoriaisEPassoAPasso": "🎬 Tutoriais e passo a passo",
    "usoLivreEGratuitoNo": "Uso livre e gratuito no ensino e na pesquisa, sem pedir autorização. Licença: <0>GPL-3.0-only</0> (roteiros para o professor: CC BY 4.0), conforme a declaração de cobertura do projeto (versões, exceções e pendências). Os componentes de terceiros seguem as licenças de cada um.",
@@ -14741,7 +14769,7 @@
    "title": "Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>VERSÃO 5.52.1</0><1>EM TESTES</1>"
+   "texto": "SIMULA FÁCIL IA <0>VERSÃO 5.53.0</0><1>EM TESTES</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 a história do diagrama e o artigo original · Marina · 4:02",
@@ -20480,10 +20508,14 @@
    "acoplamentoDaTeseTemperaturaDe": "Acoplamento da tese, temperatura de chama",
    "anguloDoVirabrequimGraus": "Ângulo do virabrequim (graus)",
    "anguloEmQueONo": "Ângulo em que o NO congela (temperatura média)",
+   "cargaPresaNoCreviceNo": "Carga presa no crevice no pico de pressão",
+   "cm": "cm³",
    "coFinalEquilibrioTemperaturaDe": "CO final: equilíbrio, temperatura de chama",
    "coFinalEquilibrioTemperaturaMedia": "CO final: equilíbrio, temperatura média",
    "equilibrioTemperaturaMedia": "Equilíbrio, temperatura média",
    "etanolNaMistura": "Etanol na mistura",
+   "hidrocarbonetosNaoQueimadosComoCarbo": "Hidrocarbonetos não queimados, como carbono (C₁)",
+   "hidrocarbonetosNaoQueimadosEmMassa": "Hidrocarbonetos não queimados, em massa",
    "noFinalAcoplamentoDaTese": "NO final: acoplamento da tese",
    "noFinalEquilibrioTemperaturaMedia": "NO final: equilíbrio, temperatura média",
    "noFinalZeldovichTemperaturaDe": "NO final: Zeldovich, temperatura de chama",
@@ -20493,6 +20525,7 @@
    "pressaoMaxima": "Pressão máxima",
    "rotacao": "Rotação",
    "temperaturaMaxima": "Temperatura máxima",
+   "volumeDoCrevicePorCilindro": "Volume do crevice por cilindro",
    "zeldovichTemperaturaDeChama": "Zeldovich, temperatura de chama",
    "zeldovichTemperaturaMedia": "Zeldovich, temperatura média"
   },

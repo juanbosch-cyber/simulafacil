@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.52.1';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.53.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1795,6 +1795,8 @@ body.mobile .ps-res td.ps-eq { min-width: 180px; }
 .mo-w, .mo-v, .mo-r, .mo-c, .mo-a { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
 .mo-c, .mo-a { stroke-width: 1.4; opacity: .55; }
 .mo-r { stroke-width: 5; }
+.mo .ps-sl[hidden] { display: none; }
+#moCrv { fill: none; stroke: #19c24b; stroke-width: 5; }
 .mo-p { fill: var(--panel, #dfe5ea); stroke: var(--ink); stroke-width: 2; }
 .mo-j, #moSp { fill: #e08a00; stroke: var(--ink); stroke-width: 1.4; }
 .cb-at { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 8px 0 4px; }
@@ -2224,7 +2226,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.52.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.53.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2401,7 +2403,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.52.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.53.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -17252,19 +17254,37 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     const fim = o.ze[272]; o.cong = null; for (let i = 272; i >= 0; i--) if (Math.abs(o.ze[i] - fim) > 0.05 * fim) { o.cong = o.x[Math.min(272, i + 1)]; break; }
     return o;
   }
-  const MO_LIM = { x: [2, 70], rpm: [800, 6000], phi: [0.7, 1.3], e: [0, 100], dT: [-200, 300] };
-  const moPreset = () => ({ x: 20, rpm: 2250, phi: 0.95, e: 0, dT: 0, k: 'rec', v: 'no' });
+  /* versão 5.53: hidrocarbonetos não queimados pelo crevice (tese, seção 4.1.4). Volume do anel pela Eq. 4.121. A mistura presa está à
+     pressão do cilindro e à temperatura da parede (450 K, adotada). A tese tira a vazão total do consumo medido, com uma regressão que
+     não publica; aqui a massa no cilindro sai de P V = m R T no pico de pressão, com as próprias curvas da tese. Cilindro do Fire
+     1.4 (72 x 84 mm, taxa 10,35); biela de 129 mm e medidas da folga adotadas. */
+  const MO_G = { D: 72, S: 84, L: 129, rc: 10.35, Tw: 450 };
+  function moVol(x) {   // volume do cilindro (cm3)
+    const a = x * Math.PI / 180, r = MO_G.S / 2, A = Math.PI / 4 * MO_G.D * MO_G.D;
+    return A * (MO_G.S / (MO_G.rc - 1) + r + MO_G.L - r * Math.cos(a) - Math.sqrt(MO_G.L * MO_G.L - Math.pow(r * Math.sin(a), 2))) / 1000;
+  }
+  function moHC(m, s) {   // s = simulação na temperatura média
+    const f = moPT(m, 2).f, i = s.P.indexOf(Math.max(...s.P)), V = Math.PI * m.h / 4 * (MO_G.D * MO_G.D - Math.pow(MO_G.D - 2 * m.c, 2)) / 1000;
+    const Mc = 12.011 * f[0] + 1.008 * f[1] + 15.999 * f[2], AF = (f[0] + f[1] / 4 - f[2] / 2) / 0.21 * 28.85 / Mc / m.phi;
+    const M = (AF + 1) / (AF / 28.85 + 1 / (90 - 0.44 * m.e)), carga = 1000 * s.P[i] * moVol(s.x[i]) * 29 / (82.057 * s.T[i]);   // mg por cilindro
+    const presa = s.P.map(P => 1000 * P * V * M / (82.057 * MO_G.Tw)), sai = presa[i] / (1 + AF) * (1 - m.ox / 100);
+    return { V, AF, carga, presa, i, pct: 100 * presa[i] / carga, comb: presa[i] / (1 + AF), ppm: 1e6 * sai / carga, c1: 1e6 * sai / carga * 29 / Mc };
+  }
+  const moHCe = m => MO_CV.map(q => { const k = Object.assign({}, m, { e: q[0], md: 'media' }), s = { x: [], P: [], T: [] }; for (let x = 2; x <= 30; x += 0.25) { const p = moPT(k, x); s.x.push(x); s.P.push(p.P); s.T.push(p.T); } const h = moHC(k, s); return [q[0], h.ppm, h.c1]; });
+  const MO_LIM = { h: [2, 10], c: [0.1, 0.6], ox: [0, 95], x: [2, 70], rpm: [800, 6000], phi: [0.7, 1.3], e: [0, 100], dT: [-200, 300] };
+  const moPreset = () => ({ x: 20, rpm: 2250, phi: 0.95, e: 0, dT: 0, k: 'rec', v: 'no', h: 5, c: 0.25, ox: 75 });
   function moNorm(o) {
     const d = moPreset(), m = Object.assign({}, d, o && typeof o === 'object' ? o : {});
     Object.keys(MO_LIM).forEach(k => { const v = Number(m[k]); m[k] = isFinite(v) && m[k] !== '' && m[k] != null ? Math.min(MO_LIM[k][1], Math.max(MO_LIM[k][0], v)) : d[k]; });
-    if (!MO_K[m.k]) m.k = d.k; if (!['no', 'co', 'et'].includes(m.v)) m.v = d.v;
+    if (!MO_K[m.k]) m.k = d.k; if (!['no', 'co', 'et', 'hc', 'he'].includes(m.v)) m.v = d.v;
     return m;
   }
   const moBoth = m => ({ ch: moSim(Object.assign({}, m, { md: 'chama' })), me: moSim(Object.assign({}, m, { md: 'media' })) });
   const moEt = m => MO_CV.map(q => { const s = moBoth(Object.assign({}, m, { e: q[0] })); return [q[0], s.ch.so[272], s.ch.ze[272], s.me.ze[272], s.me.eq[272]]; });
   // pontos lidos nas Figuras 5.7 (CO, %) e 5.8 (NO, ppm) da tese; e NO medido por Melo (2012) a 2250 rpm e 60 N.m, na Figura 5.17
   const MO_TESE = { no: [[[10, 3000], [20, 4960], [30, 4500], [40, 3950], [50, 3560], [60, 3340], [66, 3270]], [[30, 2350], [35, 1550], [40, 1050], [50, 520], [60, 340], [66, 280]]],
-    co: [[[10, 0.19], [20, 0.65], [30, 0.592], [40, 0.493], [50, 0.432], [66, 0.409]], [[25, 0.36], [30, 0.118]]], et: [[0, 3120], [30, 2900], [50, 2610], [80, 2440], [100, 1590]] };
+    co: [[[10, 0.19], [20, 0.65], [30, 0.592], [40, 0.493], [50, 0.432], [66, 0.409]], [[25, 0.36], [30, 0.118]]], et: [[0, 3120], [30, 2900], [50, 2610], [80, 2440], [100, 1590]],
+    he: [[[0, 545], [30, 625], [50, 577], [80, 480], [100, 512]], [[0, 655], [30, 635], [50, 625], [80, 617], [100, 614]]] };   // HC (ppm) a 3875 rpm e 60 N.m, Figura 5.19: medido e modelo da tese
   const moIsTese = m => m.e === 0 && m.phi === 0.95 && !m.dT;
   function moWarn(m, s) {
     const w = [];
@@ -17273,13 +17293,14 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     if (m.phi !== 0.95) w.push('o PHI muda a composição, mas não a temperatura, que continua a do ensaio com PHI = 0,95');
     return w;
   }
-  SF.motor = { CV: MO_CV, LIM: MO_LIM, TESE: MO_TESE, isTese: moIsTese, preset: moPreset, norm: moNorm, both: moBoth, et: moEt, warn: moWarn };
+  SF.motor = { CV: MO_CV, LIM: MO_LIM, TESE: MO_TESE, isTese: moIsTese, preset: moPreset, norm: moNorm, both: moBoth, et: moEt, hc: moHC, hce: moHCe, warn: moWarn };
 
   IMPL.otto_no = function (th, b) {
-    const m = moNorm(b.params && b.params.motor), s = moBoth(m), f = ckFmt, F = a => a[272];
+    const m = moNorm(b.params && b.params.motor), s = moBoth(m), f = ckFmt, F = a => a[272], H = moHC(m, s.me);
     const res = [{ k: 'Rotação', v: f(m.rpm), u: 'rpm' }, { k: 'Razão combustível/ar PHI', v: f(m.phi), u: '' }, { k: 'Etanol na mistura', v: f(m.e), u: '%' }, { k: 'Temperatura máxima', v: f(Math.max(...s.ch.T)), u: 'K' }, { k: 'Pressão máxima', v: f(Math.max(...s.ch.P)), u: 'atm' },
       { k: 'NO final: equilíbrio, temperatura média', v: f(F(s.me.eq)), u: 'ppm' }, { k: 'NO final: acoplamento da tese', v: f(F(s.ch.so)), u: 'ppm' }, { k: 'NO final: Zeldovich, temperatura de chama', v: f(F(s.ch.ze)), u: 'ppm' }, { k: 'NO final: Zeldovich, temperatura média', v: f(F(s.me.ze)), u: 'ppm' },
-      { k: 'Ângulo em que o NO congela (temperatura média)', v: f(s.me.cong), u: '°' }, { k: 'CO final: equilíbrio, temperatura média', v: f(F(s.me.co)), u: '%' }, { k: 'CO final: equilíbrio, temperatura de chama', v: f(F(s.ch.co)), u: '%' }];
+      { k: 'Ângulo em que o NO congela (temperatura média)', v: f(s.me.cong), u: '°' }, { k: 'CO final: equilíbrio, temperatura média', v: f(F(s.me.co)), u: '%' }, { k: 'CO final: equilíbrio, temperatura de chama', v: f(F(s.ch.co)), u: '%' },
+      { k: 'Volume do crevice por cilindro', v: f(H.V), u: 'cm³' }, { k: 'Carga presa no crevice no pico de pressão', v: f(H.pct), u: '%' }, { k: 'Hidrocarbonetos não queimados, em massa', v: f(H.ppm), u: 'ppm' }, { k: 'Hidrocarbonetos não queimados, como carbono (C₁)', v: f(H.c1), u: 'ppm' }];
     const top = 1.05 * Math.max(...s.ch.so, ...s.ch.ze, ...s.me.ze, ...s.me.eq);
     const plots = [{ kind: 'curves', title: 'NO no motor Otto por ângulo do virabrequim', data: { xLabel: 'Ângulo do virabrequim (graus)', yLabel: 'NO (ppm)', xRange: [0, 70], yRange: [0, top],
       series: [['Equilíbrio, temperatura média', s.me.eq, '#2f6fed'], ['Acoplamento da tese, temperatura de chama', s.ch.so, '#19a33b'], ['Zeldovich, temperatura de chama', s.ch.ze, '#e05a4a'], ['Zeldovich, temperatura média', s.me.ze, '#d98a00']].map(q => ({ name: q[0], x: s.ch.x, y: q[1], color: q[2], width: 2 })) } }];
@@ -23311,7 +23332,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
           eq('d[NO]/d' + i('t') + ' = 2 ' + R1 + ' ' + fr('1 − ' + sup(al, '2'), '1 + ' + al + ' ' + R1 + '/(' + R2 + ' + ' + R3 + ')') + ',&nbsp; ' + al + ' = [NO]/' + sub('[NO]', 'eq'), 'nitrogênio atômico em regime permanente'),
           eq(R1 + ' = ' + sub(i('k'), '1') + sub('[O]', 'eq') + sub('[N₂]', 'eq') + ',&nbsp; ' + R2 + ' = ' + sub(i('k'), '2') + sub('[N]', 'eq') + sub('[O₂]', 'eq') + ',&nbsp; ' + R3 + ' = ' + sub(i('k'), '3') + sub('[N]', 'eq') + sub('[OH]', 'eq'), 'taxas com as concentrações de equilíbrio das 22 espécies em cada ângulo'),
           eq('d' + i('y') + '/d' + i('t') + ' = (d' + i('y') + '/d' + i('t') + ')' + sub('', 'equilíbrio') + ' + (d' + i('y') + '/d' + i('t') + ')' + sub('', 'cinética'), 'acoplamento da tese (Equação 4.89)'),
-          eq('d' + i('t') + ' = d' + i('θ') + '/(6 ' + n + ')', 'tempo por grau de virabrequim, com a rotação em rpm')],
+          eq('d' + i('t') + ' = d' + i('θ') + '/(6 ' + n + ')', 'tempo por grau de virabrequim, com a rotação em rpm'),
+          eq(sub(i('V'), 'crevice') + ' = ' + fr('π ' + i('h'), '4') + ' (' + sup(i('D'), '2') + ' − ' + sup(sub(i('D'), 'pistão'), '2') + '),&nbsp; HC = ' + fr(sub(i('m'), 'crevice') + ' (1 − ' + i('x') + ')', i('m') + ' (1 + AC)') + ' 10⁶', 'hidrocarbonetos não queimados pelo crevice (Equações 4.121 a 4.124), com a fração x oxidada depois da folga')],
         sym: [[al, 'NO em relação ao equilíbrio'], [R1 + ', ' + R2 + ', ' + R3, 'taxas de equilíbrio das três reações'], [i('θ'), 'ângulo depois do ponto morto superior (graus)'], [n, 'rotação (rpm)'], [T + ', ' + P, 'temperatura e pressão no cilindro, das curvas da tese']],
         note: 'As curvas de pressão e temperatura são os ajustes da tese aos ensaios de Melo (2012), a 2250 rpm e 60 N·m. A integração vai de 2 a 70 graus em passos de 0,25 grau, com um método implícito. O cálculo não inclui o NO instantâneo nem o caminho do N₂O.'
       };
@@ -24666,6 +24688,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'Este bloco vem da segunda parte da tese de doutorado do Prof. Juan Canellas Bosch Neto (UFMG, 2012), orientada pelo Prof. José Eduardo Mautone Barros, que acopla o equilíbrio de 22 espécies com a cinética química ao longo do ângulo do virabrequim.',
       'A figura compara quatro cálculos: o equilíbrio na temperatura média, o acoplamento da tese na temperatura de frente de chama e o mecanismo de Zeldovich nas duas temperaturas. O equilíbrio na temperatura média quase zera o NO no escapamento, o que não acontece na prática.',
       'As constantes da primeira reação variam entre as fontes. As de Hanson e Salimian concordam com a cinética completa da GRI-Mech 3.0 nestas condições; as de Heywood, usadas na tese, dão cerca de metade do NO.',
+      'Os hidrocarbonetos não queimados vêm de um terceiro modelo, o do crevice: parte da mistura entra na folga entre o pistão, o primeiro anel e o cilindro, onde a chama não chega, e volta ao cilindro quando a pressão cai. A massa presa depende da pressão, do volume da folga e da temperatura da parede.',
       'O resultado é muito sensível à temperatura: 100 K a mais podem mais que dobrar o NO. No motor real há zonas mais quentes e mais frias que as duas curvas, por isso os valores servem para comparar tendências, não para prever o escapamento.'] },
     psychro_chart: { ex: ex('carta-psicrometrica-ar-condicionado', 'Carta psicrométrica: ar-condicionado (resfriamento e desumidificação)'), p: [
       'A carta psicrométrica reúne num só gráfico as propriedades do ar úmido: temperatura de bulbo seco, umidade absoluta, umidade relativa, bulbo úmido, ponto de orvalho, entalpia e volume específico. Como o ar úmido tem dois graus de liberdade numa pressão fixa, duas propriedades independentes marcam um ponto, e todas as outras são lidas nele.',
@@ -36983,7 +37006,8 @@ def pfr_transiente(P, nome):
       ['Ângulo', 'de 2 a 70 graus depois do ponto morto superior; o botão Girar o motor percorre a expansão.'],
       ['Rotação e PHI', 'rotação de 800 a 6000 rpm e PHI de 0,7 (pobre) a 1,3 (rica); as curvas de temperatura e pressão continuam as de 2250 rpm e 60 N·m.'],
       ['Etanol', 'de 0 (gasolina C) a 100 % de etanol adicionado.'],
-      ['Ajuste da temperatura', 'soma ou subtrai kelvins das duas curvas, para ver quanto o NO depende da temperatura.']] },
+      ['Ajuste da temperatura', 'soma ou subtrai kelvins das duas curvas, para ver quanto o NO depende da temperatura.'],
+      ['Crevice', 'nos gráficos de hidrocarbonetos aparecem três barras: a altura até o primeiro anel, a folga entre o pistão e o cilindro e a fração oxidada depois de sair da folga.']] },
     ionic_eq: { ex: 'Salmoura de azeitona: ácido lático 0,1, soda 0,06, NaCl 1 e sorbato 0,004 mol/L', items: [
       ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir o cálculo de pH com as barras deslizantes, as espécies e os gráficos.'],
       ['Compostos', 'até quatro, em mol/L do composto adicionado na solução final; há misturas prontas de conservas, bebida, tampão e titulação.'],
@@ -38641,29 +38665,33 @@ def pfr_transiente(P, nome):
      quando muda uma entrada; mover o ângulo só desloca a linha das figuras e o desenho. */
   const MO = SF.motor;
   let moWin = null;   // { id, m, dirty, undo, raf, anim, ck, s, ek, et }
-  const MO_CTL = [['x', 'Ângulo do virabrequim', 'graus depois do ponto morto superior', 0.5], ['rpm', 'Rotação', 'rpm', 50], ['phi', 'Razão combustível/ar PHI', '1 = estequiométrica', 0.01], ['e', 'Etanol na gasolina', '%; 0 = gasolina C', 1], ['dT', 'Ajuste da temperatura do gás', 'K a mais ou a menos', 5]];
+  const MO_CTL = [['x', 'Ângulo do virabrequim', 'graus depois do ponto morto superior', 0.5], ['rpm', 'Rotação', 'rpm', 50], ['phi', 'Razão combustível/ar PHI', '1 = estequiométrica', 0.01], ['e', 'Etanol na gasolina', '%; 0 = gasolina C', 1], ['dT', 'Ajuste da temperatura do gás', 'K a mais ou a menos', 5],
+    ['h', 'Altura até o primeiro anel', 'mm', 0.1], ['c', 'Folga entre o pistão e o cilindro', 'mm', 0.01], ['ox', 'Oxidado depois de sair da folga', '%', 1]];
+  const MO_CRV = ['h', 'c', 'ox'], moIsHC = m => m.v === 'hc' || m.v === 'he';
   function moHTML(m) {
     const op = (o, v) => o.map(q => '<option value="' + q[0] + '"' + (q[0] === v ? ' selected' : '') + '>' + q[1] + '</option>').join('');
     return '<div class="ck ps mo">' +
       '<div class="ck-left">' +
         '<div class="ps-o1"><div class="mo-top"><svg id="moSvg" viewBox="0 0 120 156" role="img" aria-label="Pistão, biela e virabrequim no ângulo atual">' +
           '<rect id="moGas" x="28" width="64" y="14"/><path class="mo-w" d="M26 96V12H94V96"/><path class="mo-v" d="M42 12V5M78 12V5M60 12V4"/><circle id="moSp" cx="60" cy="17" r="3"/>' +
-          '<circle class="mo-c" cx="60" cy="124" r="25"/><line id="moRod" class="mo-r"/><line id="moCr" class="mo-r" x1="60" y1="124"/><g id="moPis"><rect class="mo-p" x="29" y="0" width="62" height="25" rx="3"/><path class="mo-a" d="M29 6H91M29 11H91"/></g><circle class="mo-j" cx="60" cy="124" r="4"/><circle id="moPin" class="mo-j" r="4"/></svg>' +
+          '<circle class="mo-c" cx="60" cy="124" r="25"/><line id="moRod" class="mo-r"/><line id="moCr" class="mo-r" x1="60" y1="124"/><g id="moPis"><rect class="mo-p" x="29" y="0" width="62" height="25" rx="3"/><path id="moCrv" d="M29 0V6M91 0V6"/><path class="mo-a" d="M29 6H91M29 11H91"/></g><circle class="mo-j" cx="60" cy="124" r="4"/><circle id="moPin" class="mo-j" r="4"/></svg>' +
           '<div><p class="ph-big" id="moBig"></p><p class="ck-note" id="moNow"></p><button type="button" class="primary" id="moPlay">▶ Girar o motor</button></div></div><p class="ck-st" id="moStatus" role="status"></p>' +
-          MO_CTL.map(([k, nome, u, st]) => '<div class="ps-sl"><label for="moN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in">' +
+          MO_CTL.map(([k, nome, u, st]) => '<div class="ps-sl"' + (MO_CRV.includes(k) && !moIsHC(m) ? ' hidden' : '') + '><label for="moN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in">' +
             '<input id="moS' + k + '" type="range" min="' + MO.LIM[k][0] + '" max="' + MO.LIM[k][1] + '" step="' + st + '" value="' + m[k] + '" aria-label="' + nome + ' (barra deslizante)">' +
             '<input id="moN' + k + '" type="number" min="' + MO.LIM[k][0] + '" max="' + MO.LIM[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div></div>').join('') +
           '<div class="ck-f"><label for="moK">Constantes de Zeldovich</label><select id="moK">' + op([['rec', 'Hanson e Salimian (k₁ = 1,8·10¹⁴)'], ['hey', 'Heywood, usadas na tese (k₁ = 7,6·10¹³)']], m.k) + '</select></div>' +
           '<div class="ck-btns"><button type="button" id="moTese">Voltar ao caso da tese (2250 rpm, 60 N·m)</button></div></div>' +
-        '<div class="ck-box ps-o4"><h3>No fim da expansão (70°)</h3><div class="ck-tw"><table class="grid ps-res" id="moRes"></table></div></div>' +
+        '<div class="ck-box ps-o4"><h3 id="moResT">No fim da expansão (70°)</h3><div class="ck-tw"><table class="grid ps-res" id="moRes"></table></div></div>' +
       '</div>' +
       '<div class="ck-right">' +
-        '<div class="ck-box ps-o2"><h3>Equilíbrio, cinética e acoplamento</h3><div class="ck-f"><label for="moV">Gráfico</label><select id="moV">' + op([['no', 'NO por ângulo do virabrequim'], ['co', 'CO por ângulo do virabrequim'], ['et', 'NO final por teor de etanol']], m.v) + '</select></div><div id="moP1" class="ck-plot"></div><p class="ck-note" id="moNote"></p></div>' +
+        '<div class="ck-box ps-o2"><h3>Equilíbrio, cinética e acoplamento</h3><div class="ck-f"><label for="moV">Gráfico</label><select id="moV">' + op([['no', 'NO por ângulo do virabrequim'], ['co', 'CO por ângulo do virabrequim'], ['et', 'NO final por teor de etanol'], ['hc', 'Hidrocarbonetos presos no crevice'], ['he', 'Hidrocarbonetos por teor de etanol']], m.v) + '</select></div><div id="moP1" class="ck-plot"></div><p class="ck-note" id="moNote"></p></div>' +
         '<div class="ck-box ps-o3"><h3>Temperatura e pressão no cilindro</h3><div id="moP2" class="ck-plot"></div></div>' +
         '<div class="ck-box ps-o5"><h3>Como ler a figura</h3><ul class="ps-how">' +
           '<li><b>Equilíbrio</b>: o NO que existiria se houvesse tempo de sobra em cada ângulo. Na temperatura média, ele quase some no fim da expansão, o que não acontece no motor.</li>' +
           '<li><b>Zeldovich</b>: O + N₂ ⇆ NO + N, N + O₂ ⇆ NO + O e N + OH ⇆ NO + H. A primeira reação é lenta: o NO se atrasa na subida e congela quando o gás esfria. O equilíbrio fornece O, OH, O₂ e N₂ a cada ângulo.</li>' +
           '<li><b>Acoplamento da tese</b>: soma a derivada do equilíbrio com a da cinética (Equação 4.89), na temperatura de frente de chama. Como o cálculo parte do equilíbrio, a parcela cinética se anula, e a curva segue o equilíbrio na temperatura de chama.</li>' +
+          '<li><b>Crevice</b>: a folga entre o pistão, o primeiro anel e o cilindro. Na compressão, a mistura entra nela e escapa da chama; quando a pressão cai, volta ao cilindro e queima só em parte. É a fonte de hidrocarbonetos que o equilíbrio e a cinética não explicam.</li>' +
+          '<li><b>Medidas do crevice</b>: a tese não informa a altura e a folga; os valores iniciais são típicos. A fração oxidada depois (75 %) foi ajustada à curva da tese para a gasolina C. Mova as barras para ver o efeito.</li>' +
           '<li><b>Rotação</b>: mais rotação, menos tempo para reagir e menos NO.</li>' +
           '<li><b>Temperaturas</b>: a de frente de chama continua alta depois do pico; a média cai com a expansão e a troca de calor. O gás real tem zonas entre as duas. A tese dá a curva média só para a gasolina C; nas outras misturas ela segue a mesma forma.</li>' +
           '<li><b>Etanol</b>: 0 % é a gasolina C (E25). Entre as cinco misturas da tese (0, 30, 50, 80 e 100 %), os valores são interpolados.</li>' +
@@ -38701,7 +38729,7 @@ def pfr_transiente(P, nome):
       n.onchange = () => { if (k === 'x') moStop(); const v = psyNum(n.value); if (v != null) m[k] = Math.min(L[1], Math.max(L[0], v)); put(k); moCommit(); go(); };
     });
     $('#moK').onchange = e => { m.k = e.target.value; moCommit(); moRun(); };
-    $('#moV').onchange = e => { m.v = e.target.value; moCommit(); moRun(); };
+    $('#moV').onchange = e => { m.v = e.target.value; MO_CRV.forEach(k => { $('#moS' + k).closest('.ps-sl').hidden = !moIsHC(m); }); moCommit(); moRun(); };
     $('#moTese').onclick = () => { moStop(); Object.assign(m, MO.preset(), { v: m.v, k: m.k }); MO_CTL.forEach(([k]) => put(k)); moCommit(); moRun(); };
     $('#moPlay').onclick = () => {
       if (w.anim) { moStop(); return; }
@@ -38716,37 +38744,50 @@ def pfr_transiente(P, nome):
     const set = (id, o) => { const e = $('#' + id); Object.keys(o).forEach(k => e.setAttribute(k, o[k])); };
     set('moPis', { transform: 'translate(0 ' + top.toFixed(2) + ')' }); set('moRod', { x1: 60, y1: yp, x2: px, y2: py }); set('moCr', { x2: px, y2: py }); set('moPin', { cx: px, cy: py });
     set('moGas', { height: Math.max(1, top - 14).toFixed(2), fill: 'hsl(' + Math.round(Math.max(0, Math.min(48, (d.T[i] - 1400) / 22))) + ' 95% 55%)' }); set('moSp', { opacity: m.x < 6 ? 1 : 0 });
+    const hc = moIsHC(m), H = w.h; set('moCrv', { opacity: hc ? (0.15 + 0.85 * H.presa[i] / H.presa[H.i]).toFixed(2) : 0 });
+    if (hc) {
+      $('#moBig').textContent = 'HC ' + psyF(H.ppm, 0) + ' ppm';
+      $('#moNow').textContent = 'Preso na folga: ' + psyF(H.presa[i], 2) + ' mg por cilindro (' + psyF(100 * H.presa[i] / H.carga, 1) + ' % da carga) · ' + psyF(m.x, 1) + '° · ' + psyF(d.P[i], 1) + ' atm';
+    } else {
     $('#moBig').textContent = m.v === 'co' ? 'CO ' + phG(d.co[i]) + ' %' : 'NO ' + psyF(d.ze[i], 0) + ' ppm';
     $('#moNow').textContent = (m.v === 'co' ? 'Equilíbrio na temperatura média' : 'Zeldovich na temperatura média') + ' · ' + psyF(m.x, 1) + '° · ' + psyF(d.T[i], 0) + ' K · ' + psyF(d.P[i], 1) + ' atm · ' + psyF((m.x - 2) / (6 * m.rpm) * 1000, 2) + ' ms';
-    if (window.Plotly) ['moP1', 'moP2'].forEach(k => { const e = $('#' + k); if (e && e._fullLayout && (k === 'moP2' || m.v !== 'et')) Plotly.relayout(e, { 'shapes[0].x0': m.x, 'shapes[0].x1': m.x }); });
+    }
+    if (window.Plotly) ['moP1', 'moP2'].forEach(k => { const e = $('#' + k); if (e && e._fullLayout && (k === 'moP2' || (m.v !== 'et' && m.v !== 'he'))) Plotly.relayout(e, { 'shapes[0].x0': m.x, 'shapes[0].x1': m.x }); });
   }
   function moRun() {
     const w = moWin; if (!w || !$('#moRes')) return;
     const m = w.m, ck = [m.e, m.rpm, m.phi, m.dT, m.k].join('|'); if (w.ck !== ck) { w.s = MO.both(m); w.ck = ck; }
+    w.h = MO.hc(m, w.s.me);
     const s = w.s, warn = MO.warn(m, s), st = $('#moStatus'), F = a => psyF(a[272], 0);
     st.className = 'ck-st ' + (warn.length ? 'warn' : 'ok');
     if (warn.length) st.innerHTML = '⚠ ' + warn.map(x => '<span>' + esc(x) + '</span>').join('; ') + '.'; else st.textContent = '✔ Nas condições do ensaio da tese, o NO congela perto de ' + psyF(s.me.cong, 0) + '° na temperatura média.';
-    $('#moRes').innerHTML = '<thead><tr><th>Cálculo</th><th class="num">NO (ppm)</th></tr></thead><tbody>' + [['Equilíbrio, temperatura média', s.me.eq], ['Zeldovich, temperatura média', s.me.ze], ['Zeldovich, temperatura de chama', s.ch.ze], ['Acoplamento da tese, temperatura de chama', s.ch.so]].map(q => '<tr><td>' + q[0] + '</td><td class="num"><b>' + F(q[1]) + '</b></td></tr>').join('') + '</tbody>';
+    const H = w.h; $('#moResT').textContent = moIsHC(m) ? 'Crevice no pico de pressão' : 'No fim da expansão (70°)';
+    if (moIsHC(m)) $('#moRes').innerHTML = '<thead><tr><th>Grandeza</th><th class="num">Valor</th></tr></thead><tbody>' + [['Volume do crevice por cilindro (cm³)', psyF(H.V, 3)], ['Carga presa no crevice (%)', psyF(H.pct, 1)], ['Combustível preso por ciclo (mg)', psyF(H.comb, 3)], ['Relação ar/combustível (kg/kg)', psyF(H.AF, 1)], ['HC no escapamento, em massa (ppm, Eq. 4.124)', psyF(H.ppm, 0)], ['HC no escapamento, como carbono (ppm C₁)', psyF(H.c1, 0)]].map(q => '<tr><td>' + q[0] + '</td><td class="num"><b>' + q[1] + '</b></td></tr>').join('') + '</tbody>';
+    else $('#moRes').innerHTML = '<thead><tr><th>Cálculo</th><th class="num">NO (ppm)</th></tr></thead><tbody>' + [['Equilíbrio, temperatura média', s.me.eq], ['Zeldovich, temperatura média', s.me.ze], ['Zeldovich, temperatura de chama', s.ch.ze], ['Acoplamento da tese, temperatura de chama', s.ch.so]].map(q => '<tr><td>' + q[0] + '</td><td class="num"><b>' + F(q[1]) + '</b></td></tr>').join('') + '</tbody>';
     moPlots(w, m, s); moPaint();
   }
   function moPlots(w, m, s) {
     if (!window.Plotly) { $('#moP1').innerHTML = '<p class="chart-empty">Biblioteca de gráficos não carregou.</p>'; return; }
     const dark = document.documentElement.dataset.theme === 'dark', ink = (getComputedStyle(document.documentElement).getPropertyValue('--ink') || '').trim() || (dark ? '#e8edf3' : '#1b2330'), grid = dark ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.08)', red = dark ? '#ff6b6b' : '#d1302b', mob = SF.mobile;
-    const cor = dark ? ['#6ea0ff', '#43c96a', '#ff8a78', '#f0b040'] : ['#2f6fed', '#148a34', '#d1402f', '#b87400'], et = m.v === 'et', co = m.v === 'co', tese = MO.isTese(m);
+    const cor = dark ? ['#6ea0ff', '#43c96a', '#ff8a78', '#f0b040'] : ['#2f6fed', '#148a34', '#d1402f', '#b87400'], he = m.v === 'he', hc = m.v === 'hc', et = m.v === 'et' || he, co = m.v === 'co', tese = MO.isTese(m) && !he && !hc;
     const draw = (id, tr, lay) => { const el = $('#' + id); el.style.height = lay.height + 'px'; Plotly.react(el, tr, Object.assign({ paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { color: ink, size: mob ? 11 : 13 }, separators: sfSepDec() + ' ', dragmode: false, hovermode: 'closest' }, lay), { responsive: true, displaylogo: false, displayModeBar: false }).then(() => { if (el._fullLayout && Math.abs(el.clientWidth - el._fullLayout.width) > 2) Plotly.Plots.resize(el); }); };
     const ln = (nome, x, y, i, dash, o) => Object.assign({ type: 'scatter', mode: 'lines', name: phTx(nome), x, y, line: { color: cor[i], width: 2.4, dash } }, o), pt = (nome, p, i, sym) => ({ type: 'scatter', mode: 'markers', name: phTx(nome), x: p.map(q => q[0]), y: p.map(q => q[1]), marker: { size: 8, symbol: sym, color: cor[i], line: { color: ink, width: 1.4 } }, cliponaxis: false });
     const N = ['Equilíbrio, temperatura média', 'Acoplamento da tese, temperatura de chama', 'Zeldovich, temperatura de chama', 'Zeldovich, temperatura média'];
     const ax = { gridcolor: grid, zeroline: false, fixedrange: true }, ang = Object.assign({ title: { text: phTx('Ângulo do virabrequim (graus)') }, range: [0, 71] }, ax), leg = { orientation: 'h', y: -0.2 }, vis = [{ type: 'line', x0: m.x, x1: m.x, y0: 0, y1: 1, yref: 'paper', line: { color: red, width: 2, dash: 'dash' } }];
     let tr, x = s.ch.x;
-    if (et) {
+    if (he) {
+      const q = MO.hce(m), X = q.map(v => v[0]);
+      tr = [ln('Crevice, em massa (Eq. 4.124)', X, q.map(v => v[1]), 2, 'solid'), ln('Crevice, como carbono (C₁)', X, q.map(v => v[2]), 3, 'dashdot'), Object.assign(pt('Modelo da tese, 3875 rpm e 60 N·m', MO.TESE.he[1], 1, 'circle')), pt('Medido por Melo (2012), 3875 rpm e 60 N·m', MO.TESE.he[0], 0, 'square')];
+    } else if (hc) tr = [ln('Preso na folga (% da carga)', x, w.h.presa.map(v => 100 * v / w.h.carga), 2, 'solid'), ln('Devolvido ao cilindro (% da carga)', x, w.h.presa.map((v, i) => (i < w.h.i ? 0 : 100 * (w.h.presa[w.h.i] - v) / w.h.carga)), 0, 'dash')];
+    else if (et) {
       const ek = [m.rpm, m.phi, m.dT, m.k].join('|'); if (w.ek !== ek) { w.et = MO.et(m); w.ek = ek; }
       const q = w.et, X = q.map(v => v[0]);
       tr = [ln(N[1], X, q.map(v => v[1]), 1, 'dash'), ln(N[2], X, q.map(v => v[2]), 2, 'solid'), ln(N[3], X, q.map(v => v[3]), 3, 'dashdot'), ln(N[0], X, q.map(v => v[4]), 0, 'dot'), pt('Medido por Melo (2012), 2250 rpm e 60 N·m', MO.TESE.et, 0, 'square')];
     } else if (co) tr = [ln('Equilíbrio, temperatura média', x, s.me.co, 0, 'dot'), ln('Equilíbrio, temperatura de chama', x, s.ch.co, 1, 'dash')];
     else tr = [ln(N[0], x, s.me.eq, 0, 'dot'), ln(N[1], x, s.ch.so, 1, 'dash'), ln(N[2], x, s.ch.ze, 2, 'solid'), ln(N[3], x, s.me.ze, 3, 'dashdot')];
     if (!et && tese) MO.TESE[m.v].forEach((p, i) => tr.push(Object.assign(pt('Figura da tese', p, 1 - i, 'circle'), { showlegend: !i })));
-    draw('moP1', tr, { height: mob ? 470 : 520, margin: { l: 58, r: 14, t: 10, b: 46 }, legend: leg, xaxis: et ? Object.assign({ title: { text: phTx('Etanol na gasolina (%)') }, range: [-2, 102] }, ax) : ang, yaxis: Object.assign({ title: { text: co ? 'CO (%)' : 'NO (ppm)' }, rangemode: 'tozero', exponentformat: 'none' }, ax), shapes: et ? [] : vis });
-    $('#moNote').textContent = et ? 'Quadrados: NO medido por Melo (2012) no motor, lido na Figura 5.17 da tese. As curvas são o NO a 70° em cada cálculo.' : tese ? (co ? 'Círculos: pontos lidos na Figura 5.7 da tese.' : 'Círculos: pontos lidos na Figura 5.8 da tese, para o acoplamento e o equilíbrio.') : 'A linha tracejada vermelha é o ângulo atual. Mova as barras para ver as curvas mudarem.';
+    draw('moP1', tr, { height: mob ? 470 : 520, margin: { l: 58, r: 14, t: 10, b: 46 }, legend: leg, xaxis: et ? Object.assign({ title: { text: phTx('Etanol na gasolina (%)') }, range: [-2, 102] }, ax) : ang, yaxis: Object.assign({ title: { text: phTx(co ? 'CO (%)' : hc ? 'Carga do cilindro (%)' : he ? 'HC (ppm)' : 'NO (ppm)') }, rangemode: 'tozero', exponentformat: 'none' }, ax), shapes: et ? [] : vis });
+    $('#moNote').textContent = he ? 'Quadrados e círculos: Figura 5.19 da tese, a 3875 rpm; as curvas usam a pressão medida a 2250 rpm. Em massa, os HC sobem com o etanol porque ele exige mais combustível para o mesmo ar; contados como carbono, caem.' : hc ? 'A mistura entra na folga enquanto a pressão sobe e volta ao cilindro quando ela cai, já depois da chama.' : et ? 'Quadrados: NO medido por Melo (2012) no motor, lido na Figura 5.17 da tese. As curvas são o NO a 70° em cada cálculo.' : tese ? (co ? 'Círculos: pontos lidos na Figura 5.7 da tese.' : 'Círculos: pontos lidos na Figura 5.8 da tese, para o acoplamento e o equilíbrio.') : 'A linha tracejada vermelha é o ângulo atual. Mova as barras para ver as curvas mudarem.';
     draw('moP2', [ln('Temperatura de chama (K)', x, s.ch.T, 2, 'solid'), ln('Temperatura média (K)', x, s.me.T, 3, 'dashdot'), ln('Pressão (atm)', x, s.ch.P, 0, 'dot', { yaxis: 'y2' })], { height: mob ? 330 : 340, margin: { l: 58, r: 46, t: 10, b: 46 }, legend: Object.assign({}, leg, { y: -0.3 }), xaxis: ang, yaxis: Object.assign({ title: { text: phTx('Temperatura (K)') }, exponentformat: 'none' }, ax), yaxis2: { title: { text: phTx('Pressão (atm)') }, overlaying: 'y', side: 'right', showgrid: false, zeroline: false, fixedrange: true, rangemode: 'tozero' }, shapes: vis });
   }
   function moSummary(b) {

@@ -25,6 +25,9 @@ Site estático publicado pelo GitHub Pages a partir do branch `main`
 - `fontes/` — fontes do site (no lugar do Google Fonts, bloqueado na China), geradas por `tools/i18n/fontes-locais.js`,
   que também escreve o bloco `<!-- fontes:inicio -->` das páginas. Não use recursos de fora do site que bloqueiem a
   abertura (folhas de estilo e scripts síncronos de CDNs ou do Google).
+- `referencias.html` — base teórica dos exemplos, gerada por `node tools/referencias/gerar.js` (que também escreve o bloco
+  `<!-- refs:inicio -->` do simulador). Edite `tools/referencias/obras.txt` e `exemplos.txt`; todo exemplo novo entra em
+  `exemplos.txt`, com uma ou duas obras conferidas (Crossref, Open Library). Rode de novo a cada versão.
 - `LEIA-ME.txt` — notas de cada versão; acrescente a nova versão no topo.
 - Idiomas (desde a 5.19.0): `locales/*.json` (pt-BR, es-ES, zh-CN, en-US) e `tools/i18n/` (veja `docs/i18n.md`).
   O bloco `js/i18n.js` das duas páginas é gerado por `tools/i18n/embutir.js` a partir de `tools/i18n/fonte/i18n.js`:

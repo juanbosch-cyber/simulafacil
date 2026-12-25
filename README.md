@@ -39,6 +39,7 @@ O botão "Cite this repository" do GitHub (arquivo [`CITATION.cff`](CITATION.cff
 - **Material para o professor** ([`professor.html`](professor.html), roteiros de aula com gabarito): licença
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Pode copiar, imprimir, traduzir e adaptar,
   citando a fonte: *SIMULA FÁCIL IA – Prof. Juan Canellas Bosch Neto (UFSJ) – https://juanbosch-cyber.github.io/simulafacil/*.
+- **Referências:** a base teórica de cada exemplo está na [página de referências](referencias.html).
 - **Sem garantia:** os resultados são didáticos (veja o aviso acima e a [página de validação](validacao.html)).
 
 O texto jurídico que vale é o que segue.

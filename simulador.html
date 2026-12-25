@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.59.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.60.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1825,7 +1825,11 @@ body.mobile #tqBig { font-size: 19px; }
 #hy3d .hy-plano { display: block; height: calc(100% - 60px); margin: 8px auto; }
 #hyMsg { padding: 16px; color: #dbe6ee; }
 body.mobile #hy3d { height: 430px; }
-body.mobile #hyBig { font-size: 17px; }
+body.mobile #hyBig, body.mobile #pcBig { font-size: 17px; }
+#pcCv { display: block; width: 100%; height: 400px; color: var(--ink); cursor: crosshair; }
+body.mobile #pcCv { height: 330px; }
+.pc-l { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 10px; padding: 4px 12px 8px; min-width: 0; }
+.pc-l legend { font-weight: 600; padding: 0 6px; }
 .hy-h { margin: 16px 0 4px; font-size: 16px; }
 .cfd-k { margin: 0 0 2px; font-size: 14px; font-weight: 700; color: var(--accent, #0b7a75); }
 .tb-diz { margin: 10px 0 4px; font-size: 16px; line-height: 1.45; min-height: 3em; }
@@ -2275,7 +2279,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.59.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.60.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2452,7 +2456,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.59.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.60.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -6231,6 +6235,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'calor', label: 'Tubo, fluido e aquecimento (na janela do bloco)', type: 'cfdcalor', get def() { return tqPreset(); } }] },
     cfd_hydro: { label: 'CFD: hidrociclone em 3D: velocidade, pressão e separação de partículas, com barras de processo e de projeto', cat: 'CFD (fluidodinâmica computacional)', ins: [], outs: [], params: [
       { k: 'ciclone', label: 'Medidas, vazão e partículas (na janela do bloco)', type: 'cfdciclone', get def() { return hcPreset(); } }] },
+    cfd_plate: { label: 'CFD: condução de calor em placa plana (2D), do transiente ao permanente', cat: 'CFD (fluidodinâmica computacional)', ins: [], outs: [], params: [
+      { k: 'placa', label: 'Placa, material e lados (na janela do bloco)', type: 'cfdplaca', get def() { return pcPreset(); } }] },
     cfd_cavity: { label: 'CFD: cavidade com parede superior móvel (mecânica dos fluidos): Navier-Stokes 2D com escoamento animado, barra de Reynolds, malha e comparação com Ghia', cat: 'CFD (fluidodinâmica computacional)', ins: [], outs: [], params: [
       { k: 'cfd', label: 'Reynolds e malha (na janela do bloco)', type: 'cfdcav', get def() { return cfPreset(); } }] },
     psychro_chart: { label: 'Carta psicrométrica didática: estado do ar úmido por qualquer par de entradas, barras deslizantes e processos (aquecimento, resfriamento, umidificação e mistura)', cat: 'Secagem e cristalização', ins: [], outs: [], params: [
@@ -17858,6 +17864,70 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       res: [{ k: 'Velocidade na entrada', v: m.V, u: 'm/s' }, { k: 'Vazão de alimentação', v: hcQ(m) * 3600, u: 'm³/h' }].concat(s ? [{ k: 'Pressão na entrada (CFD)', v: s.Eu * HC_RHO * m.V * m.V / 1000, u: 'kPa' }, { k: 'Água que sai pelo apex (CFD)', v: 100 * s.Rf, u: '%' }] : [], [{ k: 'Queda de pressão (Plitt)', v: P.P, u: 'kPa' }, { k: 'Tamanho de corte d50c (Plitt)', v: P.d50, u: 'µm' }]) };
   };
 
+  /* ================================================================== versão 5.60: condução de calor em placa plana 2D (CFD)
+     ρ·cp·∂T/∂t = k·∇²T em volumes finitos. Cada lado: temperatura fixa, convecção (h, T∞), fluxo dado ou isolado.
+     Tempo: SDIRK de 2ª ordem (Alexander), que não oscila com o degrau da partida; o passo dobra ao longo do transiente. */
+  const PC_LADOS = ['cima', 'baixo', 'esq', 'dir'], PC_MAT = { aluminio: ['Alumínio', 237, 2702, 903], cobre: ['Cobre', 401, 8933, 385], aco: ['Aço-carbono', 60.5, 7854, 434], inox: ['Aço inoxidável 304', 14.9, 7900, 477], vidro: ['Vidro', 1.4, 2500, 750], tijolo: ['Tijolo comum', 0.72, 1920, 835], carne: ['Carne bovina magra', 0.47, 1090, 3540] };
+  const PC_LIM = { W: [1, 100], H: [1, 100], Ti: [-20, 500], T: [-20, 500], h: [2, 5000], q: [-50, 50], k: [0.02, 500], rho: [10, 20000], cp: [100, 5000] }, PC_N = [16, 24, 40];
+  function pcNovo(m) {   // malha e coeficientes; comprimentos em m
+    const L = Math.max(m.W, m.H) / 100, n = m.n, nx = Math.max(12, Math.round(n * m.W / 100 / L)), ny = Math.max(12, Math.round(n * m.H / 100 / L)), dx = m.W / 100 / nx, dy = m.H / 100 / ny, k = m.k, a = k / (m.rho * m.cp);
+    const N = nx * ny, D = new Float64Array(N), b = new Float64Array(N), gx = k * dy / dx, gy = k * dx / dy, C = m.rho * m.cp * dx * dy, lad = {};
+    // lado: fluxo que entra = g·(Tb − T) + q, por unidade de profundidade
+    PC_LADOS.forEach(l => { const s = m[l], v = l === 'cima' || l === 'baixo', A = v ? dx : dy, gc = 2 * k * A / (v ? dy : dx); lad[l] = s.t === 'temp' ? { g: gc, T: s.T, q: 0 } : s.t === 'conv' ? { g: 1 / (1 / gc + 1 / (s.h * A)), T: s.T, q: 0 } : { g: 0, T: 0, q: s.t === 'fluxo' ? s.q * 1000 * A : 0 }; });
+    const id = (i, j) => j * nx + i, cel = l => l === 'cima' || l === 'baixo' ? Array.from({ length: nx }, (x, i) => id(i, l === 'cima' ? ny - 1 : 0)) : Array.from({ length: ny }, (x, j) => id(l === 'dir' ? nx - 1 : 0, j));   // j = 0 embaixo
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) D[id(i, j)] = gx * ((i > 0) + (i < nx - 1)) + gy * ((j > 0) + (j < ny - 1));
+    const bor = {}; PC_LADOS.forEach(l => { bor[l] = cel(l); bor[l].forEach(c => { D[c] += lad[l].g; b[c] += lad[l].g * lad[l].T + lad[l].q; }); });
+    return { nx, ny, dx, dy, a, C, D, b, gx, gy, lad, bor, N, k };
+  }
+  function pcFator(g, s) {   // Cholesky em faixa de s·I + K
+    const { nx, N, D, gx, gy } = g, w = nx + 1, A = new Float64Array(N * w); for (let c = 0; c < N; c++) { A[c * w] = D[c] + s; if (c % nx) A[c * w + 1] = -gx; if (c >= nx) A[c * w + nx] = -gy; }
+    for (let c = 0; c < N; c++) for (let d = Math.min(nx, c); d >= 0; d--) { const e = c - d; let x = A[c * w + d]; for (let q = Math.max(0, c - nx); q < e; q++) x -= A[c * w + c - q] * A[e * w + e - q]; A[c * w + d] = d ? x / A[e * w] : Math.sqrt(x); }
+    return x => { for (let c = 0; c < N; c++) { let q = x[c]; for (let d = Math.min(nx, c); d > 0; d--) q -= A[c * w + d] * x[c - d]; x[c] = q / A[c * w]; } for (let c = N - 1; c >= 0; c--) { const q = x[c] /= A[c * w]; for (let d = Math.min(nx, c); d > 0; d--) x[c - d] -= A[c * w + d] * q; } return x; };
+  }
+  const pcRes = (g, T) => { const { nx, ny, gx, gy, D, b, N } = g, r = new Float64Array(N); for (let c = 0; c < N; c++) { const i = c % nx; let s = b[c] - D[c] * T[c]; if (i) s += gx * T[c - 1]; if (i < nx - 1) s += gx * T[c + 1]; if (c >= nx) s += gy * T[c - nx]; if (c < N - nx) s += gy * T[c + nx]; r[c] = s; } return r; };   // calor líquido que entra em cada célula
+  const pcLado = (g, T) => Object.fromEntries(PC_LADOS.map(l => [l, g.bor[l].reduce((s, c) => s + g.lad[l].g * (g.lad[l].T - T[c]) + g.lad[l].q, 0)]));   // W/m que entram por lado
+  function pcCalc(m) {
+    const g = pcNovo(m), { N, C, a } = g, solto = PC_LADOS.every(l => !g.lad[l].g), Q = PC_LADOS.reduce((s, l) => s + g.bor[l].length * g.lad[l].q, 0);   // solto: nenhum lado prende a temperatura
+    // permanente: existe se algum lado prende a temperatura; sem isso, só com fluxo líquido nulo (aí vale a média inicial)
+    let fim = null; if (!solto) fim = pcFator(g, 0)(Float64Array.from(g.b)); else if (Math.abs(Q) < 1e-9 && PC_LADOS.every(l => !g.lad[l].q)) fim = new Float64Array(N).fill(m.Ti);
+    const Lm = Math.min(m.W, m.H) / 100, t = [0], F = [new Float64Array(N).fill(m.Ti)], esc = f => f.reduce((s, x) => Math.max(s, Math.abs(x)), 0); let T = F[0], tt = 0, dt = 0.0004 * Lm * Lm / a, t99 = null;
+    const amp = fim ? esc(T.map((x, c) => x - fim[c])) : 0, gm = 1 - Math.SQRT1_2, tmax = 3 * Math.max(m.W, m.H) ** 2 / 1e4 / a;
+    if (!fim || amp > 1e-9) for (let e = 0; e < 40; e++) {
+      const S = pcFator(g, C / (gm * dt)), z = C / (gm * dt); let ok = false;
+      for (let p = 0; p < 10; p++) {   // y1 = T + γ·dt·f(y1); T+ = T + (1−γ)·dt·f(y1) + γ·dt·f(T+)
+        const y = S(T.map((x, c) => z * x + g.b[c])), f1 = pcRes(g, y); T = S(T.map((x, c) => z * (x + (1 - gm) * dt / C * f1[c]) + g.b[c])); tt += dt; t.push(tt); F.push(T);
+        if (fim) { const r = esc(T.map((x, c) => x - fim[c])) / amp; if (t99 == null && r < 0.01) t99 = tt; if (r < 0.002) { ok = true; break; } } else if (tt > tmax) { ok = true; break; }
+      }
+      if (ok) break; dt *= 1.6;
+    }
+    return { g, t, F, fim, t99, Q };
+  }
+  const PC_TP = ['temp', 'conv', 'fluxo', 'iso'];
+  const pcPreset = () => ({ W: 20, H: 20, mat: 'aco', k: 60.5, rho: 7854, cp: 434, Ti: 20, cima: { t: 'temp', T: 100, h: 25, q: 10 }, baixo: { t: 'temp', T: 20, h: 25, q: 10 }, esq: { t: 'temp', T: 20, h: 25, q: 10 }, dir: { t: 'temp', T: 20, h: 25, q: 10 }, px: 50, py: 50, n: 24 });
+  function pcNorm(o) {
+    const p = pcPreset(), m = Object.assign({}, p, o), lim = (v, L, d) => { v = v === '' || v == null ? NaN : +v; return isFinite(v) ? Math.min(L[1], Math.max(L[0], v)) : d; };
+    if (m.mat !== 'outro' && !PC_MAT[m.mat]) m.mat = 'aco'; if (m.mat !== 'outro') [, m.k, m.rho, m.cp] = PC_MAT[m.mat];
+    ['W', 'H', 'Ti', 'k', 'rho', 'cp'].forEach(k => { m[k] = lim(m[k], PC_LIM[k], p[k]); }); ['px', 'py'].forEach(k => { m[k] = lim(m[k], [0, 100], 50); });
+    if (m.W > 8 * m.H) m.H = m.W / 8; if (m.H > 8 * m.W) m.W = m.H / 8;   // proporção de até 8 para 1
+    PC_LADOS.forEach(l => { const s = Object.assign({}, p[l], m[l]); m[l] = { t: PC_TP.includes(s.t) ? s.t : 'temp', T: lim(s.T, PC_LIM.T, p[l].T), h: lim(s.h, PC_LIM.h, 25), q: lim(s.q, PC_LIM.q, 10) }; });
+    m.n = PC_N.includes(+m.n) ? +m.n : 24; return m;
+  }
+  // campo com as faces incluídas: X e Y em fração do lado; V[j][i], j = 0 embaixo
+  function pcCampo(g, T) {
+    const { nx, ny, dx, dy, k, lad } = g, gv = 2 * k * dx / dy, gh = 2 * k * dy / dx, f = (l, c, gc) => T[c] + (lad[l].g * (lad[l].T - T[c]) + lad[l].q) / gc, V = Array.from({ length: ny + 2 }, () => new Float64Array(nx + 2));
+    for (let j = 0; j < ny; j++) { for (let i = 0; i < nx; i++) V[j + 1][i + 1] = T[j * nx + i]; V[j + 1][0] = f('esq', j * nx, gh); V[j + 1][nx + 1] = f('dir', j * nx + nx - 1, gh); }
+    for (let i = 0; i < nx; i++) { V[0][i + 1] = f('baixo', i, gv); V[ny + 1][i + 1] = f('cima', (ny - 1) * nx + i, gv); }
+    [[0, 0, 0, 1, 1, 0], [0, nx + 1, 0, nx, 1, nx + 1], [ny + 1, 0, ny + 1, 1, ny, 0], [ny + 1, nx + 1, ny + 1, nx, ny, nx + 1]].forEach(([j, i, a, b, c, d]) => { V[j][i] = (V[a][b] + V[c][d]) / 2; });
+    const ax = n => Float64Array.from({ length: n + 2 }, (x, i) => i ? i > n ? 1 : (i - 0.5) / n : 0); return { X: ax(nx), Y: ax(ny), V };
+  }
+  const pcLoc = (A, x) => { let i = 0; const n = A.length - 2; i = x <= A[1] ? 0 : x >= A[n] ? n : Math.min(n - 1, Math.floor((x - A[1]) / (A[2] - A[1])) + 1); return [i, Math.min(1, Math.max(0, (x - A[i]) / (A[i + 1] - A[i])))]; };
+  function pcEm(c, x, y) { const [i, a] = pcLoc(c.X, x), [j, b] = pcLoc(c.Y, y), V = c.V; return (1 - b) * ((1 - a) * V[j][i] + a * V[j][i + 1]) + b * ((1 - a) * V[j + 1][i] + a * V[j + 1][i + 1]); }
+  SF.placa = { LADOS: PC_LADOS, MAT: PC_MAT, LIM: PC_LIM, N: PC_N, preset: pcPreset, norm: pcNorm, calc: pcCalc, lado: pcLado, campo: pcCampo, em: pcEm };
+  IMPL.cfd_plate = function (th, b) {
+    const m = pcNorm(b.params && b.params.placa), r = pcCalc(m); if (!r.fim) return { out: {}, warn: decW(['nenhum lado fixa a temperatura: a placa só acumula ou perde calor, e não há regime permanente']), res: [] };
+    const L = pcLado(r.g, r.fim), c = pcCampo(r.g, r.fim);
+    return { out: {}, warn: [], res: [{ k: 'Temperatura no ponto escolhido, no permanente', v: pcEm(c, m.px / 100, m.py / 100), u: '°C' }, { k: 'Tempo até 99 % do permanente', v: r.t99 || 0, u: 's' }, { k: 'Calor que atravessa a placa, por metro de profundidade', v: PC_LADOS.reduce((s, l) => s + Math.abs(L[l]), 0) / 2, u: 'W/m' }] };
+  };
   /* ================================================================== versão 5.36: ajuste de modelos de adsorção e de cinética de secagem
      Dois blocos com janela própria, como a cinética química: o aluno cola os dados, escolhe o modelo e move as barras deslizantes
      dos parâmetros; o programa ajusta todos os modelos por mínimos quadrados não lineares (Levenberg-Marquardt, com os parâmetros
@@ -23880,6 +23950,12 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       eq(fr('D(' + i('r') + i('v') + ')', 'D' + i('t')) + ' = difusão turbulenta − atrito na parede', 'velocidade tangencial: momento angular'),
       eq(fr('D' + i('w'), 'D' + i('t')) + ' = −' + fr('1', 'ρ') + fr('∂' + i('p'), '∂' + i('z')) + ' + ν' + sub('', 't') + '∇' + sup('', '2') + i('w'), 'velocidade axial'),
       eq(sub(i('u'), 's') + ' = ' + fr('(' + sub('ρ', 's') + ' − ρ)' + i('d') + sup('', '2'), '18μ') + fr(i('v') + sup('', '2'), i('r')), 'deslizamento do grão para a parede (Stokes, com a correção de Schiller e Naumann)')], sym: [[i('u') + ', ' + i('v') + ', ' + i('w'), 'velocidades radial, tangencial e axial'], ['ν' + sub('', 't'), 'viscosidade turbulenta, proporcional à velocidade de entrada e ao diâmetro do corpo'], [i('d'), 'tamanho do grão']], note: 'Volumes finitos com simetria em volta do eixo e as três velocidades. O núcleo de ar tem diâmetro estimado. Calibrado com o ciclone de 75 mm de Hsieh; polpa diluída.' }),
+    cfd_plate: () => ({ name: 'Placa plana: condução de calor em duas dimensões', eqs: [
+      eq('ρ ' + i('c') + sub('', 'p') + ' ' + fr('∂' + i('T'), '∂' + i('t')) + ' = ' + i('k') + ' ( ' + fr('∂' + sup('', '2') + i('T'), '∂' + i('x') + sup('', '2')) + ' + ' + fr('∂' + sup('', '2') + i('T'), '∂' + i('y') + sup('', '2')) + ' )', 'equação da energia no sólido, sem escoamento'),
+      eq(fr('∂' + sup('', '2') + i('T'), '∂' + i('x') + sup('', '2')) + ' + ' + fr('∂' + sup('', '2') + i('T'), '∂' + i('y') + sup('', '2')) + ' = 0', 'regime permanente: equação de Laplace'),
+      eq(i('q') + ' = −' + i('k') + ' ∇' + i('T'), 'lei de Fourier'),
+      eq('−' + i('k') + ' ' + fr('∂' + i('T'), '∂' + i('n')) + ' = ' + i('h') + ' (' + i('T') + ' − ' + i('T') + sub('', '∞') + ')', 'lado com convecção'),
+      eq('Fo = ' + fr('α ' + i('t'), i('L') + sup('', '2')) + ' ,   Bi = ' + fr(i('h') + ' ' + i('L'), i('k')), 'tempo e resistência da superfície, sem dimensão')] }),
     cfd_cavity: () => ({ name: 'Cavidade com parede superior móvel: Navier-Stokes em função de corrente e vorticidade', eqs: [
       eq(fr('∂ω', '∂' + i('t')) + ' + ' + fr('∂(' + i('u') + 'ω)', '∂' + i('x')) + ' + ' + fr('∂(' + i('v') + 'ω)', '∂' + i('y')) + ' = ' + fr('1', 'Re') + ' ∇²ω', 'transporte da vorticidade (convecção e difusão)'),
       eq('∇²ψ = −ω,&nbsp; ' + i('u') + ' = ' + fr('∂ψ', '∂' + i('y')) + ',&nbsp; ' + i('v') + ' = −' + fr('∂ψ', '∂' + i('x')), 'função de corrente: a continuidade fica satisfeita'),
@@ -25280,6 +25356,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'O grão grosso vence o arraste do líquido, encosta na parede e desce até o apex. O fino acompanha a água, que inverte o sentido perto do eixo e sobe pelo vortex finder.',
       'Mais vazão dá mais giro e um corte mais fino, mas a pressão cresce com o quadrado da velocidade. O apex maior leva mais água e finos para baixo; o vortex finder menor afina o corte e pede mais pressão.',
       'Ele é usado em mineração, tratamento de água, petróleo e na separação do amido de milho e de mandioca.'] },
+    cfd_plate: { ex: ex('cfd-placa-plana', 'CFD: condução em placa plana'), p: [
+      'Num sólido não há escoamento: o calor passa só por condução, do quente para o frio, na direção em que a temperatura cai mais depressa.',
+      'No transiente, parte do calor que entra fica guardada na placa e a esquenta. No permanente nada mais se acumula: o calor que entra é igual ao que sai.',
+      'A difusividade α = k/(ρ·cp) diz a pressa do calor. O alumínio chega ao permanente bem antes do aço, e o tijolo, muito depois.',
+      'O mesmo cálculo serve para aletas, paredes de fornos e câmaras frias, moldes e o congelamento de alimentos antes da mudança de fase.'] },
     cfd_cavity: { ex: ex('cfd-cavidade-tampa', 'CFD: cavidade com parede superior móvel a Re = 100'), p: [
       'CFD (fluidodinâmica computacional) é resolver as equações do escoamento numa malha de pontos. A cavidade com parede superior móvel é o primeiro teste de quase todo programa de CFD: a geometria é simples, as condições de contorno são claras e há uma referência clássica para comparar.',
       'A parede móvel arrasta o fluido pelo atrito viscoso e forma um vórtice. Um só número decide o resultado: o de Reynolds, a razão entre a inércia e a viscosidade. Com ele aumentando, o vórtice vai para o centro da caixa, as camadas junto às paredes ficam finas e surgem vórtices nos cantos.',
@@ -26106,7 +26187,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     reactor_kinetics: { w: 150, h: 110, ports: {} },
     reactor_shutdown: { w: 150, h: 110, ports: {} },
     chem_kinetics: { w: 150, h: 110, ports: {} },
-    psychro_chart: { w: 150, h: 110, ports: {} }, ionic_eq: { w: 150, h: 110, ports: {} }, cfd_cavity: { w: 150, h: 110, ports: {} }, cfd_pipe: { w: 150, h: 110, ports: {} }, cfd_heat: { w: 150, h: 110, ports: {} }, cfd_hydro: { w: 120, h: 150, ports: {} }, comb_eq: { w: 150, h: 110, ports: {} }, otto_no: { w: 150, h: 110, ports: {} },
+    psychro_chart: { w: 150, h: 110, ports: {} }, ionic_eq: { w: 150, h: 110, ports: {} }, cfd_cavity: { w: 150, h: 110, ports: {} }, cfd_pipe: { w: 150, h: 110, ports: {} }, cfd_heat: { w: 150, h: 110, ports: {} }, cfd_hydro: { w: 120, h: 150, ports: {} }, cfd_plate: { w: 120, h: 110, ports: {} }, comb_eq: { w: 150, h: 110, ports: {} }, otto_no: { w: 150, h: 110, ports: {} },
     fuel_tank: { w: 90, h: 84, ports: { out: P(90, 52, 'r', 'out') } }, air_fuel: { w: 96, h: 84, ports: { in: P(0, 52, 'l', 'in'), out: P(96, 52, 'r', 'out') } }, otto_engine: { w: 176, h: 130, ports: { in: P(0, 40, 'l', 'in'), out: P(176, 40, 'r', 'out') } }, twc: { w: 140, h: 76, ports: { in: P(0, 38, 'l', 'in'), out: P(140, 38, 'r', 'out') } },
     ads_fit: { w: 150, h: 110, ports: {} },
     dry_fit: { w: 150, h: 110, ports: {} },
@@ -27207,6 +27288,8 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     cfd_hydro: () => [ // CFD: hidrociclone com o vórtice
       R(4, 4, 112, 142, 8, 'bodyw'), L([[32, 26], [88, 26], [88, 58], [65, 134], [55, 134], [32, 58], [32, 26]]), L([[53, 14], [53, 44]]), L([[67, 14], [67, 44]]), L([[12, 33], [32, 33]]), L([[12, 43], [32, 43]]),
       L([[36, 52], [60, 60], [84, 52]], 'hot'), L([[40, 72], [60, 79], [79, 72]], 'hot'), L([[46, 91], [60, 97], [73, 91]], 'hot'), L([[52, 109], [60, 113], [67, 109]], 'hot'), L([[60, 52], [60, 18]]), L([[55, 25], [60, 18], [65, 25]])],
+    cfd_plate: () => [ // CFD: placa com isotermas
+      R(4, 4, 112, 102, 8, 'bodyw'), R(24, 26, 72, 66, 2), L([[24, 21], [96, 21]], 'hot'), ...[[14, 22, 'hot'], [25, 28, 'hot'], [42, 33], [56, 35]].map(([d, a, c]) => L(Array.from({ length: 15 }, (x, i) => [60 - a * Math.cos(Math.PI * i / 14), 26 + d * Math.sin(Math.PI * i / 14)]), c))],
     cfd_cavity: () => [ // CFD: caixa com malha, tampa que desliza e o vórtice
       R(4, 4, 142, 102, 8, 'bodyw'), L([[40, 24], [40, 92], [110, 92], [110, 24]]), L([[40, 24], [110, 24]], 'hot'), L([[62, 13], [92, 13]], 'hot'), L([[85, 8], [92, 13], [85, 18]], 'hot'),
       L([[57, 24], [57, 92]], 'lnd'), L([[75, 24], [75, 92]], 'lnd'), L([[93, 24], [93, 92]], 'lnd'), L([[40, 41], [110, 41]], 'lnd'), L([[40, 58], [110, 58]], 'lnd'), L([[40, 75], [110, 75]], 'lnd'),
@@ -33565,6 +33648,11 @@ def pfr_transiente(P, nome):
       name: 'CFD: tubulação sem aquecimento', components: ['water'], model: 'IDEAL', fixedLayout: true,
       blocks: [{ id: 'CFD-101', x: 80, y: 80, type: 'cfd_pipe', name: 'CFD-101 Tubulação', params: { tubo: SF.tubo.preset() } }],
       streams: [] } },
+    // CFD: condução em placa plana (versão 5.60)
+    { key: 'cfd-placa-plana', title: 'CFD: transferência de calor por condução em placa plana (2D), do transiente ao permanente, com mapa de temperatura, isotermas, materiais e lados com temperatura fixa, convecção, fluxo ou isolados', fs: {
+      name: 'CFD: condução em placa plana', components: ['water'], model: 'IDEAL', fixedLayout: true,
+      blocks: [{ id: 'CFD-101', x: 80, y: 80, type: 'cfd_plate', name: 'CFD-101 Placa plana', params: { placa: SF.placa.preset() } }],
+      streams: [] } },
     // CFD: hidrociclone em 3D (versão 5.59)
     { key: 'cfd-hidrociclone', title: 'Fluidodinâmica computacional (CFD): hidrociclone em 3D, com mapas de cores de velocidade e pressão, separação de partículas e barras de vazão, pressão, diâmetros e alturas, comparado com a correlação de Plitt', fs: {
       name: 'CFD: hidrociclone em 3D', components: ['water'], model: 'IDEAL', fixedLayout: true,
@@ -35842,6 +35930,9 @@ def pfr_transiente(P, nome):
   D.cfd_pipe = { b: [], s: () =>
     R(40, 60, 240, 12, 'cx-m') + R(40, 158, 240, 12, 'cx-m') + R(40, 72, 240, 86, 'cx-c') + L([[60, 73], [84, 73], [84, 157], [60, 157]]) + L([[200, 72], [222, 82], [238, 98], [242, 115], [238, 132], [222, 148], [200, 158]]) +
     nota(84, 100, 70, 26, 'Entrada: perfil plano') + nota(240, 110, 285, 200, 'Parábola formada') + nota(150, 66, 190, 40, 'Parede parada') };
+  D.cfd_plate = { b: [], s: () =>
+    R(70, 50, 140, 130, 'cx-c') + L([[70, 44], [210, 44]]) + [[40, 46], [82, 62]].map(([d, a]) => L(Array.from({ length: 15 }, (x, i) => [140 - a * Math.cos(Math.PI * i / 14), 50 + d * Math.sin(Math.PI * i / 14)]))).join('') +
+    nota(110, 44, 60, 24, 'Lado quente') + nota(172, 79, 262, 80, 'Isoterma') + nota(140, 165, 60, 206, 'Placa') };
   D.cfd_hydro = { b: [], s: () =>
     L([[110, 40], [210, 40], [210, 100], [168, 214], [152, 214], [110, 100], [110, 40]]) + L([[147, 16], [147, 76]]) + L([[173, 16], [173, 76]]) + R(60, 50, 50, 20, 'cx-c') + R(156, 20, 8, 190, 'cx-m') +
     nota(85, 60, 60, 26, 'Entrada') + nota(160, 24, 262, 30, 'Overflow: finos') + nota(160, 210, 262, 200, 'Underflow: grossos') };
@@ -36656,7 +36747,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { nuclear_plant: 'UN', wave_farm: 'UO', power_bus: 'SE', ads_fit: 'ADS', dry_fit: 'CSE', psychro_chart: 'CP', ionic_eq: 'PH', cfd_cavity: 'CFD', cfd_pipe: 'CFD', cfd_heat: 'CFD', cfd_hydro: 'CFD', comb_eq: 'CB', otto_no: 'MO', fuel_tank: 'TQ', air_fuel: 'IE', otto_engine: 'MT', twc: 'CAT', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
+  const PREFIX = { nuclear_plant: 'UN', wave_farm: 'UO', power_bus: 'SE', ads_fit: 'ADS', dry_fit: 'CSE', psychro_chart: 'CP', ionic_eq: 'PH', cfd_cavity: 'CFD', cfd_pipe: 'CFD', cfd_heat: 'CFD', cfd_hydro: 'CFD', cfd_plate: 'CFD', comb_eq: 'CB', otto_no: 'MO', fuel_tank: 'TQ', air_fuel: 'IE', otto_engine: 'MT', twc: 'CAT', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -36766,8 +36857,8 @@ def pfr_transiente(P, nome):
     onChange: kind => { if (kind === 'move') { persist(); return; } afterChange(false); }, onBeforeMove: pushUndo,
     onConnect: (a, ap, b, bp) => { pushUndo(); connect(a, ap, b, bp); afterChange(true); },
     onInvalid: msg => toast(msg),
-    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ionic_eq') { if (!phWin) phOpen(id); return; } if (blockType(id) === 'cfd_cavity') { if (!cfWin) cfOpen(id); return; } if (blockType(id) === 'cfd_pipe') { if (!tbWin) tbOpen(id); return; } if (blockType(id) === 'cfd_heat') { if (!tqWin) tqOpen(id); return; } if (blockType(id) === 'cfd_hydro') { if (!hyWin) hyOpen(id); return; } if (blockType(id) === 'comb_eq') { if (!cbWin) cbOpen(id); return; } if (blockType(id) === 'otto_no') { if (!moWin) moOpen(id); return; } if (isMC(blockType(id))) { if (!mcWin) mcOpen(id); return; } if (blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') { if (!fwWin) fwOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } if (blockType(id) === 'gold_cil') { if (!auWin) auOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
-    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if (blockType(id) === 'ionic_eq' && !phWin) phOpen(id); if (blockType(id) === 'cfd_cavity' && !cfWin) cfOpen(id); if (blockType(id) === 'cfd_pipe' && !tbWin) tbOpen(id); if (blockType(id) === 'cfd_heat' && !tqWin) tqOpen(id); if (blockType(id) === 'cfd_hydro' && !hyWin) hyOpen(id); if (blockType(id) === 'comb_eq' && !cbWin) cbOpen(id); if (blockType(id) === 'otto_no' && !moWin) moOpen(id); if (isMC(blockType(id)) && !mcWin) mcOpen(id); if ((blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') && !fwWin) fwOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); if (blockType(id) === 'gold_cil' && !auWin) auOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
+    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ionic_eq') { if (!phWin) phOpen(id); return; } if (blockType(id) === 'cfd_cavity') { if (!cfWin) cfOpen(id); return; } if (blockType(id) === 'cfd_pipe') { if (!tbWin) tbOpen(id); return; } if (blockType(id) === 'cfd_heat') { if (!tqWin) tqOpen(id); return; } if (blockType(id) === 'cfd_hydro') { if (!hyWin) hyOpen(id); return; } if (blockType(id) === 'cfd_plate') { if (!pcWin) pcOpen(id); return; } if (blockType(id) === 'comb_eq') { if (!cbWin) cbOpen(id); return; } if (blockType(id) === 'otto_no') { if (!moWin) moOpen(id); return; } if (isMC(blockType(id))) { if (!mcWin) mcOpen(id); return; } if (blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') { if (!fwWin) fwOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } if (blockType(id) === 'gold_cil') { if (!auWin) auOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
+    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if (blockType(id) === 'ionic_eq' && !phWin) phOpen(id); if (blockType(id) === 'cfd_cavity' && !cfWin) cfOpen(id); if (blockType(id) === 'cfd_pipe' && !tbWin) tbOpen(id); if (blockType(id) === 'cfd_heat' && !tqWin) tqOpen(id); if (blockType(id) === 'cfd_hydro' && !hyWin) hyOpen(id); if (blockType(id) === 'cfd_plate' && !pcWin) pcOpen(id); if (blockType(id) === 'comb_eq' && !cbWin) cbOpen(id); if (blockType(id) === 'otto_no' && !moWin) moOpen(id); if (isMC(blockType(id)) && !mcWin) mcOpen(id); if ((blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') && !fwWin) fwOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); if (blockType(id) === 'gold_cil' && !auWin) auOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
     onDropType: (t, x, y) => addBlock(t, x, y),
     onTempScale: TC => paintTempLeg(TC),
     onOpenNote: id => { if (!(pfd.sel && pfd.sel.kind === 'note' && pfd.sel.id === id)) pfd.select({ kind: 'note', id }); openNoteEditor(false); }
@@ -36795,6 +36886,7 @@ def pfr_transiente(P, nome):
     if (type === 'comb_eq') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a previsão de espécies', 4200);
     if (type === 'otto_no') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir o motor Otto', 4200);
     if (type === 'cfd_pipe') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir o CFD da tubulação', 4200);
+    if (type === 'cfd_plate') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir a placa plana', 4200);
     if (type === 'cfd_hydro') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir o hidrociclone em 3D', 4200);
     if (type === 'cfd_heat') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir o CFD do tubo com aquecimento', 4200);
     if (type === 'cfd_cavity') toast((SF.mobile ? 'Toque' : 'Clique') + ' no ícone ' + id + ' para abrir o CFD da cavidade', 4200);
@@ -37075,6 +37167,7 @@ def pfr_transiente(P, nome):
     el.querySelectorAll('[data-mcopen]').forEach(bt => { bt.onclick = () => mcOpen(b.id); });
     el.querySelectorAll('[data-moopen]').forEach(bt => { bt.onclick = () => moOpen(b.id); });
     el.querySelectorAll('[data-tbopen]').forEach(bt => { bt.onclick = () => tbOpen(b.id); });
+    el.querySelectorAll('[data-pcopen]').forEach(bt => { bt.onclick = () => pcOpen(b.id); });
     el.querySelectorAll('[data-hyopen]').forEach(bt => { bt.onclick = () => hyOpen(b.id); });
     el.querySelectorAll('[data-tqopen]').forEach(bt => { bt.onclick = () => tqOpen(b.id); });
     el.querySelectorAll('[data-cfopen]').forEach(bt => { bt.onclick = () => cfOpen(b.id); });
@@ -37122,6 +37215,7 @@ def pfr_transiente(P, nome):
     if (f.type === 'cfdcav') return cfSummary(b);
     if (f.type === 'cfdcalor') return tqSummary(b);
     if (f.type === 'cfdciclone') return hySummary(b);
+    if (f.type === 'cfdplaca') return pcSummary(b);
     if (f.type === 'cfdtubo') return tbSummary(b);
     if (f.type === 'psychro') return psySummary(b);
     if (f.type === 'adsfit') return fwSummary(b, 'ads');
@@ -37729,6 +37823,10 @@ def pfr_transiente(P, nome):
       ['Reynolds', 'de 10 a 100 mil: arraste a barra do laminar ao turbulento e veja o perfil mudar.'],
       ['Tubo', 'diâmetro interno, comprimento e velocidade média.'],
       ['Fluido', 'água, leite, azeite, glicerina ou outro, com a massa específica e a viscosidade.']] },
+    cfd_plate: { ex: 'Placa de aço de 20 × 20 cm com o lado de cima a 100 °C', items: [
+      ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir a placa e as barras.'],
+      ['Lados', 'cada um pode ter temperatura fixa, convecção, fluxo de calor dado ou isolamento.'],
+      ['Material', 'escolha da lista ou digite condutividade, massa específica e calor específico.']] },
     cfd_hydro: { ex: 'Ciclone de 75 mm com 2,28 m/s na entrada', items: [
       ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir o ciclone em 3D e as barras.'],
       ['Processo', 'velocidade, vazão ou pressão na entrada (uma define as outras), tamanho e massa específica do grão e viscosidade.'],
@@ -38591,7 +38689,7 @@ def pfr_transiente(P, nome):
   function openModal(title, bodyHTML, actions) {
     if (ckWin) ckClose();
     if (psyWin) psyClose();
-    if (phWin) phClose(); if (cfWin) cfClose(); if (tbWin) tbClose(); if (tqWin) tqClose(); if (hyWin) hyClose();
+    if (phWin) phClose(); if (cfWin) cfClose(); if (tbWin) tbClose(); if (tqWin) tqClose(); if (hyWin) hyClose(); if (pcWin) pcClose();
     if (cbWin) cbClose();
     if (moWin) moClose(); if (mcWin) mcClose();
     if (fwWin) fwClose();
@@ -38608,7 +38706,7 @@ def pfr_transiente(P, nome):
     if ($('#modal').hidden) return;
     if (ckWin) ckClose();
     if (psyWin) psyClose();
-    if (phWin) phClose(); if (cfWin) cfClose(); if (tbWin) tbClose(); if (tqWin) tqClose(); if (hyWin) hyClose();
+    if (phWin) phClose(); if (cfWin) cfClose(); if (tbWin) tbClose(); if (tqWin) tqClose(); if (hyWin) hyClose(); if (pcWin) pcClose();
     if (cbWin) cbClose();
     if (moWin) moClose(); if (mcWin) mcClose();
     if (fwWin) fwClose();
@@ -39719,6 +39817,134 @@ def pfr_transiente(P, nome):
     return { forma, cores, quadro, vista: v => { vi = v; zo = 1; el = v === 'topo' ? 0.4 : 0.12; }, fim: () => { limpa(G); [linhas, gr].forEach(o => { o.geometry.dispose(); o.material.dispose(); }); [vidro, aco, ar, cor, pm, tex, bocal].concat(rots.flatMap(o => [o.material.map, o.material])).forEach(q => q.dispose()); rnd.dispose(); rnd.forceContextLoss(); e.remove(); } };
   }
   const hySummary = b => { const m = HY.norm(b.params.ciclone); return '<button type="button" class="primary ck-open" data-hyopen="1">🌪️ Abrir o hidrociclone em 3D</button><ul class="ck-sum"><li>Dc = ' + phG(m.Dc) + ' mm</li><li>V = ' + phG(m.V) + ' m/s</li><li>Q = ' + phG(HY.vaz(m) * 3600) + ' m³/h</li></ul>'; };
+
+  /* ---------- CFD: condução em placa plana 2D (versão 5.60) ---------- */
+  let pcWin = null;   // { id, m, r, s (0 a 1 do transiente), on, P (setas de calor), raf, dirty, undo }
+  const PC = SF.placa, PC_NOME = { cima: 'Lado de cima', baixo: 'Lado de baixo', esq: 'Lado esquerdo', dir: 'Lado direito' }, PC_COND = { temp: 'Temperatura fixa', conv: 'Convecção com o ar ou um líquido', fluxo: 'Fluxo de calor dado', iso: 'Isolado' };
+  const PC_CTL = [['Ti', 'Temperatura inicial da placa', '°C'], ['W', 'Largura', 'cm'], ['H', 'Altura', 'cm']], PC_PT = [['px', 'Ponto: posição horizontal', '%'], ['py', 'Ponto: posição vertical', '% a partir de baixo']], PC_LG = ['W', 'H', 'h'];
+  const PC_EX = [['topo', 'Topo quente', m => { m.cima.t = 'temp'; m.cima.T = 100; ['baixo', 'esq', 'dir'].forEach(l => { m[l].t = 'temp'; m[l].T = 20; }); m.Ti = 20; }], ['parede', 'Parede: um lado quente, outro frio', m => { m.cima.t = m.baixo.t = 'iso'; m.esq.t = m.dir.t = 'temp'; m.esq.T = 100; m.dir.T = 20; m.Ti = 20; }], ['ar', 'Placa quente esfriando no ar', m => { PC.LADOS.forEach(l => { m[l].t = 'conv'; m[l].T = 20; m[l].h = 25; }); m.Ti = 200; }], ['resist', 'Resistência elétrica embaixo', m => { m.baixo.t = 'fluxo'; m.baixo.q = 10; m.esq.t = m.dir.t = 'iso'; m.cima.t = 'conv'; m.cima.T = 20; m.cima.h = 100; m.Ti = 20; }]];
+  const pcGr = v => psyF(v, 1) + ' °C';
+  function pcHTML(m) {
+    const sl = (id, r, u, a, b) => '<div class="ps-sl" id="pcL_' + id + '"><label for="pcN_' + id + '"><span>' + r + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in"><input type="range" id="pcS_' + id + '" min="0" max="1000" step="1" aria-label="' + r + '"><input type="number" id="pcN_' + id + '" min="' + a + '" max="' + b + '" step="any" inputmode="decimal"></div></div>', L = PC.LIM, ct = ([k, r, u]) => sl(k, r, u, ...(L[k] || [0, 100]));
+    const lado = l => '<fieldset class="pc-l"><legend>' + PC_NOME[l] + '</legend><div class="ck-f"><label for="pcC_' + l + '">Condição</label><select id="pcC_' + l + '">' + Object.keys(PC_COND).map(k => '<option value="' + k + '"' + (k === m[l].t ? ' selected' : '') + '>' + PC_COND[k] + '</option>').join('') + '</select></div>' + sl(l + '_T', 'Temperatura', '°C', ...L.T) + sl(l + '_h', 'Coeficiente de convecção h', 'W/(m²·K)', ...L.h) + sl(l + '_q', 'Fluxo de calor que entra', 'kW/m²', ...L.q) + '</fieldset>';
+    return '<div class="ck ps cf"><div class="ck-left">' +
+      '<div class="ps-o1"><p class="cfd-k">Fluidodinâmica computacional (CFD): transferência de calor</p><p class="ph-big" id="pcBig" role="status"></p><p class="ck-st" id="pcStatus"></p>' +
+        '<canvas id="pcCv" role="img" aria-label="Placa plana vista de frente: as cores mostram a temperatura, as linhas brancas são isotermas e os pontos mostram o caminho do calor"></canvas>' +
+        '<div class="cf-leg"><span id="pcMin"></span><canvas id="pcBar" width="160" height="10" aria-hidden="true"></canvas><span id="pcMax"></span></div>' +
+        '<p class="tb-diz" id="pcDiz" aria-live="polite"></p><p class="ck-note">Toque na placa para escolher o ponto dos gráficos. Linhas brancas: isotermas. Pontos em movimento: caminho do calor, do quente para o frio.</p>' +
+        '<div class="ck-btns"><button type="button" class="primary" id="pcPlay"></button></div>' +
+        '<div class="ps-sl"><label for="pcT"><span>Tempo desde a partida</span> <output class="ck-sub" id="pcTv"></output></label><input id="pcT" class="cf-tempo" type="range" min="0" max="1000" step="1" value="0"></div>' +
+        '<h3 class="hy-h">Casos prontos</h3><div class="ck-btns pc-ex">' + PC_EX.map(e => '<button type="button" data-pcex="' + e[0] + '">' + e[1] + '</button>').join('') + '</div>' +
+        '<h3 class="hy-h">Lados da placa</h3>' + PC.LADOS.map(lado).join('') +
+        '<h3 class="hy-h">Placa e material</h3><div class="ck-f"><label for="pcMat">Material</label><select id="pcMat">' + Object.keys(PC.MAT).map(k => '<option value="' + k + '"' + (k === m.mat ? ' selected' : '') + '>' + PC.MAT[k][0] + '</option>').join('') + '<option value="outro"' + (m.mat === 'outro' ? ' selected' : '') + '>Outro material</option></select></div>' +
+        [['k', 'Condutividade térmica', 'W/(m·K)'], ['rho', 'Massa específica', 'kg/m³'], ['cp', 'Calor específico', 'J/(kg·K)']].map(([k, r, u]) => '<div class="ck-f"><label for="pcO_' + k + '"><span>' + r + '</span> <span class="ck-sub">(' + u + ')</span></label><input id="pcO_' + k + '" type="number" step="any" inputmode="decimal"></div>').join('') + PC_CTL.map(ct).join('') +
+        '<h3 class="hy-h">Ponto dos gráficos</h3>' + PC_PT.map(ct).join('') +
+        '<div class="ck-f"><label for="pcMa">Malha no lado maior</label><select id="pcMa">' + PC.N.map(n => '<option value="' + n + '"' + (n === m.n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div></div>' +
+      '</div><div class="ck-right">' +
+        '<div class="ck-box ps-o2"><h3>Temperatura no ponto ao longo do tempo</h3><div id="pcP1" class="ck-plot"></div></div>' +
+        '<div class="ck-box ps-o3"><h3>Resultados</h3><div class="ck-tw"><table class="grid ps-res" id="pcRes"></table></div></div>' +
+        '<div class="ck-box ps-o4"><h3>Perfis de temperatura que passam pelo ponto</h3><div id="pcP2" class="ck-plot"></div></div>' +
+        '<div class="ck-box ps-o4"><h3>Efeito da malha</h3><div class="ck-tw"><table class="grid ps-res" id="pcTab"></table></div></div>' +
+        '<div class="ck-box ps-o5"><h3>Experimente</h3><ol class="ps-how">' +
+          '<li>No caso Topo quente, troque o aço por alumínio. O mapa do regime permanente muda? E o tempo para chegar lá?</li>' +
+          '<li>Dobre a largura e a altura da placa. Quantas vezes o tempo aumenta?</li>' +
+          '<li>Isole os dois lados e deixe um quente e outro frio. Por que o perfil do permanente vira uma reta?</li>' +
+          '<li>Na placa quente esfriando no ar, aumente o h de um lado só. O que acontece com as isotermas?</li></ol></div>' +
+        '<div class="ck-box ps-o5"><h3>Como ler</h3><ul class="ps-how">' +
+          '<li><b>O problema</b>: a placa começa toda na mesma temperatura. Em t = 0 os lados passam às condições escolhidas, e o calor avança até a temperatura parar de mudar.</li>' +
+          '<li><b>Isotermas</b>: ligam pontos de mesma temperatura. O calor sempre as cruza em ângulo reto, e onde elas ficam juntas o fluxo é maior.</li>' +
+          '<li><b>Difusividade α = k/(ρ·cp)</b>: diz a pressa do calor. O tempo cresce com o quadrado do tamanho e cai com α.</li>' +
+          '<li><b>Biot</b>: compara a resistência dentro da placa com a da convecção. Abaixo de 0,1 a placa muda de temperatura quase por igual.</li>' +
+          '<li><b>Método</b>: volumes finitos em duas dimensões, com passo implícito de segunda ordem no tempo. É a equação da energia dos programas de CFD sem o termo de escoamento, porque o sólido não escoa.</li>' +
+          '<li><b>Conferência</b>: comparado com as séries de Fourier, com a malha de 24 numa diferença de 80 °C. Na placa quadrada, até 0,9 °C no transiente e 0,7 °C no permanente, fora da faixa junto ao lado quente. Em placas alongadas, perto dos cantos, chega a uns 4 °C.</li>' +
+          '<li><b>Limites</b>: propriedades constantes, sem radiação nem mudança de fase. A placa é longa na profundidade: o calor é dado por metro. No canto entre dois lados com temperaturas diferentes, o fluxo teórico é infinito, e o calor calculado ali depende da malha.</li></ul></div>' +
+      '</div></div>';
+  }
+  function pcOpen(id) {
+    const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'cfd_plate' || !PC) return;
+    const m = PC.norm(b.params.placa); openModal(b.name + ' — CFD: condução em placa plana', pcHTML(m), []); $('#modal .modal-card').classList.add('ck-card');
+    pcWin = { id, m, P: [], s: 0, on: true, dirty: false, undo: false }; pcBind(); pcCalcula(); pcLoop();
+  }
+  function pcCommit() { const w = pcWin, b = w && state.blocks.find(x => x.id === w.id); if (!b) return; if (!w.undo) { pushUndo(); w.undo = true; } b.params.placa = JSON.parse(JSON.stringify(w.m)); w.dirty = true; persist(); }
+  function pcClose() {
+    const w = pcWin; pcWin = null; if (!w) return; cancelAnimationFrame(w.raf); ['pcP1', 'pcP2'].forEach(k => { const d = document.getElementById(k); if (d && window.Plotly) Plotly.purge(d); }); $('#modal .modal-card').classList.remove('ck-card');
+    if (w.dirty) { afterChange(false); renderProps(); setTimeout(() => runSimulation(true), 0); }
+  }
+  function pcBind() {
+    const w = pcWin, ids = PC_CTL.concat(PC_PT).map(c => c[0]).concat(PC.LADOS.flatMap(l => ['T', 'h', 'q'].map(k => l + '_' + k)));
+    const pt = i => i.includes('_') ? [w.m[i.split('_')[0]], i.split('_')[1]] : [w.m, i], lim = k => k === 'Ti' ? PC.LIM.Ti : PC.LIM[k] || [0, 100], log = k => PC_LG.includes(k);
+    const de = (k, t) => { const [a, b] = lim(k); return log(k) ? +(a * Math.pow(b / a, t)).toPrecision(2) : Math.round(a + t * (b - a)); }, para = (k, v) => { const [a, b] = lim(k); return Math.round(1000 * (log(k) ? Math.log(v / a) / Math.log(b / a) : (v - a) / (b - a))); };
+    const mostra = w.mostra = nao => { const m = w.m; ids.forEach(i => { const [o, k] = pt(i), n = $('#pcN_' + i), s = $('#pcS_' + i); if (document.activeElement !== n) n.value = String(+(+o[k]).toPrecision(3)); if (s !== nao) s.value = para(k, o[k]); s.dataset.eco = phG(o[k]); s.setAttribute('aria-valuetext', phG(o[k])); });
+      PC.LADOS.forEach(l => { const t = m[l].t; $('#pcC_' + l).value = t; $('#pcL_' + l + '_T').hidden = t !== 'temp' && t !== 'conv'; $('#pcL_' + l + '_h').hidden = t !== 'conv'; $('#pcL_' + l + '_q').hidden = t !== 'fluxo'; });
+      $('#pcMat').value = m.mat; ['k', 'rho', 'cp'].forEach(k => { const e = $('#pcO_' + k); e.value = String(m[k]); e.disabled = m.mat !== 'outro'; }); };
+    const muda = nao => { w.m = PC.norm(w.m); mostra(nao); w.novo = true; }, zera = () => { w.s = 0; w.on = true; };   // o laço refaz a conta uma vez por quadro; o instante escolhido fica
+    ids.forEach(i => { const s = $('#pcS_' + i), n = $('#pcN_' + i); s.oninput = () => { const [o, k] = pt(i); o[k] = de(k, s.value / 1000); muda(s); }; s.onchange = pcCommit; n.onchange = () => { const v = psyNum(n.value), [o, k] = pt(i); if (v != null && isFinite(v)) o[k] = v; n.blur(); muda(); pcCommit(); }; });
+    PC.LADOS.forEach(l => { $('#pcC_' + l).onchange = e => { w.m[l].t = e.target.value; zera(); muda(); pcCommit(); }; });
+    ['k', 'rho', 'cp'].forEach(k => { const e = $('#pcO_' + k); e.onchange = () => { const v = psyNum(e.value); if (v != null && isFinite(v)) w.m[k] = v; muda(); pcCommit(); }; });
+    $('#pcMat').onchange = e => { w.m.mat = e.target.value; zera(); muda(); pcCommit(); }; $('#pcMa').onchange = e => { w.m.n = +e.target.value; muda(); pcCommit(); };
+    document.querySelectorAll('[data-pcex]').forEach(b => { b.onclick = () => { PC_EX.find(q => q[0] === b.dataset.pcex)[2](w.m); zera(); muda(); pcCommit(); }; });
+    $('#pcPlay').onclick = () => { if (w.s >= 1) zera(); else w.on = !w.on; pcHora(true); }; $('#pcT').oninput = e => { w.on = false; w.s = e.target.value / 1000; pcHora(true); };
+    $('#pcCv').onclick = e => { const c = w.cx0; if (!c) return; const q = $('#pcCv').getBoundingClientRect(), x = (e.clientX - q.left - c[0]) / c[2], y = 1 - (e.clientY - q.top - c[1]) / c[3]; if (x < 0 || x > 1 || y < 0 || y > 1) return; w.m.px = Math.round(100 * x); w.m.py = Math.round(100 * y); muda(); pcCommit(); };
+    mostra();
+  }
+  function pcCalcula() {
+    const w = pcWin, m = w.m, r = w.r = PC.calc(m); w.novo = false; if (r.t.length < 2) { w.s = 1; w.on = false; } r.C = r.F.map(() => null); r.fim2 = r.fim && PC.campo(r.g, r.fim);
+    let lo = m.Ti, hi = m.Ti; PC.LADOS.forEach(l => { if (m[l].t === 'temp' || m[l].t === 'conv') { lo = Math.min(lo, m[l].T); hi = Math.max(hi, m[l].T); } }); if (PC.LADOS.some(l => m[l].t === 'fluxo')) [r.F[r.F.length - 1], r.fim].forEach(f => f && f.forEach(v => { lo = Math.min(lo, v); hi = Math.max(hi, v); })); if (hi - lo < 0.2) { lo -= 0.5; hi += 0.5; } r.faixa = [lo, hi];
+    $('#pcMin').textContent = pcGr(lo); $('#pcMax').textContent = pcGr(hi); r.parado = r.fim && Math.max(...r.fim) - Math.min(...r.fim) < 0.01; r.pt = r.F.map((f, i) => PC.em(pcQ(r, i), m.px / 100, m.py / 100)); // gráficos e tabela: no máximo 6 vezes por segundo, para a barra andar solta
+    const falta = 160 - (performance.now() - (w.tg || -1e9)); clearTimeout(w.tp2); if (falta <= 0) pcPaint(); else w.tp2 = setTimeout(() => { if (pcWin === w) { pcPaint(); pcHora(true); } }, falta); pcHora(falta <= 0);
+  }
+  const pcQ = (r, i) => r.C[i] || (r.C[i] = PC.campo(r.g, r.F[i]));
+  function pcAgora(w) {   // campo no instante s; o começo, que muda depressa, ocupa mais da barra
+    const r = w.r, n = r.t.length - 1; if (w.s >= 1 || !n) return { t: r.t[n], c: r.fim2 || pcQ(r, n) }; const t = w.s * w.s * r.t[n], [k, f] = tbK(r.t, t), a = pcQ(r, k), b = pcQ(r, k + 1); return { t, c: { X: a.X, Y: a.Y, V: a.V.map((l, j) => l.map((v, i) => v + f * (b.V[j][i] - v))) }, f, k };
+  }
+  function pcHora(graf) {
+    const w = pcWin, m = w.m, r = w.r, a = w.a = pcAgora(w), fim = w.s >= 1, Tp = PC.em(a.c, m.px / 100, m.py / 100), tx = tbSeg(a.t), nada = r.t.length < 2, sem = !r.fim;
+    $('#pcPlay').textContent = fim ? '▶ Ver o transiente' : w.on ? '⏸ Pausar' : '▶ Continuar'; $('#pcT').value = Math.round(w.s * 1000); $('#pcTv').textContent = '(' + tx + ')'; $('#pcT').dataset.eco = tx;
+    $('#pcBig').textContent = phTx('Ponto') + ': ' + pcGr(Tp) + ' · t = ' + tx; const st = $('#pcStatus'); st.className = 'ck-st ' + (fim && !sem ? 'ok' : ''); st.textContent = fim ? sem ? 'Sem regime permanente: a temperatura continua mudando.' : '✔ Regime permanente: a temperatura parou de mudar.' : 'Transiente: a temperatura ainda está mudando.';
+    const Bi = pcBi(m); $('#pcDiz').textContent = nada ? 'A placa já está na temperatura dos lados: nada muda.' : sem ? 'Nenhum lado prende a temperatura. A placa só acumula ou perde calor, e nunca chega ao permanente.' : fim && r.parado ? 'A placa ficou toda na mesma temperatura: não passa mais calor.' : fim ? 'O calor que entra por uns lados sai pelos outros. As isotermas não se mexem mais.' : Bi != null && Bi < 0.1 ? 'A convecção é o gargalo: dentro da placa a temperatura é quase uniforme (Biot = ' + phG(Bi) + ').' : w.s < 0.15 ? 'Só a região junto aos lados sente a mudança. O miolo ainda não sabe de nada.' : 'O calor avança para o miolo, e as isotermas vão se espalhando.';
+    if (!graf || !window.Plotly || !w.pl) return; w.tp = performance.now(); const e = w.pl; Plotly.restyle($('#pcP1'), { x: [[a.t / e.ut]], y: [[Tp]] }, [2]); Plotly.restyle($('#pcP2'), { y: [e.S.map(x => PC.em(a.c, x, m.py / 100)), e.S.map(y => PC.em(a.c, m.px / 100, y))] }, [0, 1]);
+  }
+  // Biot só quando toda a troca é por convecção: h médio dos lados que trocam, comprimento V/A
+  function pcBi(m) { let A = 0, S = 0; for (const l of PC.LADOS) { const c = l === 'cima' || l === 'baixo' ? m.W : m.H; if (m[l].t === 'temp' || m[l].t === 'fluxo') return null; if (m[l].t === 'conv') { A += c; S += c * m[l].h; } } return A ? S / A * (m.W * m.H / A / 100) / m.k : null; }
+  function pcLoop() {
+    const w = pcWin; if (!w || !$('#pcCv')) return; const t = performance.now(), dt = Math.min(0.05, (t - (w.tq || t)) / 1000), calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; w.tq = t; if (w.novo) pcCalcula();
+    if (w.on && w.s < 1) { w.s = calmo ? 1 : Math.min(1, w.s + dt / 12); if (w.s >= 1) w.on = false; const g = w.s >= 1 || !(t - (w.tp || 0) < 150); if (g) pcHora(true); else w.a = pcAgora(w); }
+    pcDraw(calmo ? 0 : dt); w.raf = requestAnimationFrame(pcLoop);
+  }
+  function pcDraw(dt) {
+    const w = pcWin, cv = $('#pcCv'), px = Math.min(2, window.devicePixelRatio || 1), cw = cv.clientWidth, ch = cv.clientHeight; if (!cw || !ch) return; const W = Math.round(cw * px), H = Math.round(ch * px); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const g = cv.getContext('2d'), m = w.m, c = w.a.c, [t0, t1] = w.r.faixa, bo = 40, e = Math.min((cw - 2 * bo) / m.W, (ch - 2 * bo) / m.H), pw = e * m.W, ph = e * m.H, x0 = (cw - pw) / 2, y0 = (ch - ph) / 2; w.cx0 = [x0, y0, pw, ph]; g.setTransform(px, 0, 0, px, 0, 0); g.clearRect(0, 0, cw, ch);
+    const lut = w.lut || (w.lut = Array.from({ length: 256 }, (x, i) => cfCor(TQ_COR, i / 255))), tom = T => lut[Math.max(0, Math.min(255, Math.round(255 * (T - t0) / (t1 - t0))))], css = T => 'rgb(' + tom(T).map(Math.round) + ')';
+    if (!w.off) { w.off = document.createElement('canvas'); const b = $('#pcBar').getContext('2d'); for (let i = 0; i < 160; i++) { b.fillStyle = 'rgb(' + cfCor(TQ_COR, i / 159).map(Math.round) + ')'; b.fillRect(i, 0, 1, 10); } }
+    // mapa de cores; a isoterma passa onde o nível muda entre pontos vizinhos
+    const k = 260 / Math.max(pw, ph), nx = Math.max(24, Math.round(pw * k)), ny = Math.max(24, Math.round(ph * k)); if (w.off.width !== nx || w.off.height !== ny) { w.off.width = nx; w.off.height = ny; }
+    const q = w.off.getContext('2d'), im = q.createImageData(nx, ny), d = im.data, Z = new Float32Array(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) Z[j * nx + i] = PC.em(c, (i + 0.5) / nx, 1 - (j + 0.5) / ny);
+    const nv = v => Math.floor(10 * (v - t0) / (t1 - t0) - 1e-6); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const o = j * nx + i, v = Z[o], s = tom(v), l = nv(v), iso = (i < nx - 1 && nv(Z[o + 1]) !== l) || (j < ny - 1 && nv(Z[o + nx]) !== l) ? 0.75 : 0; for (let p = 0; p < 3; p++) d[4 * o + p] = s[p] + iso * (255 - s[p]); d[4 * o + 3] = 255; }
+    q.putImageData(im, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(w.off, x0, y0, pw, ph);
+    // lados: faixa com a cor da temperatura, ondas para a convecção, setas para o fluxo e hachura para o isolado
+    const ink = getComputedStyle(cv).color; g.font = '600 13px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    PC.LADOS.forEach(l => { const s = m[l], v = l === 'cima' || l === 'baixo', L = v ? pw : ph; g.save(); g.translate(v ? x0 + pw / 2 : l === 'esq' ? x0 : x0 + pw, v ? (l === 'cima' ? y0 : y0 + ph) : y0 + ph / 2); g.rotate(l === 'dir' ? Math.PI / 2 : l === 'esq' ? -Math.PI / 2 : 0); const f = l === 'baixo' ? 1 : -1;   // f: para fora da placa
+      if (s.t === 'temp') { g.fillStyle = css(s.T); g.fillRect(-L / 2, f > 0 ? 0 : -9, L, 9); } else if (s.t === 'iso') { g.strokeStyle = ink; g.lineWidth = 1; g.beginPath(); for (let x = -L / 2; x < L / 2 - 5; x += 9) { g.moveTo(x, f * 9); g.lineTo(x + 7, 0); } g.moveTo(-L / 2, 0); g.lineTo(L / 2, 0); g.stroke(); }
+      else if (s.t === 'conv') { g.strokeStyle = css(s.T); g.lineWidth = 2; g.beginPath(); const fa = dt ? performance.now() / 160 : 0; for (let x = -L / 2; x <= L / 2; x += 3) { const y = f * (6 + 2.6 * Math.sin(x / 5 - fa)); x === -L / 2 ? g.moveTo(x, y) : g.lineTo(x, y); } g.stroke(); }
+      else { g.strokeStyle = '#e0561f'; g.lineWidth = 2; const en = s.q >= 0; for (let x = -L / 2 + 12; x < L / 2; x += 26) { const a = f * (en ? 13 : 1), b = f * (en ? 1 : 13), z = Math.sign(b - a) * 5; g.beginPath(); g.moveTo(x, a); g.lineTo(x, b); g.moveTo(x - 4, b - z); g.lineTo(x, b); g.lineTo(x + 4, b - z); g.stroke(); } }
+      g.fillStyle = ink; const tx = s.t === 'temp' ? phG(s.T) + ' °C' : s.t === 'conv' ? phG(s.T) + ' °C, h = ' + phG(s.h) : s.t === 'fluxo' ? phG(s.q) + ' kW/m²' : phTx('Isolado'); g.fillText(tx, 0, f * 25); g.restore(); });
+    // calor: pontos que seguem −∇T; a velocidade cresce com a raiz do fluxo, para os lentos também aparecerem
+    const N = SF.mobile ? 90 : 160, es = (t1 - t0) / Math.max(pw, ph), gr = (x, y) => { const h = 0.012; return [-(PC.em(c, Math.min(1, x + h), y) - PC.em(c, Math.max(0, x - h), y)) / (2 * h * pw), (PC.em(c, x, Math.min(1, y + h)) - PC.em(c, x, Math.max(0, y - h))) / (2 * h * ph)]; };   // em °C por ponto da tela; y da tela para baixo
+    while (w.P.length < N) w.P.push({ x: Math.random(), y: Math.random(), v: Math.random() * 3 }); g.lineCap = 'round'; w.P.forEach(p => { const [u, z] = gr(p.x, p.y), M = Math.hypot(u, z), s = M / es < 0.02 ? 0 : 42 * Math.min(2.5, Math.sqrt(M / es)); p.v -= dt; if (p.v < 0) { p.x = Math.random(); p.y = Math.random(); p.v = 1 + 2.5 * Math.random(); return; } if (!s) return; const ux = u / M, uy = z / M; p.x += ux * s * dt / pw; p.y -= uy * s * dt / ph; if (p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) { p.v = 0; return; }
+      const X = x0 + p.x * pw, Y = y0 + (1 - p.y) * ph, r = 5 + s / 12; g.strokeStyle = 'rgba(15,22,34,.8)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X - ux * r, Y - uy * r); g.lineTo(X, Y); g.stroke(); g.fillStyle = 'rgba(15,22,34,.9)'; g.beginPath(); g.arc(X, Y, 2, 0, 7); g.fill(); });
+    const X = x0 + m.px / 100 * pw, Y = y0 + (1 - m.py / 100) * ph; g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.arc(X, Y, 8, 0, 7); g.stroke(); g.strokeStyle = '#111a26'; g.lineWidth = 2; g.beginPath(); g.arc(X, Y, 8, 0, 7); g.stroke();
+  }
+  function pcPaint() {
+    const w = pcWin, m = w.m, r = w.r; w.tg = performance.now(); const g = r.g, L = PC.lado(g, r.fim || r.F[r.F.length - 1]), fim = r.fim2 && PC.em(r.fim2, m.px / 100, m.py / 100), Bi = pcBi(m), at = r.fim && PC.LADOS.reduce((s, l) => s + Math.abs(L[l]), 0) / 2, W = v => Math.abs(v) < 1e-6 ? '0 W/m' : Math.abs(v) >= 1000 ? phG(v / 1000) + ' kW/m' : phG(v) + ' W/m';
+    $('#pcRes').innerHTML = '<thead><tr><th>Grandeza</th><th class="num">Valor</th></tr></thead><tbody>' + [['Temperatura no ponto, no permanente', r.fim ? pcGr(fim) : '—'], ['Tempo até 99 % do permanente', r.t99 ? tbSeg(r.t99) : '—'], ['Difusividade térmica α', phG(g.a * 1e6) + ' mm²/s'], ['Número de Biot', Bi == null ? '—' : phG(Bi)]].concat(PC.LADOS.map(l => ['Calor que entra: ' + PC_NOME[l].toLowerCase(), W(Math.abs(L[l]) < 1e-9 * (at || 1) ? 0 : L[l])]), r.fim ? [['Calor que atravessa a placa', W(at)]] : []).map(q => '<tr><td>' + q[0] + '</td><td class="num"><b>' + q[1] + '</b></td></tr>').join('') + '</tbody>';
+    clearTimeout(w.tm); w.tm = setTimeout(() => { if (pcWin !== w || !$('#pcTab')) return; $('#pcTab').innerHTML = '<thead><tr><th>Volumes no lado maior</th><th class="num">Temperatura no ponto</th><th class="num">Calor que atravessa</th></tr></thead><tbody>' + PC.N.map(n => { const c = n === m.n ? r : PC.calc(Object.assign({}, m, { n })), f = c.fim && PC.campo(c.g, c.fim), Q = c.fim && PC.lado(c.g, c.fim); return '<tr><td>' + n + '</td><td class="num">' + (f ? psyF(PC.em(f, m.px / 100, m.py / 100), 2) + ' °C' : '—') + '</td><td class="num">' + (Q ? W(PC.LADOS.reduce((s, l) => s + Math.abs(Q[l]), 0) / 2) : '—') + '</td></tr>'; }).join('') + '</tbody>'; }, 250);
+    if (!window.Plotly) return; const dark = document.documentElement.dataset.theme === 'dark', ink = (getComputedStyle(document.documentElement).getPropertyValue('--ink') || '').trim() || '#1b2330', grid = dark ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.08)', mob = SF.mobile, az = dark ? '#7fb0ff' : '#2f6fed', vm = dark ? '#ff6b6b' : '#d1302b', [lo, hi] = r.faixa, fo = (hi - lo) * 0.05;
+    const lay = tx => ({ height: mob ? 280 : 290, margin: { l: 60, r: 12, t: 10, b: 46 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { color: ink, size: mob ? 11 : 13 }, separators: sfSepDec() + ' ', dragmode: false, showlegend: true, legend: { orientation: 'h', y: -0.34 }, xaxis: { title: { text: phTx(tx) }, gridcolor: grid, zerolinecolor: grid, fixedrange: true }, yaxis: { title: { text: phTx('Temperatura (°C)') }, gridcolor: grid, zerolinecolor: grid, fixedrange: true, range: [lo - fo, hi + fo] } }), cfg = { responsive: true, displaylogo: false, displayModeBar: false }, lin = (n, x, y, c, d, l) => ({ type: 'scatter', mode: 'lines', name: phTx(n), x, y, line: { color: c, width: l || 2.4, dash: d } });
+    const te = r.t[r.t.length - 1], [ut, un] = te < 600 ? [1, 'Tempo (s)'] : te < 36000 ? [60, 'Tempo (min)'] : [3600, 'Tempo (h)'], S = Array.from({ length: 41 }, (x, i) => i / 40), P = S.map(x => 100 * x), z = S.map(() => null); w.pl = { ut, S };
+    Plotly.react($('#pcP1'), [lin('Temperatura no ponto', r.t.map(t => t / ut), r.pt, vm), lin('Permanente', [0, te / ut], [fim, fim], az, 'dash', 1.8), { type: 'scatter', mode: 'markers', name: phTx('Agora'), x: [0], y: [m.Ti], marker: { size: 11, color: '#ff8a4c' } }], lay(un), cfg);
+    Plotly.react($('#pcP2'), [lin('Horizontal, agora', P, z, vm), lin('Vertical, agora', P, z, az)].concat(r.fim2 ? [lin('Horizontal, no permanente', P, S.map(x => PC.em(r.fim2, x, m.py / 100)), vm, 'dash', 1.6), lin('Vertical, no permanente', P, S.map(y => PC.em(r.fim2, m.px / 100, y)), az, 'dash', 1.6)] : []), lay('Posição (% do lado, da esquerda ou de baixo)'), cfg);
+  }
+  const pcSummary = b => { const m = PC.norm(b.params.placa); return '<button type="button" class="primary ck-open" data-pcopen="1">🟥 Abrir a condução na placa</button><ul class="ck-sum"><li>' + phG(m.W) + ' × ' + phG(m.H) + ' cm</li><li>k = ' + phG(m.k) + ' W/(m·K)</li></ul>'; };
 
   let phWin = null;   // { id, m, dirty, undo, raf }
   const phG = v => isFinite(v) ? (v !== 0 && (Math.abs(v) < 1e-3 || Math.abs(v) >= 1e5) ? v.toExponential(2).replace(/e([+-])(\d+)/, (t, g, n) => '·10' + (g === '-' ? '⁻' : '') + [...n].map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')) : String(+v.toPrecision(3))).replace('.', sfSepDec()) : '—';
@@ -41327,7 +41553,7 @@ def pfr_transiente(P, nome):
     { id: 'sep', chip: 'Separação', name: 'Flash, extração, absorção e adsorção', keys: 'flash lle ell-ternario leach gas adsorcao-mn co2-liquido-ionico metanol-agua-pcsaft metanol-agua-softsaft r410a-liquido-ionico-softsaft' },
     { id: 'reat', chip: 'Reatores', name: 'Reatores, cinética e controle', keys: 'cstr pfr pid-cstr cinetica-van-de-vusse-bequette cinetica-serie-ajuste-k cinetica-paralela-seletividade cinetica-van-de-vusse-calor gibbs-reforma nox-oxidacao embalagem-o2' },
     { id: 'mot', chip: 'Combustão e motores', name: 'Combustão e motores', keys: 'motor-otto-completo motor-otto-no-zeldovich combustao-especies-tese' },
-    { id: 'cfd', chip: 'CFD', name: 'CFD (fluidodinâmica computacional)', keys: 'cfd-hidrociclone cfd-tubulacao cfd-tubo-aquecido cfd-cavidade-tampa' },
+    { id: 'cfd', chip: 'CFD', name: 'CFD (fluidodinâmica computacional)', keys: 'cfd-hidrociclone cfd-placa-plana cfd-tubulacao cfd-tubo-aquecido cfd-cavidade-tampa' },
     { id: 'bio', chip: 'Bioprocessos', name: 'Bioprocessos', keys: 'biorreatores-tosetto biorreator-tosetto-um biorreatores-dois-serie biorreator-monod biorreator-verhulst biodiesel-transesterificacao biodigestor-rural biodigestor-granja-suinos' },
     { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate polpa-banana-concentrada palmito-conserva ph-salmoura-azeitona' },
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'cinetica-secagem-maca carta-psicrometrica-ar-condicionado carta-psicrometrica-secagem-altitude secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
@@ -41786,7 +42012,7 @@ def pfr_transiente(P, nome):
   if (exUrl) setTimeout(() => {   // exemplo pedido na URL; a carta psicrométrica e a cinética abrem já com a janela do bloco
     loadExample(exUrl);
     const b = exUrl.fs.blocks.length === 1 && exUrl.fs.blocks[0];
-    if (b && (b.type === 'psychro_chart' || b.type === 'ionic_eq' || b.type === 'cfd_cavity' || b.type === 'cfd_pipe' || b.type === 'cfd_heat' || b.type === 'cfd_hydro' || b.type === 'comb_eq' || b.type === 'otto_no' || isMC(b.type) || b.type === 'chem_kinetics' || b.type === 'ladle_met' || b.type === 'gold_cil' || b.type === 'ads_fit' || b.type === 'dry_fit')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'ads_fit' || b.type === 'dry_fit' ? fwOpen : b.type === 'psychro_chart' ? psyOpen : b.type === 'ionic_eq' ? phOpen : b.type === 'cfd_cavity' ? cfOpen : b.type === 'cfd_pipe' ? tbOpen : b.type === 'cfd_heat' ? tqOpen : b.type === 'cfd_hydro' ? hyOpen : b.type === 'comb_eq' ? cbOpen : b.type === 'otto_no' ? moOpen : isMC(b.type) ? mcOpen : b.type === 'ladle_met' ? ladOpen : b.type === 'gold_cil' ? auOpen : ckOpen)(b.id); }, 600);
+    if (b && (b.type === 'psychro_chart' || b.type === 'ionic_eq' || b.type === 'cfd_cavity' || b.type === 'cfd_pipe' || b.type === 'cfd_heat' || b.type === 'cfd_hydro' || b.type === 'cfd_plate' || b.type === 'comb_eq' || b.type === 'otto_no' || isMC(b.type) || b.type === 'chem_kinetics' || b.type === 'ladle_met' || b.type === 'gold_cil' || b.type === 'ads_fit' || b.type === 'dry_fit')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'ads_fit' || b.type === 'dry_fit' ? fwOpen : b.type === 'psychro_chart' ? psyOpen : b.type === 'ionic_eq' ? phOpen : b.type === 'cfd_cavity' ? cfOpen : b.type === 'cfd_pipe' ? tbOpen : b.type === 'cfd_heat' ? tqOpen : b.type === 'cfd_hydro' ? hyOpen : b.type === 'cfd_plate' ? pcOpen : b.type === 'comb_eq' ? cbOpen : b.type === 'otto_no' ? moOpen : isMC(b.type) ? mcOpen : b.type === 'ladle_met' ? ladOpen : b.type === 'gold_cil' ? auOpen : ckOpen)(b.id); }, 600);
   }, 0);
 })();
 

@@ -323,11 +323,13 @@
    "acoComercialRugosidade0046": "",
    "acoDeReferencia": "Reference steel",
    "acoSae4140CrMo": "SAE 4140 steel (Cr-Mo), with the ferroalloy recipe calculated by the block",
+   "aguaA20CEm": "Water at 20 °C in a pipe with the wall at 80 °C",
    "aguaA24CAquecida": "water at 24 °C heated by 8 °C in the condenser, with a 4 °C terminal difference (steam condensing at 36 °C).",
    "aguaARe1000Em": "Water at Re = 1000 in a 20 mm, 2 m pipe",
    "aguaEArea": "",
    "aguaECalor": "",
    "aguaECusto": "Water and cost",
+   "aguaLeiteArAzeiteOu": "water, milk, air, olive oil or glycerin, with constant properties.",
    "aguaLeiteAzeiteGlicerinaOu": "water, milk, olive oil, glycerin or another, with density and viscosity.",
    "aguaPura": "Pure water",
    "aguaQuenteDe85Para": "",
@@ -424,7 +426,8 @@
    "cliqueEmQualquerUmDos": "click any of the four icons to open the 3D engine, the sliders and the emissions.",
    "cliqueNoIconeNoFluxograma": "click the icon on the flowsheet (or the button below) to open the chart with the sliders, the property table and the processes.",
    "cliqueNoIconeNoFluxograma10": "click the icon on the flowsheet (or the button below) to open the animated flow, the Reynolds slider and the mesh.",
-   "cliqueNoIconeNoFluxograma11": "click the icon on the flowsheet (or the button below) to open the animated engine, the sliders and the NO curves.",
+   "cliqueNoIconeNoFluxograma11": "click the icon on the flowsheet (or the button below) to open the temperature map and the sliders.",
+   "cliqueNoIconeNoFluxograma12": "click the icon on the flowsheet (or the button below) to open the animated engine, the sliders and the NO curves.",
    "cliqueNoIconeNoFluxograma2": "click the icon on the flowsheet (or the button below) to open the thin-layer kinetics and the dryer, with the sliders and the charts.",
    "cliqueNoIconeNoFluxograma3": "click the icon on the flowsheet (or the button below) to open the figure of the 22 species with the temperature, pressure and PHI sliders.",
    "cliqueNoIconeNoFluxograma4": "click the icon on the flowsheet (or the button below) to open the window with the reaction table, the k sliders, the ODEs, the charts and the summary. The block has no streams: the species are A to F.",
@@ -514,6 +517,7 @@
    "de0A100Em": "from 0 to 100 % by volume; calculates the average formula of the blend (E32 = 32 %).",
    "de0A40Graus": "from 0 to 40 degrees before top dead center; advancing it raises NO.",
    "de0GasolinaCA": "from 0 (gasoline C) to 100 % added ethanol.",
+   "de100A100Mil": "from 100 to 100 thousand: compare laminar with turbulent.",
    "de10A100Mil": "from 10 to 100 thousand: drag the slider from laminar to turbulent and watch the profile change.",
    "de1616A96": "from 16 × 16 to 96 × 96; finer is more accurate and slower.",
    "de2A70Graus": "from 2 to 70 degrees after top dead center; the Run the engine button goes through the expansion.",
@@ -850,6 +854,7 @@
    "paradaDeUmPwrDo": "",
    "parametrosDeMargulesDoPar": "",
    "parametrosDeTosetto": "",
+   "paredeATemperaturaConstanteComo": "wall at constant temperature, as in steam condensation, or constant heat flux, as in an electric heater.",
    "passes": "",
    "pelaCargaTrECop": "",
    "pelaPlanilhaOriginalPorM": "",
@@ -1294,6 +1299,13 @@
    "doComprimento": "% of the length",
    "posicaoDoPerfil": "Profile position"
   },
+  "TQ_CTL": {
+   "fluxoDeCalorNaParede": "Wall heat flux",
+   "kwM": "kW/m²",
+   "te": "Te",
+   "temperaturaDeEntrada": "Inlet temperature",
+   "tp": "Tp"
+  },
   "addBlock": {
    "clique": "Click",
    "noIconeParaAbrirA": "{{v0}} the {{v1}} icon to open the psychrometric chart",
@@ -1306,7 +1318,8 @@
    "noIconeParaAbrirO": "{{v0}} the {{v1}} icon to open the pH calculation",
    "noIconeParaAbrirO2": "{{v0}} the icon {{v1}} to open the cavity CFD",
    "noIconeParaAbrirO3": "{{v0}} the icon {{v1}} to open the pipe CFD",
-   "noIconeParaAbrirO4": "{{v0}} the {{v1}} icon to open the Otto engine",
+   "noIconeParaAbrirO4": "{{v0}} the icon {{v1}} to open the heated pipe CFD",
+   "noIconeParaAbrirO5": "{{v0}} the {{v1}} icon to open the Otto engine",
    "toque": "Tap"
   },
   "addNote": {
@@ -3039,6 +3052,66 @@
    "abrirOCfdDaTubulacao": "🌊 Open the pipe CFD (from laminar to turbulent)",
    "dMm": "D = {{v0}} mm"
   },
+  "tqHTML": {
+   "conferenciaNoLaminarDiferencaDe": "<0>Check</0>: in laminar flow, within 1 % of the Shah and London correlations. In turbulent flow, within 10 % of Gnielinski for water, milk and air with Re between 10 and 100 thousand; near Re = 4000 it reaches about 20 %, and with oils almost 30 %.",
+   "fluxoDeCalorConstanteResistencia": "Constant heat flux (electric heater)",
+   "laminarOCalorAtravessaAs": "<0>Laminar</0>: heat crosses the layers only by conduction. The center takes long to warm up.",
+   "limitePropriedadesConstantesSemEbuli": "<0>Limit</0>: constant properties, no boiling and no natural convection. In practice, the viscosity of oils drops a lot with temperature and changes the result.",
+   "metodoVolumesFinitosNoRaio": "<0>Method</0>: finite volumes along the radius and the pipe, with implicit time stepping. Turbulence uses the Nikuradse mixing length and the Kays turbulent Prandtl number.",
+   "mudeParaFluxoDeCalor": "Switch to constant heat flux. What happens to the wall temperature along the pipe?",
+   "noLaminarAumenteOComprimento": "In laminar flow, increase the pipe length. How high can the mean temperature go?",
+   "numeroDeNusseltAoLongo": "Nusselt number along the pipe",
+   "nusseltComparaAConveccaoCom": "<0>Nusselt</0>: compares convection with pure conduction, Nu = h·D/k. It is high at the inlet, where the hot layer is thin, and falls until constant: in laminar flow, 3.66 with constant temperature and 4.36 with constant flux.",
+   "oProblemaOFluidoJa": "<0>The problem</0>: the fluid enters with a developed velocity profile and uniform temperature. At t = 0 the wall starts heating, and heat moves from the wall to the center as the fluid flows.",
+   "paredeATemperaturaConstanteVapor": "Wall at constant temperature (steam)",
+   "perfilDeTemperaturaNaPosicao": "Temperature profile at the chosen position",
+   "prandtlComparaADifusaoDa": "<0>Prandtl</0>: compares the diffusion of velocity with that of heat. A high Prandtl number, like olive oil's, means a thin hot layer and a long thermal entrance.",
+   "resultadosNoRegimePermanente": "Steady-state results",
+   "temperaturaAoLongoDoTubo": "Temperature along the pipe",
+   "tempoDesdeQueAParede": "Time since the wall changed",
+   "toqueEmLaminarEDepois": "Tap Laminar and then Turbulent. The flow rate becomes 20 times larger. Does the outlet get colder or hotter? Why?",
+   "troqueAAguaPorAzeite": "Swap water for olive oil in laminar flow. Why does heat barely reach the center?",
+   "tubulacaoComParedeQuenteE": "Pipe with a hot wall and a window to the inside: the colors show the fluid temperature",
+   "turbulentoOsTurbilhoesLevamO": "<0>Turbulent</0>: eddies carry heat to the center. The temperature is almost uniform, and the variation is concentrated near the wall."
+  },
+  "tqHora": {
+   "aParedeAcabouDeMudar": "The wall has just changed temperature. Only the layer touching it feels the difference.",
+   "aParedeEstaNaMesma": "The wall is at the same temperature as the inlet: there is no heat exchange.",
+   "aquiAParedeEstaMais": "Here the wall is colder: the fluid loses heat.",
+   "cadaMetroDeTuboRecebe": "Every meter of pipe receives the same heat: the mean temperature rises in a straight line, and the wall is always ahead.",
+   "oCalorAvancaDevagarPara": "Heat moves slowly toward the center, by conduction, as the fluid flows.",
+   "oCalorChegaAoCentro": "Heat reaches the center only by conduction. The fluid went {{v0}} % of the way to the wall temperature.",
+   "oFluidoQuaseAlcancouA": "The fluid has almost reached the wall temperature: more pipe barely helps.",
+   "osTurbilhoesEspalhamOCalor": "Eddies spread the heat across the section almost at once.",
+   "osTurbilhoesMisturamOFluido": "Eddies mix the fluid: the temperature is almost the same across the section. The fluid went {{v0}} % of the way to the wall temperature.",
+   "regimePermanenteATemperaturaParou": "✔ Steady state: the temperature stopped changing.",
+   "saidaA": "Outlet at {{v0}}{{v1}}",
+   "transienteATemperaturaAindaEsta": "Transient: the temperature is still changing.",
+   "verOTransiente": "▶ Watch the transient"
+  },
+  "tqOpen": {
+   "cfdTuboComAquecimento": "{{v0}} — CFD: heated pipe"
+  },
+  "tqPaint": {
+   "aParedePassaDe100": "⚠ The wall exceeds 100 °C: at atmospheric pressure the liquid would boil, and the calculation does not include boiling.",
+   "comprimentoDeEntradaTermicaEstimado": "Thermal entrance length (estimated)",
+   "faixaDeTransicaoOResultado": "⚠ Transition range: the result is only an estimate.",
+   "gnielinskiPerfilFormado": "Gnielinski, developed profile",
+   "mediaDoFluidoAgora": "Fluid mean, now",
+   "mediaDoFluidoNoPermanente": "Fluid mean, at steady state",
+   "nusseltDeReferencia": "Reference Nusselt",
+   "nusseltLocal": "Local Nusselt",
+   "nusseltNaSaida": "Nusselt at the outlet",
+   "oComprimentoEstaComprimidoNo": "The length is compressed in the drawing. The white line is the temperature profile at the chosen position.",
+   "paredeAgora": "Wall, now",
+   "shahELondon": "Shah and London",
+   "temperaturaDaParedeNaSaida": "Wall temperature at the outlet",
+   "temperaturaNaSaida": "Outlet temperature",
+   "turbulentoComOleoONusselt": "⚠ Turbulent flow with oil: the calculated Nusselt may be almost 30 % below the correlation."
+  },
+  "tqSummary": {
+   "abrirOCfdDoTubo": "🔥 Open the heated pipe CFD"
+  },
   "tr": {
    "thetaRCustomdata": "%{theta}: %{r} (%{customdata})"
   },
@@ -4420,6 +4493,7 @@
    "calandria": "Calandria",
    "calhaDeConcentrado": "Concentrate launder",
    "calhaDeTransbordo": "Overflow launder",
+   "calorChegaAoCentro": "Heat reaches the center",
    "camadaDeEspuma": "Froth layer",
    "camaraDeSecagem": "Drying chamber",
    "camisaDeTrocaTermica": "Heat exchange jacket",
@@ -4487,6 +4561,7 @@
    "nivelDeLiquido": "Liquid level",
    "noCongelado": "Frozen NO",
    "noNoEquilibrio": "Equilibrium NO",
+   "nucleoAindaFrio": "Core still cold",
    "nucleoUranio": "Core (uranium)",
    "obturador": "Plug",
    "olhoDeSuccao": "Suction eye",
@@ -4496,6 +4571,7 @@
    "parabolaFormada": "Developed parabola",
    "paredeMovel": "Moving wall",
    "paredeParada": "Wall at rest",
+   "paredeQuente": "Hot wall",
    "paredesParadas": "Walls at rest",
    "pas": "Blades",
    "periodoEstavelPrecursoresAtrasados": "Stable period (delayed precursors)",
@@ -5967,6 +6043,14 @@
    "param": {
     "cfd": {
      "rotulo": "Reynolds and mesh (in the block window)"
+    }
+   }
+  },
+  "cfd_heat": {
+   "nome": "CFD: heated pipe (heat transfer): temperature map, from transient to steady state, laminar or turbulent, with the Nusselt number",
+   "param": {
+    "calor": {
+     "rotulo": "Pipe, fluid and heating (in the block window)"
     }
    }
   },
@@ -11686,6 +11770,12 @@
    },
    "titulo": "CFD: lid-driven cavity with moving top wall (2D Navier-Stokes), with animated flow, Reynolds number, mesh and comparison with Ghia et al. (1982)"
   },
+  "cfd_tubo_aquecido": {
+   "item": {
+    "cfd101TuboAquecido": "CFD-101 Heated pipe"
+   },
+   "titulo": "CFD: heated pipe, laminar or turbulent, with temperature map from transient to steady state, Nusselt number and comparison with correlations (water, milk, air, olive oil, glycerin)"
+  },
   "cfd_tubulacao": {
    "item": {
     "cfd101Tubulacao": "CFD-101 Pipe",
@@ -14265,7 +14355,7 @@
    "novoNa537Determinacao": "<0>🌡️</0> <1>New in 5.37:</1> drying kinetic parameters for any dryer: mass or moisture × time, dry-basis moisture, drying rate, critical moisture, nine thin-layer models (Page, modified Page, Midilli, Henderson and Pabis…) on sliders, effective diffusivity by Fick's law (slab, cylinder or sphere) and activation energy by Arrhenius with curves at several temperatures, and the batch or continuous dryer (time, area, outlet air and energy) <2>→</2>",
    "novoNa538Polpa": "<0>New in 5.38:</0> concentrated banana pulp in a complete line: preheating to 85 °C against browning, double-effect vacuum evaporator from 25 % to 40 % solids, acidification with citric acid, tubular pasteurization at 95 °C with laminar flow of the viscous purée and cooling for aseptic filling <1>→</1>",
    "novoNa539Mega": "<0>New in 5.39:</0> 10 GW mega AI datacenter (about 4.6 times Angra 1 + 2) with 8 PWR reactors, wind, sun and waves, cooled by seawater in a secondary loop, without using fresh water; with a cooling tower, the consumption would equal the water supply of 2.3 million people, due to the high evaporation rate in the tower <1>→</1>",
-   "novoNa557Escoamento": "<0>🌊</0> <1>New in 5.57:</1> pipe flow, from laminar to turbulent: drag the Reynolds number and watch the velocity profile form <2>→</2>",
+   "novoNa558Tubo": "<0>🔥</0> <1>New in 5.58:</1> heated pipe in CFD: watch heat leave the wall and reach the center, in laminar and turbulent flow <2>→</2>",
    "pularParaOConteudo": "Skip to content",
    "simulaFacilIaVersao5": "",
    "title": "For academic and teaching use · version in testing (read the notice)",
@@ -16338,6 +16428,10 @@
   "TD_MOD": {
    "bateladaModeloTaxaConstanteConveccao": "batch: model, constant rate (air convection) + falling rate"
   },
+  "TQ_FLU": {
+   "azeiteDeOliva": "Olive oil",
+   "glicerina": "Glycerin"
+  },
   "TYPES": {
    "abacaxiFatias": "Pineapple (slices)",
    "cadaColunaTemODiametro": "each column has the diameter and height below; the flow is split equally",
@@ -17782,6 +17876,15 @@
    "menorUUNaLinha": "Smallest u/U on the vertical centerline",
    "numeroDeReynolds": "Reynolds number",
    "oCalculoDeResumoNao": "the summary calculation did not reach steady state: open the block window"
+  },
+  "cfd_heat": {
+   "aParedePassaDe100": "the wall exceeds 100 °C: at atmospheric pressure the liquid would boil, and the calculation does not include boiling",
+   "calorTransferido": "Heat transferred",
+   "coeficienteDeConveccaoNaSaida": "Convection coefficient at the outlet",
+   "numeroDePrandtl": "Prandtl number",
+   "nusseltLocalNaSaida": "Local Nusselt at the outlet",
+   "temperaturaMediaNaSaida": "Mean outlet temperature",
+   "tuboComAquecimentoTemperaturaMedia": "Heated pipe: mean temperature along the pipe"
   },
   "cfd_pipe": {
    "escoamentoEmTubulacaoPerfilDe": "Pipe flow: steady velocity profile",
@@ -22239,7 +22342,6 @@
    "fragranciaEConservanteEntramA": "",
    "fusaoDoDiestearato6065": "Distearate melting (≈ 60–65 °C)",
    "fusaoDoPerolizante": "Pearlizer melting",
-   "glicerina": "Glycerin",
    "glicerinaUmectanteDe1A": "",
    "ingredientesDaBateladaComoCarregados": "Batch ingredients (as charged)",
    "ingredientesDoShampooSemA": "Shampoo ingredients, without the water (% w/w; surfactants on active basis)",

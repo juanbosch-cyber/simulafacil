@@ -2163,6 +2163,7 @@
    "formarOVortice": "↻ Formar o vórtice",
    "hidrocicloneEm3dEmCorte": "Hidrociclone em 3D, em corte: partículas amarelas, menos densas, e vermelhas, mais densas, entram misturadas e se separam",
    "limitesPolpaDiluidaSemO": "<0>Limites</0>: polpa diluída, sem o efeito da concentração de sólidos. A água no apex foi calculada em 9 %, contra 4,9 % medidos: use esse valor para comparar projetos, não como previsão. A malha também conta: no caso padrão, saem por baixo de 81 a 91 % das vermelhas, conforme a malha de 16 a 28 pontos. A contagem do lote varia um pouco a cada vez, porque a turbulência é sorteada. Para projeto real, confirme com ensaio ou CFD 3D completo.",
+   "maiorAceleracaoCentripeta": "Maior aceleração centrípeta",
    "maisDensas": "Mais densas",
    "menosDensas": "Menos densas",
    "metodoVolumesFinitosComAs": "<0>Método</0>: volumes finitos com as três componentes da velocidade, supondo simetria em volta do eixo; por isso o cálculo é em duas dimensões e a figura é em três. A viscosidade turbulenta é uniforme. Os números finais partem sempre do líquido parado.",
@@ -2173,12 +2174,14 @@
    "outraMistura": "Outra mistura",
    "pressaoEAltaNaParede": "<0>Pressão</0>: é alta na parede e quase zero no núcleo de ar. Essa diferença segura o líquido girando.",
    "pressaoNaAlturaDoCorte": "Pressão na altura do corte",
-   "separacaoAForcaCentrifugaLeva": "<0>Separação</0>: a força centrífuga leva para a parede a partícula mais densa ou maior, que desce até o apex; a menos densa ou menor acompanha a água e sobe. Parte das amarelas sempre sai por baixo, com a água do apex. O d50c é o tamanho que se divide ao meio, sem contar a água arrastada.",
+   "recipientesOQueSaiPor": "<0>Recipientes</0>: o que sai por cima e o que sai por baixo cai em dois recipientes. Na saída, as partículas aparecem maiores e com contorno branco. Quando a separação muda, os recipientes esvaziam e enchem de novo.",
+   "saidaPorCimaOverflow": "Saída por cima (overflow)",
+   "separacaoMaisPressaoEMais": "<0>Separação</0>: mais pressão e mais velocidade na entrada aumentam a aceleração centrípeta. O líquido faz a curva porque a pressão é menor no centro. Para a partícula mais densa, essa diferença de pressão não basta: por inércia, ela se afasta do centro, chega à parede e desce girando até o apex. O mesmo acontece com as maiores. As menos densas ou menores acompanham a água até o centro e sobem pelo vortex finder. Para quem gira junto com a água, esse afastamento parece uma força: é a força centrífuga, que é fictícia. Parte das amarelas sempre sai por baixo, com a água do apex. O d50c é o tamanho que se divide ao meio, sem contar a água arrastada.",
    "soltarUmLote": "Soltar um lote",
-   "solteUmLoteEAcompanhe": "Solte um lote e acompanhe: em que altura as amarelas e as vermelhas se separam?",
+   "solteUmLoteEAcompanhe": "Solte um lote e acompanhe: em que altura as amarelas e as vermelhas se separam? Compare depois os dois recipientes.",
    "troqueAMisturaParaOleo": "Troque a mistura para óleo e areia. O óleo é mais leve que a água: para onde ele vai?",
    "troqueParaQuartzoEHematita": "Troque para quartzo e hematita. Existe um tamanho que separe bem as duas?",
-   "velocidadeTangencialCresceDaParede": "<0>Velocidade tangencial</0>: cresce da parede para o centro, até perto do núcleo de ar, e cai de novo. É ela que cria a força centrífuga.",
+   "velocidadeTangencialCresceDaParede": "<0>Velocidade tangencial</0>: cresce da parede para o centro, até perto do núcleo de ar, e cai de novo. É ela que define a aceleração centrípeta, v²/r.",
    "velocidadesNaAlturaDoCorte": "Velocidades na altura do corte",
    "vista": "Vista",
    "vortexFinderEOTubo": "<0>Vortex finder</0>: é o tubo central por onde sai o overflow. Ele entra no corpo para que a polpa da entrada não saia direto, e pega o líquido do centro, onde a pressão é menor."
@@ -2217,7 +2220,7 @@
    "deCada100AmarelasSaem": "De cada 100 amarelas, {{v0}} saem por cima. De cada 100 vermelhas, {{v1}} saem por baixo.",
    "distanciaDoEixoMm": "Distância do eixo (mm)",
    "entradaEstreitaAPressaoCalculada": "⚠ Entrada estreita: a pressão calculada fica bem acima da correlação de Plitt.",
-   "maiorForcaCentrifuga": "Maior força centrífuga",
+   "maiorAceleracaoCentripetaVR": "Maior aceleração centrípeta (v²/r)",
    "maiorVelocidadeTangencial": "Maior velocidade tangencial",
    "oLiquidoEstavaParadoA": "O líquido estava parado. A entrada pela lateral põe tudo para girar, e o giro chega ao centro aos poucos.",
    "particulasTaoFinasAcompanhamA": "Partículas tão finas acompanham a água: aumente o tamanho ou a vazão para separar melhor.",
@@ -2233,6 +2236,7 @@
    "tamanhoDeCorteD50cDas2": "Tamanho de corte d50c das vermelhas",
    "tangencial": "Tangencial",
    "tempoMedioDoLiquidoNo": "Tempo médio do líquido no ciclone",
+   "usarOMelhorTamanhoM": "Usar o melhor tamanho: {{v0}} µm",
    "vermelhasCfd": "Vermelhas (CFD)",
    "vermelhasPlittComAAgua": "Vermelhas (Plitt, com a água do CFD)",
    "vermelhasQueSaemPorBaixo": "Vermelhas que saem por baixo"
@@ -14552,7 +14556,7 @@
    "phDeMisturasMulticomponentes": "pH de misturas multicomponentes",
    "quatroCilindrosGirandoComGasolina": "Quatro cilindros girando com gasolina, etanol, GNV ou GLP. O cálculo acopla o equilíbrio químico à cinética do NO de Zeldovich e compara NOx, CO, hidrocarbonetos e aldeídos com os limites do CONAMA.",
    "referenciaDaCombustaoEDo": "Referência da combustão e do motor: BOSCH NETO, J. C. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. Tese de doutorado, Universidade Federal de Minas Gerais (UFMG), 2012. Orientador: Prof. José Eduardo Mautone Barros.",
-   "vazaoVelocidadeEPressaoDe": "Vazão, velocidade e pressão de entrada, com manômetro na tubulação, diâmetros do corpo, da entrada, do apex e do vortex finder e alturas do cilindro e do cone em barras deslizantes. As partículas entram misturadas e se separam na frente do aluno: as menos densas, em amarelo, sobem pelo vortex finder; as mais densas, em vermelho, descem para o apex. Mapas de cores de velocidade e pressão e curva de partição, comparados com a correlação de Plitt."
+   "vazaoVelocidadeEPressaoDe": "Vazão, velocidade e pressão de entrada, com manômetro na tubulação, diâmetros do corpo, da entrada, do apex e do vortex finder e alturas do cilindro e do cone em barras deslizantes. As partículas entram misturadas e se separam na frente do aluno: as menos densas, em amarelo, sobem pelo vortex finder; as mais densas, em vermelho, descem para o apex, e cada saída enche um recipiente. Mapas de cores de velocidade e pressão e curva de partição, comparados com a correlação de Plitt."
   },
   "chocolate": {
    "aFabricaDeChocolateDos": "A Fábrica de Chocolate dos Sonhos",
@@ -14680,7 +14684,7 @@
    "versao53EngenhariaSanitaria": "Versão 5.3 · Engenharia Sanitária e Ambiental · Do rio à torneira"
   },
   "geral": {
-   "agoraComFluidodinamicaComputacionalC": "<0>🌪️</0> <1>Agora com fluidodinâmica computacional (CFD):</1> hidrociclone em 3D. Solte um lote de partículas e veja as menos densas, em amarelo, saírem por cima e as mais densas, em vermelho, por baixo <2>→</2>",
+   "agoraComFluidodinamicaComputacionalC": "<0>🌪️</0> <1>Agora com fluidodinâmica computacional (CFD):</1> hidrociclone em 3D. Solte um lote de partículas e veja as menos densas, em amarelo, saírem por cima e as mais densas, em vermelho, por baixo, cada uma no seu recipiente <2>→</2>",
    "alt": "Tela do SIMULA FÁCIL IA com o fluxograma de uma destilação extrativa de etanol com etilenoglicol: duas colunas, condensadores, refervedores e cargas térmicas",
    "autorProfJuanCanellasBosch": "<0>Autor:</0> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<1/>PPGEQ-DEQUI-CAP-UFSJ & CLAUDE",
    "autorProfJuanCanellasBosch2": "Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ & CLAUDE · <0>Abrir o simulador</0> · <1>Para o professor</1> · <2>Validação</2> · <3>Manual (PDF)</3>",
@@ -14698,7 +14702,7 @@
    "novoNa558Fluidodinamica": "<0>🌡️</0> <1>Novo na 5.58:</1> fluidodinâmica computacional (CFD) em tubulação com aquecimento: o calor sai da parede e chega ao centro, com o número de Nusselt <2>→</2>",
    "novoNa560Fluidodinamica": "<0>🟥</0> <1>Novo na 5.60:</1> fluidodinâmica computacional (CFD) em transferência de calor: condução em placa plana 2D, do transiente ao permanente, com isotermas <2>→</2>",
    "pularParaOConteudo": "Pular para o conteúdo",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSÃO 5.63.0</0><1><2>EM TESTES</2></1><3>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia, com Combustão, Motores e Fluidodinâmica Computacional (CFD)</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSÃO 5.64.0</0><1><2>EM TESTES</2></1><3>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia, com Combustão, Motores e Fluidodinâmica Computacional (CFD)</3>",
    "title": "Uso acadêmico e de ensino · versão em fase de testes (ler o aviso)",
    "tutoriaisEPassoAPasso": "🎬 Tutoriais e passo a passo",
    "umSimuladorCompletoDeProcessos": "Um simulador completo de processos industriais, direto no navegador e de graça, agora com <0>fluidodinâmica computacional (CFD)</0>, combustão e motores, além de fluxogramas com reciclos e balanços de massa e energia: destilação com McCabe-Thiele, reatores CSTR e PFR transientes, trocadores de calor, extratores, secadores, cristalizadores, biorreatores, reator de biodiesel, centrífuga, pasteurizador, alto-forno, forno de cimento, silo, sedimentador e digestor kraft contínuos, com mais de 40 mil compostos químicos e 135 exemplos prontos, inclusive o ciclo do combustível nuclear da uraninita às pastilhas de UO₂, os processos completos de mineração de ferro, de uma usina siderúrgica integrada, de uma fábrica de papel e celulose, de uma fábrica de cimento e de duas fábricas de ácido sulfúrico, biodigestor, fabricação de cerveja, cachaça e refrigerante, café solúvel e uma refinaria de petróleo simplificada. Um agente de inteligência artificial conversa sobre o processo, lê figuras e sugere melhorias.",
@@ -15615,7 +15619,7 @@
    "title": "Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>VERSÃO 5.63.0</0><1>EM TESTES</1>"
+   "texto": "SIMULA FÁCIL IA <0>VERSÃO 5.64.0</0><1>EM TESTES</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 a história do diagrama e o artigo original · Marina · 4:02",

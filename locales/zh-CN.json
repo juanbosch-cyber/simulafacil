@@ -2163,6 +2163,7 @@
    "formarOVortice": "↻ 形成涡流",
    "hidrocicloneEm3dEmCorte": "三维水力旋流器剖视图：密度较小的黄色颗粒和密度较大的红色颗粒混合进入并分离",
    "limitesPolpaDiluidaSemO": "<0>局限</0>：稀矿浆，未考虑固体浓度的影响。底流口水量计算值为 9 %，实测值为 4.9 %：该值可用于比较设计，不能作为预测。网格也有影响：在标准算例中，网格从 16 点到 28 点时，从下方排出的红色颗粒为 81 % 至 91 %。由于湍流是随机的，每批的计数会略有不同。实际设计请用试验或完整的三维 CFD 验证。",
+   "maiorAceleracaoCentripeta": "最大向心加速度",
    "maisDensas": "密度较大",
    "menosDensas": "密度较小",
    "metodoVolumesFinitosComAs": "<0>方法</0>：有限体积法，求解三个速度分量，假设绕轴对称；因此计算是二维的，图形是三维的。湍流黏度均匀。最终数值总是从静止液体开始计算。",
@@ -2173,12 +2174,14 @@
    "outraMistura": "其他混合物",
    "pressaoEAltaNaParede": "<0>压力</0>：壁面处高，空气柱处接近零。这个压差使液体保持旋转。",
    "pressaoNaAlturaDoCorte": "截面高度处的压力",
-   "separacaoAForcaCentrifugaLeva": "<0>分离</0>：离心力把密度较大或较粗的颗粒推向器壁，再下降到底流口；密度较小或较细的颗粒随水上升。总有一部分黄色颗粒随底流口的水从下方排出。d50c 是扣除夹带水后各有一半进入两个出口的粒径。",
+   "recipientesOQueSaiPor": "<0>收集容器</0>：从上方和下方排出的颗粒分别落入两个容器。在出口处，颗粒显示得更大并带有白色轮廓。分离结果改变时，容器会清空并重新装填。",
+   "saidaPorCimaOverflow": "上方出口（溢流）",
+   "separacaoMaisPressaoEMais": "<0>分离</0>：入口压力和流速越高，向心加速度越大。中心压力较低，使液体沿弯曲路径流动。对密度较大的颗粒，这一压差不够：由于惯性，它远离中心，到达器壁并旋转下降到底流口。较大的颗粒也是如此。密度较小或较细的颗粒随水流到中心，经溢流管上升。对于随水一起旋转的观察者，这种远离看起来像是一种力，即离心力，它是虚拟力（惯性力）。总有一部分黄色颗粒随底流口的水从下方排出。d50c 是扣除夹带水后各有一半进入两个出口的粒径。",
    "soltarUmLote": "释放一批颗粒",
-   "solteUmLoteEAcompanhe": "释放一批颗粒并观察：黄色和红色颗粒在什么高度分开？",
+   "solteUmLoteEAcompanhe": "释放一批颗粒并观察：黄色和红色颗粒在什么高度分开？然后比较两个容器。",
    "troqueAMisturaParaOleo": "把混合物换成油和沙。油比水轻：它会去哪里？",
    "troqueParaQuartzoEHematita": "换成石英和赤铁矿。有没有能把两者很好分开的粒径？",
-   "velocidadeTangencialCresceDaParede": "<0>切向速度</0>：从壁面向中心增大，到空气柱附近后又下降。离心力由它产生。",
+   "velocidadeTangencialCresceDaParede": "<0>切向速度</0>：从器壁向中心增大，直到空气柱附近，然后下降。它决定了向心加速度 v²/r。",
    "velocidadesNaAlturaDoCorte": "截面高度处的速度",
    "vista": "视图",
    "vortexFinderEOTubo": "<0>溢流管（vortex finder）</0>：溢流从这根中心管排出。它伸入筒体，防止进料直接流出，并抽取中心压力较低处的液体。"
@@ -2217,7 +2220,7 @@
    "deCada100AmarelasSaem": "每 100 个黄色颗粒中有 {{v0}} 个从上方排出。每 100 个红色颗粒中有 {{v1}} 个从下方排出。",
    "distanciaDoEixoMm": "到轴线的距离 (mm)",
    "entradaEstreitaAPressaoCalculada": "⚠ 入口较窄：计算压力明显高于 Plitt 关联式。",
-   "maiorForcaCentrifuga": "最大离心力",
+   "maiorAceleracaoCentripetaVR": "最大向心加速度 (v²/r)",
    "maiorVelocidadeTangencial": "最大切向速度",
    "oLiquidoEstavaParadoA": "液体原本静止。侧向进料使其旋转，旋转逐渐传到中心。",
    "particulasTaoFinasAcompanhamA": "这么细的颗粒会随水流动：增大粒径或流量可改善分离。",
@@ -2233,6 +2236,7 @@
    "tamanhoDeCorteD50cDas2": "红色颗粒的分离粒径 d50c",
    "tangencial": "切向",
    "tempoMedioDoLiquidoNo": "液体在旋流器中的平均停留时间",
+   "usarOMelhorTamanhoM": "使用最佳粒径：{{v0}} µm",
    "vermelhasCfd": "红色颗粒 (CFD)",
    "vermelhasPlittComAAgua": "红色颗粒（Plitt，采用 CFD 的水量）",
    "vermelhasQueSaemPorBaixo": "从下方排出的红色颗粒"
@@ -14552,7 +14556,7 @@
    "phDeMisturasMulticomponentes": "多组分混合物的 pH",
    "quatroCilindrosGirandoComGasolina": "四缸运转，可用汽油、乙醇、CNG 或 LPG。计算把化学平衡与 Zeldovich NO 动力学耦合，并将 NOx、CO、碳氢化合物和醛类与巴西 CONAMA 限值比较。",
    "referenciaDaCombustaoEDo": "燃烧和发动机的参考文献：BOSCH NETO, J. C. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. 博士论文，Universidade Federal de Minas Gerais (UFMG)，2012。导师：José Eduardo Mautone Barros 教授。",
-   "vazaoVelocidadeEPressaoDe": "用滑块调节入口流量、流速和压力（管道上装有压力表），筒体、入口、底流口和溢流管的直径，以及圆柱段和圆锥段的高度。颗粒混合进入，并在学生眼前分离：密度较小的黄色颗粒从溢流管上升，密度较大的红色颗粒下降到底流口。速度和压力云图以及分配曲线，并与 Plitt 关联式比较。"
+   "vazaoVelocidadeEPressaoDe": "用滑块调节入口流量、流速和压力（管道上装有压力表），筒体、入口、底流口和溢流管的直径，以及圆柱段和圆锥段的高度。颗粒混合进入，并在学生眼前分离：密度较小的黄色颗粒从溢流管上升，密度较大的红色颗粒下降到底流口，两个出口各自装满一个容器。速度和压力云图以及分配曲线，并与 Plitt 关联式比较。"
   },
   "chocolate": {
    "aFabricaDeChocolateDos": "梦幻巧克力工厂",
@@ -14680,7 +14684,7 @@
    "versao53EngenhariaSanitaria": "5.3 版 · 给排水与环境工程 · 从河流到水龙头"
   },
   "geral": {
-   "agoraComFluidodinamicaComputacionalC": "<0>🌪️</0> <1>现已加入计算流体力学 (CFD)：</1>三维水力旋流器。释放一批颗粒，观察密度较小的黄色颗粒从上方排出，密度较大的红色颗粒从下方排出 <2>→</2>",
+   "agoraComFluidodinamicaComputacionalC": "<0>🌪️</0> <1>现已加入计算流体力学 (CFD)：</1>三维水力旋流器。释放一批颗粒，观察密度较小的黄色颗粒从上方排出，密度较大的红色颗粒从下方排出，各自落入自己的容器 <2>→</2>",
    "alt": "SIMULA FÁCIL IA 界面截图：以乙二醇为溶剂的乙醇萃取精馏流程图，含两座塔、冷凝器、再沸器和热负荷",
    "autorProfJuanCanellasBosch": "<0>作者：</0>Juan Canellas Bosch Neto 教授 – UFSJ 化学工程专业<1/>PPGEQ-DEQUI-CAP-UFSJ & CLAUDE",
    "autorProfJuanCanellasBosch2": "作者：Juan Canellas Bosch Neto 教授 – UFSJ 化学工程专业 · PPGEQ-DEQUI-CAP-UFSJ & CLAUDE · <0>打开模拟器</0> · <1>教师专区</1> · <2>验证</2> · <3>手册（PDF）</3>",

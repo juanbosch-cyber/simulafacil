@@ -2163,6 +2163,7 @@
    "formarOVortice": "↻ Form the vortex",
    "hidrocicloneEm3dEmCorte": "3D hydrocyclone, cut open: yellow, less dense particles and red, denser particles enter mixed and separate",
    "limitesPolpaDiluidaSemO": "<0>Limits</0>: dilute slurry, without the effect of solids concentration. The water at the apex was calculated as 9%, against 4.9% measured: use this value to compare designs, not as a prediction. The mesh also matters: in the standard case, 81 to 91% of the red ones leave at the bottom, depending on the mesh, from 16 to 28 points. The batch count changes a little each time, because the turbulence is random. For a real design, confirm with tests or full 3D CFD.",
+   "maiorAceleracaoCentripeta": "Highest centripetal acceleration",
    "maisDensas": "Denser",
    "menosDensas": "Less dense",
    "metodoVolumesFinitosComAs": "<0>Method</0>: finite volumes with the three velocity components, assuming symmetry around the axis; so the calculation is two-dimensional and the picture is three-dimensional. Turbulent viscosity is uniform. The final numbers always start from liquid at rest.",
@@ -2173,12 +2174,14 @@
    "outraMistura": "Another mixture",
    "pressaoEAltaNaParede": "<0>Pressure</0>: high at the wall and almost zero at the air core. That difference keeps the liquid spinning.",
    "pressaoNaAlturaDoCorte": "Pressure at the section height",
-   "separacaoAForcaCentrifugaLeva": "<0>Separation</0>: the centrifugal force takes the denser or larger particle to the wall, and it goes down to the apex; the less dense or smaller one follows the water and rises. Some of the yellow ones always leave at the bottom, with the apex water. The d50c is the size that splits in half, not counting the entrained water.",
+   "recipientesOQueSaiPor": "<0>Containers</0>: what leaves at the top and what leaves at the bottom falls into two containers. At the outlets, the particles appear larger and with a white outline. When the separation changes, the containers empty and fill again.",
+   "saidaPorCimaOverflow": "Top outlet (overflow)",
+   "separacaoMaisPressaoEMais": "<0>Separation</0>: more pressure and more velocity at the inlet increase the centripetal acceleration. The liquid follows the curve because the pressure is lower at the center. For the denser particle, this pressure difference is not enough: by inertia, it moves away from the center, reaches the wall and spirals down to the apex. The same happens with the larger ones. The less dense or smaller ones follow the water to the center and rise through the vortex finder. For an observer rotating with the water, this outward motion looks like a force: it is the centrifugal force, which is fictitious. Some of the yellow ones always leave at the bottom, with the apex water. The d50c is the size that splits in half, not counting the entrained water.",
    "soltarUmLote": "Release a batch",
-   "solteUmLoteEAcompanhe": "Release a batch and follow it: at what height do the yellow and red ones separate?",
+   "solteUmLoteEAcompanhe": "Release a batch and follow it: at what height do the yellow and red ones separate? Then compare the two containers.",
    "troqueAMisturaParaOleo": "Change the mixture to oil and sand. Oil is lighter than water: where does it go?",
    "troqueParaQuartzoEHematita": "Change to quartz and hematite. Is there a size that separates the two well?",
-   "velocidadeTangencialCresceDaParede": "<0>Tangential velocity</0>: it grows from the wall to the center, until near the air core, and falls again. It creates the centrifugal force.",
+   "velocidadeTangencialCresceDaParede": "<0>Tangential velocity</0>: it increases from the wall toward the center, up to near the air core, and then falls. It defines the centripetal acceleration, v²/r.",
    "velocidadesNaAlturaDoCorte": "Velocities at the section height",
    "vista": "View",
    "vortexFinderEOTubo": "<0>Vortex finder</0>: the central tube through which the overflow leaves. It extends into the body so that the feed does not leave directly, and takes the liquid from the center, where the pressure is lowest."
@@ -2217,7 +2220,7 @@
    "deCada100AmarelasSaem": "Of every 100 yellow ones, {{v0}} leave at the top. Of every 100 red ones, {{v1}} leave at the bottom.",
    "distanciaDoEixoMm": "Distance from the axis (mm)",
    "entradaEstreitaAPressaoCalculada": "⚠ Narrow inlet: the calculated pressure is well above the Plitt correlation.",
-   "maiorForcaCentrifuga": "Highest centrifugal force",
+   "maiorAceleracaoCentripetaVR": "Highest centripetal acceleration (v²/r)",
    "maiorVelocidadeTangencial": "Highest tangential velocity",
    "oLiquidoEstavaParadoA": "The liquid was at rest. The side inlet sets everything spinning, and the swirl reaches the center little by little.",
    "particulasTaoFinasAcompanhamA": "Particles this fine follow the water: increase the size or the flow rate to separate better.",
@@ -2233,6 +2236,7 @@
    "tamanhoDeCorteD50cDas2": "Cut size d50c of the red ones",
    "tangencial": "Tangential",
    "tempoMedioDoLiquidoNo": "Mean time of the liquid in the cyclone",
+   "usarOMelhorTamanhoM": "Use the best size: {{v0}} µm",
    "vermelhasCfd": "Red (CFD)",
    "vermelhasPlittComAAgua": "Red (Plitt, with the CFD water)",
    "vermelhasQueSaemPorBaixo": "Red ones leaving at the bottom"
@@ -14552,7 +14556,7 @@
    "phDeMisturasMulticomponentes": "pH of multicomponent mixtures",
    "quatroCilindrosGirandoComGasolina": "Four cylinders running on gasoline, ethanol, CNG or LPG. The calculation couples chemical equilibrium to Zeldovich NO kinetics and compares NOx, CO, hydrocarbons and aldehydes with the CONAMA limits.",
    "referenciaDaCombustaoEDo": "Reference for combustion and the engine: BOSCH NETO, J. C. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. Doctoral thesis, Universidade Federal de Minas Gerais (UFMG), 2012. Advisor: Prof. José Eduardo Mautone Barros.",
-   "vazaoVelocidadeEPressaoDe": "Flow rate, velocity and inlet pressure, with a pressure gauge on the pipe, diameters of the body, inlet, apex and vortex finder and heights of the cylinder and cone on sliders. The particles enter mixed and separate before the student's eyes: the less dense ones, in yellow, rise through the vortex finder; the denser ones, in red, go down to the apex. Color maps of velocity and pressure and a partition curve, compared with the Plitt correlation."
+   "vazaoVelocidadeEPressaoDe": "Flow rate, velocity and inlet pressure, with a pressure gauge on the pipe, diameters of the body, inlet, apex and vortex finder and heights of the cylinder and cone on sliders. The particles enter mixed and separate before the student's eyes: the less dense ones, in yellow, rise through the vortex finder; the denser ones, in red, go down to the apex, and each outlet fills a container. Color maps of velocity and pressure and a partition curve, compared with the Plitt correlation."
   },
   "chocolate": {
    "aFabricaDeChocolateDos": "The Chocolate Factory of Dreams",
@@ -14680,7 +14684,7 @@
    "versao53EngenhariaSanitaria": "Version 5.3 · Sanitary and Environmental Engineering · From river to tap"
   },
   "geral": {
-   "agoraComFluidodinamicaComputacionalC": "<0>🌪️</0> <1>Now with computational fluid dynamics (CFD):</1> 3D hydrocyclone. Release a batch of particles and watch the less dense ones, in yellow, leave at the top and the denser ones, in red, at the bottom <2>→</2>",
+   "agoraComFluidodinamicaComputacionalC": "<0>🌪️</0> <1>Now with computational fluid dynamics (CFD):</1> 3D hydrocyclone. Release a batch of particles and watch the less dense ones, in yellow, leave at the top and the denser ones, in red, at the bottom, each into its own container <2>→</2>",
    "alt": "SIMULA FÁCIL IA screen with the flowsheet of an extractive distillation of ethanol with ethylene glycol: two columns, condensers, reboilers and heat duties",
    "autorProfJuanCanellasBosch": "<0>Author:</0> Prof. Juan Canellas Bosch Neto – Chemical Engineering Program – UFSJ<1/>PPGEQ-DEQUI-CAP-UFSJ & CLAUDE",
    "autorProfJuanCanellasBosch2": "Author: Prof. Juan Canellas Bosch Neto – Chemical Engineering Program – UFSJ · PPGEQ-DEQUI-CAP-UFSJ & CLAUDE · <0>Open the simulator</0> · <1>For teachers</1> · <2>Validation</2> · <3>Manual (PDF)</3>",

@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.60.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.61.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1498,6 +1498,7 @@ body:not(.mobile) .work { min-height: 700px; }
 /* botão "Descer a tela" (notebook sem mouse) */
 .scroll-fab { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 72; border: 0; border-radius: 99px; padding: 11px 20px; background: #0a6f86; color: #fff; font: 800 15px var(--font); box-shadow: 0 6px 18px rgba(0,0,0,.3); cursor: pointer; opacity: .94; }
 .scroll-fab:hover { opacity: 1; filter: brightness(1.08); }
+.scroll-fab.in-modal { left: auto; right: 34px; transform: none; padding: 8px 14px; font-size: 13px; }
 .scroll-fab.in-welcome { background: #ffd23f; color: #3a2a00; left: auto; right: 28px; transform: none; }
 /* link do programa por extenso, com botão de copiar (para quem está no celular e vai usar no notebook) */
 .wlinkbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 30px 0; padding: 10px 14px; border-radius: 12px; background: rgba(10, 111, 134, .08); border: 1.5px dashed #0a6f86; font-size: 14.5px; color: var(--ink); }
@@ -1820,14 +1821,14 @@ body.mobile .tb-reg { font-size: 10px; padding-right: 106px; }
 body.mobile #tbBig { font-size: 22px; }
 body.mobile #tqBig { font-size: 19px; }
 .tq-reg span:nth-child(1) { flex: 45; } .tq-reg span:nth-child(2) { flex: 8; } .tq-reg span:nth-child(3) { flex: 47; }
-#hy3d { position: relative; height: min(68vh, 600px); border-radius: 12px; overflow: hidden; background: radial-gradient(120% 100% at 50% 20%, #24384a, #0c1722); cursor: grab; }
+#hy3d { position: relative; height: clamp(280px, max(100vh - 360px, min(100vh - 260px, 400px)), 620px); border-radius: 12px; overflow: hidden; background: radial-gradient(120% 100% at 50% 20%, #24384a, #0c1722); cursor: grab; }
 #hy3d canvas:not(.hy-plano) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 #hy3d .hy-plano { display: block; height: calc(100% - 60px); margin: 8px auto; }
 #hyMsg { padding: 16px; color: #dbe6ee; }
-body.mobile #hy3d { height: 430px; }
+body.mobile #hy3d { height: min(38vh, 330px); }
 body.mobile #hyBig, body.mobile #pcBig { font-size: 17px; }
 #pcCv { display: block; width: 100%; height: 400px; color: var(--ink); cursor: crosshair; }
-body.mobile #pcCv { height: 330px; }
+body.mobile #pcCv { height: min(38vh, 330px); }
 .pc-l { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 10px; padding: 4px 12px 8px; min-width: 0; }
 .pc-l legend { font-weight: 600; padding: 0 6px; }
 .hy-h { margin: 16px 0 4px; font-size: 16px; }
@@ -1835,6 +1836,32 @@ body.mobile #pcCv { height: 330px; }
 .tb-diz { margin: 10px 0 4px; font-size: 16px; line-height: 1.45; min-height: 3em; }
 .cf [hidden] { display: none !important; }
 #cfCv { display: block; width: 100%; max-width: 560px; margin: 6px auto 0; aspect-ratio: 1 / 1.03; border-radius: 8px; }
+/* versão 5.61.0: nas janelas de CFD a figura fica sempre à vista, com as barras ao lado (no celular, embaixo dela) */
+.cf-fig, .cf-ctl { min-width: 0; }
+.cf .cf-fig { position: sticky; top: 0; }
+.cf .ph-big { font-size: 22px; }
+.cf-ctl > .hy-h:first-child { margin-top: 0; }
+@media (min-width: 1281px) { .cf { grid-template-columns: minmax(0, 1.1fr) minmax(0, .8fr) minmax(0, 1.05fr); gap: 18px; } .cf .ck-left { display: contents; } }
+@media (max-width: 1280px) { .cf { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 16px; } .cf .cf-fig { grid-column: 1; grid-row: 1 / span 2; } .cf .cf-ctl, .cf .ck-right { grid-column: 2; } .cf .ck-right { display: block; } }
+body.mobile .cf { display: flex; }
+body.mobile .cf .ck-left { display: block; order: 1; }
+body.mobile .cf .ck-right { display: contents; }
+body:not(.mobile) .hy .cf-ctl .ps-sl { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 10px; align-items: center; min-height: 32px; padding: 1px 0; }
+body:not(.mobile) .hy .cf-ctl .ps-sl > label { margin: 0; font-size: 14px; line-height: 1.15; }
+body:not(.mobile) .hy .cf-ctl .ps-sl-in { grid-template-columns: minmax(0, 1fr) 70px; gap: 8px; }
+body:not(.mobile) .hy .cf-ctl .ps-sl-in input[type=number] { padding: 4px 6px; font-size: 14px; }
+body:not(.mobile) .hy .cf-ctl .ck-f { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); padding: 1px 0; font-size: 14px; }
+body:not(.mobile) .hy .cf-ctl .ck-f select { padding: 4px 6px; font-size: 14px; }
+body:not(.mobile) .hy .cf-ctl .hy-h { margin: 8px 0 2px; }
+body:not(.mobile) .hy .cf-ctl .hy-h:first-child { margin-top: 0; }
+body:not(.mobile) .hy .cf-ctl .ck-btns { margin: 2px 0 4px; gap: 6px; }
+body:not(.mobile) .hy .cf-ctl .ck-btns button { flex: 1 1 auto; min-height: 32px; padding: 4px 8px; font-size: 14px; }
+@media (min-width: 1281px) { .cf.hy { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, .92fr); } }
+body.mobile .cf .cf-fig { display: contents; }
+body.mobile .cf-fix { position: sticky; top: -12px; z-index: 3; margin: 0 -12px; padding: 6px 12px 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
+body.mobile .cf-ctl input, body.mobile .cf-ctl select, body.mobile .cf-ctl button { scroll-margin-top: 48vh; }
+body.mobile #cfCv { max-width: 40vh; }
+@media (max-height: 480px) { .cf .cf-fig, body.mobile .cf-fix { position: static; } }
 .cf-leg { display: flex; gap: 8px; align-items: center; justify-content: center; margin-top: 6px; font: 12px var(--mono); }
 .cf .ck-box { width: 100%; box-sizing: border-box; }
 .cf-re button { flex: 1 1 80px; }
@@ -2279,7 +2306,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.60.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.61.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2456,7 +2483,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.60.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.61.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -17752,6 +17779,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
      Adimensional: comprimento em Dc, velocidade na velocidade média da entrada V, pressão em ρ·V². A viscosidade turbulenta é uniforme, νt = HC_NT·V·Dc,
      e o atrito do giro na parede usa coeficiente constante HC_CF: por isso a solução só depende da geometria, e ΔP cresce com V².
      O núcleo de ar é um cilindro de raio fixo, sem atrito. A parede cônica é aproximada em degraus. */
+  // Giro que entra: HC_GI·(Di/Dc)/(1/3). O jato perde velocidade ao se espalhar no corpo, e perde mais quanto mais fina a entrada.
   const HC_NT = 3e-4, HC_CF = 0.002, HC_GI = 1.14;
   function hcGeo(m, nr) {   // m em mm e graus → adimensional
     const D = m.Dc, R = 0.5, Ro = m.Do / D / 2, Ru = m.Du / D / 2, Ri = m.Di / D / 2, Hc = m.Hc / D, Hk = m.Hk / D, H = Hc + Hk, Lv = m.Lv / D, ra = hcAr(m) / D / 2;
@@ -17788,7 +17816,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   function hcPasso(w) {
     const { g, A, rc, rf, Q, ur, j0, j1, u, v, G, p } = w, { nr, nz, dr, dz, S, Ro, R, fu, fo } = g, N = nr * nz, nt = HC_NT, U = (i, j) => u[j * (nr + 1) + i], V = (i, j) => v[j * nr + i], s = (i, j) => i >= 0 && i < nr && j >= 0 && j < nz && S[j * nr + i];
     let vm = 0.3, wm = 0.3; for (let k = 0; k < v.length; k++) vm = Math.max(vm, Math.abs(v[k])); for (let k = 0; k < u.length; k++) vm = Math.max(vm, Math.abs(u[k]) * dz / dr); for (let k = 0; k < N; k++) wm = Math.max(wm, Math.abs(G[k]) / (rc[k % nr] * rc[k % nr]));
-    const dt = Math.min(0.4 * dz / vm, 0.5 / wm, 0.2 * dr * dr / nt), Gi = HC_GI * (R - g.Ri), un = Float64Array.from(u), vn = Float64Array.from(v), Gn = Float64Array.from(G);
+    const dt = Math.min(0.4 * dz / vm, 0.5 / wm, 0.2 * dr * dr / nt), Gi = HC_GI * 6 * g.Ri * (R - g.Ri), un = Float64Array.from(u), vn = Float64Array.from(v), Gn = Float64Array.from(G);
     // giro: Γ = r·vθ (momento angular), conservativo
     const FR = new Float64Array((nr + 1) * nz), FZ = new Float64Array(nr * (nz + 1)), gg = (i, j) => G[j * nr + i];
     for (let j = 0; j < nz; j++) for (let i = 1; i < nr; i++) if (s(i - 1, j) && s(i, j)) { const a = U(i, j), G0 = gg(i - 1, j), G1 = gg(i, j), f = a > 0 ? hcTvd(s(i - 2, j) ? gg(i - 2, j) : G0, G0, G1) : hcTvd(s(i + 1, j) ? gg(i + 1, j) : G1, G1, G0); FR[j * (nr + 1) + i] = rf[i] * (a * f - nt * ((G1 - G0) / dr - (G0 + G1) / rf[i])); }
@@ -39265,11 +39293,11 @@ def pfr_transiente(P, nome):
   function cfHTML(m) {
     const op = (o, v) => Object.keys(o).map(k => '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + o[k] + '</option>').join('');
     return '<div class="ck ps cf"><div class="ck-left">' +
-      '<div class="ps-o1"><p class="cfd-k">Fluidodinâmica computacional (CFD)</p><p class="ph-big" id="cfBig" role="status"></p><p class="ck-st" id="cfStatus"></p>' +
+      '<div class="ps-o1 cf-fig"><p class="cfd-k">Fluidodinâmica computacional (CFD)</p><div class="cf-fix"><p class="ph-big" id="cfBig" role="status"></p><p class="ck-st" id="cfStatus"></p>' +
         '<canvas id="cfCv" role="img" aria-label="Escoamento na cavidade: a parede de cima se move para a direita e arrasta o fluido"></canvas>' +
-        '<div class="cf-leg"><span id="cfMin"></span><canvas id="cfBar" width="160" height="10" aria-hidden="true"></canvas><span id="cfMax"></span></div>' +
+        '<div class="cf-leg"><span id="cfMin"></span><canvas id="cfBar" width="160" height="10" aria-hidden="true"></canvas><span id="cfMax"></span></div></div>' +
         '<div class="ck-btns"><button type="button" class="primary" id="cfPlay"></button><button type="button" id="cfZero">Recomeçar do repouso</button></div>' +
-        '<div class="ps-sl"><label for="cfNre"><span>Número de Reynolds</span> <span class="ck-sub">(U·L/ν)</span></label><div class="ps-sl-in"><input id="cfSre" type="range" min="' + CF.LIM.re[0] + '" max="' + CF.LIM.re[1] + '" step="10" value="' + m.re + '" aria-label="Número de Reynolds (barra deslizante)"><input id="cfNre" type="number" min="' + CF.LIM.re[0] + '" max="' + CF.LIM.re[1] + '" step="any" inputmode="decimal" value="' + psyN(m.re) + '"></div></div>' +
+        '</div><div class="cf-ctl"><div class="ps-sl"><label for="cfNre"><span>Número de Reynolds</span> <span class="ck-sub">(U·L/ν)</span></label><div class="ps-sl-in"><input id="cfSre" type="range" min="' + CF.LIM.re[0] + '" max="' + CF.LIM.re[1] + '" step="10" value="' + m.re + '" aria-label="Número de Reynolds (barra deslizante)"><input id="cfNre" type="number" min="' + CF.LIM.re[0] + '" max="' + CF.LIM.re[1] + '" step="any" inputmode="decimal" value="' + psyN(m.re) + '"></div></div>' +
         '<div class="ck-btns cf-re">' + [100, 400, 1000].map(r => '<button type="button" data-cfre="' + r + '">Re = ' + r + '</button>').join('') + '</div>' +
         '<div class="ck-f"><label for="cfN">Malha</label><select id="cfN">' + CF.N.map(n => '<option value="' + n + '"' + (n === m.n ? ' selected' : '') + '>' + n + ' × ' + n + '</option>').join('') + '</select></div>' +
         '<div class="ck-f"><label for="cfCa">Cor do campo</label><select id="cfCa">' + op(CF_CAMPO, 'vel') + '</select></div>' +
@@ -39377,15 +39405,15 @@ def pfr_transiente(P, nome):
   const TB = SF.tubo;
   const TB_CTL = [['Re', 'Número de Reynolds', 'ρ·U·D/μ'], ['D', 'Diâmetro interno', 'mm'], ['L', 'Comprimento do tubo', 'm'], ['pos', 'Posição do perfil', '% do comprimento']], TB_RE = { rep: 0, lam: 1000, tra: 3000, tur: 20000 };
   function tbHTML(m) {
-    const sl = ([k, r, u, st]) => '<div class="ps-sl" id="tbL_' + k + '"><label for="tbN_' + k + '"><span>' + r + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in"><input type="range" id="tbS_' + k + '" min="0" max="1000" step="1" aria-label="' + r + '"><input type="number" id="tbN_' + k + '" min="' + (k === 'Re' || k === 'U' ? 0 : TB.LIM[k][0]) + '" max="' + TB.LIM[k][1] + '" step="any" inputmode="decimal"></div>' + (k === 'Re' ? '<div class="tb-reg" aria-hidden="true"><span>Laminar</span><span></span><span>Turbulento</span></div><div class="ck-btns cf-re"><button type="button" data-tbre="rep">Repouso</button><button type="button" data-tbre="lam">Laminar</button><button type="button" data-tbre="tra">Transição</button><button type="button" data-tbre="tur">Turbulento</button></div>' : '') + '</div>';
-    const f = (k, r, u) => '<div class="ck-f"><label for="tbN_' + k + '"><span>' + r + '</span> <span class="ck-sub">(' + u + ')</span></label><input type="number" id="tbN_' + k + '" min="' + (k === 'Re' || k === 'U' ? 0 : TB.LIM[k][0]) + '" max="' + TB.LIM[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div>';
+    const sl = ([k, r, u, st]) => '<div class="ps-sl" id="tbL_' + k + '"><label for="tbN_' + k + '"><span>' + r + '</span> <span class="ck-sub">(<span>' + u + '</span>)</span></label><div class="ps-sl-in"><input type="range" id="tbS_' + k + '" min="0" max="1000" step="1" aria-label="' + r + '"><input type="number" id="tbN_' + k + '" min="' + (k === 'Re' || k === 'U' ? 0 : TB.LIM[k][0]) + '" max="' + TB.LIM[k][1] + '" step="any" inputmode="decimal"></div>' + (k === 'Re' ? '<div class="tb-reg" aria-hidden="true"><span>Laminar</span><span></span><span>Turbulento</span></div><div class="ck-btns cf-re"><button type="button" data-tbre="rep">Repouso</button><button type="button" data-tbre="lam">Laminar</button><button type="button" data-tbre="tra">Transição</button><button type="button" data-tbre="tur">Turbulento</button></div>' : '') + '</div>';
+    const f = (k, r, u) => '<div class="ck-f"><label for="tbN_' + k + '"><span>' + r + '</span> <span class="ck-sub">(<span>' + u + '</span>)</span></label><input type="number" id="tbN_' + k + '" min="' + (k === 'Re' || k === 'U' ? 0 : TB.LIM[k][0]) + '" max="' + TB.LIM[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div>';
     return '<div class="ck ps cf"><div class="ck-left">' +
-      '<div class="ps-o1"><p class="cfd-k">Fluidodinâmica computacional (CFD)</p><p class="ph-big" id="tbBig" role="status"></p><p class="ck-st" id="tbStatus"></p>' +
+      '<div class="ps-o1 cf-fig"><p class="cfd-k">Fluidodinâmica computacional (CFD)</p><div class="cf-fix"><p class="ph-big" id="tbBig" role="status"></p><p class="ck-st" id="tbStatus"></p>' +
         '<canvas id="tbCv" role="img" aria-label="Tubulação com janela para o interior: as cores mostram a velocidade do fluido"></canvas>' +
-        '<div class="cf-leg"><span>0</span><canvas id="tbBar" width="160" height="10" aria-hidden="true"></canvas><span id="tbMax"></span></div>' +
+        '<div class="cf-leg"><span>0</span><canvas id="tbBar" width="160" height="10" aria-hidden="true"></canvas><span id="tbMax"></span></div></div>' +
         '<p class="tb-diz" id="tbDiz" aria-live="polite"></p><p class="ck-note" id="tbFis"></p>' +
         '<div id="tbTempo"><div class="ck-btns"><button type="button" class="primary" id="tbPlay"></button></div>' +
-        '<div class="ps-sl" id="tbLT"><label for="tbT"><span>Tempo desde a partida</span> <output class="ck-sub" id="tbTv"></output></label><input id="tbT" type="range" min="0" max="1000" step="1" value="0"></div></div>' + TB_CTL.map(sl).join('') +
+        '<div class="ps-sl" id="tbLT"><label for="tbT"><span>Tempo desde a partida</span> <output class="ck-sub" id="tbTv"></output></label><input id="tbT" type="range" min="0" max="1000" step="1" value="0"></div></div></div><div class="cf-ctl">' + TB_CTL.map(sl).join('') +
         '<div class="ck-f"><label for="tbModo">O que mostrar</label><select id="tbModo"><option value="part"' + (m.modo === 'part' ? ' selected' : '') + '>Partida: do repouso ao regime permanente</option><option value="entr"' + (m.modo === 'entr' ? ' selected' : '') + '>Entrada do tubo: formação da parábola (laminar)</option></select></div>' +
         '<div class="ck-f"><label for="tbFlu">Fluido</label><select id="tbFlu">' + Object.keys(TB.FLU).map(k => '<option value="' + k + '"' + (k === m.flu ? ' selected' : '') + '>' + TB.FLU[k][0] + '</option>').join('') + '</select></div>' +
         f('U', 'Velocidade média', 'm/s') + f('rho', 'Massa específica', 'kg/m³') + f('mu', 'Viscosidade', 'mPa·s') +
@@ -39529,16 +39557,16 @@ def pfr_transiente(P, nome):
   const TQ = SF.tuboq, TQ_COR = [[33, 82, 170], [70, 170, 205], [240, 232, 150], [240, 130, 50], [180, 25, 30]];
   const TQ_CTL = [['Re', 'Número de Reynolds', 'ρ·U·D/μ'], ['Tp', 'Temperatura da parede', '°C'], ['q', 'Fluxo de calor na parede', 'kW/m²'], ['Te', 'Temperatura de entrada', '°C'], ['D', 'Diâmetro interno', 'mm'], ['L', 'Comprimento do tubo', 'm'], ['pos', 'Posição do perfil', '% do comprimento']], TQ_LIN = ['Tp', 'Te', 'pos'];
   function tqHTML(m) {
-    const sl = ([k, r, u]) => '<div class="ps-sl" id="tqL_' + k + '"><label for="tqN_' + k + '"><span>' + r + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in"><input type="range" id="tqS_' + k + '" min="0" max="1000" step="1" aria-label="' + r + '"><input type="number" id="tqN_' + k + '" min="' + TQ.LIM[k][0] + '" max="' + TQ.LIM[k][1] + '" step="any" inputmode="decimal"></div>' +
+    const sl = ([k, r, u]) => '<div class="ps-sl" id="tqL_' + k + '"><label for="tqN_' + k + '"><span>' + r + '</span> <span class="ck-sub">(<span>' + u + '</span>)</span></label><div class="ps-sl-in"><input type="range" id="tqS_' + k + '" min="0" max="1000" step="1" aria-label="' + r + '"><input type="number" id="tqN_' + k + '" min="' + TQ.LIM[k][0] + '" max="' + TQ.LIM[k][1] + '" step="any" inputmode="decimal"></div>' +
       (k === 'Re' ? '<div class="tb-reg tq-reg" aria-hidden="true"><span>Laminar</span><span></span><span>Turbulento</span></div><div class="ck-btns cf-re"><button type="button" data-tqre="1000">Laminar</button><button type="button" data-tqre="3000">Transição</button><button type="button" data-tqre="20000">Turbulento</button></div>' : '') + '</div>';
     return '<div class="ck ps cf"><div class="ck-left">' +
-      '<div class="ps-o1"><p class="cfd-k">Fluidodinâmica computacional (CFD)</p><p class="ph-big" id="tqBig" role="status"></p><p class="ck-st" id="tqStatus"></p>' +
+      '<div class="ps-o1 cf-fig"><p class="cfd-k">Fluidodinâmica computacional (CFD)</p><div class="cf-fix"><p class="ph-big" id="tqBig" role="status"></p><p class="ck-st" id="tqStatus"></p>' +
         '<canvas id="tqCv" class="cf-tubo" role="img" aria-label="Tubulação com parede quente e janela para o interior: as cores mostram a temperatura do fluido"></canvas>' +
-        '<div class="cf-leg"><span id="tqMin"></span><canvas id="tqBar" width="160" height="10" aria-hidden="true"></canvas><span id="tqMax"></span></div>' +
+        '<div class="cf-leg"><span id="tqMin"></span><canvas id="tqBar" width="160" height="10" aria-hidden="true"></canvas><span id="tqMax"></span></div></div>' +
         '<p class="tb-diz" id="tqDiz" aria-live="polite"></p><p class="ck-note" id="tqFis"></p>' +
         '<div class="ck-btns"><button type="button" class="primary" id="tqPlay"></button></div>' +
         '<div class="ps-sl"><label for="tqT"><span>Tempo desde que a parede mudou</span> <output class="ck-sub" id="tqTv"></output></label><input id="tqT" class="cf-tempo" type="range" min="0" max="1000" step="1" value="0"></div>' +
-        '<div class="ck-f"><label for="tqCond">Aquecimento</label><select id="tqCond"><option value="T"' + (m.cond === 'T' ? ' selected' : '') + '>Parede a temperatura constante (vapor)</option><option value="q"' + (m.cond === 'q' ? ' selected' : '') + '>Fluxo de calor constante (resistência elétrica)</option></select></div>' +
+        '</div><div class="cf-ctl"><div class="ck-f"><label for="tqCond">Aquecimento</label><select id="tqCond"><option value="T"' + (m.cond === 'T' ? ' selected' : '') + '>Parede a temperatura constante (vapor)</option><option value="q"' + (m.cond === 'q' ? ' selected' : '') + '>Fluxo de calor constante (resistência elétrica)</option></select></div>' +
         '<div class="ck-f"><label for="tqFlu">Fluido</label><select id="tqFlu">' + Object.keys(TQ.FLU).map(k => '<option value="' + k + '"' + (k === m.flu ? ' selected' : '') + '>' + TQ.FLU[k][0] + '</option>').join('') + '</select></div>' + TQ_CTL.map(sl).join('') +
         '<div class="ck-f"><label for="tqMa">Malha na direção do raio</label><select id="tqMa">' + SF.tubo.N.map(n => '<option value="' + n + '"' + (n === m.n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div></div>' +
       '</div><div class="ck-right">' +
@@ -39646,22 +39674,24 @@ def pfr_transiente(P, nome):
   let hyWin = null;   // { id, m, w (campo), r (globais), fim, c (curva), f3 (cena), raf, dirty, undo }
   const HY = SF.ciclone, HY_COR = [[38, 70, 160], [45, 160, 200], [120, 200, 120], [250, 210, 70], [225, 60, 40]], HY_AX = [[33, 102, 200], [150, 190, 230], [245, 245, 245], [245, 170, 120], [205, 50, 35]];
   const HY_PRO = [['V', 'Velocidade na entrada', 'm/s'], ['Q', 'Vazão de alimentação', 'm³/h'], ['P', 'Pressão na entrada', 'kPa'], ['d', 'Tamanho do grão', 'µm'], ['rhoS', 'Massa específica do sólido', 'kg/m³'], ['mu', 'Viscosidade do líquido', 'mPa·s']];
-  const HY_GEO = [['Dc', 'Diâmetro do corpo', 'mm; leva as outras medidas junto'], ['Hc', 'Altura da seção cilíndrica', 'mm'], ['Hk', 'Altura da seção cônica', 'mm'], ['Di', 'Diâmetro da entrada', 'mm'], ['Do', 'Diâmetro do vortex finder (overflow)', 'mm'], ['Lv', 'Comprimento do vortex finder', 'mm'], ['Du', 'Diâmetro do apex (underflow)', 'mm']];
+  const HY_GEO = [['Dc', 'Diâmetro do corpo', 'mm; muda todas as medidas'], ['Di', 'Diâmetro da tubulação de entrada', 'mm; a vazão não muda'], ['Hc', 'Altura da seção cilíndrica', 'mm'], ['Hk', 'Altura da seção cônica', 'mm'], ['Do', 'Diâmetro do vortex finder (overflow)', 'mm'], ['Lv', 'Comprimento do vortex finder', 'mm'], ['Du', 'Diâmetro do apex (underflow)', 'mm']];
   const HY_VAR = { vel: ['Velocidade total', 'm/s'], tan: ['Velocidade tangencial', 'm/s'], axi: ['Velocidade axial (vermelho sobe, azul desce)', 'm/s'], pre: ['Pressão', 'kPa'], con: ['Concentração do grão escolhido', 'vezes a da entrada'] };
   const HY_EXP = [['menor', 'Apex menor', m => { m.Du = 0.12 * m.Dc; }], ['maior', 'Apex maior', m => { m.Du = 0.24 * m.Dc; }], ['longo', 'Cone longo', m => { m.Hk = 4 * m.Dc; }], ['padrao', 'Voltar ao padrão', m => { Object.assign(m, HY.preset()); }]];
   function hyHTML(m) {
     const op = (o, v) => o.map(q => '<option value="' + q[0] + '"' + (String(q[0]) === String(v) ? ' selected' : '') + '>' + q[1] + '</option>').join('');
-    const sl = ([k, r, u]) => '<div class="ps-sl"><label for="hyN_' + k + '"><span>' + r + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in"><input type="range" id="hyS_' + k + '" min="0" max="1000" step="1" aria-label="' + r + '"><input type="number" id="hyN_' + k + '" min="0" step="any" inputmode="decimal"></div></div>';
+    const sl = ([k, r, u]) => '<div class="ps-sl"><label for="hyN_' + k + '"><span>' + r + '</span> <span class="ck-sub">(<span>' + u + '</span>)</span></label><div class="ps-sl-in"><input type="range" id="hyS_' + k + '" min="0" max="1000" step="1" aria-label="' + r + '"><input type="number" id="hyN_' + k + '" min="0" step="any" inputmode="decimal"></div></div>';
     return '<div class="ck ps cf hy"><div class="ck-left">' +
-      '<div class="ps-o1"><p class="cfd-k">Fluidodinâmica computacional (CFD) com visualização em 3D</p><p class="ph-big" id="hyBig"></p><p class="ck-st" id="hyStatus" role="status"></p>' +
+      '<div class="ps-o1 cf-fig"><p class="cfd-k">Fluidodinâmica computacional (CFD) com visualização em 3D</p><div class="cf-fix"><p class="ph-big" id="hyBig"></p><p class="ck-st" id="hyStatus" role="status"></p>' +
         '<div id="hy3d" role="img" aria-label="Hidrociclone em 3D, em corte, com o mapa de cores do escoamento"><p class="ck-note" id="hyMsg">Carregando o 3D…</p></div>' +
-        '<div class="cf-leg"><span id="hyMin"></span><canvas id="hyBar" width="160" height="10" aria-hidden="true"></canvas><span id="hyMax"></span></div>' +
+        '<div class="cf-leg"><span id="hyMin"></span><canvas id="hyBar" width="160" height="10" aria-hidden="true"></canvas><span id="hyMax"></span></div></div>' +
         '<p class="tb-diz" id="hyDiz" aria-live="polite"></p><p class="ck-note" id="hyFis"></p>' +
+        '<div class="ck-btns"><button type="button" class="primary" id="hyPlay"></button><button type="button" id="hyRe">↻ Ver o vórtice se formar</button></div>' +
+        '</div><div class="cf-ctl"><h3 class="hy-h">Processo</h3>' + HY_PRO.map(sl).join('') +
+        '<h3 class="hy-h">Projeto</h3><div class="ck-btns cf-re">' + HY_EXP.map(q => '<button type="button" data-hyex="' + q[0] + '">' + q[1] + '</button>').join('') + '</div>' + HY_GEO.map(sl).join('') +
+        '<h3 class="hy-h">Figura e gráficos</h3>' +
         '<div class="ck-f"><label for="hyCor">Cores</label><select id="hyCor">' + op(Object.keys(HY_VAR).map(k => [k, HY_VAR[k][0]]), m.cor) + '</select></div>' +
         '<div class="ck-f"><label for="hyVis">Vista</label><select id="hyVis">' + op([['tudo', 'Ciclone inteiro'], ['topo', 'Entrada e vortex finder'], ['apex', 'Cone e apex']], 'tudo') + '</select></div>' +
-        '<div class="ck-btns"><button type="button" class="primary" id="hyPlay"></button><button type="button" id="hyRe">↻ Ver o vórtice se formar</button></div>' +
-        sl(['alt', 'Altura do corte', '% a partir do apex']) + '<h3 class="hy-h">Processo</h3>' + HY_PRO.map(sl).join('') +
-        '<h3 class="hy-h">Projeto</h3><div class="ck-btns cf-re">' + HY_EXP.map(q => '<button type="button" data-hyex="' + q[0] + '">' + q[1] + '</button>').join('') + '</div>' + HY_GEO.map(sl).join('') +
+        sl(['alt', 'Altura do corte', '% a partir do apex']) +
         '<div class="ck-f"><label for="hyMa">Malha na direção do raio</label><select id="hyMa">' + op(HY.N.map(n => [n, n]), m.n) + '</select></div></div>' +
       '</div><div class="ck-right">' +
         '<div class="ck-box ps-o3"><h3>Resultados</h3><div class="ck-tw"><table class="grid ps-res" id="hyRes"></table></div></div>' +
@@ -39670,6 +39700,7 @@ def pfr_transiente(P, nome):
         '<div class="ck-box ps-o4"><h3>Curva de partição: quanto de cada tamanho sai no apex</h3><div id="hyP3" class="ck-plot"></div></div>' +
         '<div class="ck-box ps-o5"><h3>Experimente</h3><ol class="ps-how">' +
           '<li>Dobre a vazão. Quanto sobe a pressão? E o tamanho de corte, melhora ou piora?</li>' +
+          '<li>Diminua o diâmetro da tubulação de entrada sem mudar a vazão. O que acontece com a velocidade do jato e com o manômetro?</li>' +
           '<li>Escolha a velocidade axial nas cores. Onde o líquido sobe e onde ele desce?</li>' +
           '<li>Aumente o apex aos poucos. O que acontece com a água que sai embaixo e com a curva de partição?</li>' +
           '<li>Mostre a concentração com grãos de 5 µm e depois de 60 µm. Para onde vai cada um?</li></ol></div>' +
@@ -39703,8 +39734,8 @@ def pfr_transiente(P, nome):
   function hyMostra(nao) { const w = hyWin, m = w.m; [['alt']].concat(HY_PRO, HY_GEO).forEach(([k]) => { const n = $('#hyN_' + k), s = $('#hyS_' + k), v = hyVal(w, k), pr = k === 'Q' || k === 'P'; if (document.activeElement !== n) n.value = String(+(+v).toPrecision(3)); if (s !== nao) s.value = pr ? hyPara('V', m.V, m) : hyPara(k, v, m); s.dataset.eco = phG(v); s.setAttribute('aria-valuetext', phG(v)); }); }
   function hyBind() {
     const w = hyWin, m = w.m, geo = k => HY.PRO[k] || k === 'Dc';
-    const muda = (k, v, s) => { const L = HY.faixa(k === 'Q' || k === 'P' ? 'V' : k, m); if (k === 'Q' || k === 'P') { v = hyV(w, k, v); k = 'V'; } v = Math.min(L[1], Math.max(L[0], v));
-      if (k === 'Dc') { const f = v / m.Dc; Object.keys(HY.PRO).forEach(q => { m[q] *= f; }); } m[k] = v; Object.assign(m, HY.norm(m)); if (geo(k) && HY.key(m) !== w.key) w.novo = true; else w.suja = performance.now(); hyMostra(s); };   // o laço da animação atende, uma vez por quadro
+    const muda = (k, v, s) => { const Q0 = HY.vaz(m), L = HY.faixa(k === 'Q' || k === 'P' ? 'V' : k, m); if (k === 'Q' || k === 'P') { v = hyV(w, k, v); k = 'V'; } v = Math.min(L[1], Math.max(L[0], v));
+      if (k === 'Dc') { const f = v / m.Dc; Object.keys(HY.PRO).forEach(q => { m[q] *= f; }); } m[k] = v; if (k === 'Di') m.V = hyV(w, 'Q', Q0 * 3600); Object.assign(m, HY.norm(m)); if (geo(k) && HY.key(m) !== w.key) w.novo = true; else w.suja = performance.now(); hyMostra(s); };   // o laço da animação atende, uma vez por quadro
     [['alt']].concat(HY_PRO, HY_GEO).forEach(([k]) => { const s = $('#hyS_' + k), n = $('#hyN_' + k), q = k === 'Q' || k === 'P' ? 'V' : k; s.oninput = () => muda(q, hyDe(q, s.value / 1000, m), s); s.onchange = hyCommit; n.onchange = () => { const v = psyNum(n.value); n.blur(); if (v != null && isFinite(v)) muda(k, v); hyMostra(); hyCommit(); }; });
     document.querySelectorAll('[data-hyex]').forEach(b => { b.onclick = () => { HY_EXP.find(q => q[0] === b.dataset.hyex)[2](m); Object.assign(m, HY.norm(m)); hyNovo(); hyMostra(); $('#hyCor').value = m.cor; $('#hyMa').value = m.n; hyCommit(); }; });
     $('#hyCor').onchange = e => { m.cor = e.target.value; hyPinta(true); hyCommit(); }; $('#hyVis').onchange = e => { if (w.f3) w.f3.vista(e.target.value); }; $('#hyMa').onchange = e => { m.n = +e.target.value; hyNovo(); hyCommit(); };
@@ -39713,15 +39744,15 @@ def pfr_transiente(P, nome):
   const hyBotao = () => { $('#hyPlay').textContent = hyWin.on ? '⏸ Pausar o movimento' : '▶ Mover as partículas'; };
   /* w.f é o cálculo que dá os números: sempre parte do repouso, para o resultado não depender do caminho das barras.
      w.w é o que aparece: ao mudar uma medida, o vórtice de antes passa para a forma nova e se adapta até o cálculo ficar pronto. */
-  function hyNovo(frio) { const w = hyWin, a = w.w; w.novo = false; w.t0 = performance.now(); w.frio = !!frio || !a || w.falha; w.f = HY.novo(w.m, w.m.n); w.w = w.frio ? w.f : HY.migra(a, HY.novo(w.m, w.m.n)); w.key = HY.key(w.m); w.r = null; w.fim = false; w.c = null; w.falha = false; if (!w.frio) for (let k = 0; k < 2; k++) HY.passo(w.w); hyPinta(w.frio); w.leve = w.leve || performance.now(); if (w.frio) hyMostra(); }
+  function hyNovo(frio) { const w = hyWin, a = w.w, pe = HY.plitt(Object.assign({}, w.m, { V: 2 })).P; if (a && !frio) { if (w.pe) w.eu = hyEu(w) * pe / w.pe; w.verde = w.verde || (w.frio && !w.fim); } else w.verde = false; w.pe = pe; w.novo = false; w.t0 = performance.now(); w.frio = !!frio || !a || w.falha; w.f = HY.novo(w.m, w.m.n); w.w = w.frio ? w.f : HY.migra(a, HY.novo(w.m, w.m.n)); w.key = HY.key(w.m); w.r = null; w.fim = false; w.c = null; w.falha = false; if (!w.frio) for (let k = 0; k < 2; k++) HY.passo(w.w); hyPinta(w.frio); w.leve = w.leve || performance.now(); if (w.frio) hyMostra(); }
   function hyLoop() {
     const w = hyWin; if (!w || !$('#hyBig')) return; const t = performance.now(), dt = Math.min(0.05, (t - (w.tq || t)) / 1000); w.tq = t;
     if (w.novo) hyNovo(); else if (w.suja && w.suja !== w.vista) { w.vista = w.suja; w.leve = w.leve || t; hyPinta(false); }
     if (w.suja && t - w.suja > 260) { w.suja = 0; w.leve = 0; w.c = null; hyPinta(true); } else if (w.leve && t - w.leve > 150) { w.leve = 0; hyPinta('leve'); }   // parou de mexer: refaz a curva de partição
     if (!w.fim) {
-      const q = w.f, x = w.w; if (x !== q && x.t < x.tr) { for (let k = 0; k < 3; k++) HY.passo(x); if (x.t > 0.25 * x.tr) { const e = HY.int(x).Eu; if (e > 0 && isFinite(e)) w.eu = w.eu ? w.eu + 0.1 * (e - w.eu) : e; } }
+      const q = w.f, x = w.w; if (x !== q && x.t < x.tr) { for (let k = 0; k < 3; k++) HY.passo(x); if (x.t > 0.25 * x.tr && !w.verde) { const e = HY.int(x).Eu; if (e > 0 && isFinite(e)) w.eu = w.eu ? w.eu + 0.1 * (e - w.eu) : e; } }
       let f = null; if (t - w.t0 > 200 || w.frio) do f = HY.segue(q); while (!f && performance.now() - t < 14);   // com a barra em movimento, espera
-      if (f) { w.fim = true; w.falha = !!f.falha; w.w = f; w.r = HY.int(f); if (!w.falha) { w.eu = w.r.Eu; w.m.res = { k: w.key, Eu: +w.r.Eu.toPrecision(5), Rf: +w.r.Rf.toPrecision(4) }; hyCommit(); hyMostra(); } }
+      if (f) { w.fim = true; w.verde = false; w.falha = !!f.falha; w.w = f; w.r = HY.int(f); if (!w.falha) { w.eu = w.r.Eu; w.m.res = { k: w.key, Eu: +w.r.Eu.toPrecision(5), Rf: +w.r.Rf.toPrecision(4) }; hyCommit(); hyMostra(); } }
       if (w.fim || !(t - (w.tp || 0) < 350)) { w.tp = t; hyPinta(w.fim || ((w.np = ((w.np || 0) + 1) % 3) ? false : 'leve')); }
     }
     if (w.f3) w.f3.quadro(w.on ? dt : 0); w.raf = requestAnimationFrame(hyLoop);
@@ -39771,19 +39802,31 @@ def pfr_transiente(P, nome):
     const sc = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.05, 80), sol = new T.DirectionalLight(0xffffff, 2.2); sol.position.set(-2, 4, 5); sc.add(sol, new T.AmbientLight(0xffffff, 1.3));
     const M = (c, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.4, metalness: 0.3 }, o)), vidro = M(0xbcd0e0, { transparent: true, opacity: 0.14, side: T.DoubleSide, depthWrite: false }), aco = M(0xaab4bf, { side: T.DoubleSide, metalness: 0.7 }), ar = M(0xffffff, { transparent: true, opacity: 0.45, depthWrite: false }), cor = new T.MeshBasicMaterial({ vertexColors: true, side: T.DoubleSide });
     // materiais e etiquetas feitos uma vez só: recriar a cada passo da barra travava a animação
-    const tex = new T.CanvasTexture(w.cv || document.createElement('canvas')), pm = new T.MeshBasicMaterial({ map: tex, transparent: true, side: T.DoubleSide, alphaTest: 0.5 }), bocal = M(0x8fa3b5, { side: T.DoubleSide, transparent: true, opacity: 0.6 }); tex.colorSpace = T.SRGBColorSpace;
-    const rot = (t, c) => { const k = document.createElement('canvas'), q = k.getContext('2d'); q.font = '600 40px sans-serif'; const s = phTx(t), l = q.measureText(s).width + 36; k.width = l; k.height = 60; q.font = '600 40px sans-serif'; q.fillStyle = c; q.beginPath(); q.roundRect(0, 0, l, 60, 14); q.fill(); q.fillStyle = '#fff'; q.textBaseline = 'middle'; q.fillText(s, 18, 32); const tx = new T.CanvasTexture(k); tx.colorSpace = T.SRGBColorSpace; const o = new T.Sprite(new T.SpriteMaterial({ map: tx, depthTest: false, sizeAttenuation: false })), e = SF.mobile ? 0.00036 : 0.0003; o.scale.set(l * e, 60 * e, 1); o.center.set(0, 0.5); return o; };
-    const rots = [rot('Overflow: finos', '#1f6fb5'), rot('Underflow: grossos', '#a5520a'), rot('Entrada', '#0b6b63')];
+    const tex = new T.CanvasTexture(w.cv || document.createElement('canvas')), pm = new T.MeshBasicMaterial({ map: tex, transparent: true, side: T.DoubleSide, alphaTest: 0.5 }), bocal = M(0x9fc0d8, { side: T.DoubleSide, transparent: true, opacity: 0.42, depthWrite: false }); tex.colorSpace = T.SRGBColorSpace;
+    const rot = (t, c) => { const k = document.createElement('canvas'), q = k.getContext('2d'), tx = new T.CanvasTexture(k), e = SF.mobile ? 0.00036 : 0.0003, o = new T.Sprite(new T.SpriteMaterial({ map: tx, depthTest: false, sizeAttenuation: false })); tx.colorSpace = T.SRGBColorSpace; o.center.set(0, 0.5); o.renderOrder = 9;
+      o.texto = s => { if (s === o.s) return; o.s = s; q.font = '600 40px sans-serif'; const l = Math.ceil(q.measureText(s).width) + 36; k.width = l; k.height = 60; q.font = '600 40px sans-serif'; q.fillStyle = c; q.beginPath(); q.roundRect(0, 0, l, 60, 14); q.fill(); q.fillStyle = '#fff'; q.textBaseline = 'middle'; q.fillText(s, 18, 32); tx.dispose(); tx.needsUpdate = true; o.scale.set(l * e, 60 * e, 1); }; o.texto(phTx(t)); return o; };
+    const rots = [rot('Overflow: finos', '#1f6fb5'), rot('Underflow: grossos', '#a5520a'), rot('Entrada', '#0b6b63'), rot('Manômetro', '#3d4a57')]; rots[2].center.set(1, 0.5); rots[3].center.set(0.5, 0.5);
+    // manômetro na tubulação de entrada: o ponteiro marca a pressão calculada; o fundo de escala só troca quando precisa
+    const mk = document.createElement('canvas'), mt = new T.CanvasTexture(mk), mm = new T.MeshBasicMaterial({ map: mt }), latao = M(0xc9a24a, { metalness: 0.75 }), man = new T.Group(); mk.width = mk.height = 256; mt.colorSpace = T.SRGBColorSpace; sc.add(man);
+    let mf = 0, mv = -1, topo = 0; const ang = v => (0.75 + 1.5 * v) * Math.PI;
+    { const caixa = new T.Mesh(new T.CylinderGeometry(1, 1, 0.36, 40), latao), face = new T.Mesh(new T.CircleGeometry(0.93, 48), mm), pe = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, 0.7, 14), latao); caixa.rotation.x = Math.PI / 2; face.position.z = 0.19; pe.position.y = -1.25; man.add(caixa, face, pe); }
+    let ma = 0; function relogio() {
+      const sabe = w.fim || !w.frio || w.m.res.k === w.key, A = sabe ? Math.max(0, hyVal(w, 'P')) : 0; ma = Math.abs(A - ma) < 0.004 * (mf || 1) ? A : ma + 0.2 * (A - ma); const P = ma; if (sabe && (A > mf || A < 0.12 * mf)) { const d = Math.pow(10, Math.floor(Math.log10(Math.max(A, 0.1) * 1.3))); mf = [1, 2, 5, 10].map(x => x * d).find(x => x >= A * 1.3) || 10 * d; mv = -1; } rots[3].texto(phTx('Manômetro') + ': ' + (sabe ? (w.fim || w.frio ? '' : '≈ ') + phG(A) + ' kPa' : '…')); if (Math.abs(P - mv) < 0.002 * mf) return; mv = P;
+      const q = mk.getContext('2d'); q.fillStyle = '#fbfcfd'; q.fillRect(0, 0, 256, 256); q.save(); q.translate(128, 128); q.strokeStyle = q.fillStyle = '#17212b'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '800 30px sans-serif';
+      for (let i = 0; i <= 20; i++) { const a = ang(i / 20), g = i % 5 === 0; q.lineWidth = g ? 5 : 2.5; q.beginPath(); q.moveTo(118 * Math.cos(a), 118 * Math.sin(a)); q.lineTo((g ? 98 : 106) * Math.cos(a), (g ? 98 : 106) * Math.sin(a)); q.stroke(); if (i % 10 === 0) q.fillText(phG(mf * i / 20), (i === 10 ? 72 : 66) * Math.cos(a), 70 * Math.sin(a) + (i === 10 ? 0 : 6)); }
+      q.font = '700 28px sans-serif'; q.fillText('kPa', 0, 94); const a = ang(P / mf); q.strokeStyle = '#d1261c'; q.lineWidth = 8; q.lineCap = 'round'; q.beginPath(); q.moveTo(-18 * Math.cos(a), -18 * Math.sin(a)); q.lineTo(94 * Math.cos(a), 94 * Math.sin(a)); q.stroke(); q.fillStyle = '#17212b'; q.beginPath(); q.arc(0, 0, 11, 0, 7); q.fill(); q.restore(); mt.needsUpdate = true;
+    }
     let G = null, bk = null, disco = null, g = null, vi = 'tudo', az = 0.45, el = 0.12, zo = 1, D = 0, alvo = 0, pr = false;
     const add = (o, x, y, z) => { o.position.set(x || 0, y || 0, z || 0); G.add(o); return o; }, cmp = (m, a) => { const c = new T.Color(); c.setRGB(a[0] / 255, a[1] / 255, a[2] / 255, T.SRGBColorSpace); return c; };
     const limpa = o => o.traverse(q => { if (q.geometry && !q.isSprite) q.geometry.dispose(); });
     // líquido (linhas com rastro) e grãos (bolinhas)
     const NL = SF.mobile ? 60 : 110, NT = 26, NG = SF.mobile ? 110 : 200, lp = new Float32Array(NL * (NT - 1) * 6), lc = new Float32Array(NL * (NT - 1) * 6), lg = new T.BufferGeometry(); lg.setAttribute('position', new T.BufferAttribute(lp, 3)); lg.setAttribute('color', new T.BufferAttribute(lc, 3)); const linhas = new T.LineSegments(lg, new T.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.95 })); linhas.frustumCulled = false; sc.add(linhas);
     const gr = new T.InstancedMesh(new T.SphereGeometry(0.013, 10, 8), M(0xff9d2e, { emissive: 0x7a3a00, metalness: 0 }), NG), dm = new T.Object3D(); gr.frustumCulled = false; sc.add(gr);
-    const nasce = (p, meio) => { p.r = g.R - (0.05 + 0.9 * Math.random()) * 2 * g.Ri * 0.6; p.z = g.H - 0.03 - Math.random() * 1.9 * g.Ri; p.a = -0.4 * Math.random(); p.h = []; if (meio) { p.z = g.H * (0.1 + 0.88 * Math.random()); p.r = g.ra + 0.02 + Math.random() * Math.max(0.01, g.Rw(p.z) - g.ra - 0.04); p.a = 6.28 * Math.random(); } return p; };
+    const LT = 1.45, nasce = (p, meio) => { const q = 0.82 * g.Ri * Math.sqrt(Math.random()), t = 6.28 * Math.random(); p.r = g.R - 0.6 * (g.Ri - q * Math.cos(t)); p.z = g.H - 0.02 - g.Ri + q * Math.sin(t); p.a = -Math.PI / 2; p.e = LT * (1 + 0.3 * Math.random()); p.h = []; if (meio) { p.z = g.H * (0.1 + 0.88 * Math.random()); p.r = g.ra + 0.02 + Math.random() * Math.max(0.01, g.Rw(p.z) - g.ra - 0.04); p.a = 6.28 * Math.random(); p.e = 0; } return p; };
+    const lugar = p => p.e > 0 ? [-Math.min(LT, p.e), p.z - g.H / 2, -g.R + (g.R - p.r) * (1 + 0.667 * Math.min(1, 2 * p.e))] : [p.r * Math.cos(p.a), p.z - g.H / 2, p.r * Math.sin(p.a)];
     let PL = [], PG = [];
     // muda de forma sem recomeçar: cada partícula e o seu rastro ficam no mesmo lugar relativo
-    const leva = g0 => { const f = z => g.Rw(z * g.H / g0.H) / g0.Rw(z); PL.concat(PG).forEach(p => { p.r = Math.max(g.ra + 0.004, p.r * f(p.z)); p.z *= g.H / g0.H; p.h = p.h.map(([x, y, q]) => { const z = Math.max(0, y + g0.H / 2), k = f(z); return [x * k, z * g.H / g0.H - g.H / 2, q * k]; }); }); };
+    const leva = g0 => { const f = z => g.Rw(z * g.H / g0.H) / g0.Rw(z); PL.concat(PG).forEach(p => { if (p.e > 0) { const q = g.Ri / g0.Ri; p.r = g.R - (g0.R - p.r) * q; p.z = g.H - (g0.H - p.z) * q; p.h = []; return; } p.r = Math.max(g.ra + 0.004, p.r * f(p.z)); p.z *= g.H / g0.H; p.h = p.h.map(([x, y, q]) => { const z = Math.max(0, y + g0.H / 2), k = f(z); return [x * k, z * g.H / g0.H - g.H / 2, q * k]; }); }); };
     function forma() {
       const g0 = g; g = w.w.g; if (G) { limpa(G); sc.remove(G); } G = new T.Group(); sc.add(G); const y0 = -g.H / 2, V = (a, b) => new T.Vector2(a, b), n = 48;
       const pf = []; for (let i = 0; i <= n; i++) { const z = g.H * i / n; pf.push(V(g.Rw(z), z)); } const pc = pf.concat([V(g.R, g.Hk)]).sort((a, b) => a.y - b.y || a.x - b.x);
@@ -39791,9 +39834,11 @@ def pfr_transiente(P, nome):
       add(new T.Mesh(new T.PlaneGeometry(1, g.H), pm));
       const vf = [V(g.Ro, g.H - g.Lv), V(g.Ro + g.tv, g.H - g.Lv), V(g.Ro + g.tv, g.H + 0.35), V(g.Ro, g.H + 0.35), V(g.Ro, g.H - g.Lv)]; add(new T.Mesh(new T.LatheGeometry(vf, 36, Math.PI / 2, Math.PI), aco), 0, y0); add(new T.Mesh(new T.LatheGeometry(vf, 36, -Math.PI / 2, Math.PI), vidro), 0, y0);
       const tp = [V(g.Ro + g.tv, g.H), V(g.R + 0.03, g.H), V(g.R + 0.03, g.H + 0.03), V(g.Ro + g.tv, g.H + 0.03)]; add(new T.Mesh(new T.LatheGeometry(tp, 48, Math.PI / 2, Math.PI), aco), 0, y0); const ap = [V(g.Ru, 0), V(g.Ru + 0.02, 0), V(g.Ru + 0.02, -0.12), V(g.Ru, -0.12), V(g.Ru, 0)]; add(new T.Mesh(new T.LatheGeometry(ap, 32, Math.PI / 2, Math.PI), aco), 0, y0);
-      add(new T.Mesh(new T.CylinderGeometry(g.ra, g.ra, g.H + 0.35, 24, 1, true), ar), 0, 0.175); const tb = new T.CylinderGeometry(g.Ri, g.Ri, 0.75, 28, 1, true); tb.rotateX(Math.PI / 2); add(new T.Mesh(tb, bocal), g.R - g.Ri, g.H / 2 - 0.02 - g.Ri, -0.42);
+      add(new T.Mesh(new T.CylinderGeometry(g.ra, g.ra, g.H + 0.35, 24, 1, true), ar), 0, 0.175); const ye = g.H / 2 - 0.02 - g.Ri, ze = g.Ri - g.R, tubo = (r, l, m, x, ab) => { const t = new T.CylinderGeometry(r, r, l, 32, 1, !!ab); t.rotateZ(Math.PI / 2); add(new T.Mesh(t, m), x, ye, ze); };
+      tubo(g.Ri, LT - 0.12, bocal, -0.06 - LT / 2, true); [-LT, -0.72].forEach(x => { const f = new T.RingGeometry(g.Ri, 1.32 * g.Ri + 0.02, 32); f.rotateY(Math.PI / 2); [-0.03, 0.03].forEach(d => add(new T.Mesh(f.clone(), aco), x + d, ye, ze)); f.dispose(); tubo(1.32 * g.Ri + 0.02, 0.06, aco, x, true); });
+      const rg = Math.max(0.32, Math.min(0.5, 0.1 * g.H)); man.scale.setScalar(rg); topo = ye + g.Ri + 2.55 * rg + 0.05 * g.H + 0.14; man.position.set(-1.08, ye + g.Ri + 1.55 * rg, ze); rots[2].texto(phTx('Entrada') + ' Ø ' + phG(w.m.Di) + ' mm');
       disco = add(new T.Mesh(new T.RingGeometry(0.001, 1, 48, 20), cor)); disco.rotation.x = -Math.PI / 2;
-      [[g.Ro + 0.12, g.H / 2 + 0.28], [g.Ru + 0.12, -g.H / 2 - 0.06], [g.R + 0.1, g.H / 2 - g.Ri]].forEach(([x, y], i) => add(rots[i], x, y));
+      [[g.Ro + 0.12, g.H / 2 + 0.28], [g.Ru + 0.12, -g.H / 2 - 0.06], [-0.62, ye - 1.32 * g.Ri - 0.17, ze], [-1.08, ye + g.Ri + 2.55 * rg + 0.14, ze]].forEach(([x, y, z], i) => add(rots[i], x, y, z));
       if (g0 && PL.length) leva(g0); else { PL = Array.from({ length: NL }, () => nasce({}, true)); PG = Array.from({ length: NG }, () => nasce({}, true)); } if (w.F) cores();
     }
     function cores() {
@@ -39802,19 +39847,20 @@ def pfr_transiente(P, nome):
     }
     // velocidades adimensionais em (r, z)
     const vel = (r, z) => { const q = w.w, i = Math.max(0, Math.min(g.nr - 1, Math.floor((Math.min(r, g.Rw(z) - 0.6 * g.dr) - g.ra) / g.dr))), j = Math.max(0, Math.min(g.nz - 1, Math.floor(z / g.dz))); let k = j * g.nr + i, n = i; while (n > 0 && !g.S[k]) { n--; k--; } return [0.5 * (q.u[j * (g.nr + 1) + n] + q.u[j * (g.nr + 1) + n + 1]), 0.5 * (q.v[k] + q.v[k + g.nr]), q.G[k] / q.rc[n]]; };
-    const anda = (p, dt, m) => { const v = vel(p.r, p.z); let vr = v[0], vz = v[1]; if (m) { const D = m.Dc / 1000, t0 = (m.rhoS - HY.RHO) * (m.d * 1e-6) ** 2 / (18 * m.mu / 1000), re = s => 1 + 0.15 * Math.pow(HY.RHO * s * m.d * 1e-6 / (m.mu / 1000), 0.687); let s = t0 * (v[2] * m.V) ** 2 / (p.r * D); const s0 = s; for (let k = 0; k < 6; k++) s = 0.5 * (s + s0 / re(s)); vr += s / m.V; vz -= t0 * 9.81 / re(t0 * 9.81) / m.V; const e = Math.sqrt(6 * 3e-4 * dt); p.r += e * (2 * Math.random() - 1); p.z += e * (2 * Math.random() - 1); }
+    const anda = (p, dt, m) => { if (p.e > 0) { p.e = Math.max(0, p.e - dt); return; } const v = vel(p.r, p.z); let vr = v[0], vz = v[1]; if (m) { const D = m.Dc / 1000, t0 = (m.rhoS - HY.RHO) * (m.d * 1e-6) ** 2 / (18 * m.mu / 1000), re = s => 1 + 0.15 * Math.pow(HY.RHO * s * m.d * 1e-6 / (m.mu / 1000), 0.687); let s = t0 * (v[2] * m.V) ** 2 / (p.r * D); const s0 = s; for (let k = 0; k < 6; k++) s = 0.5 * (s + s0 / re(s)); vr += s / m.V; vz -= t0 * 9.81 / re(t0 * 9.81) / m.V; const e = Math.sqrt(6 * 3e-4 * dt); p.r += e * (2 * Math.random() - 1); p.z += e * (2 * Math.random() - 1); }
       const r0 = p.r; p.r += vr * dt; p.z += vz * dt; p.a += v[2] / Math.max(p.r, g.ra) * dt; const dv = g.Ro + g.tv / 2; if (p.z > g.H - g.Lv && (r0 - dv) * (p.r - dv) < 0) p.r = r0; p.r = Math.max(g.ra + 0.004, Math.min(g.Rw(p.z) - 0.012, p.r)); if (p.z > g.H - 0.01 && p.r > g.Ro) p.z = g.H - 0.01; if (p.z < 0 || p.z > g.H) nasce(p); };
     function quadro(dt) {
       if (!g || g !== w.w.g) forma(); const rap = Math.max(0.35, Math.min(2.6, Math.pow(w.m.V / 2.28, 0.7))), np = Math.ceil(3 * rap), ds = dt * 0.8 * rap / np, y0 = -g.H / 2;   // câmera lenta; a vazão acelera em escala comprimida
-      if (dt) for (let k = 0; k < np; k++) { PL.forEach(p => { anda(p, ds); p.h.push([p.r * Math.cos(p.a), y0 + p.z, p.r * Math.sin(p.a)]); if (p.h.length > NT) p.h.shift(); }); PG.forEach(p => anda(p, ds, w.m)); }
+      if (dt) for (let k = 0; k < np; k++) { PL.forEach(p => { anda(p, ds); p.h.push(lugar(p)); if (p.h.length > NT) p.h.shift(); }); PG.forEach(p => anda(p, ds, w.m)); }
       PL.forEach((p, i) => { const c = w.cor && w.F ? cmp(0, w.cor(hyEm(g, w.F, p.r, p.z))) : { r: 1, g: 1, b: 1 }; for (let k = 0; k < NT - 1; k++) { const o = (i * (NT - 1) + k) * 6, a = p.h[k], b = p.h[k + 1], f = 0.35 + 0.65 * k / NT; for (let q = 0; q < 3; q++) { lp[o + q] = b ? a[q] : 0; lp[o + 3 + q] = b ? b[q] : 0; } for (let q = 0; q < 2; q++) { lc[o + 3 * q] = f * c.r + (1 - f) * 0.9; lc[o + 3 * q + 1] = f * c.g + (1 - f) * 0.9; lc[o + 3 * q + 2] = f * c.b + (1 - f) * 0.9; } } }); lg.attributes.position.needsUpdate = lg.attributes.color.needsUpdate = true;
-      PG.forEach((p, i) => { dm.position.set(p.r * Math.cos(p.a), y0 + p.z, p.r * Math.sin(p.a)); dm.scale.setScalar(Math.max(0.55, Math.min(1.7, 0.45 + 0.35 * Math.log10(w.m.d) * 1.3))); dm.updateMatrix(); gr.setMatrixAt(i, dm.matrix); }); gr.instanceMatrix.needsUpdate = true;
+      PG.forEach((p, i) => { dm.position.set(...lugar(p)); dm.scale.setScalar(Math.max(0.55, Math.min(1.7, 0.45 + 0.35 * Math.log10(w.m.d) * 1.3))); dm.updateMatrix(); gr.setMatrixAt(i, dm.matrix); }); gr.instanceMatrix.needsUpdate = true;
       const a = W(), b = H(), x = rnd.domElement, r = rnd.getPixelRatio(); if (x.width !== Math.floor(a * r) || x.height !== Math.floor(b * r)) { rnd.setSize(a, b, false); cam.aspect = a / b; cam.updateProjectionMatrix(); }
-      const at = vi === 'topo' ? g.H / 2 - 0.35 : vi === 'apex' ? -g.H / 2 + 0.45 : 0.1, al = vi === 'tudo' ? g.H + 0.75 : 1.5, tg = Math.tan(cam.fov * Math.PI / 360), di = zo * Math.max(al / 2 / tg, (vi === 'tudo' ? 1.9 : 1.6) / 2 / tg / cam.aspect) * 1.04, k = pr ? 0.14 : 1; alvo += (at - alvo) * k; D += (di - D) * k; pr = true; cam.position.set(D * Math.sin(az) * Math.cos(el), alvo + D * Math.sin(el), D * Math.cos(az) * Math.cos(el)); cam.lookAt(0, alvo, 0); rnd.render(sc, cam);
+      relogio(); man.rotation.y = az; rots[2].texto(phTx('Entrada') + ' Ø ' + phG(w.m.Di) + ' mm');
+      const at = vi === 'topo' ? g.H / 2 + 0.1 : vi === 'apex' ? -g.H / 2 + 0.45 : (topo - g.H / 2 - 0.25) / 2, al = vi === 'tudo' ? topo + g.H / 2 + 0.25 : vi === 'topo' ? 2.4 : 1.5, tg = Math.tan(cam.fov * Math.PI / 360), di = zo * Math.max(al / 2 / tg, (vi === 'tudo' ? 3.6 : vi === 'topo' ? 3 : 1.6) / 2 / tg / cam.aspect) * 1.04, k = pr ? 0.14 : 1; alvo += (at - alvo) * k; D += (di - D) * k; pr = true; cam.position.set(D * Math.sin(az) * Math.cos(el), alvo + D * Math.sin(el), D * Math.cos(az) * Math.cos(el)); cam.lookAt(0, alvo, 0); rnd.render(sc, cam);
     }
     const e = rnd.domElement, dd = new Map(); let pz = 0; e.style.touchAction = 'pan-y'; e.onpointerdown = q => { dd.set(q.pointerId, q); e.setPointerCapture(q.pointerId); pz = 0; }; e.onpointermove = q => { const p = dd.get(q.pointerId); if (!p) return; if (dd.size === 1) { az -= (q.clientX - p.clientX) * 0.008; el = Math.max(-0.3, Math.min(1.35, el + (q.clientY - p.clientY) * 0.006)); } dd.set(q.pointerId, q); if (dd.size === 2) { const [u, v] = [...dd.values()], l = Math.hypot(u.clientX - v.clientX, u.clientY - v.clientY); if (pz) zo = Math.max(0.35, Math.min(1.8, zo * pz / l)); pz = l; } }; e.onpointerup = e.onpointercancel = q => { dd.delete(q.pointerId); pz = 0; };
     e.addEventListener('wheel', q => { if (!q.ctrlKey && !q.shiftKey) return; q.preventDefault(); zo = Math.max(0.35, Math.min(1.8, zo * Math.exp(q.deltaY * 0.002))); }, { passive: false }); forma();
-    return { forma, cores, quadro, vista: v => { vi = v; zo = 1; el = v === 'topo' ? 0.4 : 0.12; }, fim: () => { limpa(G); [linhas, gr].forEach(o => { o.geometry.dispose(); o.material.dispose(); }); [vidro, aco, ar, cor, pm, tex, bocal].concat(rots.flatMap(o => [o.material.map, o.material])).forEach(q => q.dispose()); rnd.dispose(); rnd.forceContextLoss(); e.remove(); } };
+    return { forma, cores, quadro, vista: v => { vi = v; zo = 1; el = v === 'topo' ? 0.4 : 0.12; }, fim: () => { limpa(G); limpa(man); [linhas, gr].forEach(o => { o.geometry.dispose(); o.material.dispose(); }); [vidro, aco, ar, cor, pm, tex, bocal, latao, mm, mt].concat(rots.flatMap(o => [o.material.map, o.material])).forEach(q => q.dispose()); rnd.dispose(); rnd.forceContextLoss(); e.remove(); } };
   }
   const hySummary = b => { const m = HY.norm(b.params.ciclone); return '<button type="button" class="primary ck-open" data-hyopen="1">🌪️ Abrir o hidrociclone em 3D</button><ul class="ck-sum"><li>Dc = ' + phG(m.Dc) + ' mm</li><li>V = ' + phG(m.V) + ' m/s</li><li>Q = ' + phG(HY.vaz(m) * 3600) + ' m³/h</li></ul>'; };
 
@@ -39822,22 +39868,22 @@ def pfr_transiente(P, nome):
   let pcWin = null;   // { id, m, r, s (0 a 1 do transiente), on, P (setas de calor), raf, dirty, undo }
   const PC = SF.placa, PC_NOME = { cima: 'Lado de cima', baixo: 'Lado de baixo', esq: 'Lado esquerdo', dir: 'Lado direito' }, PC_COND = { temp: 'Temperatura fixa', conv: 'Convecção com o ar ou um líquido', fluxo: 'Fluxo de calor dado', iso: 'Isolado' };
   const PC_CTL = [['Ti', 'Temperatura inicial da placa', '°C'], ['W', 'Largura', 'cm'], ['H', 'Altura', 'cm']], PC_PT = [['px', 'Ponto: posição horizontal', '%'], ['py', 'Ponto: posição vertical', '% a partir de baixo']], PC_LG = ['W', 'H', 'h'];
-  const PC_EX = [['topo', 'Topo quente', m => { m.cima.t = 'temp'; m.cima.T = 100; ['baixo', 'esq', 'dir'].forEach(l => { m[l].t = 'temp'; m[l].T = 20; }); m.Ti = 20; }], ['parede', 'Parede: um lado quente, outro frio', m => { m.cima.t = m.baixo.t = 'iso'; m.esq.t = m.dir.t = 'temp'; m.esq.T = 100; m.dir.T = 20; m.Ti = 20; }], ['ar', 'Placa quente esfriando no ar', m => { PC.LADOS.forEach(l => { m[l].t = 'conv'; m[l].T = 20; m[l].h = 25; }); m.Ti = 200; }], ['resist', 'Resistência elétrica embaixo', m => { m.baixo.t = 'fluxo'; m.baixo.q = 10; m.esq.t = m.dir.t = 'iso'; m.cima.t = 'conv'; m.cima.T = 20; m.cima.h = 100; m.Ti = 20; }]];
+  const PC_EX = [['topo', 'Topo quente', m => { m.cima.t = 'temp'; m.cima.T = 100; ['baixo', 'esq', 'dir'].forEach(l => { m[l].t = 'temp'; m[l].T = 20; }); m.Ti = 20; }], ['parede', 'Parede com um lado quente e outro frio', m => { m.cima.t = m.baixo.t = 'iso'; m.esq.t = m.dir.t = 'temp'; m.esq.T = 100; m.dir.T = 20; m.Ti = 20; }], ['ar', 'Placa quente esfriando no ar', m => { PC.LADOS.forEach(l => { m[l].t = 'conv'; m[l].T = 20; m[l].h = 25; }); m.Ti = 200; }], ['resist', 'Resistência elétrica embaixo', m => { m.baixo.t = 'fluxo'; m.baixo.q = 10; m.esq.t = m.dir.t = 'iso'; m.cima.t = 'conv'; m.cima.T = 20; m.cima.h = 100; m.Ti = 20; }]];
   const pcGr = v => psyF(v, 1) + ' °C';
   function pcHTML(m) {
-    const sl = (id, r, u, a, b) => '<div class="ps-sl" id="pcL_' + id + '"><label for="pcN_' + id + '"><span>' + r + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in"><input type="range" id="pcS_' + id + '" min="0" max="1000" step="1" aria-label="' + r + '"><input type="number" id="pcN_' + id + '" min="' + a + '" max="' + b + '" step="any" inputmode="decimal"></div></div>', L = PC.LIM, ct = ([k, r, u]) => sl(k, r, u, ...(L[k] || [0, 100]));
+    const sl = (id, r, u, a, b) => '<div class="ps-sl" id="pcL_' + id + '"><label for="pcN_' + id + '"><span>' + r + '</span> <span class="ck-sub">(<span>' + u + '</span>)</span></label><div class="ps-sl-in"><input type="range" id="pcS_' + id + '" min="0" max="1000" step="1" aria-label="' + r + '"><input type="number" id="pcN_' + id + '" min="' + a + '" max="' + b + '" step="any" inputmode="decimal"></div></div>', L = PC.LIM, ct = ([k, r, u]) => sl(k, r, u, ...(L[k] || [0, 100]));
     const lado = l => '<fieldset class="pc-l"><legend>' + PC_NOME[l] + '</legend><div class="ck-f"><label for="pcC_' + l + '">Condição</label><select id="pcC_' + l + '">' + Object.keys(PC_COND).map(k => '<option value="' + k + '"' + (k === m[l].t ? ' selected' : '') + '>' + PC_COND[k] + '</option>').join('') + '</select></div>' + sl(l + '_T', 'Temperatura', '°C', ...L.T) + sl(l + '_h', 'Coeficiente de convecção h', 'W/(m²·K)', ...L.h) + sl(l + '_q', 'Fluxo de calor que entra', 'kW/m²', ...L.q) + '</fieldset>';
     return '<div class="ck ps cf"><div class="ck-left">' +
-      '<div class="ps-o1"><p class="cfd-k">Fluidodinâmica computacional (CFD): transferência de calor</p><p class="ph-big" id="pcBig" role="status"></p><p class="ck-st" id="pcStatus"></p>' +
+      '<div class="ps-o1 cf-fig"><p class="cfd-k">Fluidodinâmica computacional (CFD): transferência de calor</p><div class="cf-fix"><p class="ph-big" id="pcBig" role="status"></p><p class="ck-st" id="pcStatus"></p>' +
         '<canvas id="pcCv" role="img" aria-label="Placa plana vista de frente: as cores mostram a temperatura, as linhas brancas são isotermas e os pontos mostram o caminho do calor"></canvas>' +
-        '<div class="cf-leg"><span id="pcMin"></span><canvas id="pcBar" width="160" height="10" aria-hidden="true"></canvas><span id="pcMax"></span></div>' +
+        '<div class="cf-leg"><span id="pcMin"></span><canvas id="pcBar" width="160" height="10" aria-hidden="true"></canvas><span id="pcMax"></span></div></div>' +
         '<p class="tb-diz" id="pcDiz" aria-live="polite"></p><p class="ck-note">Toque na placa para escolher o ponto dos gráficos. Linhas brancas: isotermas. Pontos em movimento: caminho do calor, do quente para o frio.</p>' +
         '<div class="ck-btns"><button type="button" class="primary" id="pcPlay"></button></div>' +
         '<div class="ps-sl"><label for="pcT"><span>Tempo desde a partida</span> <output class="ck-sub" id="pcTv"></output></label><input id="pcT" class="cf-tempo" type="range" min="0" max="1000" step="1" value="0"></div>' +
-        '<h3 class="hy-h">Casos prontos</h3><div class="ck-btns pc-ex">' + PC_EX.map(e => '<button type="button" data-pcex="' + e[0] + '">' + e[1] + '</button>').join('') + '</div>' +
+        '</div><div class="cf-ctl"><h3 class="hy-h">Casos prontos</h3><div class="ck-btns pc-ex">' + PC_EX.map(e => '<button type="button" data-pcex="' + e[0] + '">' + e[1] + '</button>').join('') + '</div>' +
         '<h3 class="hy-h">Lados da placa</h3>' + PC.LADOS.map(lado).join('') +
         '<h3 class="hy-h">Placa e material</h3><div class="ck-f"><label for="pcMat">Material</label><select id="pcMat">' + Object.keys(PC.MAT).map(k => '<option value="' + k + '"' + (k === m.mat ? ' selected' : '') + '>' + PC.MAT[k][0] + '</option>').join('') + '<option value="outro"' + (m.mat === 'outro' ? ' selected' : '') + '>Outro material</option></select></div>' +
-        [['k', 'Condutividade térmica', 'W/(m·K)'], ['rho', 'Massa específica', 'kg/m³'], ['cp', 'Calor específico', 'J/(kg·K)']].map(([k, r, u]) => '<div class="ck-f"><label for="pcO_' + k + '"><span>' + r + '</span> <span class="ck-sub">(' + u + ')</span></label><input id="pcO_' + k + '" type="number" step="any" inputmode="decimal"></div>').join('') + PC_CTL.map(ct).join('') +
+        [['k', 'Condutividade térmica', 'W/(m·K)'], ['rho', 'Massa específica', 'kg/m³'], ['cp', 'Calor específico', 'J/(kg·K)']].map(([k, r, u]) => '<div class="ck-f"><label for="pcO_' + k + '"><span>' + r + '</span> <span class="ck-sub">(<span>' + u + '</span>)</span></label><input id="pcO_' + k + '" type="number" step="any" inputmode="decimal"></div>').join('') + PC_CTL.map(ct).join('') +
         '<h3 class="hy-h">Ponto dos gráficos</h3>' + PC_PT.map(ct).join('') +
         '<div class="ck-f"><label for="pcMa">Malha no lado maior</label><select id="pcMa">' + PC.N.map(n => '<option value="' + n + '"' + (n === m.n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div></div>' +
       '</div><div class="ck-right">' +
@@ -39919,7 +39965,7 @@ def pfr_transiente(P, nome):
     // mapa de cores; a isoterma passa onde o nível muda entre pontos vizinhos
     const k = 260 / Math.max(pw, ph), nx = Math.max(24, Math.round(pw * k)), ny = Math.max(24, Math.round(ph * k)); if (w.off.width !== nx || w.off.height !== ny) { w.off.width = nx; w.off.height = ny; }
     const q = w.off.getContext('2d'), im = q.createImageData(nx, ny), d = im.data, Z = new Float32Array(nx * ny); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) Z[j * nx + i] = PC.em(c, (i + 0.5) / nx, 1 - (j + 0.5) / ny);
-    const nv = v => Math.floor(10 * (v - t0) / (t1 - t0) - 1e-6); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const o = j * nx + i, v = Z[o], s = tom(v), l = nv(v), iso = (i < nx - 1 && nv(Z[o + 1]) !== l) || (j < ny - 1 && nv(Z[o + nx]) !== l) ? 0.75 : 0; for (let p = 0; p < 3; p++) d[4 * o + p] = s[p] + iso * (255 - s[p]); d[4 * o + 3] = 255; }
+    const nv = v => Math.max(0, Math.floor(10 * (v - t0) / (t1 - t0) - 1e-6)); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const o = j * nx + i, v = Z[o], s = tom(v), l = nv(v), iso = (i < nx - 1 && nv(Z[o + 1]) !== l) || (j < ny - 1 && nv(Z[o + nx]) !== l) ? 0.75 : 0; for (let p = 0; p < 3; p++) d[4 * o + p] = s[p] + iso * (255 - s[p]); d[4 * o + 3] = 255; }
     q.putImageData(im, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(w.off, x0, y0, pw, ph);
     // lados: faixa com a cor da temperatura, ondas para a convecção, setas para o fluxo e hachura para o isolado
     const ink = getComputedStyle(cv).color; g.font = '600 13px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -41801,7 +41847,7 @@ def pfr_transiente(P, nome):
   (function scrollFab() {
     const fab = $('#scrollFab'); if (!fab) return;
     const page = () => { const se = document.scrollingElement || document.documentElement; return se.scrollHeight - se.clientHeight > 1 ? se : document.body; };
-    const scroller = () => ($('#welcome').hidden ? page() : $('#welcome'));
+    const scroller = () => (!$('#modal').hidden ? $('#modalBody') : $('#welcome').hidden ? page() : $('#welcome'));
     const update = () => {
       if (SF.mobile) { fab.hidden = true; return; }
       const s = scroller(), max = s.scrollHeight - s.clientHeight;
@@ -41809,10 +41855,10 @@ def pfr_transiente(P, nome):
       const up = s.scrollTop >= max - 8;
       fab.hidden = false; fab.dataset.dir = up ? 'up' : 'down';
       fab.textContent = up ? '▲ Voltar ao topo' : '▼ Descer a tela';
-      fab.classList.toggle('in-welcome', !$('#welcome').hidden);
+      fab.classList.toggle('in-welcome', !$('#welcome').hidden); fab.classList.toggle('in-modal', !$('#modal').hidden);
     };
     fab.onclick = () => { const s = scroller(); if (fab.dataset.dir === 'up') s.scrollTo({ top: 0, behavior: 'smooth' }); else s.scrollBy({ top: Math.round(s.clientHeight * 0.75), behavior: 'smooth' }); setTimeout(update, 450); };
-    $('#welcome').addEventListener('scroll', update, { passive: true });
+    $('#welcome').addEventListener('scroll', update, { passive: true }); $('#modalBody').addEventListener('scroll', update, { passive: true });
     window.addEventListener('scroll', update, { passive: true }); document.body.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     new MutationObserver(update).observe($('#welcome'), { attributes: true, attributeFilter: ['hidden'] });

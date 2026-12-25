@@ -1232,11 +1232,12 @@
   "HY_GEO": {
    "alturaDaSecaoConica": "Altura da seção cônica",
    "comprimentoDoVortexFinder": "Comprimento do vortex finder",
-   "diametroDaEntrada": "Diâmetro da entrada",
+   "diametroDaTubulacaoDeEntrada": "Diâmetro da tubulação de entrada",
    "diametroDoApexUnderflow": "Diâmetro do apex (underflow)",
    "diametroDoCorpo": "Diâmetro do corpo",
    "diametroDoVortexFinderOverflow": "Diâmetro do vortex finder (overflow)",
-   "mmLevaAsOutrasMedidas": "mm; leva as outras medidas junto"
+   "mmAVazaoNaoMuda": "mm; a vazão não muda",
+   "mmMudaTodasAsMedidas": "mm; muda todas as medidas"
   },
   "HY_PRO": {
    "pressaoNaEntrada": "Pressão na entrada",
@@ -1341,6 +1342,7 @@
    "temperaturaInicialDaPlaca": "Temperatura inicial da placa"
   },
   "PC_EX": {
+   "paredeComUmLadoQuente": "Parede com um lado quente e outro frio",
    "placaQuenteEsfriandoNoAr": "Placa quente esfriando no ar",
    "resistenciaEletricaEmbaixo": "Resistência elétrica embaixo",
    "topoQuente": "Topo quente"
@@ -1927,6 +1929,9 @@
    "t10MSMateriaSeca": "α = {{v0}}·10⁻⁷ m²/s; matéria seca: c_p = {{v1}} kJ/(kg·K), ρ = {{v2}} kg/m³, k = {{v3}} W/(m·K)",
    "umidadeTipica": "(umidade típica)"
   },
+  "forma": {
+   "mm": "{{v0}} Ø {{v1}} mm"
+  },
   "fwDifPane": {
    "arrheniusEBarrasDeslizantesTempo": "Arrhenius e barras deslizantes <0>(tempo real; o ajuste global em <1>vermelho</1>)</0>",
    "barrasNaRetaDeArrhenius": "Barras na reta de Arrhenius (2 etapas)",
@@ -2132,9 +2137,11 @@
    "conferenciaEm13OutrasFormas": "<0>Conferência</0>: em 13 outras formas e condições, o corte ficou a até 41 % da correlação de Plitt. A pressão ficou a até 20 % em 10 delas; nos corpos de 150 e 250 mm deu 28 % e 37 % a menos, e com a entrada de 18 mm deu 49 % a mais.",
    "cores": "Cores",
    "curvaDeParticaoQuantoDe": "Curva de partição: quanto de cada tamanho sai no apex",
+   "diminuaODiametroDaTubulacao": "Diminua o diâmetro da tubulação de entrada sem mudar a vazão. O que acontece com a velocidade do jato e com o manômetro?",
    "dobreAVazaoQuantoSobe": "Dobre a vazão. Quanto sobe a pressão? E o tamanho de corte, melhora ou piora?",
    "entradaEVortexFinder": "Entrada e vortex finder",
    "escolhaAVelocidadeAxialNas": "Escolha a velocidade axial nas cores. Onde o líquido sobe e onde ele desce?",
+   "figuraEGraficos": "Figura e gráficos",
    "fluidodinamicaComputacionalCfdComVis": "Fluidodinâmica computacional (CFD) com visualização em 3D",
    "hidrocicloneEm3dEmCorte": "Hidrociclone em 3D, em corte, com o mapa de cores do escoamento",
    "limitesPolpaDiluidaSemO": "<0>Limites</0>: polpa diluída, sem o efeito da concentração de sólidos. A água no apex foi calculada em 9 %, contra 4,9 % medidos: use esse valor para comparar projetos, não como previsão. Para projeto real, confirme com ensaio ou CFD 3D completo.",
@@ -2949,6 +2956,11 @@
    "removerReacao": "Remover reação",
    "trefC": "Tref (°C)"
   },
+  "relogio": {
+   "kpa": "{{v0}}{{v1}} kPa",
+   "t70028pxSansSerif": "700 28px sans-serif",
+   "t80030pxSansSerif": "800 30px sans-serif"
+  },
   "renderCharts": {
    "graficos": "Gráficos — {{v0}}",
    "semGraficosParaMostrarSimule": "Sem gráficos para mostrar. Simule e selecione uma coluna, reator, trocador ou extrator."
@@ -3100,7 +3112,6 @@
    "resfriamentoTotalKw": "resfriamento total, kW"
   },
   "rot": {
-   "t60040pxSansSerif": "600 40px sans-serif",
    "t60044pxSansSerif": "600 44px sans-serif"
   },
   "runSimulation": {
@@ -3272,6 +3283,9 @@
   "tbSummary": {
    "abrirOCfdDaTubulacao": "🌊 Abrir o CFD da tubulação (do laminar ao turbulento)",
    "dMm": "D = {{v0}} mm"
+  },
+  "texto": {
+   "t60040pxSansSerif": "600 40px sans-serif"
   },
   "tqHTML": {
    "conferenciaNoLaminarDiferencaDe": "<0>Conferência</0>: no laminar, diferença de até 1 % das correlações de Shah e London. No turbulento, até 10 % de Gnielinski para água, leite e ar com Re entre 10 mil e 100 mil; perto de Re = 4000 chega a cerca de 20 %, e com óleos a quase 30 %.",
@@ -14495,7 +14509,7 @@
    "phDeMisturasMulticomponentes": "pH de misturas multicomponentes",
    "quatroCilindrosGirandoComGasolina": "Quatro cilindros girando com gasolina, etanol, GNV ou GLP. O cálculo acopla o equilíbrio químico à cinética do NO de Zeldovich e compara NOx, CO, hidrocarbonetos e aldeídos com os limites do CONAMA.",
    "referenciaDaCombustaoEDo": "Referência da combustão e do motor: BOSCH NETO, J. C. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. Tese de doutorado, Universidade Federal de Minas Gerais (UFMG), 2012. Orientador: Prof. José Eduardo Mautone Barros.",
-   "vazaoVelocidadeEPressaoDe": "Vazão, velocidade e pressão de entrada, diâmetros do corpo, do apex e do vortex finder e alturas do cilindro e do cone em barras deslizantes. Mapas de cores de velocidade e pressão, partículas em movimento e curva de partição, comparados com a correlação de Plitt."
+   "vazaoVelocidadeEPressaoDe": "Vazão, velocidade e pressão de entrada, com manômetro na tubulação, diâmetros do corpo, da entrada, do apex e do vortex finder e alturas do cilindro e do cone em barras deslizantes. Mapas de cores de velocidade e pressão, partículas em movimento e curva de partição, comparados com a correlação de Plitt."
   },
   "chocolate": {
    "aFabricaDeChocolateDos": "A Fábrica de Chocolate dos Sonhos",
@@ -14641,7 +14655,7 @@
    "novoNa558Fluidodinamica": "<0>🌡️</0> <1>Novo na 5.58:</1> fluidodinâmica computacional (CFD) em tubulação com aquecimento: o calor sai da parede e chega ao centro, com o número de Nusselt <2>→</2>",
    "novoNa560Fluidodinamica": "<0>🟥</0> <1>Novo na 5.60:</1> fluidodinâmica computacional (CFD) em transferência de calor: condução em placa plana 2D, do transiente ao permanente, com isotermas <2>→</2>",
    "pularParaOConteudo": "Pular para o conteúdo",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSÃO 5.60.0</0><1><2>EM TESTES</2></1><3>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia, com Combustão, Motores e Fluidodinâmica Computacional (CFD)</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSÃO 5.61.0</0><1><2>EM TESTES</2></1><3>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia, com Combustão, Motores e Fluidodinâmica Computacional (CFD)</3>",
    "title": "Uso acadêmico e de ensino · versão em fase de testes (ler o aviso)",
    "tutoriaisEPassoAPasso": "🎬 Tutoriais e passo a passo",
    "umSimuladorCompletoDeProcessos": "Um simulador completo de processos industriais, direto no navegador e de graça, agora com <0>fluidodinâmica computacional (CFD)</0>, combustão e motores, além de fluxogramas com reciclos e balanços de massa e energia: destilação com McCabe-Thiele, reatores CSTR e PFR transientes, trocadores de calor, extratores, secadores, cristalizadores, biorreatores, reator de biodiesel, centrífuga, pasteurizador, alto-forno, forno de cimento, silo, sedimentador e digestor kraft contínuos, com mais de 40 mil compostos químicos e 135 exemplos prontos, inclusive o ciclo do combustível nuclear da uraninita às pastilhas de UO₂, os processos completos de mineração de ferro, de uma usina siderúrgica integrada, de uma fábrica de papel e celulose, de uma fábrica de cimento e de duas fábricas de ácido sulfúrico, biodigestor, fabricação de cerveja, cachaça e refrigerante, café solúvel e uma refinaria de petróleo simplificada. Um agente de inteligência artificial conversa sobre o processo, lê figuras e sugere melhorias.",
@@ -15558,7 +15572,7 @@
    "title": "Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>VERSÃO 5.60.0</0><1>EM TESTES</1>"
+   "texto": "SIMULA FÁCIL IA <0>VERSÃO 5.61.0</0><1>EM TESTES</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 a história do diagrama e o artigo original · Marina · 4:02",

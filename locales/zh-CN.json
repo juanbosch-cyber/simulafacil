@@ -1232,11 +1232,12 @@
   "HY_GEO": {
    "alturaDaSecaoConica": "圆锥段高度",
    "comprimentoDoVortexFinder": "溢流管插入长度",
-   "diametroDaEntrada": "入口直径",
+   "diametroDaTubulacaoDeEntrada": "进料管直径",
    "diametroDoApexUnderflow": "底流口直径",
    "diametroDoCorpo": "筒体直径",
    "diametroDoVortexFinderOverflow": "溢流管直径",
-   "mmLevaAsOutrasMedidas": "mm；其他尺寸按比例变化"
+   "mmAVazaoNaoMuda": "mm；流量不变",
+   "mmMudaTodasAsMedidas": "mm；其他尺寸随之改变"
   },
   "HY_PRO": {
    "pressaoNaEntrada": "入口压力",
@@ -1341,6 +1342,7 @@
    "temperaturaInicialDaPlaca": "平板初始温度"
   },
   "PC_EX": {
+   "paredeComUmLadoQuente": "一侧热、另一侧冷的墙体",
    "placaQuenteEsfriandoNoAr": "热板在空气中冷却",
    "resistenciaEletricaEmbaixo": "底部电加热",
    "topoQuente": "上边加热"
@@ -1927,6 +1929,9 @@
    "t10MSMateriaSeca": "α = {{v0}}·10⁻⁷ m²/s；干物质：c_p = {{v1}} kJ/(kg·K)，ρ = {{v2}} kg/m³，k = {{v3}} W/(m·K)",
    "umidadeTipica": "（典型含水率）"
   },
+  "forma": {
+   "mm": "{{v0}} Ø {{v1}} mm"
+  },
   "fwDifPane": {
    "arrheniusEBarrasDeslizantesTempo": "Arrhenius 与滑动条 <0>（实时；全局拟合以<1>红色</1>显示）</0>",
    "barrasNaRetaDeArrhenius": "滑动条设为 Arrhenius 直线（两步法）",
@@ -2132,9 +2137,11 @@
    "conferenciaEm13OutrasFormas": "<0>核对</0>：在另外 13 种形状和工况下，分割粒径与 Plitt 关联式相差最多 41 %。其中 10 种的压力相差不超过 20 %；筒体为 150 和 250 mm 时分别低 28 % 和 37 %，入口为 18 mm 时高 49 %。",
    "cores": "颜色",
    "curvaDeParticaoQuantoDe": "分配曲线：各粒径从底流口排出的比例",
+   "diminuaODiametroDaTubulacao": "在流量不变的情况下减小进料管直径。射流速度和压力表会如何变化？",
    "dobreAVazaoQuantoSobe": "把流量加倍。压力上升多少？分割粒径变好还是变差？",
    "entradaEVortexFinder": "入口和溢流管",
    "escolhaAVelocidadeAxialNas": "在颜色中选择轴向速度。液体在哪里上升，在哪里下降？",
+   "figuraEGraficos": "图形与图表",
    "fluidodinamicaComputacionalCfdComVis": "计算流体力学（CFD），三维可视化",
    "hidrocicloneEm3dEmCorte": "三维水力旋流器剖视图，带流场彩色云图",
    "limitesPolpaDiluidaSemO": "<0>局限</0>：稀矿浆，不考虑固体浓度的影响。底流口的水计算值为 9 %，实测为 4.9 %：该值只用于比较设计，不作预测。实际设计请用试验或完整三维 CFD 确认。",
@@ -2949,6 +2956,11 @@
    "removerReacao": "删除反应",
    "trefC": "Tref（°C）"
   },
+  "relogio": {
+   "kpa": "{{v0}}{{v1}} kPa",
+   "t70028pxSansSerif": "700 28px sans-serif",
+   "t80030pxSansSerif": "800 30px sans-serif"
+  },
   "renderCharts": {
    "graficos": "图表 — {{v0}}",
    "semGraficosParaMostrarSimule": "没有可显示的图表。请运行模拟并选择塔、反应器、换热器或萃取器。"
@@ -3100,7 +3112,6 @@
    "resfriamentoTotalKw": "总冷却量，kW"
   },
   "rot": {
-   "t60040pxSansSerif": "600 40px sans-serif",
    "t60044pxSansSerif": "600 44px sans-serif"
   },
   "runSimulation": {
@@ -3272,6 +3283,9 @@
   "tbSummary": {
    "abrirOCfdDaTubulacao": "🌊 打开管道 CFD（从层流到湍流）",
    "dMm": "D = {{v0}} mm"
+  },
+  "texto": {
+   "t60040pxSansSerif": "600 40px sans-serif"
   },
   "tqHTML": {
    "conferenciaNoLaminarDiferencaDe": "<0>验证</0>：层流与 Shah 和 London 关联式相差不超过 1 %。湍流中，水、牛奶和空气在 Re 1 万至 10 万时与 Gnielinski 相差不超过 10 %；Re = 4000 附近约 20 %，油类接近 30 %。",
@@ -14495,7 +14509,7 @@
    "phDeMisturasMulticomponentes": "多组分混合物的 pH",
    "quatroCilindrosGirandoComGasolina": "四缸运转，可用汽油、乙醇、CNG 或 LPG。计算把化学平衡与 Zeldovich NO 动力学耦合，并将 NOx、CO、碳氢化合物和醛类与巴西 CONAMA 限值比较。",
    "referenciaDaCombustaoEDo": "燃烧和发动机的参考文献：BOSCH NETO, J. C. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. 博士论文，Universidade Federal de Minas Gerais (UFMG)，2012。导师：José Eduardo Mautone Barros 教授。",
-   "vazaoVelocidadeEPressaoDe": "用滑块调节流量、入口速度和压力，筒体、底流口和溢流管直径，以及圆柱段和圆锥段高度。速度和压力云图、运动的颗粒和分配曲线，并与 Plitt 关联式比较。"
+   "vazaoVelocidadeEPressaoDe": "进料流量、速度和压力（管道上带压力表），筒体、进料口、底流口和溢流管的直径，以及圆柱段和圆锥段的高度，都可用滑块调节。速度和压力彩色云图、运动颗粒和分配曲线，并与 Plitt 关联式对比。"
   },
   "chocolate": {
    "aFabricaDeChocolateDos": "梦幻巧克力工厂",

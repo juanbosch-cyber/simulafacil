@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Página gerada por tools/referencias/gerar.js (não editar à mão) -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#073b4c">
+<script>/* tema claro/escuro: a escolha fica salva no navegador e vale para todas as páginas do site.
+   Sem escolha salva, segue o tema do celular ou do computador. Os botões com data-theme-toggle trocam o tema. */
+(function () {
+  var d = document.documentElement, K = 'sf-tema', mq = window.matchMedia ? matchMedia('(prefers-color-scheme: dark)') : null;
+  function salvo() { try { var t = localStorage.getItem(K); return t === 'dark' || t === 'light' ? t : null; } catch (e) { return null; } }
+  function sistema() { return mq && mq.matches ? 'dark' : 'light'; }
+  function mostra() {
+    var esc = d.getAttribute('data-theme') === 'dark';
+    var bs = document.querySelectorAll('[data-theme-toggle]');
+    for (var i = 0; i < bs.length; i++) { bs[i].setAttribute('aria-pressed', esc ? 'true' : 'false'); bs[i].title = esc ? 'Modo escuro ligado: toque para voltar ao claro' : 'Ligar o modo escuro'; }
+  }
+  function aplica(t, guarda) {
+    if (guarda) { try { localStorage.setItem(K, t); } catch (e) {} }
+    if (d.getAttribute('data-theme') === t) { mostra(); return; }
+    d.setAttribute('data-theme', t); mostra();
+    try { window.dispatchEvent(new CustomEvent('sf-tema', { detail: t })); } catch (e) {}
+  }
+  d.setAttribute('data-theme', salvo() || sistema());
+  if (mq) { var muda = function () { if (!salvo()) aplica(sistema()); }; if (mq.addEventListener) mq.addEventListener('change', muda); else if (mq.addListener) mq.addListener(muda); }
+  window.addEventListener('storage', function (e) { if (e.key === K) aplica(salvo() || sistema()); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-theme-toggle]');
+    if (b) aplica(d.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+  });
+  document.addEventListener('DOMContentLoaded', mostra);
+})();
+</script>
+<title>Referências bibliográficas do SIMULA FÁCIL IA: a base teórica dos exemplos</title>
+<meta name="description" content="Base teórica dos 135 exemplos do SIMULA FÁCIL IA: 113 livros, artigos e teses de engenharia química, com DOI quando existe.">
+<link rel="canonical" href="https://juanbosch-cyber.github.io/simulafacil/referencias.html">
+<link rel="icon" href="icon-192.png">
+<!-- fontes:inicio (gerado por tools/i18n/fontes-locais.js; não editar à mão) -->
+<style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fontes/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:400;src:url(fontes/ibm-plex-sans-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fontes/ibm-plex-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:500;src:url(fontes/ibm-plex-sans-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fontes/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-display:swap;font-weight:600;src:url(fontes/ibm-plex-sans-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:800;src:url(fontes/nunito-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:800;src:url(fontes/nunito-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:900;src:url(fontes/nunito-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Nunito';font-style:normal;font-display:swap;font-weight:900;src:url(fontes/nunito-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
+<!-- fontes:fim -->
+<style>
+:root { --ink: #11262d; --muted: #4d6168; --line: #d6e1e4; --bg: #f3f8f8; --panel: #fff; --teal: #08706e; --tap: 44px; --fun: "Nunito", "Segoe UI", sans-serif; --body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif; color-scheme: light; }
+:root[data-theme="dark"] { --ink: #e3ecef; --muted: #9db0b7; --line: #2a3a41; --bg: #0f1619; --panel: #162126; --teal: #2fd1c5; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+a { color: var(--teal); }
+.topo { background: linear-gradient(105deg, #073b4c 0%, #0a6f86 55%, #0a8f8c 100%); color: #fff; }
+.barra { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; }
+.volta { color: #fff; text-decoration: none; font: 800 17px var(--fun); min-height: var(--tap); display: inline-flex; align-items: center; margin-right: auto; }
+.theme-btn { display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 1px solid rgba(255,255,255,.4); border-radius: 99px; background: rgba(255,255,255,.15); color: #fff; cursor: pointer; }
+.theme-btn svg { width: 22px; height: 22px; }
+:root[data-theme="dark"] .theme-btn .i-moon, :root:not([data-theme="dark"]) .theme-btn .i-sun { display: none; }
+.capa { max-width: 1080px; margin: 0 auto; padding: 18px 16px 30px; }
+h1 { font: 900 clamp(28px, 5vw, 42px)/1.12 var(--fun); margin: 0 0 10px; }
+.capa p { margin: 0; max-width: 68ch; color: #dff1f2; }
+main { max-width: 1080px; margin: 0 auto; padding: 24px 16px 48px; }
+h2 { font: 900 24px/1.2 var(--fun); margin: 32px 0 10px; scroll-margin-top: 12px; }
+h3 { font: 800 18px/1.3 var(--fun); margin: 24px 0 6px; }
+.indice { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.indice a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 600; }
+.exs { list-style: none; margin: 0; padding: 0 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.exs li { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 24px; align-items: center; border-bottom: 1px solid var(--line); padding: 4px 0; }
+.exs li:last-child { border-bottom: 0; }
+.exs .ex { display: flex; align-items: center; min-height: var(--tap); font-weight: 500; }
+.base { color: var(--muted); } .base a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.obras { list-style: none; margin: 0; padding: 0; }
+.obras li { padding: 10px 14px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; scroll-margin-top: 12px; max-width: 92ch; }
+.obras li:target { background: var(--panel); outline: 2px solid var(--teal); border-radius: 10px; }
+.obras a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 14px; }
+@media (max-width: 700px) { .exs li { grid-template-columns: minmax(0, 1fr); padding: 8px 0; } }
+</style>
+</head>
+<body>
+<div class="topo">
+  <div class="barra"><a class="volta" href="index.html">← SIMULA FÁCIL IA</a><button type="button" class="theme-btn" data-theme-toggle aria-pressed="false" aria-label="Modo escuro" title="Ligar o modo escuro"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.7A8.4 8.4 0 0 1 9.3 3.8a8.4 8.4 0 1 0 10.9 10.9z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3" fill="currentColor"/><path d="M12 2.4v2.4M12 19.2v2.4M2.4 12h2.4M19.2 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M5.2 18.8l1.7-1.7M17.1 6.9l1.7-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+  <div class="capa">
+    <h1>Referências bibliográficas</h1>
+    <p>De onde vem a base teórica de cada um dos 135 exemplos do simulador: uma ou duas obras por exemplo.</p>
+  </div>
+</div>
+<main>
+<ul class="indice"><li><a href="#exemplos">Por exemplo</a></li><li><a href="#lista">Lista das 113 obras</a></li></ul>
+<p>As obras dão as equações e os métodos. Os dados de entrada dos exemplos são, em geral, valores típicos escolhidos para o ensino; quando um dado vem de um trabalho específico, o texto do exemplo diz qual.</p>
+<h2 id="exemplos">Base teórica por exemplo</h2>
+<h3>Destilação e colunas</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=etoh-mccabe">Destilação etanol/água</a><span class="base"><a href="#mccabethiele">McCabe e Thiele (1925)</a> · <a href="#mccabe">McCabe et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=energia-coluna">Pré-aquecimento com corrente de energia (100 kW) + destilação etanol/água</a><span class="base"><a href="#mccabe">McCabe et al. (2005)</a> · <a href="#renon">Renon e Prausnitz (1968)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=mccabe-refluxo">McCabe–Thiele com barras deslizantes do refluxo e do pré-aquecedor (100 kW): energia e refluxo ótimo, etanol/água</a><span class="base"><a href="#mccabethiele">McCabe e Thiele (1925)</a> · <a href="#mccabe">McCabe et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=coluna-mccabe-preaquecida">Coluna McCabe–Thiele com pré-aquecedor embutido (100 kW na carga, sem heater externo): etanol/água</a><span class="base"><a href="#mccabethiele">McCabe e Thiele (1925)</a> · <a href="#mccabe">McCabe et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=extractive">Destilação extrativa etanol/água com etilenoglicol</a><span class="base"><a href="#seader">Seader et al. (2011)</a> · <a href="#renon">Renon e Prausnitz (1968)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=fug">Coluna shortcut BTX (Fenske–Underwood–Gilliland)</a><span class="base"><a href="#seader">Seader et al. (2011)</a> · <a href="#perry">Green e Southard (2019)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=acido-nitrico-azeotropo">Ácido nítrico: destilação de solução diluída esbarra no azeótropo de máxima ebulição (~68 %)</a><span class="base"><a href="#thiemann">Thiemann et al. (2000)</a> · <a href="#perry">Green e Southard (2019)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=ponchon-savarit">Destilação binária pelo método de Ponchon–Savarit (diagrama entalpia–composição): benzeno / tolueno</a><span class="base"><a href="#treybal">Treybal (1980)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=r410a-destilacao-extrativa-li">Destilação extrativa do R-410A com o líquido iônico [C2mim][Tf2N] (Asensio-Delgado e outros, 2020, fig. 9 e tabela 5): coluna de 28 estágios a 10 bar, flashes a 1 e 0,1 bar, bomba e resfriador</a><span class="base"><a href="#asensio">Asensio-Delgado et al. (2020)</a> · <a href="#renon">Renon e Prausnitz (1968)</a></span></li>
+</ul>
+<h3>Flash, extração, absorção e adsorção</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=flash">Flash com reciclo (benzeno/tolueno)</a><span class="base"><a href="#svna">Smith et al. (2005)</a> · <a href="#seader">Seader et al. (2011)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=lle">Extração líquido-líquido: acetona da água com tolueno</a><span class="base"><a href="#treybal">Treybal (1980)</a> · <a href="#fredenslund">Fredenslund et al. (1975)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=leach">Lixiviação de óleo de soja com hexano (sólido-líquido)</a><span class="base"><a href="#treybal">Treybal (1980)</a> · <a href="#geankoplis">Geankoplis (2003)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=gas">Compressão, refrigeração e absorção de gás (Peng-Robinson)</a><span class="base"><a href="#peng">Peng e Robinson (1976)</a> · <a href="#seader">Seader et al. (2011)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=adsorcao-mn">Adsorção de Mn²⁺ em leito fixo</a><span class="base"><a href="#ruthven">Ruthven (1984)</a> · <a href="#foo">Foo e Hameed (2010)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=ell-ternario">Extração L-L parcialmente miscível</a><span class="base"><a href="#treybal">Treybal (1980)</a> · <a href="#seader">Seader et al. (2011)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=co2-liquido-ionico">Captura de CO₂ com líquido iônico [C4mim][NTf2]</a><span class="base"><a href="#gross1">Gross e Sadowski (2001)</a> · <a href="#alfnaish">Al-Fnaish e Lue (2017)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=metanol-agua-pcsaft">Flash de metanol + água com PC-SAFT (moléculas que se associam por ligações de hidrogênio)</a><span class="base"><a href="#gross1">Gross e Sadowski (2001)</a> · <a href="#gross2">Gross e Sadowski (2002)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=metanol-agua-softsaft">Flash de metanol + água com soft-SAFT (cadeia de Lennard-Jones com associação)</a><span class="base"><a href="#blas">Blas e Vega (1997)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=r410a-liquido-ionico-softsaft">Separação do R-410A (R-32 + R-125) com o líquido iônico [C2mim][Tf2N]</a><span class="base"><a href="#asensio">Asensio-Delgado et al. (2020)</a> · <a href="#blas">Blas e Vega (1997)</a></span></li>
+</ul>
+<h3>Reatores, cinética e controle</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=pid-cstr">Controle PID não linear de um CSTR contínuo (sintonia ao vivo de Kp, Ki e Kd com barras deslizantes)</a><span class="base"><a href="#appris">Bosch Neto (2019)</a> · <a href="#seborg">Seborg et al. (2011)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cstr">CSTR transiente com camisa (A → B exotérmica)</a><span class="base"><a href="#appris">Bosch Neto (2019)</a> · <a href="#fogler">Fogler (2016)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=pfr">PFR transiente (v₀ = 2 L/s, CA0 = 5 mol/L, k = 0,035 s⁻¹)</a><span class="base"><a href="#appris">Bosch Neto (2019)</a> · <a href="#fogler">Fogler (2016)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cinetica-van-de-vusse-bequette">Cinética química: reação de Van de Vusse (Bequette)</a><span class="base"><a href="#bequette">Bequette (1998)</a> · <a href="#vandevusse">Van de Vusse (1964)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cinetica-serie-ajuste-k">Cinética química: reações em série A → B → C (batelada) com dados a 25, 35 e 45 °C</a><span class="base"><a href="#fogler">Fogler (2016)</a> · <a href="#levenspiel">Levenspiel (1999)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cinetica-paralela-seletividade">Cinética química: reações paralelas A → B e A → C</a><span class="base"><a href="#fogler">Fogler (2016)</a> · <a href="#levenspiel">Levenspiel (1999)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cinetica-van-de-vusse-calor">Cinética química: Van de Vusse com temperatura e calor liberado (Klatt e Engell)</a><span class="base"><a href="#klatt">Klatt e Engell (1998)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=embalagem-o2">Embalagem com reação interna</a><span class="base"><a href="#crank">Crank (1975)</a> · <a href="#robertson">Robertson (2013)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=gibbs-reforma">Reator de Gibbs</a><span class="base"><a href="#svna">Smith et al. (2005)</a> · <a href="#smithmissen">Smith e Missen (1982)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=nox-oxidacao">NOx: oxidação 2 NO + O₂ → 2 NO₂ e dimerização 2 NO₂ ⇌ N₂O₄ (reator de Gibbs, fábrica de ácido nítrico)</a><span class="base"><a href="#thiemann">Thiemann et al. (2000)</a> · <a href="#svna">Smith et al. (2005)</a></span></li>
+</ul>
+<h3>Combustão e motores</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=combustao-especies-tese">Combustão da gasolina: previsão de 22 espécies químicas a 1300 K e 50 atm, com os pontos da Figura 5.1 da tese (barras de temperatura, pressão e PHI)</a><span class="base"><a href="#tese">Bosch Neto (2012)</a> · <a href="#ferguson">Ferguson e Kirkpatrick (2001)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=motor-otto-no-zeldovich">MOTOR OTTO – Acoplamento cinética química e equilíbrio químico: NO por ângulo do virabrequim, com pistão animado (barras de rotação, PHI e etanol)</a><span class="base"><a href="#tese">Bosch Neto (2012)</a> · <a href="#heywood">Heywood (1988)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=motor-otto-completo">Motor Otto completo em 3D: tanque com gasolina e etanol, injeção eletrônica com sonda lambda, motor girando e catalisador, da partida a frio ao regime permanente (limites do PROCONVE/CONAMA)</a><span class="base"><a href="#tese">Bosch Neto (2012)</a> · <a href="#heywood">Heywood (1988)</a></span></li>
+</ul>
+<h3>CFD (fluidodinâmica computacional)</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=cfd-tubulacao">Fluidodinâmica computacional (CFD): escoamento em tubulação sem aquecimento, do laminar ao turbulento, com barra de Reynolds, perfil do transiente ao permanente e mapa de cores da velocidade (água, leite, azeite, glicerina)</a><span class="base"><a href="#versteeg">Versteeg e Malalasekera (2007)</a> · <a href="#white">White (2011)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cfd-placa-plana">CFD: transferência de calor por condução em placa plana (2D), do transiente ao permanente, com mapa de temperatura, isotermas, materiais e lados com temperatura fixa, convecção, fluxo ou isolados</a><span class="base"><a href="#versteeg">Versteeg e Malalasekera (2007)</a> · <a href="#incropera">Bergman et al. (2011)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cfd-hidrociclone">Fluidodinâmica computacional (CFD): hidrociclone em 3D, com separação de partículas menos densas e mais densas, mapas de cores de velocidade e pressão e barras de vazão, pressão, diâmetros e alturas, comparado com a correlação de Plitt</a><span class="base"><a href="#hsieh">Hsieh e Rajamani (1991)</a> · <a href="#plitt">Plitt (1976)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cfd-tubo-aquecido">Fluidodinâmica computacional (CFD): escoamento em tubulação com aquecimento, laminar ou turbulento, com mapa de temperatura do transiente ao permanente, número de Nusselt e comparação com correlações (água, leite, ar, azeite, glicerina)</a><span class="base"><a href="#incropera">Bergman et al. (2011)</a> · <a href="#gnielinski">Gnielinski (1976)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cfd-cavidade-tampa">Fluidodinâmica computacional (CFD): cavidade com parede superior móvel (Navier-Stokes 2D), com escoamento animado, número de Reynolds, malha e comparação com Ghia et al. (1982)</a><span class="base"><a href="#ghia">Ghia et al. (1982)</a> · <a href="#versteeg">Versteeg e Malalasekera (2007)</a></span></li>
+</ul>
+<h3>Bioprocessos</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=biorreatores-tosetto">Bioprocesso: 3 biorreatores contínuos em série com a equação de Tosetto (mosto + mosto extra → vinho e CO₂)</a><span class="base"><a href="#castro">Castro e Bosch Neto (2021)</a> · <a href="#shuler">Shuler e Kargi (2002)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=biorreator-tosetto-um">Bioprocesso: um biorreator contínuo (quimiostato) com a equação de Tosetto</a><span class="base"><a href="#castro">Castro e Bosch Neto (2021)</a> · <a href="#shuler">Shuler e Kargi (2002)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=biorreatores-dois-serie">Bioprocesso: dois biorreatores contínuos em série com a equação de Tosetto (mosto extra no 2º)</a><span class="base"><a href="#castro">Castro e Bosch Neto (2021)</a> · <a href="#shuler">Shuler e Kargi (2002)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=biorreator-monod">Bioprocesso: biorreator contínuo (quimiostato) com a equação de Monod, S. cerevisiae (banco de microrganismos)</a><span class="base"><a href="#monod">Monod (1949)</a> · <a href="#shuler">Shuler e Kargi (2002)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=biorreator-verhulst">Bioprocesso: biorreator contínuo (quimiostato) com a equação de Verhulst (logística)</a><span class="base"><a href="#shuler">Shuler e Kargi (2002)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=biodiesel-transesterificacao">Bioprocesso: reator de biodiesel contínuo (CSTR)</a><span class="base"><a href="#noureddini">Noureddini e Zhu (1997)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=biodigestor-rural">Bioprocesso: biodigestor rural (modelo indiano)</a><span class="base"><a href="#chen">Chen e Hashimoto (1978)</a> · <a href="#ipcc2006">IPCC (2006)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=biodigestor-granja-suinos">Bioprocesso: biodigestor aquecido de uma granja de suínos (35 °C, cinética de Chen e Hashimoto)</a><span class="base"><a href="#chen">Chen e Hashimoto (1978)</a> · <a href="#ipcc2006">IPCC (2006)</a></span></li>
+</ul>
+<h3>Alimentos e bebidas</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=fabrica-chocolate">A Fábrica de Chocolate dos Sonhos: do cacau à barra de chocolate ao leite</a><span class="base"><a href="#beckett">Beckett et al. (2017)</a> · <a href="#miller">Miller et al. (2008)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=usina-acucar-etanol">Usina de açúcar, etanol e energia: da cana ao açúcar VHP, ao etanol anidro e hidratado e à eletricidade do bagaço</a><span class="base"><a href="#hugot">Hugot (1986)</a> · <a href="#rein">Rein (2007)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=evaporador-tomate">Evaporador de duplo efeito: suco de tomate de 5,5 % a 28 % de sólidos (extrato), com vácuo no último efeito e c_p do alimento por Choi e Okos</a><span class="base"><a href="#geankoplis">Geankoplis (2003)</a> · <a href="#choi">Choi e Okos (1986)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=polpa-banana-concentrada">Polpa de banana concentrada: linha completa</a><span class="base"><a href="#fellows">Fellows (2017)</a> · <a href="#choi">Choi e Okos (1986)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=palmito-conserva">Palmito em conserva: toletes de pupunha → branqueamento e resfriamento → salmoura ácida quente → envase em vidro → autoclave a 100 °C (pH ≤ 4,5), comparada com os 12D de C. botulinum que o palmito sem acidificar exigiria</a><span class="base"><a href="#stumbo">Stumbo (1973)</a> · <a href="#fellows">Fellows (2017)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=laticinio-completo">Laticínio completo: leite cru → refrigerador → pasteurizador HTST → centrífuga → creme → batedeira (manteiga) e leite desnatado → evaporador de triplo efeito → spray dryer (leite em pó)</a><span class="base"><a href="#walstra">Walstra et al. (2006)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=centrifuga-leite">Centrífuga desnatadeira: leite integral → creme de leite + leite desnatado (módulos do programa original em Flash de Gustavo Brito e Juan Bosch)</a><span class="base"><a href="#walstra">Walstra et al. (2006)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=degomagem-oleo-soja">Óleo de soja: degomagem com água em centrífuga de discos → óleo degomado e gomas secas a vácuo → lecitina de soja</a><span class="base"><a href="#obrien">O'Brien (2009)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=refrigerante-processo">Bebidas: fabricação de refrigerante de cola</a><span class="base"><a href="#steen">Steen e Ashurst (2006)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cerveja-processo">Bebidas: fabricação de cerveja</a><span class="base"><a href="#briggs">Briggs et al. (2004)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cachaca-processo">Bebidas: fabricação de cachaça</a><span class="base"><a href="#castro">Castro e Bosch Neto (2021)</a> · <a href="#mccabe">McCabe et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cafe-soluvel">Bebidas: café solúvel</a><span class="base"><a href="#clarke">Clarke e Macrae (1987)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=refino-acucar">Açúcar: refino do açúcar cristal</a><span class="base"><a href="#chou">Chou (2000)</a> · <a href="#hugot">Hugot (1986)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=ph-salmoura-azeitona">Equilíbrio iônico: pH da salmoura de azeitona</a><span class="base"><a href="#butler">Butler (1998)</a> · <a href="#garrido">Garrido Fernández et al. (1997)</a></span></li>
+</ul>
+<h3>Secagem, evaporação e cristalização</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=secador-bandejas">Secador de bandejas contínuo (túnel): secagem de um alimento, curvas X × t e taxa de secagem × X</a><span class="base"><a href="#geankoplis">Geankoplis (2003)</a> · <a href="#mccabe">McCabe et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=spray-dryer-leite">Spray dryer contínuo: leite (balanços de ar e energia, carta psicrométrica, partícula e altura da câmara)</a><span class="base"><a href="#masters">Masters (1991)</a> · <a href="#walstra">Walstra et al. (2006)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=liofilizador-esteira">Liofilizador contínuo com esteira: tempo de residência, comprimento do túnel e potência de sublimação</a><span class="base"><a href="#ratti">Ratti (2001)</a> · <a href="#mujumdar">Mujumdar (2014)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=secador-micro-ondas">Secador de micro-ondas contínuo: fatias de maçã numa esteira, potência dos magnétrons, consumo de energia e comprimento do túnel</a><span class="base"><a href="#zhang">Zhang et al. (2006)</a> · <a href="#mujumdar">Mujumdar (2014)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=secador-solar-abacaxi">Secador solar contínuo (túnel misto): abacaxi com propriedades de alimento (Choi e Okos), coletor solar, tempo de secagem em dias de sol e tamanho do túnel</a><span class="base"><a href="#duffie">Duffie e Beckman (2013)</a> · <a href="#choi">Choi e Okos (1986)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=secador-solar-lodo">Secador solar em batelada: lodo de fábrica de celulose (ETE), secagem ao longo dos dias e comparação com o sol aberto</a><span class="base"><a href="#duffie">Duffie e Beckman (2013)</a> · <a href="#mujumdar">Mujumdar (2014)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cristalizador-msmpr">Cristalizador contínuo MSMPR: produção, tempo de residência, nucleação e distribuição de tamanhos (soluto genérico)</a><span class="base"><a href="#randolph">Randolph e Larson (1988)</a> · <a href="#mccabe">McCabe et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cristalizador-kno3">Cristalizador contínuo por resfriamento de KNO₃: rendimento, calor retirado e tamanhos dos cristais (MSMPR)</a><span class="base"><a href="#randolph">Randolph e Larson (1988)</a> · <a href="#mullin">Mullin (2001)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=evaporador-simples">Evaporador de simples efeito: solução salina de 1,0 % a 1,5 % (Exemplo 8.4-1 de Geankoplis)</a><span class="base"><a href="#geankoplis">Geankoplis (2003)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=evaporador-duplo">Evaporador de duplo efeito: solução de açúcar de 10 % a 50 % (compare com o triplo efeito)</a><span class="base"><a href="#geankoplis">Geankoplis (2003)</a> · <a href="#mccabe">McCabe et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=evaporador-energia">Evaporador de triplo efeito com saída de energia: o calor latente do vapor de cada efeito aquece o seguinte (solução de açúcar de 10 % a cerca de 50 %)</a><span class="base"><a href="#geankoplis">Geankoplis (2003)</a> · <a href="#mccabe">McCabe et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=evaporador-triplo">Evaporador de triplo efeito: solução de açúcar de 10 % a 50 % (alimentação para a frente)</a><span class="base"><a href="#geankoplis">Geankoplis (2003)</a> · <a href="#mccabe">McCabe et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cinetica-secagem-maca">Cinética de secagem: fatias de maçã a 60 °C</a><span class="base"><a href="#midilli">Midilli et al. (2002)</a> · <a href="#mujumdar">Mujumdar (2014)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=carta-psicrometrica-ar-condicionado">Carta psicrométrica: ar-condicionado</a><span class="base"><a href="#ashrae">ASHRAE (2017)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=carta-psicrometrica-secagem-altitude">Carta psicrométrica: ar a 900 m de altitude aquecido de 22 °C para 60 °C antes do secador (bulbo seco + bulbo úmido)</a><span class="base"><a href="#ashrae">ASHRAE (2017)</a></span></li>
+</ul>
+<h3>Termodinâmica: ciclos e processos com água</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=ciclo-rankine-simples">Termodinâmica: ciclo de Rankine simples com água</a><span class="base"><a href="#moran">Moran et al. (2011)</a> · <a href="#iapws">Wagner et al. (2000)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=calorimetro-estrangulamento">Termodinâmica: válvula de estrangulamento com vapor úmido</a><span class="base"><a href="#moran">Moran et al. (2011)</a> · <a href="#iapws">Wagner et al. (2000)</a></span></li>
+</ul>
+<h3>Calor, bombeamento, vapor e refrigeração</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=bomba-afogada">Projeto de bombeamento: bomba afogada, válvulas (retenção, gaveta), aço × PVC, curvas H–Q e NPSH</a><span class="base"><a href="#macintyre">Macintyre (1997)</a> · <a href="#white">White (2011)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=gerador-vapor-cavaco">Gerador de vapor a cavaco de eucalipto: média pressão com economizador, pré-aquecedor de ar e condensador acoplado (saída energética)</a><span class="base"><a href="#kitto">Kitto e Stultz (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cogeracao-biomassa">Cogeração a biomassa: gerador de vapor a casca e gás (100 bar, 520 °C) com turbina de extração (10 bar) e escape de contrapressão (4,5 bar)</a><span class="base"><a href="#kitto">Kitto e Stultz (2005)</a> · <a href="#moran">Moran et al. (2011)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=hx">Trocadores de calor casco e tubo + placas</a><span class="base"><a href="#incropera">Bergman et al. (2011)</a> · <a href="#kern">Kern (1950)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=refrig">Chiller de água gelada com R-134a (refrigerador: ciclo de compressão de vapor e diagrama P–h)</a><span class="base"><a href="#stoecker">Stoecker e Jones (1982)</a> · <a href="#ashrae">ASHRAE (2017)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cag-shopping-torre">Utilidades: central de água gelada de um shopping grande</a><span class="base"><a href="#stoecker">Stoecker e Jones (1982)</a> · <a href="#ashrae">ASHRAE (2017)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=r407c-evaporador">Refrigerante R-407C (R-32/R-125/R-134a) com Peng-Robinson: válvula de expansão e evaporador, com o deslizamento de temperatura da mistura zeotrópica</a><span class="base"><a href="#peng">Peng e Robinson (1976)</a> · <a href="#ashrae">ASHRAE (2017)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=eolica-x-solar">Energias renováveis: aerogerador × usina fotovoltaica no litoral do Ceará</a><span class="base"><a href="#manwell">Manwell et al. (2009)</a> · <a href="#duffie">Duffie e Beckman (2013)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=itaipu">Energia elétrica: usina hidrelétrica de Itaipu no rio Paraná</a><span class="base"><a href="#souza">Souza et al. (2009)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=fontes-1000-mw">Energia elétrica: quatro fontes com 1 000 MW cada</a><span class="base"><a href="#ipcc2014">Schlömer et al. (2014)</a> · <a href="#manwell">Manwell et al. (2009)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=datacenter-ia-eolica">Datacenter de IA no oeste do Texas resfriado a água, com parque eólico</a><span class="base"><a href="#lbnl">Shehabi et al. (2024)</a> · <a href="#manwell">Manwell et al. (2009)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=mega-datacenter-nuclear-mar">Mega datacenter de IA de 10 GW no litoral do Rio de Janeiro: usina nuclear com 8 reatores PWR, eólica, solar e ondas, e resfriamento com água do mar (sem gastar água doce)</a><span class="base"><a href="#lbnl">Shehabi et al. (2024)</a> · <a href="#lamarsh">Lamarsh e Baratta (2001)</a></span></li>
+</ul>
+<h3>Água e efluentes</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=eta-convencional">Estação de tratamento de água (ETA) convencional para uma cidade de 100 mil habitantes</a><span class="base"><a href="#dibernardo">Di Bernardo e Dantas (2005)</a> · <a href="#crittenden">Crittenden et al. (2012)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=ete-refrigerantes-daf-fosforo">ETE de refrigerantes: lodos ativados, precipitação química de fósforo (WWP) com alumínio e flotação por ar dissolvido (DAF)</a><span class="base"><a href="#metcalf">Metcalf &amp; Eddy et al. (2014)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=ajuste-adsorcao-azul-metileno">Ajuste de adsorção: azul de metileno em carvão ativado</a><span class="base"><a href="#foo">Foo e Hameed (2010)</a> · <a href="#ruthven">Ruthven (1984)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=metais-carvoes-pb">Metais pesados em carvões: chumbo (Pb²⁺) em carvão de osso</a><span class="base"><a href="#foo">Foo e Hameed (2010)</a> · <a href="#ho">Ho e McKay (1999)</a></span></li>
+</ul>
+<h3>Mineração, metalurgia e sólidos</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=litio-espodumenio-bateria">Lítio de Minas Gerais: do espodumênio ao carbonato e ao hidróxido de lítio grau bateria</a><span class="base"><a href="#meshram">Meshram et al. (2014)</a> · <a href="#wills">Wills e Finch (2016)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=terras-raras-argila-ionica">Terras raras de Minas Gerais: da argila iônica ao óxido de Pr-Nd para ímãs</a><span class="base"><a href="#moldoveanu">Moldoveanu e Papangelakis (2012)</a> · <a href="#gupta">Gupta e Krishnamurthy (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=aluminio-bauxita">Alumínio: da bauxita à alumina (processo Bayer) e ao metal (cubas Hall-Héroult)</a><span class="base"><a href="#bayer">Authier-Martin et al. (2001)</a> · <a href="#grjotheim">Grjotheim e Kvande (1993)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=zinco-blenda-metal">Zinco: da blenda ao metal</a><span class="base"><a href="#sinclair">Sinclair (2005)</a> · <a href="#king">King et al. (2013)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=ouro-cil-fluxograma">Ouro: do minério ao doré</a><span class="base"><a href="#marsden">Marsden e House (2006)</a> · <a href="#wills">Wills e Finch (2016)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=ouro-cil-arsenio-ete">Ouro com arsenopirita: rota completa do minério ao doré e ETE de arsênio</a><span class="base"><a href="#marsden">Marsden e House (2006)</a> · <a href="#riveros">Riveros et al. (2001)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=mineracao-ferro-completo">Mineração: processo completo do minério de ferro</a><span class="base"><a href="#wills">Wills e Finch (2016)</a> · <a href="#araujo">Araujo et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=siderurgia-usina-integrada">Siderurgia: usina integrada completa</a><span class="base"><a href="#ghosh">Ghosh e Chatterjee (2008)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=oxigenio-liquido-siderurgia">Liquefação do oxigênio: usina de oxigênio gasoso e líquido</a><span class="base"><a href="#smithklosek">Smith e Klosek (2001)</a> · <a href="#peng">Peng e Robinson (1976)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=alto-forno">Siderurgia: alto-forno contínuo</a><span class="base"><a href="#ghosh">Ghosh e Chatterjee (2008)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=silo-tremonha">Sólidos: silo com tremonha cônica em operação contínua</a><span class="base"><a href="#beverloo">Beverloo et al. (1961)</a> · <a href="#jenike">Jenike (1964)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=sedimentador-continuo">Sólidos: sedimentador contínuo (espessador)</a><span class="base"><a href="#talmadge">Talmage e Fitch (1955)</a> · <a href="#mccabe">McCabe et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=filtracao-continua">Filtração contínua: filtro-prensa de placas e filtro rotativo a vácuo para a mesma polpa de sílica (compare áreas e tortas)</a><span class="base"><a href="#mccabe">McCabe et al. (2005)</a> · <a href="#geankoplis">Geankoplis (2003)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=flotacao-coluna-bancada">Coluna de flotação de bancada (batelada): itabirito (48 % de Fe) com amina e amido, flotação catiônica reversa; produto = afundado</a><span class="base"><a href="#finch">Finch e Dobby (1990)</a> · <a href="#araujo">Araujo et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=flotacao-coluna-industrial">Coluna de flotação industrial: 150 t/h de itabirito (48 % de Fe) a 35 % de sólidos, flotação reversa; compare com a coluna de cobre</a><span class="base"><a href="#finch">Finch e Dobby (1990)</a> · <a href="#araujo">Araujo et al. (2005)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=flotacao-coluna-cobre">Coluna de flotação industrial de cobre: calcopirita com xantato (PAX) e cal, flotação direta; produto = espuma</a><span class="base"><a href="#finch">Finch e Dobby (1990)</a> · <a href="#wills">Wills e Finch (2016)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=ouro-cil-quartzo">Ouro: rota hidrometalúrgica completa</a><span class="base"><a href="#marsden">Marsden e House (2006)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=ouro-cil-so-ar">Ouro: a mesma usina de CIL só com ar, sem injeção de oxigênio</a><span class="base"><a href="#marsden">Marsden e House (2006)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=ouro-cil-cobre">Ouro: minério com cobre solúvel</a><span class="base"><a href="#marsden">Marsden e House (2006)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=metalurgia-panela-sae4140">Metalurgia da panela: aço SAE 4140 (Cr-Mo)</a><span class="base"><a href="#ghosh2">Ghosh (2001)</a> · <a href="#krauss">Krauss (2015)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=metalurgia-panela-arbl-x70">Metalurgia da panela: aço ARBL API 5L X70</a><span class="base"><a href="#ghosh2">Ghosh (2001)</a> · <a href="#krauss">Krauss (2015)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=metalurgia-panela-boro-ordem">Metalurgia da panela: aço ao boro 22MnB5 com a ordem de adição errada</a><span class="base"><a href="#ghosh2">Ghosh (2001)</a> · <a href="#krauss">Krauss (2015)</a></span></li>
+</ul>
+<h3>Ácidos, cimento, papel, petróleo e cosméticos</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=papel-celulose-fabrica-integrada">Papel e celulose: fábrica integrada completa</a><span class="base"><a href="#sixta">Sixta (2006)</a> · <a href="#smook">Smook (2002)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cimento-fabrica-completa">Cimento: fábrica completa</a><span class="base"><a href="#taylor">Taylor (1997)</a> · <a href="#peray">Peray (1986)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=acido-sulfurico-enxofre">Ácido sulfúrico: fábrica completa por queima de enxofre</a><span class="base"><a href="#king">King et al. (2013)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=acido-sulfurico-gas-metalurgico">Ácido sulfúrico: fábrica completa com gás metalúrgico</a><span class="base"><a href="#king">King et al. (2013)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=forno-cimento">Cimento: forno rotativo contínuo</a><span class="base"><a href="#peray">Peray (1986)</a> · <a href="#taylor">Taylor (1997)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=digestor-kraft-eucalipto">Papel e celulose: digestor contínuo kraft</a><span class="base"><a href="#sixta">Sixta (2006)</a> · <a href="#smook">Smook (2002)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=refinaria-petroleo">Petróleo: refinaria simplificada</a><span class="base"><a href="#gary">Gary et al. (2007)</a> · <a href="#seader">Seader et al. (2011)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=acido-nitrico-diluicao">Ácido nítrico: diluição de 68 % a 30 % e o calor de mistura (temperatura de saída)</a><span class="base"><a href="#thiemann">Thiemann et al. (2000)</a> · <a href="#perry">Green e Southard (2019)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=shampoo-capilar">Cosméticos: fábrica de shampoo capilar perolado</a><span class="base"><a href="#barel">Barel et al. (2014)</a></span></li>
+</ul>
+<h3>Nuclear</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=ciclo-combustivel-nuclear">Ciclo do combustível nuclear: da uraninita de Caetité às pastilhas de UO₂ para Angra 2</a><span class="base"><a href="#cochran">Cochran e Tsoulfanidis (1999)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=usina-nuclear-pwr">Usina nuclear PWR completa (tipo Angra 2, 3 765 MWt): reator, geradores de vapor, turbinas de alta e baixa, separador de umidade e reaquecedor, condensador a água do mar, desaerador e bombas</a><span class="base"><a href="#lamarsh">Lamarsh e Baratta (2001)</a> · <a href="#todreas">Todreas e Kazimi (2012)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cinetica-sem-moderador">Cinética pontual de um reator genérico sem moderador (Duderstadt e Hamilton): densidade de nêutrons, potência e 6 grupos de precursores</a><span class="base"><a href="#duderstadt">Duderstadt e Hamilton (1976)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cinetica-parreira-bosch-neto">Cinética com moderação de Parreira e Bosch Neto (2022): densidade de nêutrons, potência e frações dos 6 grupos de precursores de um reator genérico</a><span class="base"><a href="#parreira">Parreira (2022)</a> · <a href="#duderstadt">Duderstadt e Hamilton (1976)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cinetica-triga-ufmg">Validação do modelo de Parreira e Bosch Neto (2022) com o reator TRIGA IPR-R1 (CDTN/UFMG): potência e densidade de nêutrons</a><span class="base"><a href="#parreira">Parreira (2022)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=cinetica-scram-pwr">Transiente de um PWR com realimentação de temperatura: inserção de reatividade, desligamento automático por sobrepotência e queda das barras (SCRAM)</a><span class="base"><a href="#duderstadt">Duderstadt e Hamilton (1976)</a> · <a href="#lamarsh">Lamarsh e Baratta (2001)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=parada-xenonio-angra2">Parada de um PWR do porte de Angra 2: xenônio-135 e tempo morto, calor residual e perda do resfriamento</a><span class="base"><a href="#lamarsh">Lamarsh e Baratta (2001)</a> · <a href="#duderstadt">Duderstadt e Hamilton (1976)</a></span></li>
+</ul>
+<h3>Outros exemplos</h3>
+<ul class="exs">
+<li><a class="ex" href="simulador.html?exemplo=secador-ir-bagaco-batelada">Secador infravermelho em batelada: bagaço de cana (50 % de umidade) em camada de 10 mm, curva X × t, taxa de secagem × X, temperatura do produto e consumo de energia</a><span class="base"><a href="#mujumdar">Mujumdar (2014)</a> · <a href="#hugot">Hugot (1986)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=secador-ir-bagaco-continuo">Secador infravermelho contínuo com esteira: 100 kg/h de bagaço de cana de 50 % a 10 % de umidade, tempo de residência, tamanho da esteira e potência elétrica</a><span class="base"><a href="#mujumdar">Mujumdar (2014)</a> · <a href="#hugot">Hugot (1986)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=secador-ir-ajuste-abacaxi">Ajuste de curva de secagem de abacaxi: massa × tempo (infravermelho), umidade inicial em base úmida e comparação de cinco modelos cinéticos (Page, Lewis, Henderson e Pabis, logarítmico e Midilli)</a><span class="base"><a href="#midilli">Midilli et al. (2002)</a> · <a href="#mujumdar">Mujumdar (2014)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=secador-ir-ajuste-morango-solar">Ajuste cinético da secagem solar do morango (fatias de 10 mm, 28 h): dados da Figura 7 de Bosch Neto et al. (2019), lidos do gráfico</a><span class="base"><a href="#morango">Bosch Neto et al. (2019)</a> · <a href="#mujumdar">Mujumdar (2014)</a></span></li>
+<li><a class="ex" href="simulador.html?exemplo=secador-ir-ajuste-morango-microondas">Ajuste cinético da secagem do morango em micro-ondas (10 min): dados da Figura 8 de Bosch Neto et al. (2019), lidos do gráfico</a><span class="base"><a href="#morango">Bosch Neto et al. (2019)</a> · <a href="#mujumdar">Mujumdar (2014)</a></span></li>
+</ul>
+<h2 id="lista">Lista das obras</h2>
+<ul class="obras">
+<li id="alfnaish">AL-FNAISH, H.; LUE, L. Modelling the solubility of H2S and CO2 in ionic liquids using PC-SAFT equation of state. Fluid Phase Equilibria, v. 450, p. 30-41, 2017. <a href="https://doi.org/10.1016/j.fluid.2017.07.008" target="_blank" rel="noopener">DOI 10.1016/j.fluid.2017.07.008</a></li>
+<li id="araujo">ARAUJO, A. C.; VIANA, P. R. M.; PERES, A. E. C. Reagents in iron ores flotation. Minerals Engineering, v. 18, n. 2, p. 219-224, 2005. <a href="https://doi.org/10.1016/j.mineng.2004.08.023" target="_blank" rel="noopener">DOI 10.1016/j.mineng.2004.08.023</a></li>
+<li id="asensio">ASENSIO-DELGADO, S.; JOVELL, D.; ZARCA, G.; URTIAGA, A.; LLOVELL, F. Thermodynamic and process modeling of the recovery of R410A compounds with ionic liquids. International Journal of Refrigeration, v. 118, p. 365-375, 2020. <a href="https://doi.org/10.1016/j.ijrefrig.2020.04.013" target="_blank" rel="noopener">DOI 10.1016/j.ijrefrig.2020.04.013</a></li>
+<li id="ashrae">ASHRAE. ASHRAE Handbook: Fundamentals. ASHRAE, 2017.</li>
+<li id="bayer">AUTHIER-MARTIN, M. et al. The mineralogy of bauxite for producing smelter-grade alumina. JOM, v. 53, n. 12, p. 36-40, 2001. <a href="https://doi.org/10.1007/s11837-001-0011-1" target="_blank" rel="noopener">DOI 10.1007/s11837-001-0011-1</a></li>
+<li id="barel">BAREL, A. O.; PAYE, M.; MAIBACH, H. I. (ed.). Handbook of Cosmetic Science and Technology. 4. ed. CRC Press, 2014. <a href="https://doi.org/10.1201/b16716" target="_blank" rel="noopener">DOI 10.1201/b16716</a></li>
+<li id="beckett">BECKETT, S. T.; FOWLER, M. S.; ZIEGLER, G. R. (ed.). Beckett's Industrial Chocolate Manufacture and Use. 5. ed. Wiley, 2017. <a href="https://doi.org/10.1002/9781118923597" target="_blank" rel="noopener">DOI 10.1002/9781118923597</a></li>
+<li id="bequette">BEQUETTE, B. W. Process Dynamics: Modeling, Analysis, and Simulation. Prentice Hall, 1998.</li>
+<li id="incropera">BERGMAN, T. L.; LAVINE, A. S.; INCROPERA, F. P.; DEWITT, D. P. Fundamentals of Heat and Mass Transfer. 7. ed. Wiley, 2011.</li>
+<li id="beverloo">BEVERLOO, W. A.; LENIGER, H. A.; VAN DE VELDE, J. The flow of granular solids through orifices. Chemical Engineering Science, v. 15, n. 3-4, p. 260-269, 1961. <a href="https://doi.org/10.1016/0009-2509(61)85030-6" target="_blank" rel="noopener">DOI 10.1016/0009-2509(61)85030-6</a></li>
+<li id="blas">BLAS, F. J.; VEGA, L. F. Thermodynamic behaviour of homonuclear and heteronuclear Lennard-Jones chains with association sites from simulation and theory. Molecular Physics, v. 92, n. 1, p. 135-150, 1997. <a href="https://doi.org/10.1080/002689797170707" target="_blank" rel="noopener">DOI 10.1080/002689797170707</a></li>
+<li id="morango">BOSCH NETO, J. C. et al. Fluidodinâmica computacional aplicada a secagem do morango em secadores solar e micro-ondas. Brazilian Journal of Development, v. 5, n. 10, p. 22223-22238, 2019. <a href="https://doi.org/10.34117/bjdv5n10-350" target="_blank" rel="noopener">DOI 10.34117/bjdv5n10-350</a></li>
+<li id="appris">BOSCH NETO, J. C. Modelagem e Simulação de Processos Dinâmicos. Appris, 2019.</li>
+<li id="tese">BOSCH NETO, J. C. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. Tese (Doutorado em Engenharia Mecânica), UFMG, 2012. Orientador: J. E. Mautone Barros.</li>
+<li id="briggs">BRIGGS, D. E.; BOULTON, C. A.; BROOKES, P. A.; STEVENS, R. Brewing: Science and Practice. Woodhead, 2004.</li>
+<li id="butler">BUTLER, J. N. Ionic Equilibrium: Solubility and pH Calculations. Wiley, 1998.</li>
+<li id="castro">CASTRO, J. V. S.; BOSCH NETO, J. C. Modelagem e simulação de biorreatores em série para a obtenção de etanol usando a equação de Tosetto. The Journal of Engineering and Exact Sciences, v. 7, n. 2, 2021. <a href="https://doi.org/10.18540/jcecvl7iss2pp12228-01-08e" target="_blank" rel="noopener">DOI 10.18540/jcecvl7iss2pp12228-01-08e</a></li>
+<li id="chen">CHEN, Y. R.; HASHIMOTO, A. G. Kinetics of methane fermentation. Biotechnology and Bioengineering Symposium, n. 8, p. 269-282, 1978.</li>
+<li id="choi">CHOI, Y.; OKOS, M. R. Effects of temperature and composition on the thermal properties of foods. In: LE MAGUER, M.; JELEN, P. (ed.). Food Engineering and Process Applications. Elsevier, 1986. v. 1.</li>
+<li id="chou">CHOU, C. C. (ed.). Handbook of Sugar Refining. Wiley, 2000.</li>
+<li id="clarke">CLARKE, R. J.; MACRAE, R. (ed.). Coffee: Volume 2: Technology. Elsevier Applied Science, 1987.</li>
+<li id="cochran">COCHRAN, R. G.; TSOULFANIDIS, N. The Nuclear Fuel Cycle: Analysis and Management. 2. ed. American Nuclear Society, 1999.</li>
+<li id="crank">CRANK, J. The Mathematics of Diffusion. 2. ed. Clarendon Press, 1975.</li>
+<li id="crittenden">CRITTENDEN, J. C. et al. MWH's Water Treatment: Principles and Design. 3. ed. Wiley, 2012. <a href="https://doi.org/10.1002/9781118131473" target="_blank" rel="noopener">DOI 10.1002/9781118131473</a></li>
+<li id="dibernardo">DI BERNARDO, L.; DANTAS, A. D. B. Métodos e técnicas de tratamento de água. 2. ed. RiMa, 2005.</li>
+<li id="duderstadt">DUDERSTADT, J. J.; HAMILTON, L. J. Nuclear Reactor Analysis. Wiley, 1976.</li>
+<li id="duffie">DUFFIE, J. A.; BECKMAN, W. A. Solar Engineering of Thermal Processes. 4. ed. Wiley, 2013. <a href="https://doi.org/10.1002/9781118671603" target="_blank" rel="noopener">DOI 10.1002/9781118671603</a></li>
+<li id="fellows">FELLOWS, P. J. Food Processing Technology: Principles and Practice. 4. ed. Woodhead, 2017.</li>
+<li id="ferguson">FERGUSON, C. R.; KIRKPATRICK, A. T. Internal Combustion Engines: Applied Thermosciences. 2. ed. Wiley, 2001.</li>
+<li id="finch">FINCH, J. A.; DOBBY, G. S. Column Flotation. Pergamon, 1990.</li>
+<li id="fogler">FOGLER, H. S. Elements of Chemical Reaction Engineering. 5. ed. Prentice Hall, 2016.</li>
+<li id="foo">FOO, K. Y.; HAMEED, B. H. Insights into the modeling of adsorption isotherm systems. Chemical Engineering Journal, v. 156, n. 1, p. 2-10, 2010. <a href="https://doi.org/10.1016/j.cej.2009.09.013" target="_blank" rel="noopener">DOI 10.1016/j.cej.2009.09.013</a></li>
+<li id="fredenslund">FREDENSLUND, A.; JONES, R. L.; PRAUSNITZ, J. M. Group-contribution estimation of activity coefficients in nonideal liquid mixtures. AIChE Journal, v. 21, n. 6, p. 1086-1099, 1975. <a href="https://doi.org/10.1002/aic.690210607" target="_blank" rel="noopener">DOI 10.1002/aic.690210607</a></li>
+<li id="garrido">GARRIDO FERNÁNDEZ, A.; FERNÁNDEZ DÍEZ, M. J.; ADAMS, M. R. Table Olives: Production and Processing. Chapman &amp; Hall, 1997.</li>
+<li id="gary">GARY, J. H.; HANDWERK, G. E.; KAISER, M. J. Petroleum Refining: Technology and Economics. 5. ed. CRC Press, 2007. <a href="https://doi.org/10.4324/9780203907924" target="_blank" rel="noopener">DOI 10.4324/9780203907924</a></li>
+<li id="geankoplis">GEANKOPLIS, C. J. Transport Processes and Separation Process Principles. 4. ed. Prentice Hall, 2003.</li>
+<li id="ghia">GHIA, U.; GHIA, K. N.; SHIN, C. T. High-Re solutions for incompressible flow using the Navier-Stokes equations and a multigrid method. Journal of Computational Physics, v. 48, n. 3, p. 387-411, 1982. <a href="https://doi.org/10.1016/0021-9991(82)90058-4" target="_blank" rel="noopener">DOI 10.1016/0021-9991(82)90058-4</a></li>
+<li id="ghosh2">GHOSH, A. Secondary Steelmaking: Principles and Applications. CRC Press, 2001.</li>
+<li id="ghosh">GHOSH, A.; CHATTERJEE, A. Ironmaking and Steelmaking: Theory and Practice. PHI Learning, 2008.</li>
+<li id="gnielinski">GNIELINSKI, V. New equations for heat and mass transfer in turbulent pipe and channel flow. International Chemical Engineering, v. 16, n. 2, p. 359-368, 1976.</li>
+<li id="perry">GREEN, D. W.; SOUTHARD, M. Z. (ed.). Perry's Chemical Engineers' Handbook. 9. ed. McGraw-Hill, 2019.</li>
+<li id="grjotheim">GRJOTHEIM, K.; KVANDE, H. (ed.). Introduction to Aluminium Electrolysis. 2. ed. Aluminium-Verlag, 1993.</li>
+<li id="gross2">GROSS, J.; SADOWSKI, G. Application of the perturbed-chain SAFT equation of state to associating systems. Industrial &amp; Engineering Chemistry Research, v. 41, n. 22, p. 5510-5515, 2002. <a href="https://doi.org/10.1021/ie010954d" target="_blank" rel="noopener">DOI 10.1021/ie010954d</a></li>
+<li id="gross1">GROSS, J.; SADOWSKI, G. Perturbed-chain SAFT: an equation of state based on a perturbation theory for chain molecules. Industrial &amp; Engineering Chemistry Research, v. 40, n. 4, p. 1244-1260, 2001. <a href="https://doi.org/10.1021/ie0003887" target="_blank" rel="noopener">DOI 10.1021/ie0003887</a></li>
+<li id="gupta">GUPTA, C. K.; KRISHNAMURTHY, N. Extractive Metallurgy of Rare Earths. CRC Press, 2005.</li>
+<li id="heywood">HEYWOOD, J. B. Internal Combustion Engine Fundamentals. McGraw-Hill, 1988.</li>
+<li id="ho">HO, Y. S.; McKAY, G. Pseudo-second order model for sorption processes. Process Biochemistry, v. 34, n. 5, p. 451-465, 1999. <a href="https://doi.org/10.1016/S0032-9592(98)00112-5" target="_blank" rel="noopener">DOI 10.1016/S0032-9592(98)00112-5</a></li>
+<li id="hsieh">HSIEH, K. T.; RAJAMANI, R. K. Mathematical model of the hydrocyclone based on physics of fluid flow. AIChE Journal, v. 37, n. 5, p. 735-746, 1991. <a href="https://doi.org/10.1002/aic.690370511" target="_blank" rel="noopener">DOI 10.1002/aic.690370511</a></li>
+<li id="hugot">HUGOT, E. Handbook of Cane Sugar Engineering. 3. ed. Elsevier, 1986.</li>
+<li id="ipcc2006">IPCC. 2006 IPCC Guidelines for National Greenhouse Gas Inventories. v. 4, cap. 10. IGES, 2006. <a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/" target="_blank" rel="noopener">Abrir a página</a></li>
+<li id="jenike">JENIKE, A. W. Storage and Flow of Solids. Bulletin 123. Utah Engineering Experiment Station, 1964.</li>
+<li id="kern">KERN, D. Q. Process Heat Transfer. McGraw-Hill, 1950.</li>
+<li id="king">KING, M. J.; DAVENPORT, W. G.; MOATS, M. S. Sulfuric Acid Manufacture: Analysis, Control, and Optimization. 2. ed. Elsevier, 2013.</li>
+<li id="kitto">KITTO, J. B.; STULTZ, S. C. (ed.). Steam: Its Generation and Use. 41. ed. Babcock &amp; Wilcox, 2005.</li>
+<li id="klatt">KLATT, K.-U.; ENGELL, S. Gain-scheduling trajectory control of a continuous stirred tank reactor. Computers &amp; Chemical Engineering, v. 22, n. 4-5, p. 491-502, 1998. <a href="https://doi.org/10.1016/S0098-1354(97)00261-5" target="_blank" rel="noopener">DOI 10.1016/S0098-1354(97)00261-5</a></li>
+<li id="krauss">KRAUSS, G. Steels: Processing, Structure, and Performance. 2. ed. ASM International, 2015.</li>
+<li id="lamarsh">LAMARSH, J. R.; BARATTA, A. J. Introduction to Nuclear Engineering. 3. ed. Prentice Hall, 2001.</li>
+<li id="levenspiel">LEVENSPIEL, O. Chemical Reaction Engineering. 3. ed. Wiley, 1999.</li>
+<li id="macintyre">MACINTYRE, A. J. Bombas e instalações de bombeamento. 2. ed. LTC, 1997.</li>
+<li id="manwell">MANWELL, J. F.; McGOWAN, J. G.; ROGERS, A. L. Wind Energy Explained: Theory, Design and Application. 2. ed. Wiley, 2009. <a href="https://doi.org/10.1002/9781119994367" target="_blank" rel="noopener">DOI 10.1002/9781119994367</a></li>
+<li id="marsden">MARSDEN, J. O.; HOUSE, C. I. The Chemistry of Gold Extraction. 2. ed. SME, 2006.</li>
+<li id="masters">MASTERS, K. Spray Drying Handbook. 5. ed. Longman, 1991.</li>
+<li id="mccabe">McCABE, W. L.; SMITH, J. C.; HARRIOTT, P. Unit Operations of Chemical Engineering. 7. ed. McGraw-Hill, 2005.</li>
+<li id="mccabethiele">McCABE, W. L.; THIELE, E. W. Graphical design of fractionating columns. Industrial &amp; Engineering Chemistry, v. 17, n. 6, p. 605-611, 1925. <a href="https://doi.org/10.1021/ie50186a023" target="_blank" rel="noopener">DOI 10.1021/ie50186a023</a></li>
+<li id="meshram">MESHRAM, P.; PANDEY, B. D.; MANKHAND, T. R. Extraction of lithium from primary and secondary sources by pre-treatment, leaching and separation: a comprehensive review. Hydrometallurgy, v. 150, p. 192-208, 2014. <a href="https://doi.org/10.1016/j.hydromet.2014.10.012" target="_blank" rel="noopener">DOI 10.1016/j.hydromet.2014.10.012</a></li>
+<li id="metcalf">METCALF &amp; EDDY et al. Wastewater Engineering: Treatment and Resource Recovery. 5. ed. McGraw-Hill, 2014.</li>
+<li id="midilli">MIDILLI, A.; KUCUK, H.; YAPAR, Z. A new model for single-layer drying. Drying Technology, v. 20, n. 7, p. 1503-1513, 2002. <a href="https://doi.org/10.1081/DRT-120005864" target="_blank" rel="noopener">DOI 10.1081/DRT-120005864</a></li>
+<li id="miller">MILLER, K. B. et al. Impact of alkalization on the antioxidant and flavanol content of commercial cocoa powders. Journal of Agricultural and Food Chemistry, v. 56, n. 18, p. 8527-8533, 2008. <a href="https://doi.org/10.1021/jf801670p" target="_blank" rel="noopener">DOI 10.1021/jf801670p</a></li>
+<li id="moldoveanu">MOLDOVEANU, G. A.; PAPANGELAKIS, V. G. Recovery of rare earth elements adsorbed on clay minerals: I. Desorption mechanism. Hydrometallurgy, v. 117-118, p. 71-78, 2012. <a href="https://doi.org/10.1016/j.hydromet.2012.02.007" target="_blank" rel="noopener">DOI 10.1016/j.hydromet.2012.02.007</a></li>
+<li id="monod">MONOD, J. The growth of bacterial cultures. Annual Review of Microbiology, v. 3, n. 1, p. 371-394, 1949. <a href="https://doi.org/10.1146/annurev.mi.03.100149.002103" target="_blank" rel="noopener">DOI 10.1146/annurev.mi.03.100149.002103</a></li>
+<li id="moran">MORAN, M. J.; SHAPIRO, H. N.; BOETTNER, D. D.; BAILEY, M. B. Fundamentals of Engineering Thermodynamics. 7. ed. Wiley, 2011.</li>
+<li id="mujumdar">MUJUMDAR, A. S. (ed.). Handbook of Industrial Drying. 4. ed. CRC Press, 2014. <a href="https://doi.org/10.1201/b17208" target="_blank" rel="noopener">DOI 10.1201/b17208</a></li>
+<li id="mullin">MULLIN, J. W. Crystallization. 4. ed. Butterworth-Heinemann, 2001.</li>
+<li id="noureddini">NOUREDDINI, H.; ZHU, D. Kinetics of transesterification of soybean oil. Journal of the American Oil Chemists' Society, v. 74, n. 11, p. 1457-1463, 1997. <a href="https://doi.org/10.1007/s11746-997-0254-2" target="_blank" rel="noopener">DOI 10.1007/s11746-997-0254-2</a></li>
+<li id="obrien">O'BRIEN, R. D. Fats and Oils: Formulating and Processing for Applications. 3. ed. CRC Press, 2009.</li>
+<li id="parreira">PARREIRA, C. C. A. Desenvolvimento de um novo equacionamento para previsão de parâmetros dos reatores de fissão nuclear a partir da modelagem e simulação. Dissertação (Mestrado em Engenharia Química), UFSJ, 2022. Orientador: J. C. Bosch Neto. <a href="https://ufsj.edu.br/portal2-repositorio/File/ppgeq/Dissertacao%20Carla%20Parreira.pdf" target="_blank" rel="noopener">Abrir a página</a></li>
+<li id="peng">PENG, D.-Y.; ROBINSON, D. B. A new two-constant equation of state. Industrial &amp; Engineering Chemistry Fundamentals, v. 15, n. 1, p. 59-64, 1976. <a href="https://doi.org/10.1021/i160057a011" target="_blank" rel="noopener">DOI 10.1021/i160057a011</a></li>
+<li id="peray">PERAY, K. E. The Rotary Cement Kiln. 2. ed. Chemical Publishing, 1986.</li>
+<li id="plitt">PLITT, L. R. A mathematical model of the hydrocyclone classifier. CIM Bulletin, v. 69, n. 776, 1976.</li>
+<li id="randolph">RANDOLPH, A. D.; LARSON, M. A. Theory of Particulate Processes. 2. ed. Academic Press, 1988.</li>
+<li id="ratti">RATTI, C. Hot air and freeze-drying of high-value foods: a review. Journal of Food Engineering, v. 49, n. 4, p. 311-319, 2001. <a href="https://doi.org/10.1016/S0260-8774(00)00228-4" target="_blank" rel="noopener">DOI 10.1016/S0260-8774(00)00228-4</a></li>
+<li id="rein">REIN, P. Cane Sugar Engineering. Bartens, 2007.</li>
+<li id="renon">RENON, H.; PRAUSNITZ, J. M. Local compositions in thermodynamic excess functions for liquid mixtures. AIChE Journal, v. 14, n. 1, p. 135-144, 1968. <a href="https://doi.org/10.1002/aic.690140124" target="_blank" rel="noopener">DOI 10.1002/aic.690140124</a></li>
+<li id="riveros">RIVEROS, P. A.; DUTRIZAC, J. E.; SPENCER, P. Arsenic disposal practices in the metallurgical industry. Canadian Metallurgical Quarterly, v. 40, n. 4, p. 395-420, 2001. <a href="https://doi.org/10.1179/cmq.2001.40.4.395" target="_blank" rel="noopener">DOI 10.1179/cmq.2001.40.4.395</a></li>
+<li id="robertson">ROBERTSON, G. L. Food Packaging: Principles and Practice. 3. ed. CRC Press, 2013.</li>
+<li id="ruthven">RUTHVEN, D. M. Principles of Adsorption and Adsorption Processes. Wiley, 1984.</li>
+<li id="ipcc2014">SCHLÖMER, S. et al. Annex III: Technology-specific cost and performance parameters. In: IPCC. Climate Change 2014: Mitigation of Climate Change. Cambridge University Press, 2014. p. 1329-1356. <a href="https://www.ipcc.ch/report/ar5/wg3/" target="_blank" rel="noopener">Abrir a página</a></li>
+<li id="seader">SEADER, J. D.; HENLEY, E. J.; ROPER, D. K. Separation Process Principles. 3. ed. Wiley, 2011.</li>
+<li id="seborg">SEBORG, D. E.; EDGAR, T. F.; MELLICHAMP, D. A.; DOYLE, F. J. Process Dynamics and Control. 3. ed. Wiley, 2011.</li>
+<li id="lbnl">SHEHABI, A. et al. 2024 United States Data Center Energy Usage Report. Lawrence Berkeley National Laboratory, 2024. <a href="https://doi.org/10.71468/P1WC7Q" target="_blank" rel="noopener">DOI 10.71468/P1WC7Q</a></li>
+<li id="shuler">SHULER, M. L.; KARGI, F. Bioprocess Engineering: Basic Concepts. 2. ed. Prentice Hall, 2002.</li>
+<li id="sinclair">SINCLAIR, R. J. The Extractive Metallurgy of Zinc. AusIMM, 2005.</li>
+<li id="sixta">SIXTA, H. (ed.). Handbook of Pulp. Wiley-VCH, 2006. <a href="https://doi.org/10.1002/9783527619887" target="_blank" rel="noopener">DOI 10.1002/9783527619887</a></li>
+<li id="smithklosek">SMITH, A. R.; KLOSEK, J. A review of air separation technologies and their integration with energy conversion processes. Fuel Processing Technology, v. 70, n. 2, p. 115-134, 2001. <a href="https://doi.org/10.1016/S0378-3820(01)00131-X" target="_blank" rel="noopener">DOI 10.1016/S0378-3820(01)00131-X</a></li>
+<li id="svna">SMITH, J. M.; VAN NESS, H. C.; ABBOTT, M. M. Introduction to Chemical Engineering Thermodynamics. 7. ed. McGraw-Hill, 2005.</li>
+<li id="smithmissen">SMITH, W. R.; MISSEN, R. W. Chemical Reaction Equilibrium Analysis: Theory and Algorithms. Wiley, 1982.</li>
+<li id="smook">SMOOK, G. A. Handbook for Pulp and Paper Technologists. 3. ed. Angus Wilde, 2002.</li>
+<li id="souza">SOUZA, Z.; SANTOS, A. H. M.; BORTONI, E. C. Centrais hidrelétricas: implantação e comissionamento. 2. ed. Interciência, 2009.</li>
+<li id="steen">STEEN, D. P.; ASHURST, P. R. (ed.). Carbonated Soft Drinks: Formulation and Manufacture. Blackwell, 2006. <a href="https://doi.org/10.1002/9780470996034" target="_blank" rel="noopener">DOI 10.1002/9780470996034</a></li>
+<li id="stoecker">STOECKER, W. F.; JONES, J. W. Refrigeration and Air Conditioning. 2. ed. McGraw-Hill, 1982.</li>
+<li id="stumbo">STUMBO, C. R. Thermobacteriology in Food Processing. 2. ed. Academic Press, 1973.</li>
+<li id="talmadge">TALMAGE, W. P.; FITCH, E. B. Determining thickener unit areas. Industrial &amp; Engineering Chemistry, v. 47, n. 1, p. 38-41, 1955. <a href="https://doi.org/10.1021/ie50541a022" target="_blank" rel="noopener">DOI 10.1021/ie50541a022</a></li>
+<li id="taylor">TAYLOR, H. F. W. Cement Chemistry. 2. ed. Thomas Telford, 1997. <a href="https://doi.org/10.1680/cc.25929" target="_blank" rel="noopener">DOI 10.1680/cc.25929</a></li>
+<li id="thiemann">THIEMANN, M.; SCHEIBLER, E.; WIEGAND, K. W. Nitric acid, nitrous acid, and nitrogen oxides. In: Ullmann's Encyclopedia of Industrial Chemistry. Wiley-VCH, 2000. <a href="https://doi.org/10.1002/14356007.a17_293" target="_blank" rel="noopener">DOI 10.1002/14356007.a17_293</a></li>
+<li id="todreas">TODREAS, N. E.; KAZIMI, M. S. Nuclear Systems I: Thermal Hydraulic Fundamentals. 2. ed. CRC Press, 2012.</li>
+<li id="treybal">TREYBAL, R. E. Mass-Transfer Operations. 3. ed. McGraw-Hill, 1980.</li>
+<li id="vandevusse">VAN DE VUSSE, J. G. Plug-flow type reactor versus tank reactor. Chemical Engineering Science, v. 19, n. 12, p. 994-996, 1964. <a href="https://doi.org/10.1016/0009-2509(64)85109-5" target="_blank" rel="noopener">DOI 10.1016/0009-2509(64)85109-5</a></li>
+<li id="versteeg">VERSTEEG, H. K.; MALALASEKERA, W. An Introduction to Computational Fluid Dynamics: The Finite Volume Method. 2. ed. Pearson, 2007.</li>
+<li id="iapws">WAGNER, W. et al. The IAPWS Industrial Formulation 1997 for the thermodynamic properties of water and steam. Journal of Engineering for Gas Turbines and Power, v. 122, n. 1, p. 150-184, 2000. <a href="https://doi.org/10.1115/1.483186" target="_blank" rel="noopener">DOI 10.1115/1.483186</a></li>
+<li id="walstra">WALSTRA, P.; WOUTERS, J. T. M.; GEURTS, T. J. Dairy Science and Technology. 2. ed. CRC Press, 2006.</li>
+<li id="white">WHITE, F. M. Fluid Mechanics. 7. ed. McGraw-Hill, 2011.</li>
+<li id="wills">WILLS, B. A.; FINCH, J. A. Wills' Mineral Processing Technology. 8. ed. Butterworth-Heinemann, 2016.</li>
+<li id="zhang">ZHANG, M. et al. Trends in microwave-related drying of fruits and vegetables. Trends in Food Science &amp; Technology, v. 17, n. 10, p. 524-534, 2006. <a href="https://doi.org/10.1016/j.tifs.2006.04.011" target="_blank" rel="noopener">DOI 10.1016/j.tifs.2006.04.011</a></li>
+</ul>
+</main>
+<footer><p>Como citar o simulador: DOI <a href="https://doi.org/10.5281/zenodo.25498399">10.5281/zenodo.25498399</a> (Zenodo). Encontrou uma referência errada? <a href="https://github.com/juanbosch-cyber/simulafacil/issues" target="_blank" rel="noopener">Relate no GitHub</a>. Versão 5.66.0.</p></footer>
+</body>
+</html>

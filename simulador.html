@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.65.1';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.66.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -993,6 +993,8 @@ table.grid input { width: 84px; text-align: right; font-family: var(--mono); fon
 .rxn .row label { font-size: 11px; color: var(--muted); display: flex; flex-direction: column; gap: 2px; }
 .rxn .row input, .rxn .row select { width: 100%; font-family: var(--mono); font-size: 12px; }
 .rxn .eq { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+.refs { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 14px; } .refs ul { margin: 4px 0 6px; padding-left: 18px; } .refs li { margin: 4px 0; overflow-wrap: anywhere; }
+@media (pointer: coarse) { .refs a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; } }
 .note { border-left: 3px solid var(--accent); background: var(--accent-weak); padding: 8px 10px; border-radius: 4px; font-size: 13px; margin: 8px 0; }
 .note.warn { border-color: var(--warn); background: var(--warn-bg); } .note.err { border-color: var(--err); background: var(--err-bg); } .note.ok { border-color: var(--ok); background: var(--ok-bg); }
 .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
@@ -1839,7 +1841,7 @@ body.mobile #pcCv { height: min(38vh, 330px); }
 .tb-diz { margin: 10px 0 4px; font-size: 16px; line-height: 1.45; min-height: 3em; }
 .cf [hidden] { display: none !important; }
 #cfCv { display: block; width: 100%; max-width: 560px; margin: 6px auto 0; aspect-ratio: 1 / 1.03; border-radius: 8px; }
-/* versão 5.65.1: nas janelas de CFD a figura fica sempre à vista, com as barras ao lado (no celular, embaixo dela) */
+/* versão 5.66.0: nas janelas de CFD a figura fica sempre à vista, com as barras ao lado (no celular, embaixo dela) */
 .cf-fig, .cf-ctl { min-width: 0; }
 .cf .cf-fig { position: sticky; top: 0; }
 .cf .ph-big { font-size: 22px; }
@@ -1862,7 +1864,7 @@ body:not(.mobile) .cx .cf-ctl .ck-btns button { flex: 1 1 auto; min-height: 32px
 @media (min-width: 1281px) { .cf.hy { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 0 18px; } .cf.hy .cf-fig { grid-column: 1; grid-row: 1 / span 2; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 0 10px; } .cf.hy .cf-fig > * { grid-column: 1 / -1; }
   .cf.hy .cf-fig > .hy-ver { grid-column: 1; grid-row: 3; } .cf.hy .cf-fig > .hy-bt { grid-column: 2; grid-row: 3; align-self: end; } .cf.hy .cf-ctl, .cf.hy .ck-right { grid-column: 2; } .cf.hy .ck-right { display: block; } .cf.hy .tb-diz { min-height: 0; margin: 6px 0 2px; }
   #hy3d { height: clamp(280px, max(100vh - 330px, min(100vh - 240px, 400px)), 860px); } .cf.hy .ck-right > .ck-box:first-child { margin-top: 10px; } }
-/* versão 5.65.1: motor e combustão com as barras ao lado da figura; no motor, duas colunas, com barras e resultados à direita */
+/* versão 5.66.0: motor e combustão com as barras ao lado da figura; no motor, duas colunas, com barras e resultados à direita */
 .cf.cb .ph-big { font-size: 20px; }
 @media (min-width: 1281px) { .cf.cb { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .85fr); }
   .cf.mo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 18px; } .cf.mo .cf-fig { grid-column: 1; grid-row: 1 / span 2; } .cf.mo .cf-ctl, .cf.mo .ck-right { grid-column: 2; } .cf.mo .ck-right { display: block; } }
@@ -2324,7 +2326,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.65.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.66.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2501,7 +2503,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.65.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.66.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -24906,6 +24908,9 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- refs:inicio (gerado por tools/referencias/gerar.js; não editar à mão) -->
+<script type="application/json" id="refsDados">{"obras":{"alfnaish":["AL-FNAISH, H.; LUE, L. Modelling the solubility of H2S and CO2 in ionic liquids using PC-SAFT equation of state. Fluid Phase Equilibria, v. 450, p. 30-41, 2017.","https://doi.org/10.1016/j.fluid.2017.07.008"],"appris":["BOSCH NETO, J. C. Modelagem e Simulação de Processos Dinâmicos. Appris, 2019."],"araujo":["ARAUJO, A. C.; VIANA, P. R. M.; PERES, A. E. C. Reagents in iron ores flotation. Minerals Engineering, v. 18, n. 2, p. 219-224, 2005.","https://doi.org/10.1016/j.mineng.2004.08.023"],"asensio":["ASENSIO-DELGADO, S.; JOVELL, D.; ZARCA, G.; URTIAGA, A.; LLOVELL, F. Thermodynamic and process modeling of the recovery of R410A compounds with ionic liquids. International Journal of Refrigeration, v. 118, p. 365-375, 2020.","https://doi.org/10.1016/j.ijrefrig.2020.04.013"],"ashrae":["ASHRAE. ASHRAE Handbook: Fundamentals. ASHRAE, 2017."],"barel":["BAREL, A. O.; PAYE, M.; MAIBACH, H. I. (ed.). Handbook of Cosmetic Science and Technology. 4. ed. CRC Press, 2014.","https://doi.org/10.1201/b16716"],"bayer":["AUTHIER-MARTIN, M. et al. The mineralogy of bauxite for producing smelter-grade alumina. JOM, v. 53, n. 12, p. 36-40, 2001.","https://doi.org/10.1007/s11837-001-0011-1"],"beckett":["BECKETT, S. T.; FOWLER, M. S.; ZIEGLER, G. R. (ed.). Beckett's Industrial Chocolate Manufacture and Use. 5. ed. Wiley, 2017.","https://doi.org/10.1002/9781118923597"],"bequette":["BEQUETTE, B. W. Process Dynamics: Modeling, Analysis, and Simulation. Prentice Hall, 1998."],"beverloo":["BEVERLOO, W. A.; LENIGER, H. A.; VAN DE VELDE, J. The flow of granular solids through orifices. Chemical Engineering Science, v. 15, n. 3-4, p. 260-269, 1961.","https://doi.org/10.1016/0009-2509(61)85030-6"],"blas":["BLAS, F. J.; VEGA, L. F. Thermodynamic behaviour of homonuclear and heteronuclear Lennard-Jones chains with association sites from simulation and theory. Molecular Physics, v. 92, n. 1, p. 135-150, 1997.","https://doi.org/10.1080/002689797170707"],"briggs":["BRIGGS, D. E.; BOULTON, C. A.; BROOKES, P. A.; STEVENS, R. Brewing: Science and Practice. Woodhead, 2004."],"butler":["BUTLER, J. N. Ionic Equilibrium: Solubility and pH Calculations. Wiley, 1998."],"castro":["CASTRO, J. V. S.; BOSCH NETO, J. C. Modelagem e simulação de biorreatores em série para a obtenção de etanol usando a equação de Tosetto. The Journal of Engineering and Exact Sciences, v. 7, n. 2, 2021.","https://doi.org/10.18540/jcecvl7iss2pp12228-01-08e"],"chen":["CHEN, Y. R.; HASHIMOTO, A. G. Kinetics of methane fermentation. Biotechnology and Bioengineering Symposium, n. 8, p. 269-282, 1978."],"choi":["CHOI, Y.; OKOS, M. R. Effects of temperature and composition on the thermal properties of foods. In: LE MAGUER, M.; JELEN, P. (ed.). Food Engineering and Process Applications. Elsevier, 1986. v. 1."],"chou":["CHOU, C. C. (ed.). Handbook of Sugar Refining. Wiley, 2000."],"clarke":["CLARKE, R. J.; MACRAE, R. (ed.). Coffee: Volume 2: Technology. Elsevier Applied Science, 1987."],"cochran":["COCHRAN, R. G.; TSOULFANIDIS, N. The Nuclear Fuel Cycle: Analysis and Management. 2. ed. American Nuclear Society, 1999."],"crank":["CRANK, J. The Mathematics of Diffusion. 2. ed. Clarendon Press, 1975."],"crittenden":["CRITTENDEN, J. C. et al. MWH's Water Treatment: Principles and Design. 3. ed. Wiley, 2012.","https://doi.org/10.1002/9781118131473"],"dibernardo":["DI BERNARDO, L.; DANTAS, A. D. B. Métodos e técnicas de tratamento de água. 2. ed. RiMa, 2005."],"duderstadt":["DUDERSTADT, J. J.; HAMILTON, L. J. Nuclear Reactor Analysis. Wiley, 1976."],"duffie":["DUFFIE, J. A.; BECKMAN, W. A. Solar Engineering of Thermal Processes. 4. ed. Wiley, 2013.","https://doi.org/10.1002/9781118671603"],"fellows":["FELLOWS, P. J. Food Processing Technology: Principles and Practice. 4. ed. Woodhead, 2017."],"ferguson":["FERGUSON, C. R.; KIRKPATRICK, A. T. Internal Combustion Engines: Applied Thermosciences. 2. ed. Wiley, 2001."],"finch":["FINCH, J. A.; DOBBY, G. S. Column Flotation. Pergamon, 1990."],"fogler":["FOGLER, H. S. Elements of Chemical Reaction Engineering. 5. ed. Prentice Hall, 2016."],"foo":["FOO, K. Y.; HAMEED, B. H. Insights into the modeling of adsorption isotherm systems. Chemical Engineering Journal, v. 156, n. 1, p. 2-10, 2010.","https://doi.org/10.1016/j.cej.2009.09.013"],"fredenslund":["FREDENSLUND, A.; JONES, R. L.; PRAUSNITZ, J. M. Group-contribution estimation of activity coefficients in nonideal liquid mixtures. AIChE Journal, v. 21, n. 6, p. 1086-1099, 1975.","https://doi.org/10.1002/aic.690210607"],"garrido":["GARRIDO FERNÁNDEZ, A.; FERNÁNDEZ DÍEZ, M. J.; ADAMS, M. R. Table Olives: Production and Processing. Chapman & Hall, 1997."],"gary":["GARY, J. H.; HANDWERK, G. E.; KAISER, M. J. Petroleum Refining: Technology and Economics. 5. ed. CRC Press, 2007.","https://doi.org/10.4324/9780203907924"],"geankoplis":["GEANKOPLIS, C. J. Transport Processes and Separation Process Principles. 4. ed. Prentice Hall, 2003."],"ghia":["GHIA, U.; GHIA, K. N.; SHIN, C. T. High-Re solutions for incompressible flow using the Navier-Stokes equations and a multigrid method. Journal of Computational Physics, v. 48, n. 3, p. 387-411, 1982.","https://doi.org/10.1016/0021-9991(82)90058-4"],"ghosh":["GHOSH, A.; CHATTERJEE, A. Ironmaking and Steelmaking: Theory and Practice. PHI Learning, 2008."],"ghosh2":["GHOSH, A. Secondary Steelmaking: Principles and Applications. CRC Press, 2001."],"gnielinski":["GNIELINSKI, V. New equations for heat and mass transfer in turbulent pipe and channel flow. International Chemical Engineering, v. 16, n. 2, p. 359-368, 1976."],"grjotheim":["GRJOTHEIM, K.; KVANDE, H. (ed.). Introduction to Aluminium Electrolysis. 2. ed. Aluminium-Verlag, 1993."],"gross1":["GROSS, J.; SADOWSKI, G. Perturbed-chain SAFT: an equation of state based on a perturbation theory for chain molecules. Industrial & Engineering Chemistry Research, v. 40, n. 4, p. 1244-1260, 2001.","https://doi.org/10.1021/ie0003887"],"gross2":["GROSS, J.; SADOWSKI, G. Application of the perturbed-chain SAFT equation of state to associating systems. Industrial & Engineering Chemistry Research, v. 41, n. 22, p. 5510-5515, 2002.","https://doi.org/10.1021/ie010954d"],"gupta":["GUPTA, C. K.; KRISHNAMURTHY, N. Extractive Metallurgy of Rare Earths. CRC Press, 2005."],"heywood":["HEYWOOD, J. B. Internal Combustion Engine Fundamentals. McGraw-Hill, 1988."],"ho":["HO, Y. S.; McKAY, G. Pseudo-second order model for sorption processes. Process Biochemistry, v. 34, n. 5, p. 451-465, 1999.","https://doi.org/10.1016/S0032-9592(98)00112-5"],"hsieh":["HSIEH, K. T.; RAJAMANI, R. K. Mathematical model of the hydrocyclone based on physics of fluid flow. AIChE Journal, v. 37, n. 5, p. 735-746, 1991.","https://doi.org/10.1002/aic.690370511"],"hugot":["HUGOT, E. Handbook of Cane Sugar Engineering. 3. ed. Elsevier, 1986."],"iapws":["WAGNER, W. et al. The IAPWS Industrial Formulation 1997 for the thermodynamic properties of water and steam. Journal of Engineering for Gas Turbines and Power, v. 122, n. 1, p. 150-184, 2000.","https://doi.org/10.1115/1.483186"],"incropera":["BERGMAN, T. L.; LAVINE, A. S.; INCROPERA, F. P.; DEWITT, D. P. Fundamentals of Heat and Mass Transfer. 7. ed. Wiley, 2011."],"ipcc2006":["IPCC. 2006 IPCC Guidelines for National Greenhouse Gas Inventories. v. 4, cap. 10. IGES, 2006.","https://www.ipcc-nggip.iges.or.jp/public/2006gl/"],"ipcc2014":["SCHLÖMER, S. et al. Annex III: Technology-specific cost and performance parameters. In: IPCC. Climate Change 2014: Mitigation of Climate Change. Cambridge University Press, 2014. p. 1329-1356.","https://www.ipcc.ch/report/ar5/wg3/"],"jenike":["JENIKE, A. W. Storage and Flow of Solids. Bulletin 123. Utah Engineering Experiment Station, 1964."],"kern":["KERN, D. Q. Process Heat Transfer. McGraw-Hill, 1950."],"king":["KING, M. J.; DAVENPORT, W. G.; MOATS, M. S. Sulfuric Acid Manufacture: Analysis, Control, and Optimization. 2. ed. Elsevier, 2013."],"kitto":["KITTO, J. B.; STULTZ, S. C. (ed.). Steam: Its Generation and Use. 41. ed. Babcock & Wilcox, 2005."],"klatt":["KLATT, K.-U.; ENGELL, S. Gain-scheduling trajectory control of a continuous stirred tank reactor. Computers & Chemical Engineering, v. 22, n. 4-5, p. 491-502, 1998.","https://doi.org/10.1016/S0098-1354(97)00261-5"],"krauss":["KRAUSS, G. Steels: Processing, Structure, and Performance. 2. ed. ASM International, 2015."],"lamarsh":["LAMARSH, J. R.; BARATTA, A. J. Introduction to Nuclear Engineering. 3. ed. Prentice Hall, 2001."],"lbnl":["SHEHABI, A. et al. 2024 United States Data Center Energy Usage Report. Lawrence Berkeley National Laboratory, 2024.","https://doi.org/10.71468/P1WC7Q"],"levenspiel":["LEVENSPIEL, O. Chemical Reaction Engineering. 3. ed. Wiley, 1999."],"macintyre":["MACINTYRE, A. J. Bombas e instalações de bombeamento. 2. ed. LTC, 1997."],"manwell":["MANWELL, J. F.; McGOWAN, J. G.; ROGERS, A. L. Wind Energy Explained: Theory, Design and Application. 2. ed. Wiley, 2009.","https://doi.org/10.1002/9781119994367"],"marsden":["MARSDEN, J. O.; HOUSE, C. I. The Chemistry of Gold Extraction. 2. ed. SME, 2006."],"masters":["MASTERS, K. Spray Drying Handbook. 5. ed. Longman, 1991."],"mccabe":["McCABE, W. L.; SMITH, J. C.; HARRIOTT, P. Unit Operations of Chemical Engineering. 7. ed. McGraw-Hill, 2005."],"mccabethiele":["McCABE, W. L.; THIELE, E. W. Graphical design of fractionating columns. Industrial & Engineering Chemistry, v. 17, n. 6, p. 605-611, 1925.","https://doi.org/10.1021/ie50186a023"],"meshram":["MESHRAM, P.; PANDEY, B. D.; MANKHAND, T. R. Extraction of lithium from primary and secondary sources by pre-treatment, leaching and separation: a comprehensive review. Hydrometallurgy, v. 150, p. 192-208, 2014.","https://doi.org/10.1016/j.hydromet.2014.10.012"],"metcalf":["METCALF & EDDY et al. Wastewater Engineering: Treatment and Resource Recovery. 5. ed. McGraw-Hill, 2014."],"midilli":["MIDILLI, A.; KUCUK, H.; YAPAR, Z. A new model for single-layer drying. Drying Technology, v. 20, n. 7, p. 1503-1513, 2002.","https://doi.org/10.1081/DRT-120005864"],"miller":["MILLER, K. B. et al. Impact of alkalization on the antioxidant and flavanol content of commercial cocoa powders. Journal of Agricultural and Food Chemistry, v. 56, n. 18, p. 8527-8533, 2008.","https://doi.org/10.1021/jf801670p"],"moldoveanu":["MOLDOVEANU, G. A.; PAPANGELAKIS, V. G. Recovery of rare earth elements adsorbed on clay minerals: I. Desorption mechanism. Hydrometallurgy, v. 117-118, p. 71-78, 2012.","https://doi.org/10.1016/j.hydromet.2012.02.007"],"monod":["MONOD, J. The growth of bacterial cultures. Annual Review of Microbiology, v. 3, n. 1, p. 371-394, 1949.","https://doi.org/10.1146/annurev.mi.03.100149.002103"],"moran":["MORAN, M. J.; SHAPIRO, H. N.; BOETTNER, D. D.; BAILEY, M. B. Fundamentals of Engineering Thermodynamics. 7. ed. Wiley, 2011."],"morango":["BOSCH NETO, J. C. et al. Fluidodinâmica computacional aplicada a secagem do morango em secadores solar e micro-ondas. Brazilian Journal of Development, v. 5, n. 10, p. 22223-22238, 2019.","https://doi.org/10.34117/bjdv5n10-350"],"mujumdar":["MUJUMDAR, A. S. (ed.). Handbook of Industrial Drying. 4. ed. CRC Press, 2014.","https://doi.org/10.1201/b17208"],"mullin":["MULLIN, J. W. Crystallization. 4. ed. Butterworth-Heinemann, 2001."],"noureddini":["NOUREDDINI, H.; ZHU, D. Kinetics of transesterification of soybean oil. Journal of the American Oil Chemists' Society, v. 74, n. 11, p. 1457-1463, 1997.","https://doi.org/10.1007/s11746-997-0254-2"],"obrien":["O'BRIEN, R. D. Fats and Oils: Formulating and Processing for Applications. 3. ed. CRC Press, 2009."],"parreira":["PARREIRA, C. C. A. Desenvolvimento de um novo equacionamento para previsão de parâmetros dos reatores de fissão nuclear a partir da modelagem e simulação. Dissertação (Mestrado em Engenharia Química), UFSJ, 2022. Orientador: J. C. Bosch Neto.","https://ufsj.edu.br/portal2-repositorio/File/ppgeq/Dissertacao%20Carla%20Parreira.pdf"],"peng":["PENG, D.-Y.; ROBINSON, D. B. A new two-constant equation of state. Industrial & Engineering Chemistry Fundamentals, v. 15, n. 1, p. 59-64, 1976.","https://doi.org/10.1021/i160057a011"],"peray":["PERAY, K. E. The Rotary Cement Kiln. 2. ed. Chemical Publishing, 1986."],"perry":["GREEN, D. W.; SOUTHARD, M. Z. (ed.). Perry's Chemical Engineers' Handbook. 9. ed. McGraw-Hill, 2019."],"plitt":["PLITT, L. R. A mathematical model of the hydrocyclone classifier. CIM Bulletin, v. 69, n. 776, 1976."],"randolph":["RANDOLPH, A. D.; LARSON, M. A. Theory of Particulate Processes. 2. ed. Academic Press, 1988."],"ratti":["RATTI, C. Hot air and freeze-drying of high-value foods: a review. Journal of Food Engineering, v. 49, n. 4, p. 311-319, 2001.","https://doi.org/10.1016/S0260-8774(00)00228-4"],"rein":["REIN, P. Cane Sugar Engineering. Bartens, 2007."],"renon":["RENON, H.; PRAUSNITZ, J. M. Local compositions in thermodynamic excess functions for liquid mixtures. AIChE Journal, v. 14, n. 1, p. 135-144, 1968.","https://doi.org/10.1002/aic.690140124"],"riveros":["RIVEROS, P. A.; DUTRIZAC, J. E.; SPENCER, P. Arsenic disposal practices in the metallurgical industry. Canadian Metallurgical Quarterly, v. 40, n. 4, p. 395-420, 2001.","https://doi.org/10.1179/cmq.2001.40.4.395"],"robertson":["ROBERTSON, G. L. Food Packaging: Principles and Practice. 3. ed. CRC Press, 2013."],"ruthven":["RUTHVEN, D. M. Principles of Adsorption and Adsorption Processes. Wiley, 1984."],"seader":["SEADER, J. D.; HENLEY, E. J.; ROPER, D. K. Separation Process Principles. 3. ed. Wiley, 2011."],"seborg":["SEBORG, D. E.; EDGAR, T. F.; MELLICHAMP, D. A.; DOYLE, F. J. Process Dynamics and Control. 3. ed. Wiley, 2011."],"shuler":["SHULER, M. L.; KARGI, F. Bioprocess Engineering: Basic Concepts. 2. ed. Prentice Hall, 2002."],"sinclair":["SINCLAIR, R. J. The Extractive Metallurgy of Zinc. AusIMM, 2005."],"sixta":["SIXTA, H. (ed.). Handbook of Pulp. Wiley-VCH, 2006.","https://doi.org/10.1002/9783527619887"],"smithklosek":["SMITH, A. R.; KLOSEK, J. A review of air separation technologies and their integration with energy conversion processes. Fuel Processing Technology, v. 70, n. 2, p. 115-134, 2001.","https://doi.org/10.1016/S0378-3820(01)00131-X"],"smithmissen":["SMITH, W. R.; MISSEN, R. W. Chemical Reaction Equilibrium Analysis: Theory and Algorithms. Wiley, 1982."],"smook":["SMOOK, G. A. Handbook for Pulp and Paper Technologists. 3. ed. Angus Wilde, 2002."],"souza":["SOUZA, Z.; SANTOS, A. H. M.; BORTONI, E. C. Centrais hidrelétricas: implantação e comissionamento. 2. ed. Interciência, 2009."],"steen":["STEEN, D. P.; ASHURST, P. R. (ed.). Carbonated Soft Drinks: Formulation and Manufacture. Blackwell, 2006.","https://doi.org/10.1002/9780470996034"],"stoecker":["STOECKER, W. F.; JONES, J. W. Refrigeration and Air Conditioning. 2. ed. McGraw-Hill, 1982."],"stumbo":["STUMBO, C. R. Thermobacteriology in Food Processing. 2. ed. Academic Press, 1973."],"svna":["SMITH, J. M.; VAN NESS, H. C.; ABBOTT, M. M. Introduction to Chemical Engineering Thermodynamics. 7. ed. McGraw-Hill, 2005."],"talmadge":["TALMAGE, W. P.; FITCH, E. B. Determining thickener unit areas. Industrial & Engineering Chemistry, v. 47, n. 1, p. 38-41, 1955.","https://doi.org/10.1021/ie50541a022"],"taylor":["TAYLOR, H. F. W. Cement Chemistry. 2. ed. Thomas Telford, 1997.","https://doi.org/10.1680/cc.25929"],"tese":["BOSCH NETO, J. C. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. Tese (Doutorado em Engenharia Mecânica), UFMG, 2012. Orientador: J. E. Mautone Barros."],"thiemann":["THIEMANN, M.; SCHEIBLER, E.; WIEGAND, K. W. Nitric acid, nitrous acid, and nitrogen oxides. In: Ullmann's Encyclopedia of Industrial Chemistry. Wiley-VCH, 2000.","https://doi.org/10.1002/14356007.a17_293"],"todreas":["TODREAS, N. E.; KAZIMI, M. S. Nuclear Systems I: Thermal Hydraulic Fundamentals. 2. ed. CRC Press, 2012."],"treybal":["TREYBAL, R. E. Mass-Transfer Operations. 3. ed. McGraw-Hill, 1980."],"vandevusse":["VAN DE VUSSE, J. G. Plug-flow type reactor versus tank reactor. Chemical Engineering Science, v. 19, n. 12, p. 994-996, 1964.","https://doi.org/10.1016/0009-2509(64)85109-5"],"versteeg":["VERSTEEG, H. K.; MALALASEKERA, W. An Introduction to Computational Fluid Dynamics: The Finite Volume Method. 2. ed. Pearson, 2007."],"walstra":["WALSTRA, P.; WOUTERS, J. T. M.; GEURTS, T. J. Dairy Science and Technology. 2. ed. CRC Press, 2006."],"white":["WHITE, F. M. Fluid Mechanics. 7. ed. McGraw-Hill, 2011."],"wills":["WILLS, B. A.; FINCH, J. A. Wills' Mineral Processing Technology. 8. ed. Butterworth-Heinemann, 2016."],"zhang":["ZHANG, M. et al. Trends in microwave-related drying of fruits and vegetables. Trends in Food Science & Technology, v. 17, n. 10, p. 524-534, 2006.","https://doi.org/10.1016/j.tifs.2006.04.011"]},"exemplos":{"fabrica-chocolate":["beckett","miller"],"etoh-mccabe":["mccabethiele","mccabe"],"ciclo-combustivel-nuclear":["cochran"],"litio-espodumenio-bateria":["meshram","wills"],"terras-raras-argila-ionica":["moldoveanu","gupta"],"usina-acucar-etanol":["hugot","rein"],"aluminio-bauxita":["bayer","grjotheim"],"zinco-blenda-metal":["sinclair","king"],"ouro-cil-fluxograma":["marsden","wills"],"ouro-cil-arsenio-ete":["marsden","riveros"],"mineracao-ferro-completo":["wills","araujo"],"eta-convencional":["dibernardo","crittenden"],"siderurgia-usina-integrada":["ghosh"],"oxigenio-liquido-siderurgia":["smithklosek","peng"],"papel-celulose-fabrica-integrada":["sixta","smook"],"cimento-fabrica-completa":["taylor","peray"],"acido-sulfurico-enxofre":["king"],"acido-sulfurico-gas-metalurgico":["king"],"energia-coluna":["mccabe","renon"],"mccabe-refluxo":["mccabethiele","mccabe"],"coluna-mccabe-preaquecida":["mccabethiele","mccabe"],"bomba-afogada":["macintyre","white"],"secador-bandejas":["geankoplis","mccabe"],"spray-dryer-leite":["masters","walstra"],"liofilizador-esteira":["ratti","mujumdar"],"secador-micro-ondas":["zhang","mujumdar"],"secador-ir-bagaco-batelada":["mujumdar","hugot"],"secador-ir-bagaco-continuo":["mujumdar","hugot"],"secador-ir-ajuste-abacaxi":["midilli","mujumdar"],"secador-ir-ajuste-morango-solar":["morango","mujumdar"],"secador-ir-ajuste-morango-microondas":["morango","mujumdar"],"secador-solar-abacaxi":["duffie","choi"],"secador-solar-lodo":["duffie","mujumdar"],"gerador-vapor-cavaco":["kitto"],"cogeracao-biomassa":["kitto","moran"],"usina-nuclear-pwr":["lamarsh","todreas"],"cinetica-sem-moderador":["duderstadt"],"cinetica-parreira-bosch-neto":["parreira","duderstadt"],"cinetica-triga-ufmg":["parreira"],"cinetica-scram-pwr":["duderstadt","lamarsh"],"parada-xenonio-angra2":["lamarsh","duderstadt"],"cristalizador-msmpr":["randolph","mccabe"],"cristalizador-kno3":["randolph","mullin"],"alto-forno":["ghosh"],"forno-cimento":["peray","taylor"],"silo-tremonha":["beverloo","jenike"],"sedimentador-continuo":["talmadge","mccabe"],"ete-refrigerantes-daf-fosforo":["metcalf"],"digestor-kraft-eucalipto":["sixta","smook"],"pid-cstr":["appris","seborg"],"evaporador-simples":["geankoplis"],"evaporador-duplo":["geankoplis","mccabe"],"evaporador-energia":["geankoplis","mccabe"],"filtracao-continua":["mccabe","geankoplis"],"flotacao-coluna-bancada":["finch","araujo"],"flotacao-coluna-industrial":["finch","araujo"],"flotacao-coluna-cobre":["finch","wills"],"evaporador-triplo":["geankoplis","mccabe"],"evaporador-tomate":["geankoplis","choi"],"polpa-banana-concentrada":["fellows","choi"],"palmito-conserva":["stumbo","fellows"],"laticinio-completo":["walstra"],"centrifuga-leite":["walstra"],"degomagem-oleo-soja":["obrien"],"refrigerante-processo":["steen"],"cerveja-processo":["briggs"],"cachaca-processo":["castro","mccabe"],"cafe-soluvel":["clarke"],"refino-acucar":["chou","hugot"],"extractive":["seader","renon"],"hx":["incropera","kern"],"cstr":["appris","fogler"],"pfr":["appris","fogler"],"cinetica-van-de-vusse-bequette":["bequette","vandevusse"],"cinetica-serie-ajuste-k":["fogler","levenspiel"],"cinetica-paralela-seletividade":["fogler","levenspiel"],"cinetica-van-de-vusse-calor":["klatt"],"ajuste-adsorcao-azul-metileno":["foo","ruthven"],"cinetica-secagem-maca":["midilli","mujumdar"],"ph-salmoura-azeitona":["butler","garrido"],"combustao-especies-tese":["tese","ferguson"],"motor-otto-no-zeldovich":["tese","heywood"],"motor-otto-completo":["tese","heywood"],"cfd-tubulacao":["versteeg","white"],"cfd-placa-plana":["versteeg","incropera"],"cfd-hidrociclone":["hsieh","plitt"],"cfd-tubo-aquecido":["incropera","gnielinski"],"cfd-cavidade-tampa":["ghia","versteeg"],"carta-psicrometrica-ar-condicionado":["ashrae"],"carta-psicrometrica-secagem-altitude":["ashrae"],"ouro-cil-quartzo":["marsden"],"ouro-cil-so-ar":["marsden"],"ouro-cil-cobre":["marsden"],"metalurgia-panela-sae4140":["ghosh2","krauss"],"metalurgia-panela-arbl-x70":["ghosh2","krauss"],"metalurgia-panela-boro-ordem":["ghosh2","krauss"],"flash":["svna","seader"],"lle":["treybal","fredenslund"],"leach":["treybal","geankoplis"],"gas":["peng","seader"],"refinaria-petroleo":["gary","seader"],"fug":["seader","perry"],"adsorcao-mn":["ruthven","foo"],"metais-carvoes-pb":["foo","ho"],"embalagem-o2":["crank","robertson"],"gibbs-reforma":["svna","smithmissen"],"acido-nitrico-diluicao":["thiemann","perry"],"acido-nitrico-azeotropo":["thiemann","perry"],"nox-oxidacao":["thiemann","svna"],"ell-ternario":["treybal","seader"],"ponchon-savarit":["treybal"],"shampoo-capilar":["barel"],"refrig":["stoecker","ashrae"],"cag-shopping-torre":["stoecker","ashrae"],"r407c-evaporador":["peng","ashrae"],"ciclo-rankine-simples":["moran","iapws"],"eolica-x-solar":["manwell","duffie"],"itaipu":["souza"],"fontes-1000-mw":["ipcc2014","manwell"],"datacenter-ia-eolica":["lbnl","manwell"],"mega-datacenter-nuclear-mar":["lbnl","lamarsh"],"calorimetro-estrangulamento":["moran","iapws"],"co2-liquido-ionico":["gross1","alfnaish"],"metanol-agua-pcsaft":["gross1","gross2"],"metanol-agua-softsaft":["blas"],"r410a-liquido-ionico-softsaft":["asensio","blas"],"r410a-destilacao-extrativa-li":["asensio","renon"],"biorreatores-tosetto":["castro","shuler"],"biorreator-tosetto-um":["castro","shuler"],"biorreatores-dois-serie":["castro","shuler"],"biorreator-monod":["monod","shuler"],"biorreator-verhulst":["shuler"],"biodiesel-transesterificacao":["noureddini"],"biodigestor-rural":["chen","ipcc2006"],"biodigestor-granja-suinos":["chen","ipcc2006"]}}</script>
+<!-- refs:fim -->
 <script>/* js/theory.js */
 /* SIMULA FÁCIL IA — teoria de cada operação unitária (aba Propriedades, logo após as equações).
    Três parágrafos por equipamento: o fenômeno, o modelo usado no simulador e o exemplo pronto correspondente. */
@@ -25778,11 +25783,11 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'No exemplo, o fundido da caldeira dá 98,7 kg/s de licor branco (309 m³/h) com 115 g/L de álcali efetivo e 28 % de sulfidez: 9,87 kg/s de álcali efetivo, contra os 9,90 kg/s que o digestor consome. O ciclo fecha com 99,7 %, e a diferença, mais o enxofre que saiu como sulfato, é o que a fábrica repõe (o make-up). O forno de cal calcina 10,3 kg/s de lama e gasta 35 MW de combustível.'] }
   };
 
-  function html(type, open) {
+  function html(type, open, refs) {
     const t = TH[type]; if (!t) return '';
     const exBtn = t.ex ? '<p class="th-ex"><button type="button" class="ghost" data-open-example="' + t.ex.key + '">▶ Abrir o exemplo “' + t.ex.title + '”</button></p>' : '';
     return '<details class="model-eq theory"' + (open ? ' open' : '') + '><summary><span aria-hidden="true">📖</span> Teoria e exemplo</summary><div class="th-body">' +
-      t.p.map(x => '<p>' + x + '</p>').join('') + exBtn + '</div></details>';
+      t.p.map(x => '<p>' + x + '</p>').join('') + (refs || '') + exBtn + '</div></details>';
   }
   SF.theory = { html, get: type => TH[type] || null, types: Object.keys(TH) };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -37142,9 +37147,9 @@ def pfr_transiente(P, nome):
   function renderProps() {
     const el = $('#propsBody'), sel = pfd.sel;
     if (!sel) {
-      const verb = SF.mobile ? 'Toque' : 'Clique';
+      const verb = SF.mobile ? 'Toque' : 'Clique', kEx = exAberto();
       el.innerHTML = '<div class="eq-hint"><span class="eq-hint-ico" aria-hidden="true">📐</span><div><b>' + verb + ' em um equipamento no fluxograma</b> para editar aqui os <b>dados de entrada</b> (já vêm preenchidos com valores que funcionam) e ver as <b>equações do modelo matemático</b> (EDPs, balanços e equilíbrio) e a teoria.</div></div>' +
-        '<p class="muted">Ou selecione uma corrente para ver as propriedades dela.</p>' +
+        '<p class="muted">Ou selecione uma corrente para ver as propriedades dela.</p>' + (kEx ? refsHTML(kEx) : '') +
         '<div class="subhead">Equipamentos (' + state.blocks.length + ')</div>' +
         (state.blocks.length ? '<table class="grid"><tbody>' + state.blocks.map(b => '<tr><td><a href="#" data-sel="' + esc(b.id) + '">' + esc(b.name) + '</a></td><td>' + esc(U.TYPES[b.type].label) + '</td></tr>').join('') + '</tbody></table>' : '<p class="small muted">Nenhum ainda.</p>') +
         '<div class="subhead">Dicas</div><ul class="small"><li>Ligue correntes clicando numa saída (círculo cheio) e depois numa entrada (círculo vazado).</li><li>Saídas sem ligação viram produtos automaticamente.</li><li>Duplo clique no equipamento para renomear.</li><li>O botão Texto, na barra do fluxograma, põe uma caixa para escrever a descrição do processo ou observações.</li></ul>';
@@ -37197,7 +37202,7 @@ def pfr_transiente(P, nome):
     let eqOpen = true; try { eqOpen = localStorage.getItem('simulafacil.eqOpen') !== '0'; } catch (e) { /* */ }
     if (SF.models) h += '<div id="pEq"></div>' + SF.models.html(b.type, b.params, state.model, eqOpen); // equações do modelo matemático
     let thOpen = true; try { thOpen = localStorage.getItem('simulafacil.thOpen') !== '0'; } catch (e) { /* */ }
-    if (SF.theory) h += '<div id="pTh"></div>' + SF.theory.html(b.type, thOpen);                          // teoria e exemplo
+    if (SF.theory) h += '<div id="pTh"></div>' + SF.theory.html(b.type, thOpen, refsDe(b.type));                          // teoria e exemplo
     el.innerHTML = h;
     $('#blkName').onchange = e => { pushUndo(); b.name = e.target.value || b.name; afterChange(false); };
     $('#delBlk').onclick = deleteSelected; $('#runFromProps').onclick = () => runSimulation();
@@ -38739,7 +38744,17 @@ def pfr_transiente(P, nome):
 
   /* ------------------------------------------------------------------ fluxograma final (relatório) */
   let modalOpener = null;
-  function openModal(title, bodyHTML, actions) {
+  // base teórica dos exemplos: os dados vêm do bloco refsDados (tools/referencias/gerar.js)
+  let RF = null;
+  function refsHTML(key) {
+    if (!RF) { try { RF = JSON.parse(document.getElementById('refsDados').textContent); } catch (e) { RF = { obras: {}, exemplos: {} }; } }
+    const l = (RF.exemplos[key] || []).map(o => RF.obras[o]).filter(Boolean); if (!l.length) return '';
+    return '<div class="refs"><b>Base teórica</b><ul translate="no">' + l.map(o => '<li>' + o[0].replace(/&/g, '&amp;') + (o[1] ? ' <a href="' + o[1] + '" target="_blank" rel="noopener">' + (o[1].indexOf('https://doi.org/') === 0 ? 'DOI' : 'Link') + '</a>' : '') + '</li>').join('') + '</ul><a href="referencias.html" target="_blank" rel="noopener">Ver todas as referências</a></div>';
+  }
+  // exemplo aberto agora (pelo nome do fluxograma) que contém o equipamento: dele vem a base teórica; fora dos exemplos, vale o exemplo do texto do equipamento
+  const exAberto = tipo => { const e = SF.examples.find(x => x.fs.name === state.name && (!tipo || x.fs.blocks.some(b => b.type === tipo))); return e && e.key; };
+  const refsDe = tipo => { const t = SF.theory && SF.theory.get(tipo); return t ? refsHTML(exAberto(tipo) || (t.ex && t.ex.key)) : ''; };
+  function openModal(title, bodyHTML, actions, tipo) {
     if (ckWin) ckClose();
     if (psyWin) psyClose();
     if (phWin) phClose(); if (cfWin) cfClose(); if (tbWin) tbClose(); if (tqWin) tqClose(); if (hyWin) hyClose(); if (pcWin) pcClose();
@@ -38748,7 +38763,7 @@ def pfr_transiente(P, nome):
     if (fwWin) fwClose();
     if (ladWin) ladClose();
     if (auWin) auClose();
-    $('#modalTitle').textContent = title; $('#modalBody').innerHTML = bodyHTML; const a = $('#modalActions'); a.innerHTML = '';
+    $('#modalTitle').textContent = title; $('#modalBody').innerHTML = bodyHTML + (tipo ? refsDe(tipo) : ''); const a = $('#modalActions'); a.innerHTML = '';
     (actions || []).forEach(x => { const b = document.createElement('button'); b.textContent = x.label; if (x.primary) b.className = 'primary'; b.onclick = x.fn; a.appendChild(b); });
     if ($('#modal').hidden) modalOpener = document.activeElement;
     $('#modal').hidden = false; setTimeout(() => $('#modalClose').focus(), 30);
@@ -38853,7 +38868,7 @@ def pfr_transiente(P, nome):
   function ckOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'chem_kinetics' || !CK) return;
     const m = CK.norm(b.params.kin);
-    openModal(b.name + ' — Cinética química: análise gráfica de reações', ckHTML(m), []);
+    openModal(b.name + ' — Cinética química: análise gráfica de reações', ckHTML(m), [], b.type);
     $('#modal .modal-card').classList.add('ck-card');
     ckWin = { id, m, dirty: false, undo: false, raf: 0, FVc: m.FV > 0 ? m.FV : 4 / 7, fit: null };
     ckBind(); ckFitBoxes(); ckRun();
@@ -39110,7 +39125,7 @@ def pfr_transiente(P, nome):
   function psyOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'psychro_chart' || !PS) return;
     const m = PS.norm(b.params.psy);
-    openModal(b.name + ' — Carta psicrométrica didática', psyHTML(m), []);
+    openModal(b.name + ' — Carta psicrométrica didática', psyHTML(m), [], b.type);
     $('#modal .modal-card').classList.add('ck-card');
     psyWin = { id, m, dirty: false, undo: false, raf: 0 };
     psyBind(); psyRun();
@@ -39344,7 +39359,7 @@ def pfr_transiente(P, nome):
   }
   function cfOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'cfd_cavity' || !CF) return;
-    const m = CF.norm(b.params.cfd); openModal(b.name + ' — CFD: cavidade com parede superior móvel', cfHTML(m), []); $('#modal .modal-card').classList.add('ck-card');
+    const m = CF.norm(b.params.cfd); openModal(b.name + ' — CFD: cavidade com parede superior móvel', cfHTML(m), [], b.type); $('#modal .modal-card').classList.add('ck-card');
     cfWin = { id, m, on: true, P: [], H: { t: [], r: [] }, raf: 0, dirty: false, undo: false }; cfBind(); cfZera(); cfLoop();
   }
   function cfCommit() { const w = cfWin, b = w && state.blocks.find(x => x.id === w.id); if (!b) return; if (!w.undo) { pushUndo(); w.undo = true; } b.params.cfd = Object.assign({}, w.m); w.dirty = true; persist(); }
@@ -39467,7 +39482,7 @@ def pfr_transiente(P, nome):
   }
   function tbOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'cfd_pipe' || !TB) return;
-    const m = TB.norm(b.params.tubo); openModal(b.name + ' — CFD: tubulação sem aquecimento', tbHTML(m), []); $('#modal .modal-card').classList.add('ck-card');
+    const m = TB.norm(b.params.tubo); openModal(b.name + ' — CFD: tubulação sem aquecimento', tbHTML(m), [], b.type); $('#modal .modal-card').classList.add('ck-card');
     tbWin = { id, m, P: [], s: 0, on: true, dirty: false, undo: false }; tbBind(); tbCalcula(); tbLoop();
   }
   function tbCommit() { const w = tbWin,  b = w && state.blocks.find(x => x.id === w.id); if (!b) return; if (!w.undo) { pushUndo(); w.undo = true; } b.params.tubo = Object.assign({}, w.m); w.dirty = true; persist(); }
@@ -39618,7 +39633,7 @@ def pfr_transiente(P, nome):
   }
   function tqOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'cfd_heat' || !TQ) return;
-    const m = TQ.norm(b.params.calor); openModal(b.name + ' — CFD: tubulação com aquecimento', tqHTML(m), []); $('#modal .modal-card').classList.add('ck-card');
+    const m = TQ.norm(b.params.calor); openModal(b.name + ' — CFD: tubulação com aquecimento', tqHTML(m), [], b.type); $('#modal .modal-card').classList.add('ck-card');
     tqWin = { id, m, P: [], s: 0, on: true, dirty: false, undo: false }; tqBind(); tqCalcula(); tqLoop();
   }
   function tqCommit() { const w = tqWin, b = w && state.blocks.find(x => x.id === w.id); if (!b) return; if (!w.undo) { pushUndo(); w.undo = true; } b.params.calor = Object.assign({}, w.m); w.dirty = true; persist(); }
@@ -39753,7 +39768,7 @@ def pfr_transiente(P, nome):
   }
   function hyOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'cfd_hydro' || !HY) return;
-    const m = HY.norm(b.params.ciclone); openModal(b.name + ' — CFD: hidrociclone em 3D', hyHTML(m), []); $('#modal .modal-card').classList.add('ck-card');
+    const m = HY.norm(b.params.ciclone); openModal(b.name + ' — CFD: hidrociclone em 3D', hyHTML(m), [], b.type); $('#modal .modal-card').classList.add('ck-card');
     const calmo = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), w = hyWin = { id, m, on: !calmo, dirty: false, undo: false }; hyBind(); hyNovo(true); hyLoop();
     import('./three-0.170.0.module.min.js').then(T => { if (hyWin !== w) return; w.f3 = hy3D(T, $('#hy3d'), w); $('#hyMsg').remove(); $('#hy3d').classList.add('ok'); hyPinta(); }).catch(() => { if (hyWin !== w || !$('#hyMsg')) return; $('#hyMsg').textContent = 'O 3D não abriu neste navegador. A figura mostra o corte do ciclone; o cálculo e os gráficos continuam funcionando.'; w.plano = true; hyPinta(); });
   }
@@ -39982,7 +39997,7 @@ def pfr_transiente(P, nome):
   }
   function pcOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'cfd_plate' || !PC) return;
-    const m = PC.norm(b.params.placa); openModal(b.name + ' — CFD: condução em placa plana', pcHTML(m), []); $('#modal .modal-card').classList.add('ck-card');
+    const m = PC.norm(b.params.placa); openModal(b.name + ' — CFD: condução em placa plana', pcHTML(m), [], b.type); $('#modal .modal-card').classList.add('ck-card');
     pcWin = { id, m, P: [], s: 0, on: true, dirty: false, undo: false }; pcBind(); pcCalcula(); pcLoop();
   }
   function pcCommit() { const w = pcWin, b = w && state.blocks.find(x => x.id === w.id); if (!b) return; if (!w.undo) { pushUndo(); w.undo = true; } b.params.placa = JSON.parse(JSON.stringify(w.m)); w.dirty = true; persist(); }
@@ -40105,7 +40120,7 @@ def pfr_transiente(P, nome):
   function phOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'ionic_eq' || !PH) return;
     const m = PH.norm(b.params.ion);
-    openModal(b.name + ' — Equilíbrio iônico: pH multicomponente', phHTML(m), []);
+    openModal(b.name + ' — Equilíbrio iônico: pH multicomponente', phHTML(m), [], b.type);
     $('#modal .modal-card').classList.add('ck-card');
     phWin = { id, m, dirty: false, undo: false, raf: 0 };
     phBind(); phRun();
@@ -40228,7 +40243,7 @@ def pfr_transiente(P, nome):
   function cbOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'comb_eq' || !CB) return;
     const m = CB.norm(b.params.comb);
-    openModal(b.name + ' — Espécies químicas na combustão', cbHTML(m), []);
+    openModal(b.name + ' — Espécies químicas na combustão', cbHTML(m), [], b.type);
     $('#modal .modal-card').classList.add('ck-card');
     cbWin = { id, m, dirty: false, undo: false, raf: 0 };
     cbBind(); cbRun();
@@ -40567,7 +40582,7 @@ def pfr_transiente(P, nome):
   function moOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'otto_no' || !MO) return;
     const m = MO.norm(b.params.motor);
-    openModal(b.name + ' — Acoplamento cinética química e equilíbrio químico', moHTML(m), []);
+    openModal(b.name + ' — Acoplamento cinética química e equilíbrio químico', moHTML(m), [], b.type);
     $('#modal .modal-card').classList.add('ck-card');
     moWin = { id, m, dirty: false, undo: false, raf: 0, anim: 0 };
     moBind(); moRun();
@@ -40757,7 +40772,7 @@ def pfr_transiente(P, nome):
   function ladOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'ladle_met' || !LD) return;
     const m = LD.norm(b.params.lad);
-    openModal(b.name + ' — Metalurgia da panela', ladHTML(m), []);
+    openModal(b.name + ' — Metalurgia da panela', ladHTML(m), [], b.type);
     $('#modal .modal-card').classList.add('ck-card');
     ladWin = { id, m, dirty: false, undo: false, raf: 0 };
     ladFill(); ladBindTabs(); ladRun();
@@ -40976,7 +40991,7 @@ def pfr_transiente(P, nome):
   function auOpen(id) {
     const b = state.blocks.find(x => x.id === id); if (!b || b.type !== 'gold_cil' || !AUG) return;
     const m = AUG.norm(b.params.au);
-    openModal(b.name + ' — Rota hidrometalúrgica do ouro', auHTML(), []);
+    openModal(b.name + ' — Rota hidrometalúrgica do ouro', auHTML(), [], b.type);
     $('#modal .modal-card').classList.add('ck-card');
     auWin = { id, m, dirty: false, undo: false, raf: 0 };
     auFill(); auBindTabs(); auRun();
@@ -41290,7 +41305,7 @@ def pfr_transiente(P, nome):
     const kind = b.type === 'ads_fit' ? 'ads' : b.type === 'dry_fit' ? 'dry' : null; if (!kind) return;
     const K = FW_KIND[kind], E = K.E(); if (!E) return;
     const m = E.norm(b.params[K.key]);
-    openModal(b.name + ' — ' + K.title, '<div id="fwRoot"></div>', []);
+    openModal(b.name + ' — ' + K.title, '<div id="fwRoot"></div>', [], b.type);
     $('#modal .modal-card').classList.add('ck-card');
     fwWin = { id, kind, m, dirty: false, undo: false, raf: 0, cache: {}, rng: {} };
     $('#fwRoot').innerHTML = fwHTML(); fwBindTabs(); fwPaint();
@@ -41573,6 +41588,7 @@ def pfr_transiente(P, nome):
       '<div class="subhead">Como citar</div><p class="small">DOI do SIMULA FÁCIL IA (vale para todas as versões, no Zenodo): <a href="https://doi.org/10.5281/zenodo.25498399" target="_blank" rel="noopener">10.5281/zenodo.25498399</a>.</p>' +
       '<div class="subhead">Para o professor</div><p class="small">Roteiros de aula prontos para imprimir, com passo a passo, perguntas e gabarito; uso livre no ensino: <a href="professor.html" target="_blank" rel="noopener">abrir os roteiros</a>.</p>' +
       '<div class="subhead">Validação</div><p class="small">Casos de termodinâmica, reatores, trocadores e destilação comparados com referências independentes (IAPWS-95, biblioteca thermo e soluções analíticas): <a href="validacao.html" target="_blank" rel="noopener">abrir a página de validação</a>.</p>' +
+      '<div class="subhead">Referências</div><p class="small">A base teórica de cada exemplo, com os livros, artigos e teses usados: <a href="referencias.html" target="_blank" rel="noopener">abrir as referências</a>.</p>' +
       '<div class="subhead">Recursos</div><ul class="small"><li>Termodinâmica: Ideal, NRTL, Wilson, UNIQUAC, UNIFAC, Peng-Robinson, SRK, PC-SAFT (inclusive líquidos iônicos) e soft-SAFT.</li>' +
       '<li>Colunas rigorosas pelo método do ponto de bolha (Wang–Henke + θ) com Newton simultâneo (Naphtali–Sandholm).</li>' +
       '<li>Reatores CSTR e PFR em regime permanente e transiente; trocadores, extratores, vasos e máquinas.</li>' +

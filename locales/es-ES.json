@@ -1232,11 +1232,12 @@
   "HY_GEO": {
    "alturaDaSecaoConica": "Altura de la sección cónica",
    "comprimentoDoVortexFinder": "Longitud del vortex finder",
-   "diametroDaEntrada": "Diámetro de la entrada",
+   "diametroDaTubulacaoDeEntrada": "Diámetro de la tubería de entrada",
    "diametroDoApexUnderflow": "Diámetro del ápice (underflow)",
    "diametroDoCorpo": "Diámetro del cuerpo",
    "diametroDoVortexFinderOverflow": "Diámetro del vortex finder (overflow)",
-   "mmLevaAsOutrasMedidas": "mm; arrastra las otras medidas"
+   "mmAVazaoNaoMuda": "mm; el caudal no cambia",
+   "mmMudaTodasAsMedidas": "mm; cambia todas las medidas"
   },
   "HY_PRO": {
    "pressaoNaEntrada": "Presión en la entrada",
@@ -1341,6 +1342,7 @@
    "temperaturaInicialDaPlaca": "Temperatura inicial de la placa"
   },
   "PC_EX": {
+   "paredeComUmLadoQuente": "Pared con un lado caliente y otro frío",
    "placaQuenteEsfriandoNoAr": "Placa caliente enfriándose en el aire",
    "resistenciaEletricaEmbaixo": "Resistencia eléctrica abajo",
    "topoQuente": "Parte superior caliente"
@@ -1927,6 +1929,9 @@
    "t10MSMateriaSeca": "α = {{v0}}·10⁻⁷ m²/s; materia seca: c_p = {{v1}} kJ/(kg·K), ρ = {{v2}} kg/m³, k = {{v3}} W/(m·K)",
    "umidadeTipica": "(humedad típica)"
   },
+  "forma": {
+   "mm": "{{v0}} Ø {{v1}} mm"
+  },
   "fwDifPane": {
    "arrheniusEBarrasDeslizantesTempo": "Arrhenius y barras deslizantes <0>(tiempo real; el ajuste global en <1>rojo</1>)</0>",
    "barrasNaRetaDeArrhenius": "Barras en la recta de Arrhenius (2 etapas)",
@@ -2132,9 +2137,11 @@
    "conferenciaEm13OutrasFormas": "<0>Verificación</0>: en otras 13 formas y condiciones, el corte quedó a hasta 41 % de la correlación de Plitt. La presión quedó a hasta 20 % en 10 de ellas; en los cuerpos de 150 y 250 mm dio 28 % y 37 % menos, y con la entrada de 18 mm dio 49 % más.",
    "cores": "Colores",
    "curvaDeParticaoQuantoDe": "Curva de partición: cuánto de cada tamaño sale por el ápice",
+   "diminuaODiametroDaTubulacao": "Reduzca el diámetro de la tubería de entrada sin cambiar el caudal. ¿Qué ocurre con la velocidad del chorro y con el manómetro?",
    "dobreAVazaoQuantoSobe": "Duplica el caudal. ¿Cuánto sube la presión? ¿Y el tamaño de corte, mejora o empeora?",
    "entradaEVortexFinder": "Entrada y vortex finder",
    "escolhaAVelocidadeAxialNas": "Elige la velocidad axial en los colores. ¿Dónde sube el líquido y dónde baja?",
+   "figuraEGraficos": "Figura y gráficos",
    "fluidodinamicaComputacionalCfdComVis": "Dinámica de fluidos computacional (CFD) con visualización en 3D",
    "hidrocicloneEm3dEmCorte": "Hidrociclón en 3D, en corte, con el mapa de colores del flujo",
    "limitesPolpaDiluidaSemO": "<0>Límites</0>: pulpa diluida, sin el efecto de la concentración de sólidos. El agua en el ápice se calculó en 9 %, contra 4,9 % medidos: usa ese valor para comparar diseños, no como predicción. Para un diseño real, confirma con ensayo o CFD 3D completo.",
@@ -2949,6 +2956,11 @@
    "removerReacao": "Eliminar reacción",
    "trefC": "Tref (°C)"
   },
+  "relogio": {
+   "kpa": "{{v0}}{{v1}} kPa",
+   "t70028pxSansSerif": "700 28px sans-serif",
+   "t80030pxSansSerif": "800 30px sans-serif"
+  },
   "renderCharts": {
    "graficos": "Gráficos — {{v0}}",
    "semGraficosParaMostrarSimule": "No hay gráficos que mostrar. Simula y selecciona una columna, reactor, intercambiador o extractor."
@@ -3100,7 +3112,6 @@
    "resfriamentoTotalKw": "enfriamiento total, kW"
   },
   "rot": {
-   "t60040pxSansSerif": "600 40px sans-serif",
    "t60044pxSansSerif": "600 44px sans-serif"
   },
   "runSimulation": {
@@ -3272,6 +3283,9 @@
   "tbSummary": {
    "abrirOCfdDaTubulacao": "🌊 Abrir el CFD de la tubería (del laminar al turbulento)",
    "dMm": "D = {{v0}} mm"
+  },
+  "texto": {
+   "t60040pxSansSerif": "600 40px sans-serif"
   },
   "tqHTML": {
    "conferenciaNoLaminarDiferencaDe": "<0>Comprobación</0>: en el laminar, diferencia de hasta 1 % de las correlaciones de Shah y London. En el turbulento, hasta 10 % de Gnielinski para agua, leche y aire con Re entre 10 mil y 100 mil; cerca de Re = 4000 llega a un 20 %, y con aceites a casi 30 %.",
@@ -14495,7 +14509,7 @@
    "phDeMisturasMulticomponentes": "pH de mezclas multicomponentes",
    "quatroCilindrosGirandoComGasolina": "Cuatro cilindros girando con gasolina, etanol, GNV o GLP. El cálculo acopla el equilibrio químico a la cinética del NO de Zeldovich y compara NOx, CO, hidrocarburos y aldehídos con los límites del CONAMA.",
    "referenciaDaCombustaoEDo": "Referencia de la combustión y del motor: BOSCH NETO, J. C. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. Tesis de doctorado, Universidade Federal de Minas Gerais (UFMG), 2012. Director: Prof. José Eduardo Mautone Barros.",
-   "vazaoVelocidadeEPressaoDe": "Caudal, velocidad y presión de entrada, diámetros del cuerpo, del ápice y del vortex finder y alturas del cilindro y del cono en barras deslizantes. Mapas de colores de velocidad y presión, partículas en movimiento y curva de partición, comparados con la correlación de Plitt."
+   "vazaoVelocidadeEPressaoDe": "Caudal, velocidad y presión de entrada, con manómetro en la tubería, diámetros del cuerpo, de la entrada, del ápex y del vortex finder y alturas del cilindro y del cono en barras deslizantes. Mapas de colores de velocidad y presión, partículas en movimiento y curva de partición, comparados con la correlación de Plitt."
   },
   "chocolate": {
    "aFabricaDeChocolateDos": "La Fábrica de Chocolate de los Sueños",

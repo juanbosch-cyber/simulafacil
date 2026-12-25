@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.61.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.62.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1790,7 +1790,7 @@ body.mobile .ps-res td.ps-eq { min-width: 180px; }
 /* versão 5.49: janela do equilíbrio iônico (pH), com as classes da carta psicrométrica */
 .cb .ps-sl[hidden] { display: none; }
 .mo-top { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
-.mo-top svg { width: 132px; flex: none; }
+.mo-top svg { width: 104px; flex: none; }
 .mo-top > div { min-width: 0; }
 .mo-top button { min-height: var(--tap, 44px); margin-top: 8px; }
 .mo-w, .mo-v, .mo-r, .mo-c, .mo-a { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
@@ -1800,11 +1800,10 @@ body.mobile .ps-res td.ps-eq { min-width: 180px; }
 #moCrv { fill: none; stroke: #19c24b; stroke-width: 5; }
 .mo-p { fill: var(--panel, #dfe5ea); stroke: var(--ink); stroke-width: 2; }
 .mo-j, #moSp { fill: #e08a00; stroke: var(--ink); stroke-width: 1.4; }
-.mc-cena { grid-column: 1 / -1; min-width: 0; }
 #mc3d { position: relative; height: min(56vh, 520px); border-radius: 12px; overflow: hidden; background: radial-gradient(120% 100% at 50% 20%, var(--panel-2, #f3f6f8), var(--line, #d5dde3)); cursor: grab; }
 #mc3d canvas { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; }
 #mc3dMsg { padding: 16px; }
-body.mobile #mc3d { height: 320px; }
+body.mobile #mc3d { height: min(34vh, 300px); }
 .mc-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin-top: 8px; }
 .mc-bar button { min-height: var(--tap, 44px); }
 .mc-vis span { display: block; font-size: 12px; }
@@ -1836,7 +1835,7 @@ body.mobile #pcCv { height: min(38vh, 330px); }
 .tb-diz { margin: 10px 0 4px; font-size: 16px; line-height: 1.45; min-height: 3em; }
 .cf [hidden] { display: none !important; }
 #cfCv { display: block; width: 100%; max-width: 560px; margin: 6px auto 0; aspect-ratio: 1 / 1.03; border-radius: 8px; }
-/* versão 5.61.0: nas janelas de CFD a figura fica sempre à vista, com as barras ao lado (no celular, embaixo dela) */
+/* versão 5.62.0: nas janelas de CFD a figura fica sempre à vista, com as barras ao lado (no celular, embaixo dela) */
 .cf-fig, .cf-ctl { min-width: 0; }
 .cf .cf-fig { position: sticky; top: 0; }
 .cf .ph-big { font-size: 22px; }
@@ -1846,17 +1845,31 @@ body.mobile #pcCv { height: min(38vh, 330px); }
 body.mobile .cf { display: flex; }
 body.mobile .cf .ck-left { display: block; order: 1; }
 body.mobile .cf .ck-right { display: contents; }
-body:not(.mobile) .hy .cf-ctl .ps-sl { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 10px; align-items: center; min-height: 32px; padding: 1px 0; }
-body:not(.mobile) .hy .cf-ctl .ps-sl > label { margin: 0; font-size: 14px; line-height: 1.15; }
-body:not(.mobile) .hy .cf-ctl .ps-sl-in { grid-template-columns: minmax(0, 1fr) 70px; gap: 8px; }
-body:not(.mobile) .hy .cf-ctl .ps-sl-in input[type=number] { padding: 4px 6px; font-size: 14px; }
-body:not(.mobile) .hy .cf-ctl .ck-f { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); padding: 1px 0; font-size: 14px; }
-body:not(.mobile) .hy .cf-ctl .ck-f select { padding: 4px 6px; font-size: 14px; }
-body:not(.mobile) .hy .cf-ctl .hy-h { margin: 8px 0 2px; }
-body:not(.mobile) .hy .cf-ctl .hy-h:first-child { margin-top: 0; }
-body:not(.mobile) .hy .cf-ctl .ck-btns { margin: 2px 0 4px; gap: 6px; }
-body:not(.mobile) .hy .cf-ctl .ck-btns button { flex: 1 1 auto; min-height: 32px; padding: 4px 8px; font-size: 14px; }
+body:not(.mobile) .cx .cf-ctl .ps-sl { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 0 10px; align-items: center; min-height: 32px; padding: 1px 0; }
+body:not(.mobile) .cx .cf-ctl .ps-sl > label { margin: 0; font-size: 14px; line-height: 1.15; }
+body:not(.mobile) .cx .cf-ctl .ps-sl-in { grid-template-columns: minmax(0, 1fr) 70px; gap: 8px; }
+body:not(.mobile) .cx .cf-ctl .ps-sl-in input[type=number] { padding: 4px 6px; font-size: 14px; }
+body:not(.mobile) .cx .cf-ctl .ck-f { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); padding: 1px 0; font-size: 14px; }
+body:not(.mobile) .cx .cf-ctl .ck-f select { padding: 4px 6px; font-size: 14px; }
+body:not(.mobile) .cx .cf-ctl .hy-h { margin: 8px 0 2px; }
+body:not(.mobile) .cx .cf-ctl .hy-h:first-child { margin-top: 0; }
+body:not(.mobile) .cx .cf-ctl .ck-btns { margin: 2px 0 4px; gap: 6px; }
+body:not(.mobile) .cx .cf-ctl .ck-btns button { flex: 1 1 auto; min-height: 32px; padding: 4px 8px; font-size: 14px; }
 @media (min-width: 1281px) { .cf.hy { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) minmax(0, .92fr); } }
+/* versão 5.62.0: motor e combustão com as barras ao lado da figura; no motor, duas colunas, com barras e resultados à direita */
+.cf.cb .ph-big { font-size: 20px; }
+@media (min-width: 1281px) { .cf.cb { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, .85fr); }
+  .cf.mo { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0 18px; } .cf.mo .cf-fig { grid-column: 1; grid-row: 1 / span 2; } .cf.mo .cf-ctl, .cf.mo .ck-right { grid-column: 2; } .cf.mo .ck-right { display: block; } }
+body:not(.mobile) .cb .cf-ctl .ck-f { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+body:not(.mobile) .mo .cf-ctl .ck-btns button.primary { min-height: 40px; }
+body:not(.mobile) .cb .cb-at input { padding: 4px 6px; }
+.cf .ck-right > .ck-box:first-child { margin-top: 10px; } @media (min-width: 1281px) { .cf:not(.mo) .ck-right > .ck-box:first-child { margin-top: 0; } }
+.cf-fix .sl-eco { display: none; } .cf-fix .ck-plot { min-height: 0; }
+.cf-nl { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0; font-size: 13px; } .cf-nl:empty { display: none; }
+.cf-nl i { display: inline-block; width: 18px; vertical-align: middle; margin-right: 5px; } .cf-nl i.pt { width: 10px; height: 10px; border-radius: 50%; }
+body.mobile .mo .mo-top svg { width: 60px; } body.mobile .mo .mo-top { gap: 12px; margin-bottom: 2px; }
+body.mobile .cb #cbBig, body.mobile .mc #mcBig { font-size: 17px; }
+body.mobile .mc .ck-left { display: flex; flex-direction: column; align-items: stretch; } body.mobile .mc-ref { order: 2; }
 body.mobile .cf .cf-fig { display: contents; }
 body.mobile .cf-fix { position: sticky; top: -12px; z-index: 3; margin: 0 -12px; padding: 6px 12px 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
 body.mobile .cf-ctl input, body.mobile .cf-ctl select, body.mobile .cf-ctl button { scroll-margin-top: 48vh; }
@@ -1869,7 +1882,6 @@ body.mobile .cf .ck-btns button { min-height: var(--tap, 44px); }
 .mc-ref { margin: 6px 0 0; font-size: 13px; line-height: 1.45; }
 .mc-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 4px; font-size: 13px; }
 .mc-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
-.mc .ph-big { font-size: 24px; }
 .mc .ck-box { width: 100%; box-sizing: border-box; }
 .mc-fases { display: flex; gap: 18px; align-items: center; }
 .mc-fases svg { width: 150px; flex: none; }
@@ -1879,7 +1891,7 @@ body.mobile .cf .ck-btns button { min-height: var(--tap, 44px); }
 .mc-arc { fill: none; stroke-width: 5; opacity: .35; }
 .mc-arc.on { opacity: 1; }
 .mc-ign { stroke: #e08a00; stroke-width: 3; }
-.cb-at { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 8px 0 4px; }
+.cb-at { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; margin: 8px 0 4px; }
 .cb-at input { width: 100%; }
 @media (max-width: 480px) { .cb-at { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ph-big { margin: 0 0 4px; font: 700 30px/1.2 var(--mono); }
@@ -2306,7 +2318,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.61.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.62.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2483,7 +2495,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.61.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.62.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -39680,7 +39692,7 @@ def pfr_transiente(P, nome):
   function hyHTML(m) {
     const op = (o, v) => o.map(q => '<option value="' + q[0] + '"' + (String(q[0]) === String(v) ? ' selected' : '') + '>' + q[1] + '</option>').join('');
     const sl = ([k, r, u]) => '<div class="ps-sl"><label for="hyN_' + k + '"><span>' + r + '</span> <span class="ck-sub">(<span>' + u + '</span>)</span></label><div class="ps-sl-in"><input type="range" id="hyS_' + k + '" min="0" max="1000" step="1" aria-label="' + r + '"><input type="number" id="hyN_' + k + '" min="0" step="any" inputmode="decimal"></div></div>';
-    return '<div class="ck ps cf hy"><div class="ck-left">' +
+    return '<div class="ck ps cf cx hy"><div class="ck-left">' +
       '<div class="ps-o1 cf-fig"><p class="cfd-k">Fluidodinâmica computacional (CFD) com visualização em 3D</p><div class="cf-fix"><p class="ph-big" id="hyBig"></p><p class="ck-st" id="hyStatus" role="status"></p>' +
         '<div id="hy3d" role="img" aria-label="Hidrociclone em 3D, em corte, com o mapa de cores do escoamento"><p class="ck-note" id="hyMsg">Carregando o 3D…</p></div>' +
         '<div class="cf-leg"><span id="hyMin"></span><canvas id="hyBar" width="160" height="10" aria-hidden="true"></canvas><span id="hyMax"></span></div></div>' +
@@ -40122,22 +40134,23 @@ def pfr_transiente(P, nome):
   const CB_CTL = [['T', 'Temperatura dos produtos', 'K', 10], ['P', 'Pressão', 'atm', 1], ['phi', 'Razão combustível/ar PHI', '1 = estequiométrica', 0.01], ['e', 'Etanol na gasolina', '% em volume', 1], ['T0', 'Entrada do ar e do combustível', 'K', 1]];
   function cbHTML(m) {
     const op = (o, v) => Object.keys(o).map(k => '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + o[k].nome + '</option>').join('');
-    return '<div class="ck ps cb">' +
+    return '<div class="ck ps cf cx cb">' +
       '<div class="ck-left">' +
-        '<div class="ps-o1"><p class="ph-big" id="cbBig" role="status"></p><p class="ck-st" id="cbStatus"></p>' +
+        '<div class="ps-o1 cf-fig"><div class="cf-fix"><p class="ph-big" id="cbBig" role="status"></p><div id="cbP1" class="ck-plot"></div></div><div class="cf-nl" id="cbLeg"></div><p class="ck-st" id="cbStatus"></p><p class="ck-note" id="cbNote"></p></div>' +
+        '<div class="cf-ctl">' +
           '<div class="ck-f"><label for="cbFuel">Combustível</label><select id="cbFuel">' + op(CB.FUEL, m.fuel) + '</select></div>' +
-          '<div class="cb-at">' + CB_AN.map(([s, n], i) => '<div><label for="cbA' + i + '"><b>' + s + '</b> <span class="ck-sub">' + n + '</span></label><input id="cbA' + i + '" type="number" min="' + CB.ALIM[i][0] + '" max="' + CB.ALIM[i][1] + '" step="any" inputmode="decimal" value="' + psyN(m.a[i]) + '"></div>').join('') + '</div><p class="ck-note" id="cbForm"></p>' +
+          '<div class="cb-at">' + CB_AN.map(([s, n], i) => '<div><label for="cbA' + i + '"><b>' + s + '</b> <span class="ck-sub">' + n + '</span></label><input id="cbA' + i + '" type="number" min="' + CB.ALIM[i][0] + '" max="' + CB.ALIM[i][1] + '" step="any" inputmode="decimal" value="' + psyN(m.a[i]) + '"></div>').join('') + '</div><p class="ck-note" id="cbForm"></p><h3 class="hy-h">Condições</h3>' +
           '<div class="ck-f"><label for="cbAd">Temperatura dos produtos</label><select id="cbAd"><option value="">Escolhida na barra</option><option value="1"' + (m.ad ? ' selected' : '') + '>Adiabática de chama (calculada)</option></select></div>' +
           CB_CTL.map(([k, nome, u, st]) => '<div class="ps-sl"' + ((m.ad ? k === 'T' : k === 'T0') ? ' hidden' : '') + '><label for="cbN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + phTx(u) + ')</span></label><div class="ps-sl-in">' +
             '<input id="cbS' + k + '" type="range" min="' + CB.LIM[k][0] + '" max="' + CB.LIM[k][1] + '" step="' + st + '" value="' + m[k] + '" aria-label="' + nome + ' (barra deslizante)">' +
             '<input id="cbN' + k + '" type="number" min="' + CB.LIM[k][0] + '" max="' + CB.LIM[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div></div>').join('') +
-          '<div class="ck-btns"><button type="button" id="cbTese">Figura 5.1 da tese (1300 K, 50 atm)</button><button type="button" id="cbGas">Tabela 5.1 da tese × GASEQ (1500 K)</button><button type="button" id="cbCh">🔥 Chama das misturas gasolina/etanol</button></div></div>' +
-        '<div class="ck-box ps-o4"><h3>As 22 espécies no ponto atual</h3><div class="ck-tw"><table class="grid ps-res" id="cbRes"></table></div></div>' +
+          '<div class="ck-btns"><button type="button" id="cbTese">Figura 5.1 da tese (1300 K, 50 atm)</button><button type="button" id="cbGas">Tabela 5.1 da tese × GASEQ (1500 K)</button><button type="button" id="cbCh">🔥 Chama das misturas gasolina/etanol</button></div>' +
+          '<h3 class="hy-h">Distribuição das espécies</h3><div class="ck-f"><label for="cbX">Eixo horizontal</label><select id="cbX"><option value="phi"' + (m.x === 'phi' ? ' selected' : '') + '>Razão combustível/ar PHI</option><option value="T"' + (m.x === 'T' ? ' selected' : '') + '>Temperatura (K)</option><option value="e"' + (m.x === 'e' ? ' selected' : '') + '>Etanol na gasolina (% em volume)</option></select></div>' +
+          '<div class="ck-f"><label for="cbG">Espécies no gráfico</label><select id="cbG">' + op(CB.GRP, m.g) + '</select></div>' +
+          '<div class="ck-f"><label for="cbC">Comparar misturas gasolina/etanol</label><select id="cbC"><option value="">Não comparar</option><option value="T"' + (m.cmp === 'T' ? ' selected' : '') + '>Temperatura de chama</option>' + CB.CMP.map(i => '<option value="' + i + '"' + (String(i) === String(m.cmp) ? ' selected' : '') + '>' + CB.SP[i] + ' (' + CB_NOME[i] + ')</option>').join('') + '</select></div></div>' +
       '</div>' +
       '<div class="ck-right">' +
-        '<div class="ck-box ps-o2"><h3>Distribuição das espécies</h3><div class="ck-f"><label for="cbX">Eixo horizontal</label><select id="cbX"><option value="phi"' + (m.x === 'phi' ? ' selected' : '') + '>Razão combustível/ar PHI</option><option value="T"' + (m.x === 'T' ? ' selected' : '') + '>Temperatura (K)</option><option value="e"' + (m.x === 'e' ? ' selected' : '') + '>Etanol na gasolina (% em volume)</option></select></div>' +
-          '<div class="ck-f"><label for="cbG">Espécies no gráfico</label><select id="cbG">' + op(CB.GRP, m.g) + '</select></div>' +
-          '<div class="ck-f"><label for="cbC">Comparar misturas gasolina/etanol</label><select id="cbC"><option value="">Não comparar</option><option value="T"' + (m.cmp === 'T' ? ' selected' : '') + '>Temperatura de chama</option>' + CB.CMP.map(i => '<option value="' + i + '"' + (String(i) === String(m.cmp) ? ' selected' : '') + '>' + CB.SP[i] + ' (' + CB_NOME[i] + ')</option>').join('') + '</select></div><div id="cbP1" class="ck-plot"></div><p class="ck-note" id="cbNote"></p></div>' +
+        '<div class="ck-box ps-o2"><h3>As 22 espécies no ponto atual</h3><div class="ck-tw"><table class="grid ps-res" id="cbRes"></table></div></div>' +
         '<div class="ck-box ps-o3"><h3>Composição no ponto atual</h3><div id="cbP2" class="ck-plot"></div></div>' +
         '<div class="ck-box ps-o5"><h3>Como ler a figura</h3><ul class="ps-how">' +
           '<li><b>PHI</b>: abaixo de 1, sobra ar (mistura pobre); acima de 1, sobra combustível (mistura rica).</li>' +
@@ -40170,6 +40183,10 @@ def pfr_transiente(P, nome):
     $('#modal .modal-card').classList.remove('ck-card');
     if (w.dirty) { afterChange(false); renderProps(); setTimeout(() => runSimulation(true), 0); }
   }
+  // gráfico preso ao lado das barras: ocupa a altura livre da janela; no celular, a legenda sai do gráfico e vai para baixo dele
+  function figAlt(id, max) { const f = $('#' + id).closest('.cf-fig'); return SF.mobile ? Math.round(Math.max(220, Math.min(330, 0.36 * window.innerHeight))) : Math.round(Math.max(340, Math.min(max, $('#modalBody').clientHeight - 118 - ($('#' + id).getBoundingClientRect().top - f.getBoundingClientRect().top)))); }
+  function cfLeg(id, tr) { const h = SF.mobile ? tr.filter(t => t.name && t.showlegend !== false).map(t => '<span>' + (t.line ? '<i style="border-top:3px ' + ({ dash: 'dashed', dot: 'dotted', dashdot: 'dashed' }[t.line.dash] || 'solid') + ' ' + t.line.color + '"></i>' : '<i class="pt" style="background:' + t.marker.color + '"></i>') + esc(t.name) + '</span>').join('') : '', e = $('#' + id); if (e.dataset.h !== h) { e.dataset.h = h; e.innerHTML = h; } }
+  window.addEventListener('resize', () => { if (!SF.mobile) { if (cbWin) cbLater(); if (moWin) { cancelAnimationFrame(moWin.raf); moWin.raf = requestAnimationFrame(moRun); } } });
   const cbLater = () => { const w = cbWin; if (!w) return; cancelAnimationFrame(w.raf); w.raf = requestAnimationFrame(cbRun); };
   function cbBind() {
     const m = cbWin.m, put = k => { $('#cbS' + k).value = m[k]; $('#cbN' + k).value = psyN(m[k]); };
@@ -40200,7 +40217,7 @@ def pfr_transiente(P, nome):
     else st.textContent = m.phi < 1 ? '✔ Mistura pobre: sobra oxigênio.' : m.phi > 1 ? '✔ Mistura rica: falta oxigênio.' : '✔ Mistura estequiométrica.';
     $('#cbForm').textContent = CB.form(m.a) + ' · ' + phG(CB.stoic(m.a)) + ' kg de ar por kg de combustível em PHI = 1' + (m.fuel === 'mistura' ? ' · média ponderada: ' + psyF(100 * m.a[2], 1) + ' % em mol de etanol' : '') + (m.ad && CB.fuelH(m.a, 298).est ? ' · entalpia do combustível estimada (chama com erro de cerca de ± 30 K)' : '');
     const gs = CB.isGaseq(m);
-    $('#cbRes').innerHTML = '<thead><tr><th>Espécie</th><th class="num">Fração molar</th><th class="num">' + (gs ? 'GASEQ (tese)' : 'ppm') + '</th></tr></thead><tbody>' + CB.SP.map((s, i) => '<tr><td>' + s + ' <span class="ck-sub">' + CB_NOME[i] + '</span></td><td class="num"><b>' + phG(r.y[i]) + '</b></td><td class="num">' + (!gs ? phG(1e6 * r.y[i]) : CB.GASEQ[i] == null ? '–' : phG(CB.GASEQ[i])) + '</td></tr>').join('') + '</tbody>';
+    $('#cbRes').innerHTML = '<thead><tr><th>Espécie</th><th class="num">Fração molar</th><th class="num">' + (gs ? 'GASEQ (tese)' : 'ppm') + '</th></tr></thead><tbody>' + CB.SP.map((s, i) => '<tr><td><i class="ck-dot" style="background:' + CB.COR[i] + '"></i>' + s + ' <span class="ck-sub">' + CB_NOME[i] + '</span></td><td class="num"><b>' + phG(r.y[i]) + '</b></td><td class="num">' + (!gs ? phG(1e6 * r.y[i]) : CB.GASEQ[i] == null ? '–' : phG(CB.GASEQ[i])) + '</td></tr>').join('') + '</tbody>';
     cbPlots(w, m, r);
   }
   function cbPlots(w, m, r) {
@@ -40212,7 +40229,7 @@ def pfr_transiente(P, nome):
     const ylog = { type: 'log', range: [-20, 0.2], dtick: mob ? 4 : 2, exponentformat: 'power', gridcolor: grid, fixedrange: true };
     const tr = cmp ? CB.EE.map((e, k) => ({ type: 'scatter', mode: 'lines', name: 'E' + e, x: c[k].x, y: m.cmp === 'T' ? c[k].T : c[k].y[m.cmp].map(v => (v == null ? null : 1e6 * v)), line: { color: ['#2f6fed', '#19b32b', '#d9a400', '#e000d0', '#e05a4a'][k], width: 2.4, dash: dsh[k % 4] } })) : G.map((i, k) => ({ type: 'scatter', mode: 'lines', name: CB.SP[i], x: c.x, y: eE ? c.y[i].map(v => (v == null ? null : 100 * v / c.y[i][0])) : c.y[i], line: { color: CB.COR[i], width: 2.2, dash: dsh[k % 4] } }));
     if (tese) CB.TESE.forEach(([x, q]) => { const s = Object.keys(q).filter(i => G.includes(+i)); tr.push({ type: 'scatter', mode: 'markers', showlegend: false, x: s.map(() => x), y: s.map(i => Math.pow(10, q[i])), marker: { size: 8, color: s.map(i => CB.COR[i]), line: { color: ink, width: 1.4 } }, text: s.map(i => CB.SP[i]), hoverinfo: 'text', cliponaxis: false }); });
-    draw('cbP1', tr, { height: mob ? 560 : 640, margin: { l: 56, r: 14, t: 10, b: 46 }, legend: { orientation: 'h', y: -0.16 }, xaxis: { title: { text: phTx(eT ? 'Temperatura (K)' : eE ? 'Etanol na gasolina (% em volume)' : 'Razão combustível/ar PHI') }, range: eT ? [600, 3000] : eE ? [0, 100] : tese ? [0.8, 1.2] : [0.6, 2], gridcolor: grid, zeroline: false, fixedrange: true }, yaxis: cmp ? { title: { text: m.cmp === 'T' ? phTx('Temperatura de chama (K)') : CB.SP[m.cmp] + ' (ppm)' }, rangemode: m.cmp === 'T' ? 'normal' : 'tozero', gridcolor: grid, zeroline: false, fixedrange: true, exponentformat: Math.max(...tr.map(t => Math.max(...t.y))) > 1 ? 'none' : 'power' } : eE ? { title: { text: phTx('Em relação à gasolina pura (%)') }, gridcolor: grid, zeroline: false, fixedrange: true } : Object.assign({ title: { text: phTx('Fração molar') } }, ylog),
+    cfLeg('cbLeg', tr); draw('cbP1', tr, { height: figAlt('cbP1', 640), showlegend: !mob, margin: { l: 56, r: 14, t: 10, b: 46 }, legend: { orientation: 'h', y: -0.16 }, xaxis: { title: { text: phTx(eT ? 'Temperatura (K)' : eE ? 'Etanol na gasolina (% em volume)' : 'Razão combustível/ar PHI') }, range: eT ? [600, 3000] : eE ? [0, 100] : tese ? [0.8, 1.2] : [0.6, 2], gridcolor: grid, zeroline: false, fixedrange: true }, yaxis: cmp ? { title: { text: m.cmp === 'T' ? phTx('Temperatura de chama (K)') : CB.SP[m.cmp] + ' (ppm)' }, rangemode: m.cmp === 'T' ? 'normal' : 'tozero', gridcolor: grid, zeroline: false, fixedrange: true, exponentformat: Math.max(...tr.map(t => Math.max(...t.y))) > 1 ? 'none' : 'power' } : eE ? { title: { text: phTx('Em relação à gasolina pura (%)') }, gridcolor: grid, zeroline: false, fixedrange: true } : Object.assign({ title: { text: phTx('Fração molar') } }, ylog),
       shapes: [{ type: 'line', x0: X, x1: X, y0: 0, y1: 1, yref: 'paper', line: { color: red, width: 2, dash: 'dash' } }] });
     $('#cbNote').textContent = cmp ? 'E32 é a gasolina com 32 % de etanol em volume. ' + (m.ad ? 'Cada mistura está na sua própria temperatura de chama, com a mesma entrada, pressão e PHI.' : 'As cinco misturas são comparadas com a mesma temperatura, pressão e PHI.') : tese ? 'Círculos: pontos lidos na Figura 5.1 da tese, que as curvas reproduzem a 1300 K e 50 atm.' : eE && m.ad ? '100 % é a gasolina pura (iso-octano). Cada mistura está na sua própria temperatura de chama.' : eE ? '100 % é a gasolina pura (iso-octano), com a mesma temperatura, pressão e PHI. No motor, o etanol também muda a temperatura da chama, efeito que entra se a temperatura for a de chama.' : 'A linha tracejada vermelha é o ponto atual. Mova as barras para ver as curvas mudarem.';
     const I = G.slice().reverse();
@@ -40243,20 +40260,20 @@ def pfr_transiente(P, nome):
   }
   function mcHTML(m) {
     const op = (o, v) => o.map(q => '<option value="' + q[0] + '"' + (q[0] === v ? ' selected' : '') + '>' + q[1] + '</option>').join(''), arco = (i, r) => { const s = i % 2 ? -1 : 1; return '<path id="mcA' + i + '" class="mc-arc" stroke="' + MC_CF[i] + '" d="M60 ' + (60 - r) + 'A' + r + ' ' + r + ' 0 0 ' + (s > 0 ? 1 : 0) + ' 60 ' + (60 + r) + '"/>'; };
-    return '<div class="ck ps mo mc">' +
-      '<div class="mc-cena"><div id="mc3d" role="img" aria-label="Motor de quatro cilindros em corte, girando, com o catalisador na saída"><p class="ck-note" id="mc3dMsg">Carregando o motor 3D…</p></div>' +
+    return '<div class="ck ps cf cx mo mc">' +
+      '<div class="ck-left">' +
+      '<div class="ps-o1 cf-fig"><div class="cf-fix"><p class="ph-big" id="mcBig"></p><p class="ck-st" id="mcStatus" role="status"></p><div id="mc3d" role="img" aria-label="Motor de quatro cilindros em corte, girando, com o catalisador na saída"><p class="ck-note" id="mc3dMsg">Carregando o motor 3D…</p></div></div>' +
         '<div class="mc-bar"><button type="button" class="primary" id="mcPlay">▶ Dar partida a frio</button><button type="button" id="mcGira">⏸ Parar o motor</button><label class="mc-vis"><span>Vista</span><select id="mcVis">' + op([['tudo', 'Motor e catalisador'], ['motor', 'Motor'], ['cil', 'Cilindro 1'], ['cat', 'Catalisador']], 'tudo') + '</select></label>' +
           '<div class="mc-t"><label for="mcT">Tempo desde a partida: <b id="mcTt"></b></label><input id="mcT" type="range" min="0" max="' + MC.TF + '" step="1" value="' + MC.TF + '"></div></div>' +
         '<div class="mc-leg" aria-hidden="true"><span><i style="background:#ff5a1f"></i>NOx</span><span><i style="background:#9b3fd1"></i>CO</span><span><i style="background:#f2c500"></i>HC</span><span><i style="background:#4aa8ff"></i>N₂, CO₂ e H₂O</span></div><p class="mc-ref"><b>Referência</b>: BOSCH NETO, Juan Canellas. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. Tese de doutorado em Engenharia Mecânica, UFMG, Belo Horizonte, 2012. Orientador: Prof. José Eduardo Mautone Barros.</p></div>' +
-      '<div class="ck-left">' +
-        '<div class="ps-o1"><p class="ph-big" id="mcBig"></p><p class="ck-st" id="mcStatus" role="status"></p>' +
-          '<div class="ck-tw"><table class="grid ps-res" id="mcRes"></table></div>' +
-          '<div class="ck-f"><label for="mcFase">Limite para comparar</label><select id="mcFase">' + op(Object.keys(MC.LIM).map(k => [k, MC.LIM[k].nome]), m.fase) + '</select></div>' +
+        '<div class="cf-ctl"><h3 class="hy-h">Combustível e motor</h3>' +
           '<div class="ck-f"><label for="mcFuel">Combustível</label><select id="mcFuel">' + op(Object.keys(MC.FUEL).map(k => [k, MC.FUEL[k]]), m.fuel) + '</select></div>' +
-          MC_CTL.map(([k, nome, u, st]) => '<div class="ps-sl" id="mcR' + k + '"' + (k === 'e' && m.fuel !== 'mistura' ? ' hidden' : '') + '><label for="mcN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + phTx(u) + ')</span></label><div class="ps-sl-in"><input id="mcS' + k + '" type="range" min="' + MC.L[k][0] + '" max="' + MC.L[k][1] + '" step="' + st + '" value="' + m[k] + '" aria-label="' + nome + ' (barra deslizante)"><input id="mcN' + k + '" type="number" min="' + MC.L[k][0] + '" max="' + MC.L[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div></div>').join('') +
+          MC_CTL.map(([k, nome, u, st]) => (k === 'kmh' ? '<h3 class="hy-h">Veículo e catalisador</h3>' : '') + '<div class="ps-sl" id="mcR' + k + '"' + (k === 'e' && m.fuel !== 'mistura' ? ' hidden' : '') + '><label for="mcN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + phTx(u) + ')</span></label><div class="ps-sl-in"><input id="mcS' + k + '" type="range" min="' + MC.L[k][0] + '" max="' + MC.L[k][1] + '" step="' + st + '" value="' + m[k] + '" aria-label="' + nome + ' (barra deslizante)"><input id="mcN' + k + '" type="number" min="' + MC.L[k][0] + '" max="' + MC.L[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div></div>').join('') +
+          '<div class="ck-f"><label for="mcFase">Limite para comparar</label><select id="mcFase">' + op(Object.keys(MC.LIM).map(k => [k, MC.LIM[k].nome]), m.fase) + '</select></div>' +
           '<div class="ck-btns"><button type="button" id="mcPad">Voltar ao caso inicial</button></div></div>' +
       '</div>' +
       '<div class="ck-right">' +
+        '<div class="ck-box ps-o2"><h3>Emissões antes e depois do catalisador</h3><div class="ck-tw"><table class="grid ps-res" id="mcRes"></table></div></div>' +
         '<div class="ck-box ps-o2"><h3>Gráficos</h3><div class="ck-f"><label for="mcV">Gráfico</label><select id="mcV">' + op([['tempo', 'Emissões desde a partida'], ['temp', 'Temperaturas desde a partida'], ['lam', 'Conversão por λ (janela do catalisador)'], ['comb', 'Emissões por combustível'], ['pres', 'Pressão no cilindro']], 'tempo') + '</select></div><div id="mcP1" class="ck-plot"></div><p class="ck-note" id="mcNote"></p></div>' +
         '<div class="ck-box ps-o3"><h3>Fases do cilindro 1</h3><div class="mc-fases"><svg viewBox="0 0 120 120" role="img" aria-label="Diagrama de fases do cilindro 1"><circle class="mo-c" cx="60" cy="60" r="55"/>' + arco(0, 49) + arco(1, 42) + arco(2, 35) + arco(3, 28) + '<line id="mcIgn" class="mc-ign" x1="60" y1="16" x2="60" y2="2"/><line id="mcPt" class="mo-r" x1="60" y1="60" x2="60" y2="8"/><circle class="mo-j" cx="60" cy="60" r="5"/></svg><ol>' + MC_FASES.map((f, i) => '<li id="mcF' + i + '" style="--c:' + MC_CF[i] + '">' + f + '</li>').join('') + '</ol></div><p class="ck-note">Duas voltas do virabrequim por ciclo. O traço fora do círculo é o ponto de ignição. O giro é mostrado em câmera lenta.</p></div>' +
         '<div class="ck-box ps-o4"><h3>Motor em regime permanente</h3><div class="ck-tw"><table class="grid ps-res" id="mcEng"></table></div></div>' +
@@ -40456,21 +40473,22 @@ def pfr_transiente(P, nome):
   const MO_CRV = ['h', 'c', 'Tw', 'ox'], moIsHC = m => m.v === 'hc' || m.v === 'he';
   function moHTML(m) {
     const op = (o, v) => o.map(q => '<option value="' + q[0] + '"' + (q[0] === v ? ' selected' : '') + '>' + q[1] + '</option>').join('');
-    return '<div class="ck ps mo">' +
+    return '<div class="ck ps cf cx mo">' +
       '<div class="ck-left">' +
-        '<div class="ps-o1"><div class="mo-top"><svg id="moSvg" viewBox="0 0 120 156" role="img" aria-label="Pistão, biela e virabrequim no ângulo atual">' +
+        '<div class="ps-o1 cf-fig"><div class="cf-fix"><div class="mo-top"><svg id="moSvg" viewBox="0 0 120 156" role="img" aria-label="Pistão, biela e virabrequim no ângulo atual">' +
           '<rect id="moGas" x="28" width="64" y="14"/><path class="mo-w" d="M26 96V12H94V96"/><path class="mo-v" d="M42 12V5M78 12V5M60 12V4"/><circle id="moSp" cx="60" cy="17" r="3"/>' +
           '<circle class="mo-c" cx="60" cy="124" r="25"/><line id="moRod" class="mo-r"/><line id="moCr" class="mo-r" x1="60" y1="124"/><g id="moPis"><rect class="mo-p" x="29" y="0" width="62" height="25" rx="3"/><path id="moCrv" d="M29 0V6M91 0V6"/><path class="mo-a" d="M29 6H91M29 11H91"/></g><circle class="mo-j" cx="60" cy="124" r="4"/><circle id="moPin" class="mo-j" r="4"/></svg>' +
-          '<div><p class="ph-big" id="moBig"></p><p class="ck-note" id="moNow"></p><button type="button" class="primary" id="moPlay">▶ Girar o motor</button></div></div><p class="ck-st" id="moStatus" role="status"></p>' +
+          '<div><p class="ph-big" id="moBig"></p><p class="ck-note" id="moNow"></p></div></div><div id="moP1" class="ck-plot"></div></div><div class="cf-nl" id="moLeg"></div><p class="ck-st" id="moStatus" role="status"></p><p class="ck-note" id="moNote"></p></div>' +
+        '<div class="cf-ctl"><h3 class="hy-h">Equilíbrio, cinética e acoplamento</h3><div class="ck-f"><label for="moV">Gráfico</label><select id="moV">' + op([['no', 'NO por ângulo do virabrequim'], ['co', 'CO por ângulo do virabrequim'], ['et', 'NO final por teor de etanol'], ['hc', 'Hidrocarbonetos presos no crevice'], ['he', 'Hidrocarbonetos por teor de etanol']], m.v) + '</select></div>' +
+          '<div class="ck-btns"><button type="button" class="primary" id="moPlay">▶ Girar o motor</button></div>' +
           MO_CTL.map(([k, nome, u, st]) => '<div class="ps-sl"' + (MO_CRV.includes(k) && !moIsHC(m) ? ' hidden' : '') + '><label for="moN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + phTx(u) + ')</span></label><div class="ps-sl-in">' +
             '<input id="moS' + k + '" type="range" min="' + MO.LIM[k][0] + '" max="' + MO.LIM[k][1] + '" step="' + st + '" value="' + m[k] + '" aria-label="' + nome + ' (barra deslizante)">' +
             '<input id="moN' + k + '" type="number" min="' + MO.LIM[k][0] + '" max="' + MO.LIM[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div></div>').join('') +
           '<div class="ck-f"><label for="moK">Constantes de Zeldovich</label><select id="moK">' + op([['rec', 'Hanson e Salimian (k₁ = 1,8·10¹⁴)'], ['hey', 'Heywood, usadas na tese (k₁ = 7,6·10¹³)']], m.k) + '</select></div>' +
           '<div class="ck-btns"><button type="button" id="moTese">Voltar ao caso da tese (2250 rpm, 60 N·m)</button></div></div>' +
-        '<div class="ck-box ps-o4"><h3 id="moResT">No fim da expansão (70°)</h3><div class="ck-tw"><table class="grid ps-res" id="moRes"></table></div></div>' +
       '</div>' +
       '<div class="ck-right">' +
-        '<div class="ck-box ps-o2"><h3>Equilíbrio, cinética e acoplamento</h3><div class="ck-f"><label for="moV">Gráfico</label><select id="moV">' + op([['no', 'NO por ângulo do virabrequim'], ['co', 'CO por ângulo do virabrequim'], ['et', 'NO final por teor de etanol'], ['hc', 'Hidrocarbonetos presos no crevice'], ['he', 'Hidrocarbonetos por teor de etanol']], m.v) + '</select></div><div id="moP1" class="ck-plot"></div><p class="ck-note" id="moNote"></p></div>' +
+        '<div class="ck-box ps-o2"><h3 id="moResT">No fim da expansão (70°)</h3><div class="ck-tw"><table class="grid ps-res" id="moRes"></table></div></div>' +
         '<div class="ck-box ps-o3"><h3>Temperatura e pressão no cilindro</h3><div id="moP2" class="ck-plot"></div></div>' +
         '<div class="ck-box ps-o5"><h3>Como ler a figura</h3><ul class="ps-how">' +
           '<li><b>Equilíbrio</b>: o NO que existiria se houvesse tempo de sobra em cada ângulo. Na temperatura média, ele quase some no fim da expansão, o que não acontece no motor.</li>' +
@@ -40572,7 +40590,7 @@ def pfr_transiente(P, nome):
     } else if (co) tr = [ln('Equilíbrio, temperatura média', x, s.me.co, 0, 'dot'), ln('Equilíbrio, temperatura de chama', x, s.ch.co, 1, 'dash')];
     else tr = [ln(N[0], x, s.me.eq, 0, 'dot'), ln(N[1], x, s.ch.so, 1, 'dash'), ln(N[2], x, s.ch.ze, 2, 'solid'), ln(N[3], x, s.me.ze, 3, 'dashdot')];
     if (!et && tese) MO.TESE[m.v].forEach((p, i) => tr.push(Object.assign(pt('Figura da tese', p, 1 - i, 'circle'), { showlegend: !i })));
-    draw('moP1', tr, { height: mob ? 470 : 520, margin: { l: 58, r: 14, t: 10, b: 46 }, legend: leg, xaxis: et ? Object.assign({ title: { text: phTx('Etanol na gasolina (%)') }, range: [-2, 102] }, ax) : ang, yaxis: Object.assign({ title: { text: phTx(co ? 'CO (%)' : hc ? 'Carga do cilindro (%)' : he ? 'HC (ppm)' : 'NO (ppm)') }, rangemode: 'tozero', exponentformat: 'none' }, ax), shapes: et ? [] : vis });
+    cfLeg('moLeg', tr); draw('moP1', tr, { height: figAlt('moP1', 560), showlegend: !mob, margin: { l: 58, r: 14, t: 10, b: 46 }, legend: leg, xaxis: et ? Object.assign({ title: { text: phTx('Etanol na gasolina (%)') }, range: [-2, 102] }, ax) : ang, yaxis: Object.assign({ title: { text: phTx(co ? 'CO (%)' : hc ? 'Carga do cilindro (%)' : he ? 'HC (ppm)' : 'NO (ppm)') }, rangemode: 'tozero', exponentformat: 'none' }, ax), shapes: et ? [] : vis });
     $('#moNote').textContent = he ? 'Quadrados e círculos: Figura 5.19 da tese, a 3875 rpm; as curvas usam a pressão medida a 2250 rpm. Em massa, os HC sobem com o etanol porque ele exige mais combustível para o mesmo ar; contados como carbono, caem.' : hc ? 'A mistura entra na folga enquanto a pressão sobe e volta ao cilindro quando ela cai, já depois da chama.' : et ? 'Quadrados: NO medido por Melo (2012) no motor, lido na Figura 5.17 da tese. As curvas são o NO a 70° em cada cálculo.' : tese ? (co ? 'Círculos: pontos lidos na Figura 5.7 da tese.' : 'Círculos: pontos lidos na Figura 5.8 da tese, para o acoplamento e o equilíbrio.') : 'A linha tracejada vermelha é o ângulo atual. Mova as barras para ver as curvas mudarem.';
     draw('moP2', [ln('Temperatura de chama (K)', x, s.ch.T, 2, 'solid'), ln('Temperatura média (K)', x, s.me.T, 3, 'dashdot'), ln('Pressão (atm)', x, s.ch.P, 0, 'dot', { yaxis: 'y2' })], { height: mob ? 330 : 340, margin: { l: 58, r: 46, t: 10, b: 46 }, legend: Object.assign({}, leg, { y: -0.3 }), xaxis: ang, yaxis: Object.assign({ title: { text: phTx('Temperatura (K)') }, exponentformat: 'none' }, ax), yaxis2: { title: { text: phTx('Pressão (atm)') }, overlaying: 'y', side: 'right', showgrid: false, zeroline: false, fixedrange: true, rangemode: 'tozero' }, shapes: vis });
   }

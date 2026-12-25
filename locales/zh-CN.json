@@ -1256,6 +1256,7 @@
    "descargaEscape": "排气"
   },
   "MC_POL": {
+   "aldeidos": "醛类",
    "hcNaoMetano": "非甲烷碳氢",
    "nox": "NOx"
   },
@@ -2090,6 +2091,7 @@
    "oMotor3dNaoAbriu": "此浏览器无法打开三维发动机（缺少 WebGL 或库文件）。计算和图表仍可使用。"
   },
   "mcHTML": {
+   "aldeidosOAcetaldeidoVemDo": "<0>醛类</0>：乙醛来自未完全氧化的乙醇；甲醛则少量来自各种燃料。该值是与未燃燃料的经验关联，按巴西 CETESB 对无催化器汽车排放因子的数量级调整；它不是动力学计算，随 λ 和转速的变化趋势仅供参考。",
    "carregandoOMotor3d": "正在加载三维发动机…",
    "catalisador": "催化器",
    "cilindro1": "1 号气缸",
@@ -2105,7 +2107,7 @@
    "fasesDoCilindro1": "1 号气缸的冲程",
    "grafico": "图表",
    "janelaDoCatalisadorEleOxida": "<0>催化窗口</0>：用氧气氧化 CO 和 HC，并用 CO 还原 NO。三个反应只有在 λ = 1 附近才能同时进行。空气过量时 NOx 通过；燃料过量时 CO 和 HC 通过。",
-   "limitesProconveResolucaoConama492": "<0>限值</0>：巴西 PROCONVE，CONAMA 492/2018 号决议，适用于轻型乘用车。L7 限值针对每辆车；L8 为制造商车队平均值，CO 取同名等级的限值。模型不计算醛类，因此不评价醛类限值。",
+   "limitesProconveResolucaoConama492": "<0>限值</0>：巴西 PROCONVE，CONAMA 492/2018 号决议，适用于轻型乘用车。L7 限值针对每辆车；L8 为制造商车队平均值，CO 取同名等级的限值。NMOG 包括非甲烷碳氢、乙醇和醛类。",
    "modeloOCicloUsaO": "<0>模型</0>：循环采用 Juan Canellas Bosch Neto 博士论文（UFMG，2012 年，导师 José Eduardo Mautone Barros 教授）中的 22 组分平衡和 Zeldovich 动力学。催化器起燃温度为典型值；热惯性、活性和不完全燃烧的 CO 按 1.4 升发动机的数量级选取。",
    "motorDeQuatroCilindrosEm": "转动中的四缸发动机剖视图，出口处为催化器",
    "motorECatalisador": "发动机和催化器",
@@ -2115,12 +2117,15 @@
    "partidaAFrioNosPrimeiros": "<0>冷启动</0>：最初几秒催化器是冷的，不起反应，而且喷油量更多。短途行驶的大部分污染就在此时排出。",
    "pontoDeIgnicaoAdiantarAumenta": "<0>点火提前角</0>：提前会提高压力、温度和 NO；推迟会使排气更热，催化器更早起燃。",
    "pressaoNoCilindro": "气缸压力",
+   "referenciaBoschNetoJuanCanellas": "<0>参考文献</0>：BOSCH NETO, Juan Canellas. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. 机械工程博士论文，UFMG，Belo Horizonte，2012 年。导师：José Eduardo Mautone Barros 教授。",
    "temperaturasDesdeAPartida": "启动后的温度",
    "tempoDesdeAPartida": "启动后时间：",
    "vista": "视图",
    "voltarAoCasoInicial": "恢复初始工况"
   },
   "mcPaint": {
+   "aldeidosAcimaDeMgKm": "醛类超过 {{v0}} mg/km",
+   "aldeidosLimite": "醛类（限值 {{v0}}）",
    "catalisadorAindaFrioC": "催化器仍然偏冷（{{v0}} °C）",
    "coAcimaDeMgKm": "CO 超过 {{v0}} mg/km",
    "coLimite": "CO（限值 {{v0}}）",
@@ -2905,6 +2910,7 @@
   "cimento": "水泥",
   "cineticaESegurancaNuclear": "动力学与核安全",
   "colunas": "塔",
+  "combustaoEMotores": "燃烧与发动机",
   "controle": "控制",
   "correntes": "物流",
   "cosmeticosShampoo": "化妆品（洗发水）",
@@ -4590,7 +4596,7 @@
    }
   },
   "air_fuel": {
-   "nome": "空燃比：按滑块选定的 λ 将空气与燃料混合",
+   "nome": "带氧传感器的电子喷射：按滑块选定的 λ 调节空燃比",
    "param": {
     "lam": {
      "rotulo": "λ（1 = 化学计量；小于 1 = 浓；大于 1 = 稀）"
@@ -10476,7 +10482,7 @@
    }
   },
   "twc": {
-   "nome": "汽车三元催化器：转化 NOx、CO 和碳氢化合物，并与巴西 PROCONVE/CONAMA 限值比较",
+   "nome": "汽车三元催化器：转化 NOx、CO、碳氢化合物和醛类，并与巴西 PROCONVE/CONAMA 限值比较",
    "param": {
     "at": {
      "rotulo": "活性（100 = 新；老化 = 较低）"
@@ -12196,14 +12202,14 @@
   },
   "motor_otto_completo": {
    "item": {
-    "ac101RelacaoArCombustivel": "AC-101 空燃比",
     "cat101Catalisador": "CAT-101 催化器",
     "escapamento": "排气管",
+    "ie101InjecaoEletronica": "IE-101 电子喷射",
     "motorOttoCompletoDoCombustivel": "完整奥托发动机：从燃料到催化器",
     "mt101MotorOtto": "MT-101 奥托发动机",
     "tq101TanqueDeCombustivel": "TQ-101 燃料箱"
    },
-   "titulo": "三维完整奥托发动机：乙醇汽油燃料箱、空燃比、转动的发动机和催化器，从冷启动到稳态（巴西 PROCONVE/CONAMA 限值）"
+   "titulo": "三维完整奥托发动机：乙醇汽油燃料箱、带氧传感器的电子喷射、转动的发动机和催化器，从冷启动到稳态（巴西 PROCONVE/CONAMA 限值）"
   },
   "motor_otto_no_zeldovich": {
    "item": {
@@ -14036,7 +14042,7 @@
    "novoNa537Determinacao": "<0>🌡️</0> <1>5.37 新增：</1>适用于任何干燥器的干燥动力学参数测定：质量或含水率 × 时间、干基含水率、干燥速率、临界含水率、九种薄层模型（Page、修正 Page、Midilli、Henderson-Pabis…）滑动条调节，菲克定律有效扩散系数（平板、圆柱或球体）及多温度曲线的 Arrhenius 活化能，以及间歇或连续干燥器（时间、面积、出口空气和能耗） <2>→</2>",
    "novoNa538Polpa": "<0>5.38 新增：</0>浓缩香蕉浆完整生产线：85 °C 预热防止褐变，双效真空蒸发器将固形物从 25 % 浓缩到 40 %，柠檬酸酸化，95 °C 管式巴氏杀菌（黏稠果浆在保温管内为层流），并在无菌灌装前冷却 <1>→</1>",
    "novoNa539Mega": "<0>5.39 新增：</0>10 GW 超大型 AI 数据中心（约为 Angra 1 + 2 的 4.6 倍），配 8 台压水堆、风能、太阳能和波浪能，用海水在二回路中冷却，不消耗淡水；若使用冷却塔，因蒸发率很高，耗水量将相当于 2.3 百万人的供水量 <1>→</1>",
-   "novoNa554Motor": "<0>🏎️</0> <1>5.54 新功能：</1>三维完整奥托发动机，从冷启动到催化器，支持汽油和乙醇，并与巴西 CONAMA 限值比较 <2>→</2>",
+   "novoNa555Motor": "<0>🏎️</0> <1>5.55 新功能：</1>三维完整奥托发动机，从冷启动到催化器，支持汽油和乙醇，含醛类排放，并与巴西 CONAMA 限值比较 <2>→</2>",
    "pularParaOConteudo": "跳到正文",
    "simulaFacilIaVersao5": "",
    "title": "仅供学术和教学使用 · 测试阶段版本（阅读说明）",
@@ -20712,12 +20718,13 @@
    "microrganismoBancoDeDadosAo": "微生物（数据库：选择后按来源填入 μmax、Ks、Y_X/S、k_d 和 α/β）"
   },
   "otto_engine": {
+   "aldeidosNoEscapeBaseSeca": "排气中的醛类（干基）",
    "cargaMuitoBaixaAVazao": "负荷过低：燃料流量低于怠速所需",
    "coNoEscapeBaseSeca": "排气中的 CO（干基）",
    "eficienciaTermicaNoEixo": "轴热效率",
    "gKwh": "g/kWh",
    "hcNoEscapeComoCarbono": "排气中的 HC，按碳计（干基）",
-   "naoHaArNaMistura": "混合气中没有空气：请在发动机前连接空燃比模块",
+   "naoHaArNaMistura": "混合气中没有空气：请在发动机前连接电子喷射模块",
    "noNoEscapeBaseSeca": "排气中的 NO（干基）",
    "oMotorNaoConsegueAdmitir": "发动机在此转速下无法吸入该流量（歧管需 {{v0}} kPa）：请减少燃料或提高转速",
    "oNoEscapeBaseSeca": "排气中的 O₂（干基）",
@@ -22793,12 +22800,16 @@
    "vazaoMassica": "质量流量"
   },
   "twc": {
+   "aldeidosMgKmAcimaDos": "醛类 = {{v0}} mg/km，超过 {{v2}} 阶段的 {{v1}} mg/km",
+   "aldeidosNaSaida": "出口醛类",
    "coMgKmAcimaDos": "CO = {{v0}} mg/km，超过 {{v2}} 阶段的 {{v1}} mg/km",
    "coNaSaida": "出口 CO",
+   "conversaoDeAldeidos": "醛类转化率",
    "conversaoDeCo": "CO 转化率",
    "conversaoDeHc": "HC 转化率",
    "conversaoDeNox": "NOx 转化率",
    "hcNaoMetanoNaSaida": "出口非甲烷碳氢",
+   "limiteDeAldeidos": "醛类限值",
    "limiteDeCo": "CO 限值",
    "limiteDeNmogNox": "NMOG + NOx 限值",
    "mgKm": "mg/km",

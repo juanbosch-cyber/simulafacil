@@ -323,11 +323,13 @@
    "acoComercialRugosidade0046": "",
    "acoDeReferencia": "Acero de referencia",
    "acoSae4140CrMo": "Acero SAE 4140 (Cr-Mo), con la receta de ferroaleaciones calculada por el bloque",
+   "aguaA20CEm": "Agua a 20 °C en tubo con pared a 80 °C",
    "aguaA24CAquecida": "agua a 24 °C calentada 8 °C en el condensador, con 4 °C de diferencia terminal (vapor condensando a 36 °C).",
    "aguaARe1000Em": "Agua a Re = 1000 en tubo de 20 mm y 2 m",
    "aguaEArea": "",
    "aguaECalor": "",
    "aguaECusto": "Agua y costo",
+   "aguaLeiteArAzeiteOu": "agua, leche, aire, aceite de oliva o glicerina, con propiedades constantes.",
    "aguaLeiteAzeiteGlicerinaOu": "agua, leche, aceite de oliva, glicerina u otro, con la densidad y la viscosidad.",
    "aguaPura": "Agua pura",
    "aguaQuenteDe85Para": "",
@@ -424,7 +426,8 @@
    "cliqueEmQualquerUmDos": "haz clic en cualquiera de los cuatro íconos para abrir el motor 3D, las barras y las emisiones.",
    "cliqueNoIconeNoFluxograma": "haga clic en el icono del diagrama de flujo (o en el botón de abajo) para abrir la carta con las barras deslizantes, la tabla de propiedades y los procesos.",
    "cliqueNoIconeNoFluxograma10": "haz clic en el ícono del diagrama (o en el botón de abajo) para abrir el flujo animado, la barra de Reynolds y la malla.",
-   "cliqueNoIconeNoFluxograma11": "haz clic en el icono del diagrama (o en el botón de abajo) para abrir el motor animado, las barras y las curvas de NO.",
+   "cliqueNoIconeNoFluxograma11": "haz clic en el ícono del diagrama (o en el botón de abajo) para abrir el mapa de temperatura y las barras.",
+   "cliqueNoIconeNoFluxograma12": "haz clic en el icono del diagrama (o en el botón de abajo) para abrir el motor animado, las barras y las curvas de NO.",
    "cliqueNoIconeNoFluxograma2": "haga clic en el icono del diagrama de flujo (o en el botón de abajo) para abrir la cinética de capa fina y el secador, con las barras deslizantes y los gráficos.",
    "cliqueNoIconeNoFluxograma3": "haga clic en el icono del diagrama de flujo (o en el botón de abajo) para abrir la figura de las 22 especies con las barras de temperatura, presión y PHI.",
    "cliqueNoIconeNoFluxograma4": "haga clic en el icono del diagrama de flujo (o en el botón de abajo) para abrir la ventana con la tabla de reacciones, las barras deslizantes de k, las EDO, los gráficos y el resumen. El bloque no tiene corrientes: las especies son A a F.",
@@ -514,6 +517,7 @@
    "de0A100Em": "de 0 a 100 % en volumen; calcula la fórmula media de la mezcla (E32 = 32 %).",
    "de0A40Graus": "de 0 a 40 grados antes del punto muerto superior; adelantar aumenta el NO.",
    "de0GasolinaCA": "de 0 (gasolina C) a 100 % de etanol añadido.",
+   "de100A100Mil": "de 100 a 100 mil: compara el laminar con el turbulento.",
    "de10A100Mil": "de 10 a 100 mil: arrastra la barra del laminar al turbulento y observa cómo cambia el perfil.",
    "de1616A96": "de 16 × 16 a 96 × 96; más fina es más exacta y más lenta.",
    "de2A70Graus": "de 2 a 70 grados después del punto muerto superior; el botón Girar el motor recorre la expansión.",
@@ -850,6 +854,7 @@
    "paradaDeUmPwrDo": "",
    "parametrosDeMargulesDoPar": "",
    "parametrosDeTosetto": "",
+   "paredeATemperaturaConstanteComo": "pared a temperatura constante, como en la condensación de vapor, o flujo de calor constante, como en una resistencia eléctrica.",
    "passes": "",
    "pelaCargaTrECop": "",
    "pelaPlanilhaOriginalPorM": "",
@@ -1294,6 +1299,13 @@
    "doComprimento": "% de la longitud",
    "posicaoDoPerfil": "Posición del perfil"
   },
+  "TQ_CTL": {
+   "fluxoDeCalorNaParede": "Flujo de calor en la pared",
+   "kwM": "kW/m²",
+   "te": "Te",
+   "temperaturaDeEntrada": "Temperatura de entrada",
+   "tp": "Tp"
+  },
   "addBlock": {
    "clique": "Haz clic",
    "noIconeParaAbrirA": "{{v0}} en el icono {{v1}} para abrir la carta psicrométrica",
@@ -1306,7 +1318,8 @@
    "noIconeParaAbrirO": "{{v0}} en el icono {{v1}} para abrir el cálculo de pH",
    "noIconeParaAbrirO2": "{{v0}} en el ícono {{v1}} para abrir el CFD de la cavidad",
    "noIconeParaAbrirO3": "{{v0}} en el ícono {{v1}} para abrir el CFD de la tubería",
-   "noIconeParaAbrirO4": "{{v0}} en el icono {{v1}} para abrir el motor Otto",
+   "noIconeParaAbrirO4": "{{v0}} en el ícono {{v1}} para abrir el CFD del tubo con calentamiento",
+   "noIconeParaAbrirO5": "{{v0}} en el icono {{v1}} para abrir el motor Otto",
    "toque": "Toca"
   },
   "addNote": {
@@ -3039,6 +3052,66 @@
    "abrirOCfdDaTubulacao": "🌊 Abrir el CFD de la tubería (del laminar al turbulento)",
    "dMm": "D = {{v0}} mm"
   },
+  "tqHTML": {
+   "conferenciaNoLaminarDiferencaDe": "<0>Comprobación</0>: en el laminar, diferencia de hasta 1 % de las correlaciones de Shah y London. En el turbulento, hasta 10 % de Gnielinski para agua, leche y aire con Re entre 10 mil y 100 mil; cerca de Re = 4000 llega a un 20 %, y con aceites a casi 30 %.",
+   "fluxoDeCalorConstanteResistencia": "Flujo de calor constante (resistencia eléctrica)",
+   "laminarOCalorAtravessaAs": "<0>Laminar</0>: el calor atraviesa las capas solo por conducción. El centro tarda en calentarse.",
+   "limitePropriedadesConstantesSemEbuli": "<0>Límite</0>: propiedades constantes, sin ebullición ni convección natural. En la práctica, la viscosidad de los aceites baja mucho con la temperatura y cambia el resultado.",
+   "metodoVolumesFinitosNoRaio": "<0>Método</0>: volúmenes finitos en el radio y a lo largo del tubo, con paso implícito en el tiempo. La turbulencia usa la longitud de mezcla de Nikuradse y el Prandtl turbulento de Kays.",
+   "mudeParaFluxoDeCalor": "Cambia a flujo de calor constante. ¿Qué pasa con la temperatura de la pared a lo largo del tubo?",
+   "noLaminarAumenteOComprimento": "En el laminar, aumenta la longitud del tubo. ¿Hasta dónde puede llegar la temperatura media?",
+   "numeroDeNusseltAoLongo": "Número de Nusselt a lo largo del tubo",
+   "nusseltComparaAConveccaoCom": "<0>Nusselt</0>: compara la convección con la conducción pura, Nu = h·D/k. Es alto en la entrada, donde la capa caliente es delgada, y baja hasta quedar constante: en el laminar, 3,66 con temperatura constante y 4,36 con flujo constante.",
+   "oProblemaOFluidoJa": "<0>El problema</0>: el fluido ya entra con el perfil de velocidad formado y la temperatura uniforme. En t = 0 la pared empieza a calentar, y el calor avanza de la pared al centro mientras el fluido avanza.",
+   "paredeATemperaturaConstanteVapor": "Pared a temperatura constante (vapor)",
+   "perfilDeTemperaturaNaPosicao": "Perfil de temperatura en la posición elegida",
+   "prandtlComparaADifusaoDa": "<0>Prandtl</0>: compara la difusión de la velocidad con la del calor. Prandtl alto, como el del aceite de oliva, significa capa caliente delgada y entrada térmica larga.",
+   "resultadosNoRegimePermanente": "Resultados en régimen permanente",
+   "temperaturaAoLongoDoTubo": "Temperatura a lo largo del tubo",
+   "tempoDesdeQueAParede": "Tiempo desde que cambió la pared",
+   "toqueEmLaminarEDepois": "Toca Laminar y luego Turbulento. El caudal se hace 20 veces mayor. ¿La salida queda más fría o más caliente? ¿Por qué?",
+   "troqueAAguaPorAzeite": "Cambia el agua por aceite de oliva en el laminar. ¿Por qué el calor casi no llega al centro?",
+   "tubulacaoComParedeQuenteE": "Tubería con pared caliente y ventana al interior: los colores muestran la temperatura del fluido",
+   "turbulentoOsTurbilhoesLevamO": "<0>Turbulento</0>: los remolinos llevan el calor al centro. La temperatura queda casi uniforme, y la variación se concentra junto a la pared."
+  },
+  "tqHora": {
+   "aParedeAcabouDeMudar": "La pared acaba de cambiar de temperatura. Solo la capa pegada a ella siente la diferencia.",
+   "aParedeEstaNaMesma": "La pared está a la misma temperatura que la entrada: no hay intercambio de calor.",
+   "aquiAParedeEstaMais": "Aquí la pared está más fría: el fluido pierde calor.",
+   "cadaMetroDeTuboRecebe": "Cada metro de tubo recibe el mismo calor: la temperatura media sube en línea recta, y la pared va siempre por delante.",
+   "oCalorAvancaDevagarPara": "El calor avanza despacio hacia el centro, por conducción, mientras el fluido avanza.",
+   "oCalorChegaAoCentro": "El calor llega al centro solo por conducción. El fluido recorrió el {{v0}} % del camino hasta la temperatura de la pared.",
+   "oFluidoQuaseAlcancouA": "El fluido casi alcanzó la temperatura de la pared: más tubo casi no ayuda.",
+   "osTurbilhoesEspalhamOCalor": "Los remolinos reparten el calor por la sección casi de una vez.",
+   "osTurbilhoesMisturamOFluido": "Los remolinos mezclan el fluido: la temperatura es casi igual en la sección. El fluido recorrió el {{v0}} % del camino hasta la temperatura de la pared.",
+   "regimePermanenteATemperaturaParou": "✔ Régimen permanente: la temperatura dejó de cambiar.",
+   "saidaA": "Salida a {{v0}}{{v1}}",
+   "transienteATemperaturaAindaEsta": "Transitorio: la temperatura todavía está cambiando.",
+   "verOTransiente": "▶ Ver el transitorio"
+  },
+  "tqOpen": {
+   "cfdTuboComAquecimento": "{{v0}} — CFD: tubo con calentamiento"
+  },
+  "tqPaint": {
+   "aParedePassaDe100": "⚠ La pared pasa de 100 °C: a presión atmosférica el líquido herviría, y el cálculo no incluye ebullición.",
+   "comprimentoDeEntradaTermicaEstimado": "Longitud de entrada térmica (estimada)",
+   "faixaDeTransicaoOResultado": "⚠ Zona de transición: el resultado es solo una estimación.",
+   "gnielinskiPerfilFormado": "Gnielinski, perfil formado",
+   "mediaDoFluidoAgora": "Media del fluido, ahora",
+   "mediaDoFluidoNoPermanente": "Media del fluido, en el permanente",
+   "nusseltDeReferencia": "Nusselt de referencia",
+   "nusseltLocal": "Nusselt local",
+   "nusseltNaSaida": "Nusselt a la salida",
+   "oComprimentoEstaComprimidoNo": "La longitud está comprimida en el dibujo. La línea blanca es el perfil de temperatura en la posición elegida.",
+   "paredeAgora": "Pared, ahora",
+   "shahELondon": "Shah y London",
+   "temperaturaDaParedeNaSaida": "Temperatura de la pared a la salida",
+   "temperaturaNaSaida": "Temperatura a la salida",
+   "turbulentoComOleoONusselt": "⚠ Turbulento con aceite: el Nusselt calculado puede quedar casi 30 % por debajo de la correlación."
+  },
+  "tqSummary": {
+   "abrirOCfdDoTubo": "🔥 Abrir el CFD del tubo con calentamiento"
+  },
   "tr": {
    "thetaRCustomdata": "%{theta}: %{r} (%{customdata})"
   },
@@ -4420,6 +4493,7 @@
    "calandria": "Calandria",
    "calhaDeConcentrado": "Canaleta de concentrado",
    "calhaDeTransbordo": "Canaleta de rebose",
+   "calorChegaAoCentro": "El calor llega al centro",
    "camadaDeEspuma": "Capa de espuma",
    "camaraDeSecagem": "Cámara de secado",
    "camisaDeTrocaTermica": "Camisa de intercambio térmico",
@@ -4487,6 +4561,7 @@
    "nivelDeLiquido": "Nivel de líquido",
    "noCongelado": "NO congelado",
    "noNoEquilibrio": "NO en el equilibrio",
+   "nucleoAindaFrio": "Núcleo aún frío",
    "nucleoUranio": "Núcleo (uranio)",
    "obturador": "Obturador",
    "olhoDeSuccao": "Ojo de succión",
@@ -4496,6 +4571,7 @@
    "parabolaFormada": "Parábola formada",
    "paredeMovel": "Pared móvil",
    "paredeParada": "Pared quieta",
+   "paredeQuente": "Pared caliente",
    "paredesParadas": "Paredes quietas",
    "pas": "Palas",
    "periodoEstavelPrecursoresAtrasados": "Período estable (precursores retardados)",
@@ -5967,6 +6043,14 @@
    "param": {
     "cfd": {
      "rotulo": "Reynolds y malla (en la ventana del bloque)"
+    }
+   }
+  },
+  "cfd_heat": {
+   "nome": "CFD: tubo con calentamiento (transferencia de calor): mapa de temperatura, del transitorio al permanente, laminar o turbulento, con el número de Nusselt",
+   "param": {
+    "calor": {
+     "rotulo": "Tubo, fluido y calentamiento (en la ventana del bloque)"
     }
    }
   },
@@ -11686,6 +11770,12 @@
    },
    "titulo": "CFD: cavidad con pared superior móvil (Navier-Stokes 2D), con flujo animado, número de Reynolds, malla y comparación con Ghia et al. (1982)"
   },
+  "cfd_tubo_aquecido": {
+   "item": {
+    "cfd101TuboAquecido": "CFD-101 Tubo calentado"
+   },
+   "titulo": "CFD: tubo con calentamiento, laminar o turbulento, con mapa de temperatura del transitorio al permanente, número de Nusselt y comparación con correlaciones (agua, leche, aire, aceite de oliva, glicerina)"
+  },
   "cfd_tubulacao": {
    "item": {
     "cfd101Tubulacao": "CFD-101 Tubería",
@@ -14265,7 +14355,7 @@
    "novoNa537Determinacao": "<0>🌡️</0> <1>Nuevo en la 5.37:</1> determinación de parámetros cinéticos de secado para cualquier secador: masa o humedad × tiempo, humedad en base seca, velocidad de secado, humedad crítica, nueve modelos de capa fina (Page, Page modificado, Midilli, Henderson y Pabis…) con barras deslizantes, difusividad efectiva por la ley de Fick (placa, cilindro o esfera) y energía de activación por Arrhenius con curvas a varias temperaturas, y el secador discontinuo o continuo (tiempo, área, aire de salida y energía) <2>→</2>",
    "novoNa538Polpa": "<0>Nuevo en la 5.38:</0> pulpa de plátano concentrada en línea completa: precalentamiento a 85 °C contra el pardeamiento, evaporador de doble efecto al vacío del 25 % al 40 % de sólidos, acidificación con ácido cítrico, pasteurización tubular a 95 °C con flujo laminar del puré viscoso y enfriamiento para el envasado aséptico <1>→</1>",
    "novoNa539Mega": "<0>Nuevo en la 5.39:</0> mega centro de datos de IA de 10 GW (unas 4,6 veces Angra 1 + 2) con 8 reactores PWR, viento, sol y olas, refrigerado por agua de mar en un circuito secundario, sin gastar agua dulce; con una torre de refrigeración, el consumo equivaldría al abastecimiento de 2,3 millones de personas, debido a la alta tasa de evaporación en la torre <1>→</1>",
-   "novoNa557Escoamento": "<0>🌊</0> <1>Novedad en la 5.57:</1> flujo en tubería, del laminar al turbulento: arrastra el Reynolds y mira cómo se forma el perfil de velocidad <2>→</2>",
+   "novoNa558Tubo": "<0>🔥</0> <1>Novedad en la 5.58:</1> tubo con calentamiento en CFD: mira cómo el calor sale de la pared y llega al centro, en el laminar y en el turbulento <2>→</2>",
    "pularParaOConteudo": "Saltar al contenido",
    "simulaFacilIaVersao5": "",
    "title": "Uso académico y docente · versión en fase de pruebas (leer el aviso)",
@@ -16338,6 +16428,10 @@
   "TD_MOD": {
    "bateladaModeloTaxaConstanteConveccao": "por lotes: modelo, velocidad constante (convección del aire) + velocidad decreciente"
   },
+  "TQ_FLU": {
+   "azeiteDeOliva": "Aceite de oliva",
+   "glicerina": "Glicerina"
+  },
   "TYPES": {
    "abacaxiFatias": "Piña (rodajas)",
    "cadaColunaTemODiametro": "cada columna tiene el diámetro y la altura de abajo; el caudal se divide por igual",
@@ -17782,6 +17876,15 @@
    "menorUUNaLinha": "Menor u/U en la línea vertical central",
    "numeroDeReynolds": "Número de Reynolds",
    "oCalculoDeResumoNao": "el cálculo de resumen no llegó al régimen permanente: abre la ventana del bloque"
+  },
+  "cfd_heat": {
+   "aParedePassaDe100": "la pared pasa de 100 °C: a presión atmosférica el líquido herviría, y el cálculo no incluye ebullición",
+   "calorTransferido": "Calor transferido",
+   "coeficienteDeConveccaoNaSaida": "Coeficiente de convección a la salida",
+   "numeroDePrandtl": "Número de Prandtl",
+   "nusseltLocalNaSaida": "Nusselt local a la salida",
+   "temperaturaMediaNaSaida": "Temperatura media a la salida",
+   "tuboComAquecimentoTemperaturaMedia": "Tubo con calentamiento: temperatura media a lo largo del tubo"
   },
   "cfd_pipe": {
    "escoamentoEmTubulacaoPerfilDe": "Flujo en tubería: perfil de velocidad permanente",
@@ -22239,7 +22342,6 @@
    "fragranciaEConservanteEntramA": "",
    "fusaoDoDiestearato6065": "Fusión del diestearato (≈ 60–65 °C)",
    "fusaoDoPerolizante": "Fusión del nacarante",
-   "glicerina": "Glicerina",
    "glicerinaUmectanteDe1A": "",
    "ingredientesDaBateladaComoCarregados": "Ingredientes del lote (tal como se cargan)",
    "ingredientesDoShampooSemA": "Ingredientes del champú, sin el agua (% m/m; tensioactivos en base activa)",

@@ -323,11 +323,13 @@
    "acoComercialRugosidade0046": "",
    "acoDeReferencia": "参考钢种",
    "acoSae4140CrMo": "SAE 4140 钢（Cr-Mo），铁合金配方由模块计算",
+   "aguaA20CEm": "20 °C 的水，管壁 80 °C",
    "aguaA24CAquecida": "24 °C 的海水在冷凝器中升温 8 °C，端差 4 °C（蒸汽在 36 °C 冷凝）。",
    "aguaARe1000Em": "水，Re = 1000，管径 20 mm，长 2 m",
    "aguaEArea": "",
    "aguaECalor": "",
    "aguaECusto": "水与成本",
+   "aguaLeiteArAzeiteOu": "水、牛奶、空气、橄榄油或甘油，物性恒定。",
    "aguaLeiteAzeiteGlicerinaOu": "水、牛奶、橄榄油、甘油或其他流体，含密度和黏度。",
    "aguaPura": "纯水",
    "aguaQuenteDe85Para": "",
@@ -424,7 +426,8 @@
    "cliqueEmQualquerUmDos": "点击四个图标中的任意一个，即可打开三维发动机、滑块和排放结果。",
    "cliqueNoIconeNoFluxograma": "单击流程图中的图标（或下方按钮），打开带有滑块、性质表和过程的焓湿图。",
    "cliqueNoIconeNoFluxograma10": "点击流程图中的图标（或下方按钮），打开流动动画、雷诺数滑块和网格设置。",
-   "cliqueNoIconeNoFluxograma11": "点击流程图中的图标（或下方按钮），打开动画发动机、滑块和 NO 曲线。",
+   "cliqueNoIconeNoFluxograma11": "点击流程图中的图标（或下方按钮），打开温度云图和滑块。",
+   "cliqueNoIconeNoFluxograma12": "点击流程图中的图标（或下方按钮），打开动画发动机、滑块和 NO 曲线。",
    "cliqueNoIconeNoFluxograma2": "点击流程图中的图标（或下方按钮），打开薄层干燥动力学和干燥器，带滑动条和图表。",
    "cliqueNoIconeNoFluxograma3": "点击流程图中的图标（或下方按钮），打开 22 种物质的图，并用滑块调节温度、压力和 PHI。",
    "cliqueNoIconeNoFluxograma4": "单击流程图中的图标（或下方按钮），打开包含反应表、k 滑块、常微分方程、图表和摘要的窗口。该模块没有物流：组分为 A 到 F。",
@@ -514,6 +517,7 @@
    "de0A100Em": "体积分数 0 至 100 %；计算混合物的平均分子式（E32 = 32 %）。",
    "de0A40Graus": "上止点前 0 到 40 度；提前点火会增加 NO。",
    "de0GasolinaCA": "添加的乙醇从 0（C 型汽油）到 100 %。",
+   "de100A100Mil": "从 100 到 10 万：比较层流与湍流。",
    "de10A100Mil": "从 10 到 10 万：拖动滑块从层流到湍流，观察速度分布的变化。",
    "de1616A96": "从 16 × 16 到 96 × 96；越细越精确，但越慢。",
    "de2A70Graus": "上止点后 2 至 70 度；“转动发动机”按钮会走完膨胀过程。",
@@ -850,6 +854,7 @@
    "paradaDeUmPwrDo": "",
    "parametrosDeMargulesDoPar": "",
    "parametrosDeTosetto": "",
+   "paredeATemperaturaConstanteComo": "恒壁温（如蒸汽冷凝）或恒热流（如电加热）。",
    "passes": "",
    "pelaCargaTrECop": "",
    "pelaPlanilhaOriginalPorM": "",
@@ -1294,6 +1299,13 @@
    "doComprimento": "长度的 %",
    "posicaoDoPerfil": "分布位置"
   },
+  "TQ_CTL": {
+   "fluxoDeCalorNaParede": "壁面热流密度",
+   "kwM": "kW/m²",
+   "te": "Te",
+   "temperaturaDeEntrada": "入口温度",
+   "tp": "Tp"
+  },
   "addBlock": {
    "clique": "点击",
    "noIconeParaAbrirA": "{{v0}}图标 {{v1}}，打开焓湿图",
@@ -1306,7 +1318,8 @@
    "noIconeParaAbrirO": "{{v0}}图标 {{v1}} 打开 pH 计算",
    "noIconeParaAbrirO2": "{{v0}}图标 {{v1}} 打开方腔 CFD",
    "noIconeParaAbrirO3": "{{v0}}图标 {{v1}} 打开管道 CFD",
-   "noIconeParaAbrirO4": "{{v0}}图标 {{v1}} 打开奥托发动机",
+   "noIconeParaAbrirO4": "{{v0}}图标 {{v1}} 打开加热管 CFD",
+   "noIconeParaAbrirO5": "{{v0}}图标 {{v1}} 打开奥托发动机",
    "toque": "轻触"
   },
   "addNote": {
@@ -3039,6 +3052,66 @@
    "abrirOCfdDaTubulacao": "🌊 打开管道 CFD（从层流到湍流）",
    "dMm": "D = {{v0}} mm"
   },
+  "tqHTML": {
+   "conferenciaNoLaminarDiferencaDe": "<0>验证</0>：层流与 Shah 和 London 关联式相差不超过 1 %。湍流中，水、牛奶和空气在 Re 1 万至 10 万时与 Gnielinski 相差不超过 10 %；Re = 4000 附近约 20 %，油类接近 30 %。",
+   "fluxoDeCalorConstanteResistencia": "恒热流（电加热）",
+   "laminarOCalorAtravessaAs": "<0>层流</0>：热量仅靠导热穿过各层，中心升温缓慢。",
+   "limitePropriedadesConstantesSemEbuli": "<0>局限</0>：物性恒定，不含沸腾和自然对流。实际上油的黏度随温度大幅下降，会改变结果。",
+   "metodoVolumesFinitosNoRaio": "<0>方法</0>：径向和轴向有限体积，时间隐式推进。湍流采用 Nikuradse 混合长度和 Kays 湍流普朗特数。",
+   "mudeParaFluxoDeCalor": "改为恒热流。沿管道的壁温会怎样变化？",
+   "noLaminarAumenteOComprimento": "在层流中增加管长。平均温度最高能到多少？",
+   "numeroDeNusseltAoLongo": "沿管道的努塞尔数",
+   "nusseltComparaAConveccaoCom": "<0>努塞尔数</0>：比较对流与纯导热，Nu = h·D/k。入口处热层很薄，数值高，随后降至常数：层流中恒壁温为 3.66，恒热流为 4.36。",
+   "oProblemaOFluidoJa": "<0>问题</0>：流体进入时速度分布已充分发展、温度均匀。t = 0 时管壁开始加热，热量在流动过程中由管壁传向中心。",
+   "paredeATemperaturaConstanteVapor": "恒壁温（蒸汽）",
+   "perfilDeTemperaturaNaPosicao": "所选位置的温度分布",
+   "prandtlComparaADifusaoDa": "<0>普朗特数</0>：比较动量扩散与热扩散。普朗特数高（如橄榄油）意味着热层薄、热入口段长。",
+   "resultadosNoRegimePermanente": "稳态结果",
+   "temperaturaAoLongoDoTubo": "沿管道的温度",
+   "tempoDesdeQueAParede": "管壁变化后的时间",
+   "toqueEmLaminarEDepois": "先点“层流”，再点“湍流”。流量增大 20 倍。出口变冷还是变热？为什么？",
+   "troqueAAguaPorAzeite": "在层流中把水换成橄榄油。为什么热量几乎到不了中心？",
+   "tubulacaoComParedeQuenteE": "热壁管道，可看到内部：颜色表示流体温度",
+   "turbulentoOsTurbilhoesLevamO": "<0>湍流</0>：涡旋把热量带到中心。温度几乎均匀，变化集中在管壁附近。"
+  },
+  "tqHora": {
+   "aParedeAcabouDeMudar": "管壁温度刚刚改变，只有紧贴管壁的一层感受到变化。",
+   "aParedeEstaNaMesma": "管壁与入口温度相同：没有换热。",
+   "aquiAParedeEstaMais": "此处管壁更冷：流体放热。",
+   "cadaMetroDeTuboRecebe": "每米管道获得相同热量：平均温度直线上升，管壁始终更热。",
+   "oCalorAvancaDevagarPara": "流体流动时，热量靠导热缓慢传向中心。",
+   "oCalorChegaAoCentro": "热量仅靠导热到达中心。流体温升已达到壁温差的 {{v0}} %。",
+   "oFluidoQuaseAlcancouA": "流体几乎达到壁温：再加长管道几乎没有帮助。",
+   "osTurbilhoesEspalhamOCalor": "涡旋几乎立刻把热量分布到整个截面。",
+   "osTurbilhoesMisturamOFluido": "涡旋使流体混合：截面温度几乎相同。流体温升已达到壁温差的 {{v0}} %。",
+   "regimePermanenteATemperaturaParou": "✔ 稳态：温度不再变化。",
+   "saidaA": "出口 {{v0}}{{v1}}",
+   "transienteATemperaturaAindaEsta": "瞬态：温度仍在变化。",
+   "verOTransiente": "▶ 查看瞬态过程"
+  },
+  "tqOpen": {
+   "cfdTuboComAquecimento": "{{v0}} — CFD：加热管"
+  },
+  "tqPaint": {
+   "aParedePassaDe100": "⚠ 壁温超过 100 °C：常压下液体会沸腾，而计算不含沸腾。",
+   "comprimentoDeEntradaTermicaEstimado": "热入口段长度（估计）",
+   "faixaDeTransicaoOResultado": "⚠ 过渡区：结果仅为估计。",
+   "gnielinskiPerfilFormado": "Gnielinski，充分发展",
+   "mediaDoFluidoAgora": "流体平均，当前",
+   "mediaDoFluidoNoPermanente": "流体平均，稳态",
+   "nusseltDeReferencia": "参考努塞尔数",
+   "nusseltLocal": "局部努塞尔数",
+   "nusseltNaSaida": "出口努塞尔数",
+   "oComprimentoEstaComprimidoNo": "图中长度已压缩。白线为所选位置的温度分布。",
+   "paredeAgora": "管壁，当前",
+   "shahELondon": "Shah 和 London",
+   "temperaturaDaParedeNaSaida": "出口处壁温",
+   "temperaturaNaSaida": "出口温度",
+   "turbulentoComOleoONusselt": "⚠ 油类湍流：计算的努塞尔数可能比关联式低近 30 %。"
+  },
+  "tqSummary": {
+   "abrirOCfdDoTubo": "🔥 打开加热管 CFD"
+  },
   "tr": {
    "thetaRCustomdata": "%{theta}：%{r}（%{customdata}）"
   },
@@ -4420,6 +4493,7 @@
    "calandria": "加热室",
    "calhaDeConcentrado": "精矿槽",
    "calhaDeTransbordo": "溢流槽",
+   "calorChegaAoCentro": "热量到达中心",
    "camadaDeEspuma": "泡沫层",
    "camaraDeSecagem": "干燥室",
    "camisaDeTrocaTermica": "换热夹套",
@@ -4487,6 +4561,7 @@
    "nivelDeLiquido": "液位",
    "noCongelado": "冻结的 NO",
    "noNoEquilibrio": "平衡 NO",
+   "nucleoAindaFrio": "核心仍冷",
    "nucleoUranio": "堆芯（铀）",
    "obturador": "阀芯",
    "olhoDeSuccao": "吸入口",
@@ -4496,6 +4571,7 @@
    "parabolaFormada": "已形成的抛物线",
    "paredeMovel": "移动壁",
    "paredeParada": "静止壁面",
+   "paredeQuente": "热壁",
    "paredesParadas": "静止壁面",
    "pas": "叶片",
    "periodoEstavelPrecursoresAtrasados": "稳定周期（缓发中子先驱核）",
@@ -5967,6 +6043,14 @@
    "param": {
     "cfd": {
      "rotulo": "雷诺数和网格（在模块窗口中）"
+    }
+   }
+  },
+  "cfd_heat": {
+   "nome": "CFD：加热管（传热）：温度云图，从瞬态到稳态，层流或湍流，含努塞尔数",
+   "param": {
+    "calor": {
+     "rotulo": "管道、流体和加热（在模块窗口中）"
     }
    }
   },
@@ -11686,6 +11770,12 @@
    },
    "titulo": "CFD：上壁移动的方腔流（二维 Navier-Stokes），含流动动画、雷诺数、网格及与 Ghia 等（1982）的比较"
   },
+  "cfd_tubo_aquecido": {
+   "item": {
+    "cfd101TuboAquecido": "CFD-101 加热管"
+   },
+   "titulo": "CFD：加热管，层流或湍流，含从瞬态到稳态的温度云图、努塞尔数及与关联式的比较（水、牛奶、空气、橄榄油、甘油）"
+  },
   "cfd_tubulacao": {
    "item": {
     "cfd101Tubulacao": "CFD-101 管道",
@@ -14265,7 +14355,7 @@
    "novoNa537Determinacao": "<0>🌡️</0> <1>5.37 新增：</1>适用于任何干燥器的干燥动力学参数测定：质量或含水率 × 时间、干基含水率、干燥速率、临界含水率、九种薄层模型（Page、修正 Page、Midilli、Henderson-Pabis…）滑动条调节，菲克定律有效扩散系数（平板、圆柱或球体）及多温度曲线的 Arrhenius 活化能，以及间歇或连续干燥器（时间、面积、出口空气和能耗） <2>→</2>",
    "novoNa538Polpa": "<0>5.38 新增：</0>浓缩香蕉浆完整生产线：85 °C 预热防止褐变，双效真空蒸发器将固形物从 25 % 浓缩到 40 %，柠檬酸酸化，95 °C 管式巴氏杀菌（黏稠果浆在保温管内为层流），并在无菌灌装前冷却 <1>→</1>",
    "novoNa539Mega": "<0>5.39 新增：</0>10 GW 超大型 AI 数据中心（约为 Angra 1 + 2 的 4.6 倍），配 8 台压水堆、风能、太阳能和波浪能，用海水在二回路中冷却，不消耗淡水；若使用冷却塔，因蒸发率很高，耗水量将相当于 2.3 百万人的供水量 <1>→</1>",
-   "novoNa557Escoamento": "<0>🌊</0> <1>5.57 新功能：</1>管内流动，从层流到湍流：拖动雷诺数，观察速度分布的形成 <2>→</2>",
+   "novoNa558Tubo": "<0>🔥</0> <1>5.58 新功能：</1>加热管 CFD：观察热量如何从管壁传到中心，层流与湍流对比 <2>→</2>",
    "pularParaOConteudo": "跳到正文",
    "simulaFacilIaVersao5": "",
    "title": "仅供学术和教学使用 · 测试阶段版本（阅读说明）",
@@ -16336,6 +16426,10 @@
   "TD_MOD": {
    "bateladaModeloTaxaConstanteConveccao": "间歇式：模型，恒速期（空气对流）+ 降速期"
   },
+  "TQ_FLU": {
+   "azeiteDeOliva": "橄榄油",
+   "glicerina": "甘油"
+  },
   "TYPES": {
    "abacaxiFatias": "菠萝（切片）",
    "cadaColunaTemODiametro": "每根柱的直径和高度见下方；流量平均分配",
@@ -17780,6 +17874,15 @@
    "menorUUNaLinha": "垂直中心线上 u/U 最小值",
    "numeroDeReynolds": "雷诺数",
    "oCalculoDeResumoNao": "摘要计算未达到稳态：请打开模块窗口"
+  },
+  "cfd_heat": {
+   "aParedePassaDe100": "壁温超过 100 °C：常压下液体会沸腾，而计算不含沸腾",
+   "calorTransferido": "传热量",
+   "coeficienteDeConveccaoNaSaida": "出口对流换热系数",
+   "numeroDePrandtl": "普朗特数",
+   "nusseltLocalNaSaida": "出口局部努塞尔数",
+   "temperaturaMediaNaSaida": "出口平均温度",
+   "tuboComAquecimentoTemperaturaMedia": "加热管：沿管道的平均温度"
   },
   "cfd_pipe": {
    "escoamentoEmTubulacaoPerfilDe": "管内流动：稳态速度分布",
@@ -22237,7 +22340,6 @@
    "fragranciaEConservanteEntramA": "",
    "fusaoDoDiestearato6065": "双硬脂酸酯熔化（≈ 60–65 °C）",
    "fusaoDoPerolizante": "珠光剂熔化",
-   "glicerina": "甘油",
    "glicerinaUmectanteDe1A": "",
    "ingredientesDaBateladaComoCarregados": "批次配料（按投料计）",
    "ingredientesDoShampooSemA": "洗发水配料，不含水（% m/m；表面活性剂按活性物计）",

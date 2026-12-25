@@ -1227,6 +1227,8 @@
    "apexMaior": "较大底流口",
    "apexMenor": "较小底流口",
    "coneLongo": "长锥",
+   "corpoLargo": "加宽筒体",
+   "tudo2VezesMaior": "整体放大 2 倍",
    "voltarAoPadrao": "恢复默认"
   },
   "HY_GEO": {
@@ -1237,7 +1239,7 @@
    "diametroDoCorpo": "筒体直径",
    "diametroDoVortexFinderOverflow": "溢流管直径",
    "mmAVazaoNaoMuda": "mm；流量不变",
-   "mmMudaTodasAsMedidas": "mm；其他尺寸随之改变"
+   "mmCilindroECone": "mm；圆柱段和圆锥段"
   },
   "HY_MIS": {
    "amidoEAreia": "淀粉和沙",
@@ -2145,15 +2147,18 @@
   },
   "hyHTML": {
    "aPartirDoApex": "从底流口算起的 %",
+   "aceleracaoCentripetaMedia": "平均向心加速度",
    "alturaDoCorte": "截面高度",
    "amarelasEVermelhasTemO": "<0>黄色与红色颗粒</0>：粒径相同，等量混合进入，只有密度不同。为避免混淆，云图中不使用这两种颜色。只有在“颗粒速度”视图中，颜色表示快慢而不是种类。",
    "aumenteOApexAosPoucos": "逐渐增大底流口。底部流出的水和分配曲线会怎样变化？",
    "aumenteOTamanhoDasParticulas": "把颗粒粒径从 5 µm 增大到 100 µm。为什么黄色颗粒也开始从下方排出？",
+   "aumenteSoODiametroDo": "只把筒体直径从 75 mm 增大到 180 mm。平均向心加速度和分离粒径如何变化？为什么水力旋流器都做得细长？",
    "calibracaoATurbulenciaEO": "<0>校准</0>：湍流和入口旋转按 Hsieh 的 75 mm 旋流器调整，实测压力 46.7 kPa。空气柱直径为估算值。",
    "carregandoO3d": "正在加载三维视图…",
    "cicloneInteiro": "整个旋流器",
    "coneEApex": "圆锥段和底流口",
    "conferenciaEm13OutrasFormas": "<0>核对</0>：在另外 13 种形状和工况下，分割粒径与 Plitt 关联式相差最多 41 %。其中 10 种的压力相差不超过 20 %；筒体为 150 和 250 mm 时分别低 28 % 和 37 %，入口为 18 mm 时高 49 %。",
+   "corpoFinoNumCorpoLargo": "<0>细长筒体</0>：筒体较宽时，水的旋转半径更大，v²/r 下降，颗粒到器壁的路程也更长。因此分离变差，而重力弱得多，无法弥补。要处理更大的流量，应将多台细长的水力旋流器并联使用。",
    "curvaDeParticaoQuantoDe": "分配曲线：各粒径从下方排出的比例",
    "diminuaODiametroDaTubulacao": "在流量不变的情况下减小进料管直径。射流速度和压力表会如何变化？",
    "dobreAVazaoQuantoSobe": "把流量加倍。压力上升多少？分割粒径变好还是变差？",
@@ -2162,8 +2167,7 @@
    "fluidodinamicaComputacionalCfdComVis": "计算流体力学（CFD），三维可视化",
    "formarOVortice": "↻ 形成涡流",
    "hidrocicloneEm3dEmCorte": "三维水力旋流器剖视图：密度较小的黄色颗粒和密度较大的红色颗粒混合进入并分离",
-   "limitesPolpaDiluidaSemO": "<0>局限</0>：稀矿浆，未考虑固体浓度的影响。底流口水量计算值为 9 %，实测值为 4.9 %：该值可用于比较设计，不能作为预测。网格也有影响：在标准算例中，网格从 16 点到 28 点时，从下方排出的红色颗粒为 81 % 至 91 %。由于湍流是随机的，每批的计数会略有不同。实际设计请用试验或完整的三维 CFD 验证。",
-   "maiorAceleracaoCentripeta": "最大向心加速度",
+   "limitesPolpaDiluidaSemO": "<0>局限</0>：稀矿浆，未考虑固体浓度的影响。底流口水量计算值为 9 %，实测值为 4.9 %：该值可用于比较设计，不能作为预测。只加宽筒体（最大为入口直径的 7.5 倍）时，分离粒径与 Plitt 关联式相差不到 10 %，压力相差不到 15 %。网格也有影响：在标准算例中，网格从 16 点到 28 点时，从下方排出的红色颗粒为 81 % 至 91 %。由于湍流是随机的，每批的计数会略有不同。实际设计请用试验或完整的三维 CFD 验证。",
    "maisDensas": "密度较大",
    "menosDensas": "密度较小",
    "metodoVolumesFinitosComAs": "<0>方法</0>：有限体积法，求解三个速度分量，假设绕轴对称；因此计算是二维的，图形是三维的。湍流黏度均匀。最终数值总是从静止液体开始计算。",
@@ -2207,6 +2211,7 @@
    "dcMm": "Dc = {{v0}} mm"
   },
   "hyTexto": {
+   "aceleracaoCentripetaMediaNoCorpo": "筒体内平均向心加速度 (v²/r)",
    "aguaQueSaiPeloApex": "从底流口流出的水",
    "amarelasCfd": "黄色颗粒 (CFD)",
    "amarelasPlittComAAgua": "黄色颗粒（Plitt，采用 CFD 的水量）",
@@ -2216,11 +2221,10 @@
    "asCoresEAsParticulas": "颜色和颗粒已按新形状变化。计算结束后表中会显示数值。",
    "asDuasTemQuaseA": "两种颗粒的密度几乎相同：这样无法分离。",
    "axialPositivaSobe": "轴向（正值向上）",
-   "corpoGrandeAPressaoCalculada": "⚠ 筒体较大：计算压力明显低于 Plitt 关联式。",
+   "comEstasMedidasAPressao": "⚠ 在这些尺寸下，计算压力与 Plitt 关联式相差较大。",
    "deCada100AmarelasSaem": "每 100 个黄色颗粒中有 {{v0}} 个从上方排出。每 100 个红色颗粒中有 {{v1}} 个从下方排出。",
    "distanciaDoEixoMm": "到轴线的距离 (mm)",
-   "entradaEstreitaAPressaoCalculada": "⚠ 入口较窄：计算压力明显高于 Plitt 关联式。",
-   "maiorAceleracaoCentripetaVR": "最大向心加速度 (v²/r)",
+   "maiorAceleracaoCentripetaJuntoAo": "最大向心加速度（靠近中心）",
    "maiorVelocidadeTangencial": "最大切向速度",
    "oLiquidoEstavaParadoA": "液体原本静止。侧向进料使其旋转，旋转逐渐传到中心。",
    "particulasTaoFinasAcompanhamA": "这么细的颗粒会随水流动：增大粒径或流量可改善分离。",
@@ -20182,11 +20186,13 @@
    "tHMilTPor": "{{v0}} t/h = 每年 {{v1}} 千吨（每槽 {{v2}} kg/h）",
    "tHTPorT": "{{v0}} t/h = 每吨铝 {{v1}} t（不含电力）"
   },
-  "hcNorm": {
+  "hcFaixa": {
    "dc": "Dc",
    "di": "Di",
    "do": "Do",
-   "du": "Du",
+   "du": "Du"
+  },
+  "hcNorm": {
    "hc": "Hc",
    "hk": "Hk",
    "lv": "Lv"

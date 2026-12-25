@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.53.1';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.54.0';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -1799,6 +1799,28 @@ body.mobile .ps-res td.ps-eq { min-width: 180px; }
 #moCrv { fill: none; stroke: #19c24b; stroke-width: 5; }
 .mo-p { fill: var(--panel, #dfe5ea); stroke: var(--ink); stroke-width: 2; }
 .mo-j, #moSp { fill: #e08a00; stroke: var(--ink); stroke-width: 1.4; }
+.mc-cena { grid-column: 1 / -1; min-width: 0; }
+#mc3d { position: relative; height: min(56vh, 520px); border-radius: 12px; overflow: hidden; background: radial-gradient(120% 100% at 50% 20%, var(--panel-2, #f3f6f8), var(--line, #d5dde3)); cursor: grab; }
+#mc3d canvas { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; }
+#mc3dMsg { padding: 16px; }
+body.mobile #mc3d { height: 320px; }
+.mc-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin-top: 8px; }
+.mc-bar button { min-height: var(--tap, 44px); }
+.mc-vis span { display: block; font-size: 12px; }
+.mc-t { flex: 1 1 240px; min-width: 0; }
+.mc-t input { width: 100%; }
+.mc-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 4px; font-size: 13px; }
+.mc-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; }
+.mc .ph-big { font-size: 24px; }
+.mc .ck-box { width: 100%; box-sizing: border-box; }
+.mc-fases { display: flex; gap: 18px; align-items: center; }
+.mc-fases svg { width: 150px; flex: none; }
+.mc-fases ol { margin: 0; padding-left: 22px; font-weight: 700; }
+.mc-fases li { opacity: .4; padding: 4px 0; }
+.mc-fases li.on { opacity: 1; color: var(--c); }
+.mc-arc { fill: none; stroke-width: 5; opacity: .35; }
+.mc-arc.on { opacity: 1; }
+.mc-ign { stroke: #e08a00; stroke-width: 3; }
 .cb-at { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 8px 0 4px; }
 .cb-at input { width: 100%; }
 @media (max-width: 480px) { .cb-at { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2226,7 +2248,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.53.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.54.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2403,7 +2425,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.53.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.54.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -6161,6 +6183,19 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       { k: 'ion', label: 'Compostos, concentrações e modelo de atividade (na janela do bloco)', type: 'ionph', get def() { return phPreset(); } }] },
     comb_eq: { label: 'Previsão de espécies químicas na combustão de combustíveis (equilíbrio de 22 espécies, com barras de temperatura, pressão e PHI)', cat: 'Equilíbrio químico', ins: [], outs: [], params: [
       { k: 'comb', label: 'Fórmula do combustível (C, H, O, N), temperatura, pressão e PHI (na janela do bloco)', type: 'combeq', get def() { return cbPreset(); } }] },
+    fuel_tank: { label: 'Tanque de combustível do motor: gasolina com etanol em qualquer proporção, etanol, GNV, metanol ou GLP', cat: 'Equilíbrio químico', ins: [], outs: ['out'], params: [
+      { k: 'painel', label: 'Painel do motor completo', type: 'motorc', def: '' },
+      { k: 'fuel', label: 'Combustível', type: 'select', get options() { return Object.keys(MC_FUEL).map(k => MC_FUEL[k]); }, get def() { return MC_FUEL.mistura; } }, { k: 'e', label: 'Etanol na gasolina, em volume (só na mistura)', u: '%', def: 32 }, { k: 'm', label: 'Vazão de combustível (é o acelerador do motor)', u: 'kg/h', def: 4.75 }] },
+    air_fuel: { label: 'Relação ar/combustível: mistura o ar ao combustível pelo λ escolhido na barra deslizante', cat: 'Equilíbrio químico', ins: ['in'], outs: ['out'], params: [
+      { k: 'painel', label: 'Painel do motor completo', type: 'motorc', def: '' },
+      { k: 'lam', label: 'λ (1 = estequiométrica; menor que 1 = rica; maior que 1 = pobre)', u: '', def: 1 }] },
+    otto_engine: { label: 'Motor Otto 3D: quatro cilindros em corte girando, com torque, potência, temperatura e emissões do escape', cat: 'Equilíbrio químico', ins: ['in'], outs: ['out'], params: [
+      { k: 'painel', label: 'Painel do motor completo', type: 'motorc', def: '' },
+      { k: 'rpm', label: 'Rotação (800 a 6000)', u: 'rpm', def: 2250 }, { k: 'ign', label: 'Ponto de ignição, antes do ponto morto superior', u: '°', def: 20 }] },
+    twc: { label: 'Catalisador automotivo de três vias: converte NOx, CO e hidrocarbonetos e compara com os limites do PROCONVE/CONAMA', cat: 'Equilíbrio químico', ins: ['in'], outs: ['out'], params: [
+      { k: 'painel', label: 'Painel do motor completo', type: 'motorc', def: '' },
+      { k: 'vol', label: 'Volume do catalisador', u: 'L', def: 1.2 }, { k: 'at', label: 'Atividade (100 = novo; envelhecido = menor)', u: '%', def: 100 }, { k: 'kmh', label: 'Velocidade do veículo (para passar a mg/km)', u: 'km/h', def: 80 },
+      { k: 'fase', label: 'Limite para comparar', type: 'select', get options() { return Object.keys(MC_LIM).map(k => MC_LIM[k].nome); }, get def() { return MC_LIM.L8a.nome; } }] },
     otto_no: { label: 'MOTOR OTTO – Acoplamento cinética química e equilíbrio químico (NO por ângulo do virabrequim, pistão animado, com barras de rotação, PHI e etanol)', cat: 'Equilíbrio químico', ins: [], outs: [], params: [
       { k: 'motor', label: 'Ângulo, rotação, PHI, etanol e temperatura (na janela do bloco)', type: 'ottono', get def() { return moPreset(); } }] },
     psychro_chart: { label: 'Carta psicrométrica didática: estado do ar úmido por qualquer par de entradas, barras deslizantes e processos (aquecimento, resfriamento, umidificação e mistura)', cat: 'Secagem e cristalização', ins: [], outs: [], params: [
@@ -17307,6 +17342,160 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     return { out: {}, res: decBR(decK(res)), warn: decW(moWarn(m, s)), plots, massUtil: 0 };
   };
 
+  /* ================================================================== versão 5.54: motor Otto completo, da partida a frio ao regime permanente, com catalisador
+     Quatro blocos com correntes: tanque de combustível, relação ar/combustível, motor e catalisador de três vias.
+     - Ciclo: uma zona, com liberação de calor de Wiebe, troca de calor de Woschni e atrito de Heywood; dá pressão, torque e temperatura de escape.
+     - Gás queimado: três porções (queimadas a 15, 50 e 85 %). Cada uma nasce na temperatura adiabática de chama das 22 espécies, com o ar
+       comprimido daquele instante, e segue a pressão. O NO de cada porção é integrado por Zeldovich, como no bloco otto_no.
+     - CO e H2: equilíbrio congelado a 1750 K mais uma parcela de combustão incompleta. HC: crevice da tese.
+     - Catalisador: monólito com 10 fatias, temperatura do sólido no tempo, cinética de primeira ordem no reagente com transferência de massa em série. */
+  const MC_FUEL = { mistura: 'Gasolina com etanol', etanol: 'Etanol', gnv: 'Gás natural (GNV)', metanol: 'Metanol', glp: 'Propano (GLP)' };
+  const MC_MOL = { 'n-octane': [8, 18, 0, 0], ethanol: [2, 6, 1, 0], methane: [1, 4, 0, 0], methanol: [1, 4, 1, 0], propane: [3, 8, 0, 0] };
+  const MC_CMP = Object.keys(MC_MOL).concat(['oxygen', 'nitrogen', 'water', 'co2', 'co', 'hydrogen', 'no']);
+  function mcFuel(fuel, e) {   // mols de cada composto por mol de combustível
+    if (fuel === 'mistura') { const x = cbMix(e)[2]; return { 'n-octane': 1 - x, ethanol: x }; }
+    return { [{ etanol: 'ethanol', gnv: 'methane', metanol: 'methanol', glp: 'propane' }[fuel]]: 1 };
+  }
+  const mcForm = f => [0, 1, 2, 3].map(i => Object.keys(f).reduce((s, k) => s + f[k] * MC_MOL[k][i], 0));
+  // poder calorífico inferior (kJ/mol) pela entalpia dos produtos completos a 298 K
+  const mcLHV = a => cbFuelH(a, 298.15).h + 393.51 * a[0] + 120.91 * a[1];
+  function mcEngine(q) {   // q = { a, phi, rpm, map (kPa), ign (graus antes do PMS), w (0 frio, 1 quente) }
+    const N = q.rpm, a = q.a, nst = (a[0] + a[1] / 4 - a[2] / 2) / 0.21, nar = nst / q.phi, Mf = cbMass(a), mist = nar * 28.85 + Mf, M = mist / (nar + 1);
+    const xr = Math.min(0.25, 0.05 + 0.03 * (101 / q.map - 1) + 0.02 * (1000 / N)), Tw = 330 + 120 * q.w, B = MO_G.D / 1000, Sp = 2 * MO_G.S / 1000 * N / 60, Vd = Math.PI / 4 * MO_G.D * MO_G.D * MO_G.S / 1000;   // cm3
+    const V0 = moVol(-140), P0 = q.map * 1.03, T0 = 315 + 15 * q.w + 250 * xr, m = P0 * 1e3 * V0 * 1e-6 * M / 1000 / (8.314 * T0);   // kg por cilindro e ciclo
+    if (q.so) return { mfs: 4 * N / 120 * m * (1 - xr) * Mf / mist };
+    const mf = m * (1 - xr) * Mf / mist, Qt = mf / (Mf / 1000) * mcLHV(a) * 1000 * (0.97 - 0.03 * (1 - q.w)) * Math.min(1, 1.02 / q.phi);   // J
+    const dur = 48 * Math.pow(N / 2250, 0.25) * (1 + 3.5 * Math.pow(q.phi - 1.1, 2)) * (1 + 1.2 * (xr - 0.07)) / (0.92 + 0.08 * q.w), t0 = -q.ign, xb = t => (t <= t0 ? 0 : 1 - Math.exp(-5 * Math.pow((t - t0) / dur, 3)));
+    let P = P0 * 1e3, V = V0 * 1e-6, W = 0, Qw = 0, pmax = 0, tp = 0; const h = 1, X = [], PP = [], TT = [], TU = [], XB = [];
+    for (let t = -140; t <= 140; t += h) {
+      const T = P * V * M / 1000 / (m * 8.314), x = xb(t); X.push(t); PP.push(P / 101325); TT.push(T); XB.push(x);
+      TU.push(T0 * Math.pow(P / (P0 * 1e3), 0.25)); if (P > pmax) { pmax = P; tp = t; }
+      const V2 = moVol(t + h) * 1e-6, g = 1.39 - 0.065 * Math.min(T, 3000) / 1000 - 0.02 * x, w = 2.28 * Sp + (t > t0 ? 3.24e-3 * Vd * 1e-6 * T0 / (P0 * 1e3 * V0 * 1e-6) * Math.max(0, P - P0 * 1e3 * Math.pow(V0 * 1e-6 / V, 1.3)) : 0);
+      const hc = 3.26 * Math.pow(B, -0.2) * Math.pow(P / 1000, 0.8) * Math.pow(T, -0.55) * Math.pow(w, 0.8), A = Math.PI * B * B / 2 + 4 * V / B, dq = hc * A * (T - Tw) * h / (6 * N), dV = V2 - V;
+      const dP = ((g - 1) * (Qt * (xb(t + h) - x) - dq) - g * P * dV) / (V + dV / 2 * (g - 1) + dV / 2); W += (P + dP / 2) * dV; Qw += dq; P += dP; V = V2;
+    }
+    const n = X.length - 1, Pe = 105e3, Tevo = TT[n], bar = W / (Vd * 1e-6) / 1e5 - (Pe / 1e5 - q.map / 100), fm = (0.97 + 0.15 * N / 1000 + 0.05 * N * N / 1e6) * (1.6 - 0.6 * q.w), bmep = bar - fm;
+    // NO: três porções do gás queimado
+    const pts = [0.15, 0.5, 0.85], pes = [0.33, 0.34, 0.33], no = [], tb = []; let ok = true;
+    pts.forEach(pt => {
+      let i = XB.findIndex(v => v >= pt); if (i < 0) i = n; const f = cbFlame(PP[i], q.phi, a, Math.min(900, TU[i])), Ti = TU[i] + (f.T - TU[i]) * (1 - 1.05 * xr) - 40; let r = cbSolve(PP[i], Ti, q.phi, a), y = 0; ok = ok && f.ok && r.ok;
+      const c = []; for (let j = i; j <= n; j++) {
+        const T = Ti * Math.pow(PP[j] / PP[i], 0.19); c.push(T); if (T < 1500) break;
+        if (j > i) r = Object.assign({ T }, cbNewton(PP[j], T, q.phi, a, r.z)); if (!r.ok) { r = cbSolve(PP[j], T, q.phi, a); ok = ok && r.ok; }
+        const C = PP[j] / (82.057 * T), g = r.y, k = MO_K.rec(T), R1 = k[0] * g[7] * g[2] * C, R23 = k[1] * g[18] * g[3] * C + k[2] * g[18] * g[8] * C, dt = h / (6 * N);
+        let lo = 0, hi = Math.max(y, g[9]) + 1e-12; for (let u = 0; u < 34; u++) { const s = (lo + hi) / 2, al = s / g[9]; if (s - y - dt * 2 * R1 * (1 - al * al) / (1 + al * R1 / R23) > 0) hi = s; else lo = s; } y = (lo + hi) / 2;
+      }
+      no.push(y); tb.push({ i, c });
+    });
+    const NO = no.reduce((s, v, i) => s + v * pes[i], 0), fz = cbSolve(4, 1750, q.phi, a);
+    // HC do crevice (medidas do bloco otto_no)
+    const Vc = Math.PI * 5 / 4 * (MO_G.D * MO_G.D - Math.pow(MO_G.D - 0.5, 2)) * 1e-9, preso = pmax * Vc * M / 1000 / (8.314 * Tw) / m, ox = Math.max(0.2, Math.min(0.85, 0.75 - 1.5 * Math.max(0, q.phi - 1) - 0.25 * (1 - q.w))), hc = preso * (1 - ox) + 0.01 * (1 - q.w);   // fração do combustível
+    // vazões por mol de combustível, com os balanços de C, H, O e N fechados
+    const b = 1 - hc, nC = b * a[0], nH = b * a[1], tot = nC / (fz.y[0] + fz.y[4]), inc = 0.0035 * (1 + 1.5 * (1 - q.w)) * tot;
+    let co = Math.min(nC, tot * fz.y[4] + inc), h2 = Math.min(nH / 2, tot * fz.y[5] + inc / 3); const nno = NO * (nar + 1), O = 2 * 0.21 * nar + b * a[2];
+    let o2 = (O - nno - co - 2 * (nC - co) - (nH / 2 - h2)) / 2; if (o2 < 0) { const f = -2 * o2; co += f * 0.78; h2 += f * 0.22; o2 = 0; }
+    const out = { fuel: hc, co, h2, no: nno, o2, co2: nC - co, h2o: nH / 2 - h2, n2: 0.79 * nar - nno / 2 }, mol = Object.keys(out).reduce((s, k) => s + out[k], 0);
+    const Tex = Tevo * Math.pow(Pe / Math.max(Pe, PP[n] * 101325), 0.2) - 60, vaz = 4 * N / 120 * m * (1 - xr), torq = bmep * 1e5 * Vd * 4 * 1e-6 / (4 * Math.PI);
+    return { X, P: PP, T: TT, XB, tb, out, mol, mist, Mf, Tex, vaz, torque: torq, kW: torq * N * 2 * Math.PI / 60000, bmep, pmax: pmax / 101325, tp, ok, mfs: vaz * Mf / mist, xr, dur, no, nar };
+  }
+  // pressão no coletor (kPa) que admite a vazão de combustível mf (kg/s)
+  function mcMap(q, mf) { let lo = 5, hi = 400; for (let i = 0; i < 40; i++) { const c = (lo + hi) / 2; if (mcEngine(Object.assign({}, q, { map: c, w: 1, so: true })).mfs > mf) hi = c; else lo = c; } return (lo + hi) / 2; }
+  // catalisador: y = vazões molares (mol/s) na ordem de mcEngine.out; Ts = temperatura das fatias. dt nulo: só composição
+  const MC_T50 = { co: 530, fuel: 560, h2: 425, no: 530 }, MC_KM = { co: 700, fuel: 330, h2: 2400, no: 700 }, MC_DH = { co: 283, h2: 242, no: 373 }, MC_N = 10;
+  function mcCat(y, a, Tg, Ts, c, dt) {   // c = { vol (L), at (atividade, 0 a 1) }
+    const o = Object.assign({}, y), F = Object.keys(y).reduce((s, k) => s + y[k], 0), dv = c.vol / 1000 / MC_N, nox = a[0] + a[1] / 4 - a[2] / 2, lhv = mcLHV(a), cp = 33, Cs = 6e5 * dv + 40, fuga = 0.008 + 0.06 * (1 - c.at), qs = [];
+    if (!(F > 0) || !(c.vol > 0)) return { o, Tg, Ts };
+    Object.keys(MC_T50).forEach(k => { o[k] = y[k] * (1 - fuga); });
+    for (let j = 0; j < MC_N; j++) {
+      const T = Ts[j], Q = F * 8.314 * Math.max(300, T) / 101325, tau = dv / Q, kr = k => { const v = 17 * c.at * Math.exp(Math.min(30, 90000 / 8.314 * (1 / MC_T50[k] - 1 / T))); return v * MC_KM[k] / (v + MC_KM[k]); };
+      let q = 0; for (let u = 0; u < 6; u++) {   // subpassos: o O2 é repartido entre CO, H2 e HC na proporção da demanda
+        const e = k => 1 - Math.exp(-kr(k) * tau / 6), O = o.o2 / F, d = { co: o.co * e('co'), h2: o.h2 * e('h2'), fuel: o.fuel * e('fuel') }, dem = 0.5 * d.co + 0.5 * d.h2 + nox * d.fuel, s = dem > 0 ? Math.min(1, o.o2 * (1 - Math.exp(-900 * tau / 6)) / dem) * O / (O + 1e-5) : 0;
+        o.co -= s * d.co; o.co2 += s * d.co + s * a[0] * d.fuel; o.h2 -= s * d.h2; o.h2o += s * d.h2 + s * a[1] / 2 * d.fuel; o.fuel -= s * d.fuel; o.o2 = Math.max(0, o.o2 - s * dem); q += s * (d.co * MC_DH.co + d.h2 * MC_DH.h2 + d.fuel * lhv);
+        const red = o.co + o.h2 + 2 * nox * o.fuel, y2 = o.o2 / F / 1.5e-3, dn = red > 0 ? Math.min(o.no * e('no') / (1 + y2 * y2), 0.98 * red) : 0, z = red > 0 ? dn / red : 0;
+        o.no -= dn; o.n2 += dn / 2; o.co2 += z * (o.co + a[0] * o.fuel); o.h2o += z * (o.h2 + a[1] / 2 * o.fuel); o.co *= 1 - z; o.h2 *= 1 - z; o.fuel *= 1 - z; q += dn * MC_DH.no;
+      }
+      const UA = F * cp * 3, ef = 1 - Math.exp(-UA / (F * cp));   // calor entre o gás e o sólido
+      if (dt) { const G = F * cp * ef, n = (Ts[j] + dt / Cs * (G * Tg + q * 1000 + 0.12 * 298)) / (1 + dt / Cs * (G + 0.12)); Tg += ef * (n - Tg); qs.push(n); } else qs.push(T);
+    }
+    Object.keys(MC_T50).forEach(k => { o[k] += y[k] * fuga; });
+    return { o, Tg, Ts: qs };
+  }
+  // limites para veículo leve de passageiros (mg/km): L7 por veículo; L8 é média da frota do fabricante, com o CO do nível de mesmo nome
+  const MC_LIM = { L7: { nome: 'PROCONVE L7', nn: 80, co: 1000 }, L8a: { nome: 'PROCONVE L8 (2025)', nn: 50, co: 600 }, L8b: { nome: 'PROCONVE L8 (2027)', nn: 40, co: 500 }, L8c: { nome: 'PROCONVE L8 (2029)', nn: 30, co: 500 } };
+  const mcMg = (o, a, fuel, kmh) => { const s = 3.6e6 / kmh, hc = o.fuel * cbMass(a) * s; return { nox: o.no * 46.006 * s, co: o.co * 28.01 * s, hc: fuel === 'gnv' ? 0.1 * hc : hc }; };   // mol/s para mg/km; GNV: só 10 % dos HC contam como não metano
+  const MC_TF = 600, MC_NOS = [0, 8, 20, 45, 100, 220, 600];
+  // partida a frio até o regime: o motor é calculado em 7 instantes e interpolado; coletor e catalisador são integrados no tempo
+  function mcSim(m) {
+    const f = mcFuel(m.fuel, m.e), a = mcForm(f), phi = 1 / m.lam, kmh = m.kmh, ct = { vol: m.vol, at: m.at / 100 }, ks = ['fuel', 'co', 'h2', 'no', 'o2', 'co2', 'h2o', 'n2'];
+    const nos = MC_NOS.map(t => { const w = m.hot ? 1 : t >= MC_TF ? 1 : 1 - Math.exp(-t / 90), p = m.hot || t >= MC_TF ? phi : Math.min(1.35, phi + 0.13 * Math.exp(-t / 15)), r = mcEngine({ a, phi: p, rpm: m.rpm, map: m.map, ign: m.ign, w }), n = r.mfs / (r.Mf / 1000), o = {}; ks.forEach(k => { o[k] = r.out[k] * n; }); return { o, Tex: r.Tex, r, p }; });
+    const R = { t: [], Tc: [], Tin: [], Te: [], e: [], s: [], ae: [], as: [], cel: [], phi: [], nos, a, f, kmh }, dt = 0.5; let Ts = new Array(MC_N).fill(m.hot ? 850 : 298), Tm = m.hot ? 850 : 298, A = { nox: 0, co: 0, hc: 0 }, B = { nox: 0, co: 0, hc: 0 }, i = 0, o1;
+    for (let k = 0; k <= MC_TF / dt; k++) {
+      const t = k * dt; while (i < MC_NOS.length - 2 && t > MC_NOS[i + 1]) i++;
+      const u = (t - MC_NOS[i]) / (MC_NOS[i + 1] - MC_NOS[i]), y = {}; ks.forEach(q => { y[q] = nos[i].o[q] + u * (nos[i + 1].o[q] - nos[i].o[q]); });
+      const Tex = nos[i].Tex + u * (nos[i + 1].Tex - nos[i].Tex), F = ks.reduce((s, q) => s + y[q], 0), G = F * 33 * (1 - Math.exp(-30 / (F * 33)));   // coletor: 30 W/K com o gás, 6000 J/K, 7 W/K com o ambiente
+      Tm = (Tm + dt / 6000 * (G * Tex + 7 * 298)) / (1 + dt / 6000 * (G + 7)); const Tin = Tex - G * (Tex - Tm) / (F * 33), c = mcCat(y, a, Tin, Ts, ct, dt); Ts = c.Ts; o1 = c.o;
+      const e = mcMg(y, a, m.fuel, kmh), s = mcMg(o1, a, m.fuel, kmh); ['nox', 'co', 'hc'].forEach(q => { A[q] += e[q]; B[q] += s[q]; });
+      if (k % 2 === 0) { const md = z => ({ nox: z.nox / (k + 1), co: z.co / (k + 1), hc: z.hc / (k + 1) }); R.t.push(t); R.Tc.push(Ts.reduce((s, v) => s + v, 0) / MC_N); R.cel.push(Ts); R.Tin.push(Tin); R.Te.push(Tex); R.e.push(e); R.s.push(s); R.ae.push(md(A)); R.as.push(md(B)); R.phi.push(nos[i].p + u * (nos[i + 1].p - nos[i].p)); }
+    }
+    const n = R.t.length - 1; R.lo = R.s.findIndex((s, j) => s.co < 0.5 * R.e[j].co); R.eng = nos[nos.length - 1].r; R.fim = o1; R.n = n; return R;
+  }
+  // regime permanente direto: motor quente e catalisador marchado até parar de mudar
+  function mcCatReg(y, a, Tin, ct) { let Ts = new Array(MC_N).fill(Math.max(600, Tin)), c; for (let i = 0; i < 150; i++) { c = mcCat(y, a, Tin, Ts, ct, 20); const d = Math.max(...c.Ts.map((v, j) => Math.abs(v - Ts[j]))); Ts = c.Ts; if (d < 0.05) break; } return c; }
+  function mcReg(m) {
+    const a = mcForm(mcFuel(m.fuel, m.e)), r = mcEngine({ a, phi: 1 / m.lam, rpm: m.rpm, map: m.map, ign: m.ign, w: 1 }), n = r.mfs / (r.Mf / 1000), y = {}; Object.keys(r.out).forEach(k => { y[k] = r.out[k] * n; });
+    const G = Object.keys(y).reduce((s, k) => s + y[k], 0) * 33, g = G * (1 - Math.exp(-30 / G)), Tin = r.Tex - g * (r.Tex - (g * r.Tex + 7 * 298) / (g + 7)) / G, c = mcCatReg(y, a, Tin, { vol: m.vol, at: m.at / 100 });
+    return { r, a, y, Tin, c, e: mcMg(y, a, m.fuel, m.kmh), s: mcMg(c.o, a, m.fuel, m.kmh) };
+  }
+  const MC_L = { e: [0, 100], lam: [0.8, 1.3], rpm: [800, 6000], map: [30, 101], ign: [0, 40], kmh: [20, 140], vol: [0.3, 3], at: [5, 100] };
+  const mcPreset = () => ({ fuel: 'mistura', e: 32, lam: 1, rpm: 2250, map: 70, ign: 20, kmh: 80, vol: 1.2, at: 100, fase: 'L8a' });
+  function mcNorm(o) {
+    const d = mcPreset(), m = Object.assign({}, d, o);
+    Object.keys(MC_L).forEach(k => { const v = +m[k]; m[k] = isFinite(v) && m[k] !== '' && m[k] != null ? Math.min(MC_L[k][1], Math.max(MC_L[k][0], v)) : d[k]; });
+    if (!MC_FUEL[m.fuel]) m.fuel = d.fuel; if (!MC_LIM[m.fase]) m.fase = d.fase; return m;
+  }
+  const mcKgh = m => { const a = mcForm(mcFuel(m.fuel, m.e)); return 3600 * mcEngine({ a, phi: 1 / m.lam, rpm: m.rpm, map: m.map, ign: m.ign, w: 1, so: true }).mfs; };
+  const mcMapOf = (m, kgh) => mcMap({ a: mcForm(mcFuel(m.fuel, m.e)), phi: 1 / m.lam, rpm: m.rpm, ign: m.ign }, kgh / 3600);
+  const mcAF = m => { const a = mcForm(mcFuel(m.fuel, m.e)); return cbStoic(a) * m.lam; };
+  const mcOf = (o, v) => Object.keys(o).find(k => o[k] === v || o[k].nome === v || k === v);
+  SF.motorc = { FUEL: MC_FUEL, LIM: MC_LIM, L: MC_L, TF: MC_TF, preset: mcPreset, norm: mcNorm, sim: mcSim, reg: mcReg, kgh: mcKgh, mapOf: mcMapOf, af: mcAF, of: mcOf };
+
+  // correntes: o combustível dá C, H, O e N; o motor e o catalisador leem a mistura da própria corrente
+  function mcIds(th) { const f = MC_CMP.filter(c => th.ids.indexOf(c) < 0); if (f.length) throw new Error('faltam componentes no projeto para o motor: ' + f.join(', ') + ' (abra o exemplo do motor Otto completo)'); return id => th.ids.indexOf(id); }
+  const mcGas = (th, f, T, P) => { const F = sum(f), z = f.map(v => (F > 0 ? v / F : 0)); return mkStream(th, f, T, P, { T, P, beta: 1, x: z, y: z, phase: 'V' }); };
+  function mcRead(th, s) {
+    const I = mcIds(th), g = {}; let n = 0; Object.keys(MC_MOL).forEach(k => { g[k] = s.flows[I(k)]; n += g[k]; }); if (!(n > 0)) throw new Error('não há combustível na corrente de entrada');
+    Object.keys(g).forEach(k => { g[k] /= n; }); return { I, g, n, a: mcForm(g), fuel: g.methane > 0.5 ? 'gnv' : 'mistura' };
+  }
+  IMPL.fuel_tank = function (th, b) {
+    const I = mcIds(th), p = b.params, fu = mcOf(MC_FUEL, p.fuel) || 'mistura', e = clamp(num(p.e, 32), 0, 100), f = mcFuel(fu, e), a = mcForm(f), M = cbMass(a), n = Math.max(0, num(p.m, 5)) / 3.6 / M, fl = new Array(th.n).fill(0);
+    Object.keys(f).forEach(k => { fl[I(k)] = f[k] * n; });
+    return { out: { out: mkStream(th, fl, 298.15, 101325) }, res: decBR([{ k: 'Combustível', v: MC_FUEL[fu] + (fu === 'mistura' ? ' (E' + ckFmt(e) + ')' : ''), u: '' }, { k: 'Vazão de combustível', v: num(p.m, 5), u: 'kg/h' }, { k: 'Relação ar/combustível estequiométrica', v: cbStoic(a), u: 'kg/kg' }, { k: 'Poder calorífico inferior', v: mcLHV(a) / M, u: 'MJ/kg' }]) };
+  };
+  IMPL.air_fuel = function (th, b, ins) {
+    const q = mcRead(th, ins.in), lam = clamp(num(b.params.lam, 1), 0.5, 2), nst = q.a[0] + q.a[1] / 4 - q.a[2] / 2, f = ins.in.flows.slice(), O = nst * lam * q.n; f[q.I('oxygen')] += O; f[q.I('nitrogen')] += O * 0.79 / 0.21;
+    const AF = cbStoic(q.a) * lam, w = lam > 1.02 ? ['mistura pobre: sobra oxigênio e o catalisador de três vias não reduz o NOx'] : lam < 0.98 ? ['mistura rica: falta oxigênio e o CO e os hidrocarbonetos passam pelo catalisador'] : [];
+    return { out: { out: mcGas(th, f, 298.15, 101325) }, res: [{ k: 'λ (ar real / ar estequiométrico)', v: lam, u: '' }, { k: 'PHI (1/λ)', v: 1 / lam, u: '' }, { k: 'Relação ar/combustível', v: AF, u: 'kg/kg' }, { k: 'Vazão de ar', v: AF * q.n * cbMass(q.a) * 3.6, u: 'kg/h' }], warn: w };
+  };
+  IMPL.otto_engine = function (th, b, ins) {
+    const s = ins.in, q = mcRead(th, s), p = b.params, rpm = clamp(num(p.rpm, 2250), 800, 6000), ign = clamp(num(p.ign, 20), 0, 40), o2 = s.flows[q.I('oxygen')]; if (!(o2 > 0)) throw new Error('não há ar na mistura: ligue o bloco de relação ar/combustível antes do motor');
+    const phi = clamp((q.a[0] + q.a[1] / 4 - q.a[2] / 2) * q.n / o2, 0.5, 1.6), mf = q.n * cbMass(q.a) / 1000, map = mcMap({ a: q.a, phi, rpm, ign }, mf), w = [];
+    if (map > 101.5) w.push('o motor não consegue admitir esta vazão nesta rotação (pediria ' + ckFmt(map) + ' kPa no coletor): reduza o combustível ou aumente a rotação');
+    if (map < 25) w.push('carga muito baixa: a vazão de combustível é menor que a da marcha lenta');
+    const r = mcEngine({ a: q.a, phi, rpm, map: clamp(map, 20, 101.5), ign, w: 1 }), f = new Array(th.n).fill(0), D = r.mol - r.out.h2o, set = (k, v) => { f[q.I(k)] = v * q.n; };
+    Object.keys(q.g).forEach(k => set(k, q.g[k] * r.out.fuel)); set('co', r.out.co); set('hydrogen', r.out.h2); set('no', r.out.no); set('oxygen', r.out.o2); set('co2', r.out.co2); set('water', r.out.h2o); set('nitrogen', r.out.n2);
+    if (r.torque <= 0) w.push('o trabalho do ciclo não vence o atrito: o motor pararia');
+    return { out: { out: mcGas(th, f, r.Tex, 105000) }, warn: decW(w), res: [{ k: 'Torque', v: r.torque, u: 'N·m' }, { k: 'Potência no eixo', v: r.kW, u: 'kW' }, { k: 'Consumo específico', v: r.kW > 0 ? 3.6e6 * mf / r.kW : NaN, u: 'g/kWh' }, { k: 'Eficiência térmica no eixo', v: r.kW > 0 ? 100 * r.kW / (q.n * mcLHV(q.a)) : 0, u: '%' }, { k: 'Pressão no coletor de admissão', v: map, u: 'kPa' }, { k: 'Pressão máxima no cilindro', v: r.pmax, u: 'atm' }, { k: 'Temperatura máxima do gás queimado', v: Math.max(...r.tb.map(z => Math.max(...z.c))), u: 'K' }, { k: 'Temperatura de escape', v: K2C(r.Tex), u: '°C' },
+      { k: 'NO no escape (base seca)', v: 1e6 * r.out.no / D, u: 'ppm' }, { k: 'CO no escape (base seca)', v: 100 * r.out.co / D, u: '%' }, { k: 'HC no escape, como carbono (base seca)', v: 1e6 * r.out.fuel * q.a[0] / D, u: 'ppm' }, { k: 'O₂ no escape (base seca)', v: 100 * r.out.o2 / D, u: '%' }],
+      plots: [{ kind: 'curves', title: 'Pressão no cilindro do motor Otto', data: { xLabel: 'Ângulo do virabrequim (graus)', yLabel: 'Pressão (atm)', xRange: [-140, 140], yRange: [0, 1.1 * r.pmax], series: [{ name: 'Pressão', x: r.X, y: r.P, color: '#2f6fed', width: 2 }] } }] };
+  };
+  IMPL.twc = function (th, b, ins) {
+    const s = ins.in, q = mcRead(th, s), p = b.params, kmh = clamp(num(p.kmh, 80), 1, 200), ct = { vol: clamp(num(p.vol, 1.2), 0.05, 10), at: clamp(num(p.at, 100), 1, 100) / 100 }, K = { co: 'co', h2: 'hydrogen', no: 'no', o2: 'oxygen', co2: 'co2', h2o: 'water', n2: 'nitrogen' }, y = { fuel: q.n };
+    Object.keys(K).forEach(k => { y[k] = s.flows[q.I(K[k])]; }); const c = mcCatReg(y, q.a, s.T - 0.08 * (s.T - 298), ct), f = s.flows.slice(); Object.keys(K).forEach(k => { f[q.I(K[k])] = c.o[k]; }); Object.keys(q.g).forEach(k => { f[q.I(k)] = q.g[k] * c.o.fuel; });
+    const e = mcMg(y, q.a, q.fuel, kmh), o = mcMg(c.o, q.a, q.fuel, kmh), L = MC_LIM[mcOf(MC_LIM, p.fase) || 'L8a'], cv = k => 100 * (1 - o[k] / Math.max(1e-12, e[k])), nn = o.nox + o.hc, w = [];
+    if (nn > L.nn) w.push('NMOG + NOx = ' + ckFmt(nn) + ' mg/km, acima dos ' + L.nn + ' mg/km da fase ' + L.nome); if (o.co > L.co) w.push('CO = ' + ckFmt(o.co) + ' mg/km, acima dos ' + L.co + ' mg/km da fase ' + L.nome);
+    return { out: { out: mcGas(th, f, Math.max(300, c.Tg), 102000) }, warn: decW(w), res: [{ k: 'Conversão de NOx', v: cv('nox'), u: '%' }, { k: 'Conversão de CO', v: cv('co'), u: '%' }, { k: 'Conversão de HC', v: cv('hc'), u: '%' }, { k: 'Temperatura do catalisador', v: K2C(c.Ts.reduce((z, v) => z + v, 0) / c.Ts.length), u: '°C' }, { k: 'NOx na saída', v: o.nox, u: 'mg/km' }, { k: 'CO na saída', v: o.co, u: 'mg/km' }, { k: 'HC não metano na saída', v: o.hc, u: 'mg/km' }, { k: 'NMOG + NOx na saída', v: nn, u: 'mg/km' }, { k: 'Limite de NMOG + NOx', v: L.nn, u: 'mg/km' }, { k: 'Limite de CO', v: L.co, u: 'mg/km' }] };
+  };
+
   /* ================================================================== versão 5.36: ajuste de modelos de adsorção e de cinética de secagem
      Dois blocos com janela própria, como a cinética química: o aluno cola os dados, escolhe o modelo e move as barras deslizantes
      dos parâmetros; o programa ajusta todos os modelos por mínimos quadrados não lineares (Levenberg-Marquardt, com os parâmetros
@@ -23324,6 +23513,24 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
         note: 'Os balanços de massa entram no balanço de carga e sobra uma só equação em pH, sempre decrescente: a raiz é única. Newton com derivada analítica, protegido por bisseção entre pH −2 e 16, converge de qualquer partida. Os coeficientes de atividade são refeitos até a força iônica parar de mudar. Só a 25 °C; mol/L é tratado como mol/kg de água e as espécies neutras têm γ = 1.'
       };
     },
+    fuel_tank: () => ({ name: 'Mistura de combustíveis por volume e poder calorífico', eqs: [
+      eq(sub(i('x'), 'etanol') + ' = ' + fr(i('e') + ' ' + sub(i('ρ'), 'e') + '/' + sub(i('M'), 'e'), i('e') + ' ' + sub(i('ρ'), 'e') + '/' + sub(i('M'), 'e') + ' + (1 − ' + i('e') + ') ' + sub(i('ρ'), 'g') + '/' + sub(i('M'), 'g')), 'fração molar de etanol a partir do volume'),
+      eq('PCI = Δ' + sub(i('H'), 'f,comb') + ' − ' + i('α') + ' Δ' + sub(i('H'), 'f,CO₂') + ' − ' + fr(i('β'), '2') + ' Δ' + sub(i('H'), 'f,H₂O'), 'poder calorífico inferior do vapor a 298 K')], sym: [[i('e'), 'fração em volume de etanol'], [i('α') + ', ' + i('β'), 'átomos de C e de H por molécula média']], note: 'A gasolina é representada pelo n-octano na corrente, com a densidade e a entalpia do iso-octano.' }),
+    air_fuel: () => ({ name: 'Relação ar/combustível', eqs: [
+      eq(sub(i('C'), 'α') + sub(i('H'), 'β') + sub(i('O'), 'γ') + ' + ' + sub(i('a'), 's') + ' (O₂ + 3,76 N₂) → ' + i('α') + ' CO₂ + ' + fr(i('β'), '2') + ' H₂O + 3,76 ' + sub(i('a'), 's') + ' N₂', 'combustão completa'),
+      eq(sub(i('a'), 's') + ' = ' + i('α') + ' + ' + fr(i('β'), '4') + ' − ' + fr(i('γ'), '2') + ',&nbsp; ' + i('λ') + ' = ' + fr('(AC)' + sub('', 'real'), '(AC)' + sub('', 'esteq')) + ' = ' + fr('1', 'PHI'), 'ar estequiométrico e λ')], sym: [['AC', 'relação ar/combustível em massa']], note: '' }),
+    otto_engine: () => {
+      const P1 = i('P'), V1 = i('V'), Q1 = i('Q'), th1 = i('θ'); return { name: 'Ciclo com liberação de calor de Wiebe e NO por Zeldovich em três porções do gás queimado', eqs: [
+        eq(fr('d' + P1, 'd' + th1) + ' = ' + fr('γ − 1', V1) + ' (' + fr('d' + Q1, 'd' + th1) + ' − ' + fr('d' + sub(Q1, 'parede'), 'd' + th1) + ') − ' + fr('γ ' + P1, V1) + ' ' + fr('d' + V1, 'd' + th1), 'balanço de energia no cilindro'),
+        eq(sub(i('x'), 'b') + ' = 1 − exp[−5 (' + fr(th1 + ' − ' + sub(th1, '0'), 'Δ' + th1) + ')³]', 'fração queimada de Wiebe'),
+        eq(sub(i('h'), 'c') + ' = 3,26 ' + sup(i('B'), '−0,2') + sup(P1, '0,8') + sup(i('T'), '−0,55') + sup(i('w'), '0,8'), 'troca de calor de Woschni'),
+        eq('d[NO]/d' + i('t') + ' = 2 ' + sub(i('R'), '1') + ' ' + fr('1 − α²', '1 + α ' + sub(i('R'), '1') + '/(' + sub(i('R'), '2') + ' + ' + sub(i('R'), '3') + ')'), 'Zeldovich estendido, com o equilíbrio de 22 espécies')],
+        sym: [[th1, 'ângulo do virabrequim'], [i('B'), 'diâmetro do cilindro (72 mm)'], [i('w'), 'velocidade média do gás'], ['α', 'NO em relação ao equilíbrio']], note: 'Cada porção queimada nasce na temperatura adiabática de chama e segue a pressão. O CO é o equilíbrio congelado a 1750 K mais uma parcela de combustão incompleta; os hidrocarbonetos vêm do crevice. Motor de 1368 cm³, taxa 10,35.' }; },
+    twc: () => ({ name: 'Catalisador de três vias: monólito com transferência de massa e reação', eqs: [
+      eq('2 CO + O₂ → 2 CO₂,&nbsp; HC + O₂ → CO₂ + H₂O,&nbsp; 2 NO + 2 CO → N₂ + 2 CO₂', 'reações principais (o H₂ e os HC também reduzem o NO)'),
+      eq(fr('1', sub(i('k'), 'ef')) + ' = ' + fr('1', sub(i('k'), 'r') + '(' + i('T') + ')') + ' + ' + fr('1', sub(i('k'), 'm') + i('a')) + ',&nbsp; ' + sub(i('r'), 'NO') + ' = ' + fr(sub(i('k'), 'ef') + ' ' + sub(i('C'), 'NO'), '1 + (' + sub(i('y'), 'O₂') + '/' + i('K') + ')²'), 'resistências em série e inibição do NO pelo oxigênio'),
+      eq(sub(i('C'), 's') + ' ' + fr('d' + sub(i('T'), 's'), 'd' + i('t')) + ' = ' + i('ṁ') + sub(i('c'), 'p') + '(' + sub(i('T'), 'g') + ' − ' + sub(i('T'), 's') + ') + Σ ' + i('r') + '(−Δ' + i('H') + ')', 'aquecimento do sólido, em dez fatias'),
+      eq('mg/km = ' + fr(i('ṁ') + ' (mg/h)', i('v') + ' (km/h)'), 'passagem para a unidade do PROCONVE')], sym: [[sub(i('k'), 'r'), 'constante da reação, com 50 % de conversão perto de 260 °C para CO e NO'], [sub(i('T'), 's'), 'temperatura do sólido']], note: 'As constantes foram escolhidas para reproduzir a temperatura de acendimento e a janela de λ típicas; não são o ajuste de um catalisador comercial.' }),
     otto_no: () => {
       const T = i('T'), P = i('P'), R1 = sub(i('R'), '1'), R2 = sub(i('R'), '2'), R3 = sub(i('R'), '3'), al = i('α'), n = i('n');
       return {
@@ -24683,6 +24890,20 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
       'O sistema é muito sensível: perto de PHI = 1, a fração de O₂ cai muitas ordens de grandeza com uma mudança mínima na mistura, sobretudo a frio. Na forma original, o método de Newton precisa de boas estimativas iniciais. Aqui as incógnitas são logaritmos e a temperatura avança em passos, o que resolve toda a faixa de 600 a 3000 K.',
       'A temperatura dos produtos pode ser digitada ou calculada como temperatura adiabática de chama: toda a energia liberada aquece os produtos, a pressão constante, já com a dissociação. As entalpias são da GRI-Mech 3.0, e o combustível entra como vapor.',
       'O equilíbrio mostra o limite termodinâmico. Num motor, os gases esfriam depressa na expansão e as reações do NO e do CO congelam: o escapamento tem mais NO e CO que o equilíbrio na temperatura de saída.'] },
+    fuel_tank: { ex: ex('motor-otto-completo', 'Motor Otto completo: do combustível ao catalisador'), p: [
+      'O tanque define o combustível e a vazão. Na mistura, a gasolina e o etanol entram em volume e são convertidos para uma molécula média com C, H e O; por isso a barra de 0 a 100 % cobre todas as misturas brasileiras.',
+      'O etanol já traz oxigênio: precisa de menos ar por quilo e tem menos energia. A vazão de combustível faz o papel do acelerador: o motor calcula a pressão no coletor que admite essa vazão.'] },
+    air_fuel: { ex: ex('motor-otto-completo', 'Motor Otto completo: do combustível ao catalisador'), p: [
+      'A relação ar/combustível decide quase tudo nas emissões. Em λ = 1 há o ar exato para queimar o combustível. Abaixo disso a mistura é rica e sobra CO; acima, é pobre e sobra oxigênio.',
+      'O NO tem o pico em mistura um pouco pobre, onde a chama ainda é quente e já existe oxigênio livre. A sonda lambda dos carros mantém a mistura em λ = 1 por causa do catalisador.'] },
+    otto_engine: { ex: ex('motor-otto-completo', 'Motor Otto completo: do combustível ao catalisador'), p: [
+      'O motor é um quatro cilindros 1.4 em quatro tempos: admissão, compressão, combustão e descarga. O ciclo é integrado grau a grau, com a combustão de Wiebe, a troca de calor com a parede e o atrito, e dá o torque, a potência e a temperatura do escape.',
+      'O primeiro gás a queimar é comprimido de novo pelo que queima depois e fica centenas de kelvins mais quente. É nele que nasce a maior parte do NO. O modelo acompanha três porções do gás queimado, com o equilíbrio de 22 espécies e a cinética de Zeldovich da tese de doutorado do Prof. Juan Canellas Bosch Neto (UFMG, 2012), orientada pelo Prof. José Eduardo Mautone Barros.',
+      'No painel, o motor 3D gira em câmera lenta, com as válvulas, a centelha e a cor do gás em cada fase, e a partida a frio é simulada até o regime permanente.'] },
+    twc: { ex: ex('motor-otto-completo', 'Motor Otto completo: do combustível ao catalisador'), p: [
+      'O catalisador de três vias é uma colmeia de cerâmica coberta com platina, paládio e ródio. Ele oxida o CO e os hidrocarbonetos e, ao mesmo tempo, reduz o NO a N₂ usando o próprio CO. Isso só funciona perto de λ = 1.',
+      'Frio, ele não reage: acende perto de 250 a 300 °C. Por isso a maior parte da poluição de uma viagem curta sai nos primeiros segundos.',
+      'Os limites são do PROCONVE (Resolução CONAMA 492/2018), em mg/km. A homologação usa o ciclo FTP-75; aqui a velocidade é constante, e a comparação é didática.'] },
     otto_no: { ex: ex('motor-otto-no-zeldovich', 'MOTOR OTTO – Acoplamento cinética química e equilíbrio químico: NO por ângulo do virabrequim a 2250 rpm e 60 N·m, com os pontos da tese'), p: [
       'No motor, a temperatura e a pressão mudam em milésimos de segundo. O equilíbrio químico responde na hora, mas a formação do NO é lenta: ele se atrasa na subida da temperatura e, quando o gás esfria na expansão, para de reagir. Diz-se que o NO congela.',
       'Este bloco vem da segunda parte da tese de doutorado do Prof. Juan Canellas Bosch Neto (UFMG, 2012), orientada pelo Prof. José Eduardo Mautone Barros, que acopla o equilíbrio de 22 espécies com a cinética química ao longo do ângulo do virabrequim.',
@@ -25479,6 +25700,7 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     reactor_shutdown: { w: 150, h: 110, ports: {} },
     chem_kinetics: { w: 150, h: 110, ports: {} },
     psychro_chart: { w: 150, h: 110, ports: {} }, ionic_eq: { w: 150, h: 110, ports: {} }, comb_eq: { w: 150, h: 110, ports: {} }, otto_no: { w: 150, h: 110, ports: {} },
+    fuel_tank: { w: 90, h: 84, ports: { out: P(90, 52, 'r', 'out') } }, air_fuel: { w: 96, h: 84, ports: { in: P(0, 52, 'l', 'in'), out: P(96, 52, 'r', 'out') } }, otto_engine: { w: 176, h: 130, ports: { in: P(0, 40, 'l', 'in'), out: P(176, 40, 'r', 'out') } }, twc: { w: 140, h: 76, ports: { in: P(0, 38, 'l', 'in'), out: P(140, 38, 'r', 'out') } },
     ads_fit: { w: 150, h: 110, ports: {} },
     dry_fit: { w: 150, h: 110, ports: {} },
     ladle_met: { w: 150, h: 110, ports: {} },
@@ -26574,6 +26796,15 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
     comb_eq: () => [ // combustão: chama e as curvas das espécies que se cruzam em PHI = 1
       R(4, 4, 142, 102, 8, 'bodyw'), L([[32, 84], [18, 74], [16, 58], [24, 44], [26, 28], [38, 40], [44, 52], [50, 48], [52, 64], [46, 78], [32, 84]], 'hot'), L([[33, 84], [27, 74], [33, 60], [40, 72], [33, 84]], 'hot'),
       L([[64, 84], [138, 84]]), L([[64, 84], [64, 14]]), L([[66, 24], [84, 26], [96, 32], [100, 42], [102, 62], [110, 70], [136, 76]], 'cold'), L([[66, 76], [84, 72], [96, 66], [100, 56], [102, 38], [110, 28], [136, 22]], 'hot'), L([[101, 84], [101, 14]], 'lnd'), C(101, 49, 4, 'enb'), T(75, 99, 'CO · NO · OH')],
+    fuel_tank: () => [ // tanque com o nível de combustível e a gota
+      R(6, 16, 72, 62, 10, 'bodyw'), R(24, 6, 22, 10, 3), L([[10, 46], [24, 43], [38, 47], [52, 43], [74, 46]], 'hot'), L([[14, 58], [40, 58]], 'hot'), L([[14, 68], [56, 68]], 'hot'), L([[78, 52], [90, 52]]), T(42, 34, 'E%')],
+    air_fuel: () => [ // corpo de borboleta: ar por cima, combustível pelo lado
+      R(16, 30, 64, 44, 8, 'bodyw'), L([[0, 52], [16, 52]], 'hot'), L([[80, 52], [96, 52]]), L([[36, 4], [36, 26]], 'cold'), L([[30, 19], [36, 27], [42, 19]], 'cold'), L([[60, 4], [60, 26]], 'cold'), L([[54, 19], [60, 27], [66, 19]], 'cold'), C(48, 52, 14), L([[38, 62], [58, 42]], 'hot'), T(70, 70, 'λ')],
+    otto_engine: () => [ // quatro cilindros em corte, virabrequim e volante
+      R(16, 8, 146, 14, 4, 'bodyw'), ...[0, 1, 2, 3].flatMap(i => { const x = 24 + 34 * i, y = i % 3 ? 58 : 32; return [L([[x, 74], [x, 22], [x + 26, 22], [x + 26, 74]]), R(x + 1, y, 24, 14, 2), L([[x + 13, y + 10], [x + 13, i % 3 ? 104 : 80]]), C(x + 13, i % 3 ? 104 : 80, 4, 'enb'), L([[x + 13, 14], [x + 13, 26]], i === 0 ? 'hot' : 'lnd')]; }),
+      R(16, 74, 146, 44, 8), L([[10, 92], [168, 92]]), R(4, 74, 9, 36, 3), L([[0, 40], [16, 40]], 'cold'), L([[162, 40], [176, 40]], 'hot')],
+    twc: () => [ // carcaça com cones e colmeia
+      L([[0, 38], [12, 38]], 'hot'), L([[12, 34], [34, 10], [106, 10], [128, 34], [128, 42], [106, 66], [34, 66], [12, 42], [12, 34]]), R(40, 16, 60, 44, 2, 'bodyw'), ...[0, 1, 2, 3].map(i => L([[40, 24.8 + 8.8 * i], [100, 24.8 + 8.8 * i]], 'lnd')), ...[0, 1, 2, 3, 4].map(i => L([[50 + 10 * i, 16], [50 + 10 * i, 60]], 'lnd')), L([[128, 38], [140, 38]], 'cold')],
     otto_no: () => [ // motor Otto: cilindro, pistão, biela e virabrequim; ao lado, o NO que congela e o equilíbrio que cai
       R(4, 4, 142, 102, 8, 'bodyw'), L([[16, 60], [16, 14], [50, 14], [50, 60]]), R(17, 32, 32, 14, 2), L([[33, 40], [42, 72]]), C(33, 78, 13), L([[33, 78], [42, 72]], 'hot'), C(42, 72, 3, 'enb'),
       L([[20, 27], [26, 20], [32, 27], [38, 20], [46, 27]], 'hot'),
@@ -32898,6 +33129,15 @@ def pfr_transiente(P, nome):
       name: 'MOTOR OTTO – Acoplamento cinética química e equilíbrio químico', components: ['water'], model: 'IDEAL', fixedLayout: true,
       blocks: [{ id: 'MO-101', x: 80, y: 80, type: 'otto_no', name: 'MO-101 Motor Otto', params: { motor: SF.motor.preset() } }],
       streams: [] } },
+    // motor Otto completo: tanque, ar/combustível, motor e catalisador (versão 5.54)
+    { key: 'motor-otto-completo', title: 'Motor Otto completo em 3D: tanque com gasolina e etanol, relação ar/combustível, motor girando e catalisador, da partida a frio ao regime permanente (limites do PROCONVE/CONAMA)', fs: {
+      name: 'Motor Otto completo: do combustível ao catalisador', components: ['n-octane', 'ethanol', 'methane', 'methanol', 'propane', 'oxygen', 'nitrogen', 'water', 'co2', 'co', 'hydrogen', 'no'], model: 'IDEAL', fixedLayout: true,
+      blocks: [{ id: 'TQ', x: 60, y: 160, type: 'fuel_tank', name: 'TQ-101 Tanque de combustível', params: { fuel: 'Gasolina com etanol', e: 32, m: 4.7451 } },
+        { id: 'AC', x: 250, y: 160, type: 'air_fuel', name: 'AC-101 Relação ar/combustível', params: { lam: 1 } },
+        { id: 'MT', x: 450, y: 172, type: 'otto_engine', name: 'MT-101 Motor Otto', params: { rpm: 2250, ign: 20 } },
+        { id: 'CAT', x: 740, y: 174, type: 'twc', name: 'CAT-101 Catalisador', params: { vol: 1.2, at: 100, kmh: 80, fase: 'PROCONVE L8 (2025)' } },
+        { id: 'ESC', x: 980, y: 197, type: 'product', name: 'Escapamento' }],
+      streams: [S('1', 'TQ', 'out', 'AC', 'in'), S('2', 'AC', 'out', 'MT', 'in'), S('3', 'MT', 'out', 'CAT', 'in'), S('4', 'CAT', 'out', 'ESC', 'in')] } },
     // carta psicrométrica didática (versão 5.29)
     { key: 'carta-psicrometrica-ar-condicionado', title: 'Carta psicrométrica: ar-condicionado — ar a 32 °C e 60 % resfriado na serpentina até 13 °C (desumidificação, calor sensível e latente)', fs: {
       name: 'Carta psicrométrica: ar-condicionado', components: ['water'], model: 'IDEAL', fixedLayout: true,
@@ -35962,7 +36202,7 @@ def pfr_transiente(P, nome):
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const nf = (v, d) => (v == null || (typeof v === 'number' && !isFinite(v)) ? '—' : typeof v !== 'number' ? String(v) : (Math.abs(v) >= 1e6 || (Math.abs(v) < 1e-3 && v !== 0) ? v.toExponential(3) : v.toLocaleString(sfLocale(), { maximumFractionDigits: d == null ? 3 : d, minimumFractionDigits: 0 })));
   const MAT_NONE = 'nenhum (composição manual)';   // mesmo texto do campo Alimento/Bebida da corrente (units.js)
-  const PREFIX = { nuclear_plant: 'UN', wave_farm: 'UO', power_bus: 'SE', ads_fit: 'ADS', dry_fit: 'CSE', psychro_chart: 'CP', ionic_eq: 'PH', comb_eq: 'CB', otto_no: 'MO', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
+  const PREFIX = { nuclear_plant: 'UN', wave_farm: 'UO', power_bus: 'SE', ads_fit: 'ADS', dry_fit: 'CSE', psychro_chart: 'CP', ionic_eq: 'PH', comb_eq: 'CB', otto_no: 'MO', fuel_tank: 'TQ', air_fuel: 'AC', otto_engine: 'MT', twc: 'CAT', ladle_met: 'MP', gold_cil: 'AU', au_cil: 'CIL', au_elution: 'ELU', au_ew: 'ERO', au_smelt: 'FDO', au_regen: 'FRC', au_detox: 'DCN', au_arsenic: 'ETE', feed: 'F', product: 'P', hm_char: 'CA', hm_multi: 'CAM', mixer: 'MIX', splitter: 'DIV', separator: 'SEP', heater: 'E', cooler: 'E', hx_shell: 'E', hx_plate: 'E', pump: 'B', compressor: 'K', turbine: 'TB', retort: 'AC', wind_turbine: 'AG', pv_plant: 'UFV', wind_farm: 'PE', ai_datacenter: 'DC', pv_farm: 'UFV', hydro_plant: 'UHE', coal_plant: 'UTE', valve: 'VLV', flash: 'V', decanter: 'V', column_short: 'T', ponchon: 'T', column: 'T', absorber: 'T', extractor: 'X', leaching: 'X', cstr: 'R', pfr: 'R', rconv: 'R', rgibbs: 'R', lle_ternary: 'X', evap_multi: 'EV', energy: 'Q', pid_cstr: 'PID', blast_furnace: 'AF', cement_kiln: 'FC', cyclone_preheater: 'TC', clinker_cooler: 'RC', cement_mill: 'MC', sulfur_burner: 'FE', so2_converter: 'CV', acid_tower: 'TA', silo: 'SL', thickener: 'SED', kraft_digester: 'DG', crusher: 'BR', ball_mill: 'MB', spiral_classifier: 'CE', hydrocyclone: 'HC', flotation: 'FL', flot_col_bench: 'CB', flot_col_ind: 'CF', vib_screen: 'PN', dms: 'DMS', jig: 'JG', shaking_table: 'MV', li_calciner: 'FR', li_acid_roast: 'UA', li_leach: 'LX', li2co3_precip: 'PC', lioh_cryst: 'CR', ree_leach: 'LX', ree_impurity: 'IM', ree_mrec: 'MR', ree_calciner: 'FR', ree_sx: 'SX', cane_mill: 'MO', juice_treat: 'TC', sugar_boiling: 'FA', cane_ferment: 'FE', wine_distill: 'DS', mol_sieve: 'PM', bagasse_boiler: 'CB', bayer_digest: 'DG', bayer_precip: 'PR', bayer_calciner: 'CL', hall_heroult: 'HH', zn_leach_n: 'LN', zn_leach_h: 'LA', zn_jarosite: 'JA', zn_purif: 'PU', zn_ew: 'EL', zn_melt: 'FI', coke_oven: 'CQ', sinter_plant: 'SI', bof: 'LD', caster: 'LC', rolling_mill: 'LA', wire_drawing: 'TR', wood_yard: 'PM', pulp_washer: 'LV', bleach_plant: 'BQ', paper_machine: 'MP', recovery_boiler: 'CR', causticizing: 'CA', steam_gen: 'GV', steam_turbine: 'TV', nuclear_reactor: 'RN', pwr_steam_gen: 'GV', msr: 'MSR', steam_condenser: 'CD', cooling_tower: 'TRF', deaerator: 'DA', reactor_kinetics: 'CIN', chem_kinetics: 'RQ', reactor_shutdown: 'PAR', p_precip: 'WWP', daf: 'DAF', act_sludge: 'BIO', bioreactor_tosetto: 'BR', bioreactor_1: 'BR', bioreactor_2: 'BR', bioreactor_monod: 'BR', bioreactor_verhulst: 'BR', tray_dryer: 'SEC', spray_dryer: 'SD', freeze_dryer: 'LF', microwave_dryer: 'MO', ir_dryer: 'IR', solar_dryer: 'SS', centrifuge: 'CF', biodigester: 'BD', pasteurizer: 'PAS', butter_churn: 'BAT', crystallizer: 'CR', evap_single: 'EV', evap_double: 'EV', biodiesel_reactor: 'RB', column_reflux: 'T', column_mt: 'T', pump_system: 'B', evap_cond: 'EV', evap_cond2: 'EV', evap_cond3: 'EV', filter_plate: 'FP', filter_rotary: 'FR', cocoa_roaster: 'TOR', cocoa_alkalizer: 'ALC', cocoa_mill: 'MOI', cocoa_press: 'PRE', conche: 'CON', temperer: 'TEM', eta_intake: 'CAP', eta_coag: 'MR', eta_floc: 'FLO', eta_settler: 'DEC', eta_filter: 'FIL', eta_disinfect: 'TC', eta_reservoir: 'RES', eta_washtank: 'REC', eta_thickener: 'ADE', eta_centrifuge: 'CEN', pw_pretreat: 'PT', ro_membrane: 'OR', gac_column: 'CA', ix_resin: 'RT', pw_tank: 'TQ', shampoo_tank: 'TM', filling: 'ENV', u_heap_leach: 'LX', u_sx: 'SX', u_yellowcake: 'YC', u_conversion: 'CV', u_enrichment: 'EN', u_auc: 'RC', u_pellets: 'FCN', mhx: 'TP', asu_column: 'C' };
 
   let lastRunJSON = null;   // estado da última simulação: na troca de idioma, se nada mudou, simula de novo para os rótulos saírem no novo formato de número
   let state = blank(), results = null, undoStack = [], autoTimer = null, chartTarget = null, lastCharts = null, mview = 'flow', mFitted = false, chartsMax = false, drawerWasClosed = false;
@@ -36072,8 +36312,8 @@ def pfr_transiente(P, nome):
     onChange: kind => { if (kind === 'move') { persist(); return; } afterChange(false); }, onBeforeMove: pushUndo,
     onConnect: (a, ap, b, bp) => { pushUndo(); connect(a, ap, b, bp); afterChange(true); },
     onInvalid: msg => toast(msg),
-    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ionic_eq') { if (!phWin) phOpen(id); return; } if (blockType(id) === 'comb_eq') { if (!cbWin) cbOpen(id); return; } if (blockType(id) === 'otto_no') { if (!moWin) moOpen(id); return; } if (blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') { if (!fwWin) fwOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } if (blockType(id) === 'gold_cil') { if (!auWin) auOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
-    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if (blockType(id) === 'ionic_eq' && !phWin) phOpen(id); if (blockType(id) === 'comb_eq' && !cbWin) cbOpen(id); if (blockType(id) === 'otto_no' && !moWin) moOpen(id); if ((blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') && !fwWin) fwOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); if (blockType(id) === 'gold_cil' && !auWin) auOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
+    onOpen: id => { pfd.select({ kind: 'block', id }); if (blockType(id) === 'chem_kinetics') { if (!ckWin) ckOpen(id); return; } if (blockType(id) === 'psychro_chart') { if (!psyWin) psyOpen(id); return; } if (blockType(id) === 'ionic_eq') { if (!phWin) phOpen(id); return; } if (blockType(id) === 'comb_eq') { if (!cbWin) cbOpen(id); return; } if (blockType(id) === 'otto_no') { if (!moWin) moOpen(id); return; } if (isMC(blockType(id))) { if (!mcWin) mcOpen(id); return; } if (blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') { if (!fwWin) fwOpen(id); return; } if (blockType(id) === 'ladle_met') { if (!ladWin) ladOpen(id); return; } if (blockType(id) === 'gold_cil') { if (!auWin) auOpen(id); return; } const inp = $('#blkName'); if (inp) inp.focus(); },
+    onClick: id => { if (blockType(id) === 'chem_kinetics' && !ckWin) ckOpen(id); if (blockType(id) === 'psychro_chart' && !psyWin) psyOpen(id); if (blockType(id) === 'ionic_eq' && !phWin) phOpen(id); if (blockType(id) === 'comb_eq' && !cbWin) cbOpen(id); if (blockType(id) === 'otto_no' && !moWin) moOpen(id); if (isMC(blockType(id)) && !mcWin) mcOpen(id); if ((blockType(id) === 'ads_fit' || blockType(id) === 'dry_fit') && !fwWin) fwOpen(id); if (blockType(id) === 'ladle_met' && !ladWin) ladOpen(id); if (blockType(id) === 'gold_cil' && !auWin) auOpen(id); },   // carta psicrométrica: idem   // cinética química: clicar no ícone abre a janela do bloco
     onDropType: (t, x, y) => addBlock(t, x, y),
     onTempScale: TC => paintTempLeg(TC),
     onOpenNote: id => { if (!(pfd.sel && pfd.sel.kind === 'note' && pfd.sel.id === id)) pfd.select({ kind: 'note', id }); openNoteEditor(false); }
@@ -36374,6 +36614,7 @@ def pfr_transiente(P, nome):
     bindFields(b);
     el.querySelectorAll('[data-ckopen]').forEach(bt => { bt.onclick = () => ckOpen(b.id); });
     el.querySelectorAll('[data-cbopen]').forEach(bt => { bt.onclick = () => cbOpen(b.id); });
+    el.querySelectorAll('[data-mcopen]').forEach(bt => { bt.onclick = () => mcOpen(b.id); });
     el.querySelectorAll('[data-moopen]').forEach(bt => { bt.onclick = () => moOpen(b.id); });
     el.querySelectorAll('[data-phopen]').forEach(bt => { bt.onclick = () => phOpen(b.id); });
     el.querySelectorAll('[data-psopen]').forEach(bt => { bt.onclick = () => psyOpen(b.id); });
@@ -36414,6 +36655,7 @@ def pfr_transiente(P, nome):
     if (f.type === 'gold') return auSummary(b);
     if (f.type === 'combeq') return cbSummary(b);
     if (f.type === 'ottono') return moSummary(b);
+    if (f.type === 'motorc') return mcSummary();
     if (f.type === 'ionph') return phSummary(b);
     if (f.type === 'psychro') return psySummary(b);
     if (f.type === 'adsfit') return fwSummary(b, 'ads');
@@ -37001,6 +37243,14 @@ def pfr_transiente(P, nome):
       ['Etanol na gasolina', 'de 0 a 100 % em volume; calcula a fórmula média da mistura (E32 = 32 %).'],
       ['Temperatura', 'a dos produtos, de 600 a 3000 K, digitada na barra, ou a temperatura adiabática de chama, calculada a partir da temperatura de entrada do ar e do combustível.'],
       ['PHI', 'razão combustível/ar dividida pela estequiométrica, de 0,6 (pobre) a 2 (rica).']] },
+    fuel_tank: { ex: 'E32: gasolina com 32 % de etanol, 4,75 kg/h', items: [
+      ['Painel', 'clique em qualquer um dos quatro ícones para abrir o motor 3D, as barras e as emissões.'], ['Combustível', 'gasolina com etanol, etanol, GNV, metanol ou GLP.'], ['Vazão', 'em kg/h; é o acelerador. O painel ajusta este valor quando você move a pressão no coletor.']] },
+    air_fuel: { ex: 'λ = 1 (estequiométrica)', items: [
+      ['λ', 'menor que 1 é mistura rica; maior que 1 é mistura pobre. Mova pouco: de 0,99 a 1,01 o catalisador já muda muito.']] },
+    otto_engine: { ex: '2250 rpm e ignição 20 graus antes do ponto morto superior', items: [
+      ['Rotação', 'de 800 a 6000 rpm.'], ['Ponto de ignição', 'de 0 a 40 graus antes do ponto morto superior; adiantar aumenta o NO.']] },
+    twc: { ex: 'Catalisador de 1,2 L, novo, a 80 km/h, comparado com a L8 de 2025', items: [
+      ['Volume', 'maior dá mais tempo de contato, mas demora mais para esquentar.'], ['Atividade', '100 % é o catalisador novo; use valores menores para um envelhecido.'], ['Velocidade', 'serve para passar de gramas por hora a miligramas por quilômetro.'], ['Limite', 'L7 é por veículo; L8 é a média da frota do fabricante.']] },
     otto_no: { ex: 'Gasolina C a 2250 rpm, 60 N·m e PHI = 0,95, com os pontos da tese', items: [
       ['Janela do bloco', 'clique no ícone no fluxograma (ou no botão abaixo) para abrir o motor animado, as barras e as curvas de NO.'],
       ['Ângulo', 'de 2 a 70 graus depois do ponto morto superior; o botão Girar o motor percorre a expansão.'],
@@ -37859,7 +38109,7 @@ def pfr_transiente(P, nome):
     if (psyWin) psyClose();
     if (phWin) phClose();
     if (cbWin) cbClose();
-    if (moWin) moClose();
+    if (moWin) moClose(); if (mcWin) mcClose();
     if (fwWin) fwClose();
     if (ladWin) ladClose();
     if (auWin) auClose();
@@ -37876,7 +38126,7 @@ def pfr_transiente(P, nome):
     if (psyWin) psyClose();
     if (phWin) phClose();
     if (cbWin) cbClose();
-    if (moWin) moClose();
+    if (moWin) moClose(); if (mcWin) mcClose();
     if (fwWin) fwClose();
     if (ladWin) ladClose();
     if (auWin) auClose();
@@ -38169,7 +38419,7 @@ def pfr_transiente(P, nome):
       '<input id="' + id + 'n" type="number" step="any" inputmode="decimal" value="' + psyN(v) + '"></div></div>';
   }
   function psyProcHTML(p) {
-    const f = (id, k, lab, u, v, mn, mx, st) => '<div class="ps-sl"><label for="' + id + 'n">' + lab + ' <span class="ck-sub">(' + u + ')</span></label>' +
+    const f = (id, k, lab, u, v, mn, mx, st) => '<div class="ps-sl"><label for="' + id + 'n">' + lab + ' <span class="ck-sub">(' + phTx(u) + ')</span></label>' +
       '<div class="ps-sl-in"><input id="' + id + 's" data-psp="' + k + '" type="range" min="' + Math.min(mn, Math.floor(v)) + '" max="' + Math.max(mx, Math.ceil(v)) + '" step="' + st + '" value="' + psyN(v) + '" aria-label="' + lab + ' (barra deslizante)">' +
       '<input id="' + id + 'n" data-psp="' + k + '" type="number" step="any" inputmode="decimal" value="' + psyN(v) + '"></div></div>';
     const t = p.type;
@@ -38563,7 +38813,7 @@ def pfr_transiente(P, nome):
           '<div class="ck-f"><label for="cbFuel">Combustível</label><select id="cbFuel">' + op(CB.FUEL, m.fuel) + '</select></div>' +
           '<div class="cb-at">' + CB_AN.map(([s, n], i) => '<div><label for="cbA' + i + '"><b>' + s + '</b> <span class="ck-sub">' + n + '</span></label><input id="cbA' + i + '" type="number" min="' + CB.ALIM[i][0] + '" max="' + CB.ALIM[i][1] + '" step="any" inputmode="decimal" value="' + psyN(m.a[i]) + '"></div>').join('') + '</div><p class="ck-note" id="cbForm"></p>' +
           '<div class="ck-f"><label for="cbAd">Temperatura dos produtos</label><select id="cbAd"><option value="">Escolhida na barra</option><option value="1"' + (m.ad ? ' selected' : '') + '>Adiabática de chama (calculada)</option></select></div>' +
-          CB_CTL.map(([k, nome, u, st]) => '<div class="ps-sl"' + ((m.ad ? k === 'T' : k === 'T0') ? ' hidden' : '') + '><label for="cbN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in">' +
+          CB_CTL.map(([k, nome, u, st]) => '<div class="ps-sl"' + ((m.ad ? k === 'T' : k === 'T0') ? ' hidden' : '') + '><label for="cbN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + phTx(u) + ')</span></label><div class="ps-sl-in">' +
             '<input id="cbS' + k + '" type="range" min="' + CB.LIM[k][0] + '" max="' + CB.LIM[k][1] + '" step="' + st + '" value="' + m[k] + '" aria-label="' + nome + ' (barra deslizante)">' +
             '<input id="cbN' + k + '" type="number" min="' + CB.LIM[k][0] + '" max="' + CB.LIM[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div></div>').join('') +
           '<div class="ck-btns"><button type="button" id="cbTese">Figura 5.1 da tese (1300 K, 50 atm)</button><button type="button" id="cbGas">Tabela 5.1 da tese × GASEQ (1500 K)</button><button type="button" id="cbCh">🔥 Chama das misturas gasolina/etanol</button></div></div>' +
@@ -38660,6 +38910,226 @@ def pfr_transiente(P, nome):
       '<ul class="ck-sum"><li>' + CB.form(m.a) + '</li><li>' + (m.ad ? 'T de chama' : 'T') + ' = ' + psyF(r.T, 0) + ' K · P = ' + phG(m.P) + ' atm · PHI = ' + psyF(m.phi, 2) + '</li><li>CO = ' + phG(100 * r.y[4]) + ' % · NO = ' + phG(1e6 * r.y[9]) + ' ppm</li></ul>';
   }
 
+  /* ------------------------------------------------------------------ versão 5.54: painel do motor Otto completo
+     Abre por qualquer um dos quatro blocos (tanque, ar/combustível, motor e catalisador) e lê e grava os parâmetros dos que estão ligados
+     entre si. A carga do motor é a vazão de combustível do tanque; no painel ela aparece como pressão no coletor. */
+  const MC = SF.motorc, MC_TYPES = ['fuel_tank', 'air_fuel', 'otto_engine', 'twc'], isMC = t => MC_TYPES.includes(t);
+  let mcWin = null;   // { ids, m, s, t, anim, play, gira, ang, d3, v, dirty, undo, raf, lk, lam }
+  const MC_CTL = [['e', 'Etanol na gasolina', '% em volume', 1], ['lam', 'Relação ar/combustível λ', '1 = estequiométrica', 0.005], ['map', 'Acelerador: pressão no coletor', 'kPa', 1], ['rpm', 'Rotação', 'rpm', 50], ['ign', 'Ponto de ignição', 'graus antes do PMS', 1], ['kmh', 'Velocidade do veículo', 'km/h', 1], ['vol', 'Volume do catalisador', 'L', 0.1], ['at', 'Atividade do catalisador', '%; 100 = novo', 1]];
+  const MC_FASES = ['Admissão', 'Compressão', 'Combustão', 'Descarga (escape)'], MC_CF = ['#2f6fed', '#8a8f98', '#19a33b', '#e0413a'];
+  const MC_POL = [['nox', 'NOx', '#e4572e'], ['co', 'CO', '#8e44ad'], ['hc', 'HC não metano', '#c79a00']];
+  function mcLinks(id) {   // blocos do trem ligados ao bloco id
+    const by = {}, v = [id], vis = {}; while (v.length) { const k = v.pop(); if (vis[k]) continue; vis[k] = 1; const b = state.blocks.find(x => x.id === k); if (!b || !isMC(b.type)) continue; if (!by[b.type]) by[b.type] = b; state.streams.forEach(s => { const a = s.from, c = s.to; if (a === k) v.push(c); if (c === k) v.push(a); }); }
+    return by;
+  }
+  function mcLoad(by) {
+    const T = (by.fuel_tank || {}).params || {}, A = (by.air_fuel || {}).params || {}, E = (by.otto_engine || {}).params || {}, C = (by.twc || {}).params || {};
+    const m = MC.norm({ fuel: MC.of(MC.FUEL, T.fuel), e: T.e, lam: A.lam, rpm: E.rpm, ign: E.ign, vol: C.vol, at: C.at, kmh: C.kmh, fase: MC.of(MC.LIM, C.fase) }); if (T.m > 0) m.map = Math.round(10 * Math.min(MC.L.map[1], Math.max(MC.L.map[0], MC.mapOf(m, +T.m)))) / 10; return m;
+  }
+  function mcHTML(m) {
+    const op = (o, v) => o.map(q => '<option value="' + q[0] + '"' + (q[0] === v ? ' selected' : '') + '>' + q[1] + '</option>').join(''), arco = (i, r) => { const s = i % 2 ? -1 : 1; return '<path id="mcA' + i + '" class="mc-arc" stroke="' + MC_CF[i] + '" d="M60 ' + (60 - r) + 'A' + r + ' ' + r + ' 0 0 ' + (s > 0 ? 1 : 0) + ' 60 ' + (60 + r) + '"/>'; };
+    return '<div class="ck ps mo mc">' +
+      '<div class="mc-cena"><div id="mc3d" role="img" aria-label="Motor de quatro cilindros em corte, girando, com o catalisador na saída"><p class="ck-note" id="mc3dMsg">Carregando o motor 3D…</p></div>' +
+        '<div class="mc-bar"><button type="button" class="primary" id="mcPlay">▶ Dar partida a frio</button><button type="button" id="mcGira">⏸ Parar o motor</button><label class="mc-vis"><span>Vista</span><select id="mcVis">' + op([['tudo', 'Motor e catalisador'], ['motor', 'Motor'], ['cil', 'Cilindro 1'], ['cat', 'Catalisador']], 'tudo') + '</select></label>' +
+          '<div class="mc-t"><label for="mcT">Tempo desde a partida: <b id="mcTt"></b></label><input id="mcT" type="range" min="0" max="' + MC.TF + '" step="1" value="' + MC.TF + '"></div></div>' +
+        '<div class="mc-leg" aria-hidden="true"><span><i style="background:#ff5a1f"></i>NOx</span><span><i style="background:#9b3fd1"></i>CO</span><span><i style="background:#f2c500"></i>HC</span><span><i style="background:#4aa8ff"></i>N₂, CO₂ e H₂O</span></div></div>' +
+      '<div class="ck-left">' +
+        '<div class="ps-o1"><p class="ph-big" id="mcBig"></p><p class="ck-st" id="mcStatus" role="status"></p>' +
+          '<div class="ck-tw"><table class="grid ps-res" id="mcRes"></table></div>' +
+          '<div class="ck-f"><label for="mcFase">Limite para comparar</label><select id="mcFase">' + op(Object.keys(MC.LIM).map(k => [k, MC.LIM[k].nome]), m.fase) + '</select></div>' +
+          '<div class="ck-f"><label for="mcFuel">Combustível</label><select id="mcFuel">' + op(Object.keys(MC.FUEL).map(k => [k, MC.FUEL[k]]), m.fuel) + '</select></div>' +
+          MC_CTL.map(([k, nome, u, st]) => '<div class="ps-sl" id="mcR' + k + '"' + (k === 'e' && m.fuel !== 'mistura' ? ' hidden' : '') + '><label for="mcN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + phTx(u) + ')</span></label><div class="ps-sl-in"><input id="mcS' + k + '" type="range" min="' + MC.L[k][0] + '" max="' + MC.L[k][1] + '" step="' + st + '" value="' + m[k] + '" aria-label="' + nome + ' (barra deslizante)"><input id="mcN' + k + '" type="number" min="' + MC.L[k][0] + '" max="' + MC.L[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div></div>').join('') +
+          '<div class="ck-btns"><button type="button" id="mcPad">Voltar ao caso inicial</button></div></div>' +
+      '</div>' +
+      '<div class="ck-right">' +
+        '<div class="ck-box ps-o2"><h3>Gráficos</h3><div class="ck-f"><label for="mcV">Gráfico</label><select id="mcV">' + op([['tempo', 'Emissões desde a partida'], ['temp', 'Temperaturas desde a partida'], ['lam', 'Conversão por λ (janela do catalisador)'], ['comb', 'Emissões por combustível'], ['pres', 'Pressão no cilindro']], 'tempo') + '</select></div><div id="mcP1" class="ck-plot"></div><p class="ck-note" id="mcNote"></p></div>' +
+        '<div class="ck-box ps-o3"><h3>Fases do cilindro 1</h3><div class="mc-fases"><svg viewBox="0 0 120 120" role="img" aria-label="Diagrama de fases do cilindro 1"><circle class="mo-c" cx="60" cy="60" r="55"/>' + arco(0, 49) + arco(1, 42) + arco(2, 35) + arco(3, 28) + '<line id="mcIgn" class="mc-ign" x1="60" y1="16" x2="60" y2="2"/><line id="mcPt" class="mo-r" x1="60" y1="60" x2="60" y2="8"/><circle class="mo-j" cx="60" cy="60" r="5"/></svg><ol>' + MC_FASES.map((f, i) => '<li id="mcF' + i + '" style="--c:' + MC_CF[i] + '">' + f + '</li>').join('') + '</ol></div><p class="ck-note">Duas voltas do virabrequim por ciclo. O traço fora do círculo é o ponto de ignição. O giro é mostrado em câmera lenta.</p></div>' +
+        '<div class="ck-box ps-o4"><h3>Motor em regime permanente</h3><div class="ck-tw"><table class="grid ps-res" id="mcEng"></table></div></div>' +
+        '<div class="ck-box ps-o5"><h3>Como ler</h3><ul class="ps-how">' +
+          '<li><b>Partida a frio</b>: nos primeiros segundos o catalisador está frio e não reage, e a injeção manda mais combustível. É aí que sai a maior parte da poluição de uma viagem curta.</li>' +
+          '<li><b>Janela do catalisador</b>: ele oxida CO e HC com o oxigênio e reduz o NO com o CO. As três reações só andam juntas perto de λ = 1. Com ar sobrando, o NOx passa; com combustível sobrando, passam CO e HC.</li>' +
+          '<li><b>Etanol</b>: tem menos energia por quilo, então o motor consome mais, mas a chama é um pouco mais fria e forma menos NO.</li>' +
+          '<li><b>Ponto de ignição</b>: adiantar aumenta a pressão, a temperatura e o NO; atrasar esquenta o escape e acende o catalisador mais cedo.</li>' +
+          '<li><b>Limites</b>: PROCONVE, Resolução CONAMA 492/2018, para veículo leve de passageiros. Na L7 o limite vale para cada veículo; na L8 é a média da frota do fabricante, e o CO é o do nível de mesmo nome. O limite de aldeídos não é avaliado, porque o modelo não os calcula.</li>' +
+          '<li><b>Cuidado</b>: a homologação usa o ciclo FTP-75, com acelerações e paradas. Aqui a velocidade é constante; por isso, estar abaixo do limite é uma comparação didática, não uma prova de atendimento.</li>' +
+          '<li><b>Modelo</b>: o ciclo usa o equilíbrio de 22 espécies e a cinética de Zeldovich da tese de doutorado de Juan Canellas Bosch Neto (UFMG, 2012), orientada pelo Prof. José Eduardo Mautone Barros. As temperaturas de acendimento do catalisador são típicas, e a inércia térmica, a atividade e o CO de combustão incompleta foram escolhidos para dar a ordem de grandeza de um motor 1.4.</li></ul></div>' +
+      '</div></div>';
+  }
+  function mcOpen(id) {
+    const b = state.blocks.find(x => x.id === id); if (!b || !isMC(b.type) || !MC) return;
+    const by = mcLinks(id), m = mcLoad(by);
+    openModal('Motor Otto completo: do combustível ao catalisador', mcHTML(m), []);
+    $('#modal .modal-card').classList.add('ck-card');
+    const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    mcWin = { by, m, t: MC.TF, ang: 380, gira: !rm, play: false, v: 'tempo', raf: 0, anim: 0, dirty: false, undo: false };
+    mcBind(); mcRun(); mcLoop(); mc3Dload(mcWin);
+  }
+  function mc3Dload(w) {
+    const msg = 'O motor 3D não abriu neste navegador (sem WebGL ou sem a biblioteca). O cálculo e os gráficos continuam funcionando.';
+    import('./three-0.170.0.module.min.js').then(T => {
+      if (mcWin !== w) return;
+      w.d3 = mc3D(T, $('#mc3d'), { get ign() { return w.m.ign; }, cel: () => w.s && w.s.cel[Math.round(w.t)], conv: () => { if (!w.s) return null; const i = Math.round(w.t), e = w.s.e[i], s = w.s.s[i]; return { nox: 1 - s.nox / e.nox, co: 1 - s.co / e.co, hc: 1 - s.hc / e.hc }; } });
+      $('#mc3dMsg').remove(); $('#mc3d').classList.add('ok');
+    }).catch(() => { if (mcWin === w && $('#mc3dMsg')) $('#mc3dMsg').textContent = msg; });
+  }
+  function mcCommit() {
+    const w = mcWin; if (!w) return; const m = w.m, y = w.by; if (!w.undo) { pushUndo(); w.undo = true; }
+    if (y.fuel_tank) Object.assign(y.fuel_tank.params, { fuel: MC.FUEL[m.fuel], e: m.e, m: +MC.kgh(m).toPrecision(6) }); if (y.air_fuel) y.air_fuel.params.lam = m.lam; if (y.otto_engine) Object.assign(y.otto_engine.params, { rpm: m.rpm, ign: m.ign }); if (y.twc) Object.assign(y.twc.params, { vol: m.vol, at: m.at, kmh: m.kmh, fase: MC.LIM[m.fase].nome });
+    w.dirty = true; persist();
+  }
+  function mcClose() {
+    const w = mcWin; mcWin = null; if (!w) return; cancelAnimationFrame(w.raf); cancelAnimationFrame(w.anim); if (w.d3) w.d3.fim();
+    const d = document.getElementById('mcP1'); if (d && window.Plotly) Plotly.purge(d); $('#modal .modal-card').classList.remove('ck-card');
+    if (w.dirty) { afterChange(false); renderProps(); setTimeout(() => runSimulation(true), 0); }
+  }
+  function mcBind() {
+    const w = mcWin, m = w.m, put = k => { $('#mcS' + k).value = m[k]; $('#mcN' + k).value = psyN(m[k]); }, later = () => { cancelAnimationFrame(w.raf); w.raf = requestAnimationFrame(mcRun); };
+    MC_CTL.forEach(([k]) => { const s = $('#mcS' + k), n = $('#mcN' + k), L = MC.L[k];
+      s.oninput = () => { m[k] = +s.value; n.value = psyN(m[k]); later(); }; s.onchange = mcCommit;
+      n.onchange = () => { const v = psyNum(n.value); if (v != null) m[k] = Math.min(L[1], Math.max(L[0], v)); put(k); mcCommit(); mcRun(); }; });
+    $('#mcFuel').onchange = e => { m.fuel = e.target.value; $('#mcRe').hidden = m.fuel !== 'mistura'; mcCommit(); mcRun(); };
+    $('#mcFase').onchange = e => { m.fase = e.target.value; mcCommit(); mcRun(); };
+    $('#mcV').onchange = e => { w.v = e.target.value; mcPlot(); };
+    $('#mcVis').onchange = e => { if (w.d3) w.d3.vista(e.target.value); };
+    $('#mcPad').onclick = () => { Object.assign(m, MC.preset()); MC_CTL.forEach(([k]) => put(k)); $('#mcFuel').value = m.fuel; $('#mcFase').value = m.fase; $('#mcRe').hidden = false; mcCommit(); mcRun(); };
+    $('#mcT').oninput = e => { w.play = false; w.t = +e.target.value; mcPaint(true); };
+    $('#mcPlay').onclick = () => { if (w.play) w.play = false; else { if (w.t >= MC.TF) w.t = 0; w.play = true; w.gira = true; } mcPaint(true); };
+    $('#mcGira').onclick = () => { w.gira = !w.gira; if (!w.gira) w.play = false; mcPaint(true); };
+    mcPaintBtn();
+  }
+  function mcLoop() {   // giro em câmera lenta: 35 voltas por minuto a 2250 rpm; a partida passa 10 s por segundo e, depois de 2 min, 60
+    const w = mcWin; let a = 0; const q = t => {
+      if (mcWin !== w) return; const dt = Math.min(0.1, a ? (t - a) / 1000 : 0); a = t;
+      if (w.gira) w.ang = (w.ang + dt * 210 * Math.sqrt(w.m.rpm / 2250)) % 720;
+      if (w.play) { w.t = Math.min(MC.TF, w.t + dt * (w.t < 120 ? 10 : 60)); if (w.t >= MC.TF) w.play = false; mcPaint(!w.play); }
+      mcFase(); if (w.d3) w.d3.pinta(w.ang, dt, w.gira); w.anim = requestAnimationFrame(q); };
+    w.anim = requestAnimationFrame(q);
+  }
+  function mcFase() {
+    const w = mcWin, f = Math.floor(w.ang / 180), a = w.ang * Math.PI / 180, p = $('#mcPt'); if (!p) return; p.setAttribute('x2', (60 + 52 * Math.sin(a)).toFixed(1)); p.setAttribute('y2', (60 - 52 * Math.cos(a)).toFixed(1));
+    if (w.f !== f) { w.f = f; for (let i = 0; i < 4; i++) { $('#mcF' + i).classList.toggle('on', i === f); $('#mcA' + i).classList.toggle('on', i === f); } }
+  }
+  function mcPaintBtn() { const w = mcWin; $('#mcPlay').textContent = w.play ? '⏸ Pausar a partida' : '▶ Dar partida a frio'; $('#mcGira').textContent = w.gira ? '⏸ Parar o motor' : '▶ Girar o motor'; }
+  function mcRun() {
+    const w = mcWin; if (!w || !$('#mcBig')) return; const m = w.m; w.s = MC.sim(m); const r = w.s.eng, a = m.ign * Math.PI / 180, g = $('#mcIgn');
+    [['x1', 60 - 44 * Math.sin(a)], ['y1', 60 - 44 * Math.cos(a)], ['x2', 60 - 58 * Math.sin(a)], ['y2', 60 - 58 * Math.cos(a)]].forEach(q => g.setAttribute(q[0], q[1].toFixed(1)));
+    const kg = r.mfs * 3600, D = r.mol - r.out.h2o, liq = m.fuel === 'gnv' || m.fuel === 'glp' ? null : m.fuel === 'mistura' ? 0.692 + 0.00097 * m.e : m.fuel === 'etanol' ? 0.789 : 0.792;
+    $('#mcEng').innerHTML = '<thead><tr><th>Grandeza</th><th class="num">Valor</th></tr></thead><tbody>' + [['Torque (N·m)', psyF(r.torque, 0)], ['Potência no eixo (kW)', psyF(r.kW, 1)], ['Combustível (kg/h)', psyF(kg, 2)]].concat(liq ? [['Consumo (km/L)', psyF(m.kmh * liq / kg, 1)]] : []).concat([['Relação ar/combustível (kg/kg)', psyF(MC.af(m), 1)], ['Pressão máxima (atm)', psyF(r.pmax, 0)], ['Gás queimado mais quente (K)', psyF(Math.max(...r.tb.map(z => Math.max(...z.c))), 0)], ['Gás de escape (°C)', psyF(r.Tex - 273.15, 0)], ['NO no escape, base seca (ppm)', psyF(1e6 * r.out.no / D, 0)], ['CO no escape, base seca (%)', psyF(100 * r.out.co / D, 2)]]).map(q => '<tr><td>' + q[0] + '</td><td class="num"><b>' + q[1] + '</b></td></tr>').join('') + '</tbody>';
+    mcPaint(true); mcPlot();
+  }
+  function mcPaint(tudo) {
+    const w = mcWin, s = w && w.s; if (!s || !$('#mcBig')) return; const m = w.m, i = Math.round(w.t), e = s.e[i], o = s.s[i], md = s.as[i], L = MC.LIM[m.fase], st = $('#mcStatus'), nn = z => z.nox + z.hc;
+    $('#mcTt').textContent = i >= MC.TF ? phTx('regime permanente') : psyF(Math.floor(i / 60), 0) + ' min ' + i % 60 + ' s'; if (+$('#mcT').value !== i) $('#mcT').value = i;
+    $('#mcBig').textContent = 'NMOG + NOx ' + psyF(nn(o), nn(o) < 10 ? 1 : 0) + ' mg/km · CO ' + psyF(o.co, 0) + ' mg/km';
+    const w1 = []; if (s.eng.torque <= 0) w1.push('o trabalho do ciclo não vence o atrito: aumente o acelerador'); if (nn(o) > L.nn) w1.push('NMOG + NOx acima de ' + L.nn + ' mg/km'); if (o.co > L.co) w1.push('CO acima de ' + L.co + ' mg/km'); if (s.Tc[i] < 520) w1.push('catalisador ainda frio (' + psyF(s.Tc[i] - 273.15, 0) + ' °C)'); else if (m.lam > 1.003 && w1.length) w1.push('mistura pobre: o NOx passa pelo catalisador'); else if (m.lam < 0.997 && w1.length) w1.push('mistura rica: CO e HC passam pelo catalisador');
+    st.className = 'ck-st ' + (w1.length ? 'warn' : 'ok'); if (w1.length) st.innerHTML = '⚠ ' + w1.map(x => '<span>' + esc(x) + '</span>').join('; ') + '.'; else st.textContent = '✔ Neste instante, abaixo dos limites da fase ' + L.nome + '. Catalisador a ' + psyF(s.Tc[i] - 273.15, 0) + ' °C.';
+    const F = v => psyF(v, v < 10 ? 1 : 0); $('#mcRes').innerHTML = '<thead><tr><th>mg/km</th><th class="num">Motor</th><th class="num">Depois do catalisador</th><th class="num">Redução</th><th class="num">Média desde a partida</th></tr></thead><tbody>' + MC_POL.map(([k, n]) => '<tr><td>' + n + '</td><td class="num">' + F(e[k]) + '</td><td class="num"><b>' + F(o[k]) + '</b></td><td class="num">' + psyF(100 * (1 - o[k] / Math.max(1e-9, e[k])), 1) + ' %</td><td class="num">' + F(md[k]) + '</td></tr>').join('') +
+      '<tr><td>NMOG + NOx (limite ' + L.nn + ')</td><td class="num">' + F(nn(e)) + '</td><td class="num"><b>' + F(nn(o)) + ' ' + (nn(o) > L.nn ? '✖' : '✔') + '</b></td><td class="num">' + psyF(100 * (1 - nn(o) / Math.max(1e-9, nn(e))), 1) + ' %</td><td class="num">' + F(nn(md)) + ' ' + (nn(md) > L.nn ? '✖' : '✔') + '</td></tr><tr><td>CO (limite ' + L.co + ')</td><td class="num"></td><td class="num"><b>' + (o.co > L.co ? '✖' : '✔') + '</b></td><td class="num"></td><td class="num">' + (md.co > L.co ? '✖' : '✔') + '</td></tr></tbody>';
+    const p = $('#mcP1'); if (window.Plotly && p && p._fullLayout && (w.v === 'tempo' || w.v === 'temp') && (tudo || !(w.fr = ((w.fr || 0) + 1) % 4))) Plotly.relayout(p, { 'shapes[0].x0': i, 'shapes[0].x1': i });
+    if (tudo) mcPaintBtn();
+  }
+  function mcPlot() {
+    const w = mcWin, el = $('#mcP1'); if (!w || !el) return; if (!window.Plotly) { el.innerHTML = '<p class="chart-empty">Biblioteca de gráficos não carregou.</p>'; return; }
+    const m = w.m, s = w.s, L = MC.LIM[m.fase], v = w.v, dark = document.documentElement.dataset.theme === 'dark', ink = (getComputedStyle(document.documentElement).getPropertyValue('--ink') || '').trim() || '#1b2330', grid = dark ? 'rgba(255,255,255,.10)' : 'rgba(0,0,0,.08)', red = dark ? '#ff6b6b' : '#d1302b', mob = SF.mobile;
+    const ln = (n, x, y, c, d) => ({ type: 'scatter', mode: 'lines', name: n, x, y, line: { color: c, width: 2.4, dash: d || 'solid' } }), pos = a => a.map(z => Math.max(0.1, z)); let tr, xa = { title: { text: phTx('Tempo desde a partida (s)') }, range: [0, 300] }, ya = {}, sh = [{ type: 'line', x0: w.t, x1: w.t, y0: 0, y1: 1, yref: 'paper', line: { color: red, width: 2, dash: 'dash' } }], nota, bar = {};
+    if (v === 'tempo') { tr = []; MC_POL.forEach(([k, n, c]) => { tr.push(ln(phTx(n) + ' · ' + phTx('Saída do motor'), s.t, pos(s.e.map(z => z[k])), c, 'dot'), ln(phTx(n) + ' · ' + phTx('Depois do catalisador'), s.t, pos(s.s.map(z => z[k])), c)); }); ya = { type: 'log', title: { text: 'mg/km' }, dtick: 1, range: [0, 5] }; nota = 'Escala logarítmica. Pontilhado: saída do motor. Linha cheia: depois do catalisador. O gráfico mostra os primeiros 5 minutos.'; }
+    else if (v === 'temp') { tr = [ln('Gás na saída do motor', s.t, s.Te.map(z => z - 273.15), '#e4572e'), ln('Gás na entrada do catalisador', s.t, s.Tin.map(z => z - 273.15), '#d9a400', 'dash'), ln('Catalisador (média)', s.t, s.Tc.map(z => z - 273.15), '#2f6fed')]; ya = { title: { text: phTx('Temperatura (°C)') }, rangemode: 'tozero' }; nota = 'O catalisador começa a converter perto de 250 a 300 °C e segue esquentando com as próprias reações.'; }
+    else if (v === 'pres') { tr = [ln('Pressão', s.eng.X, s.eng.P, '#2f6fed')]; xa = { title: { text: phTx('Ângulo do virabrequim (graus)') }, range: [-140, 140], dtick: 45 }; ya = { title: { text: phTx('Pressão (atm)') }, rangemode: 'tozero' }; sh = [[-m.ign, red]].map(q => ({ type: 'line', x0: q[0], x1: q[0], y0: 0, y1: 1, yref: 'paper', line: { color: q[1], width: 2, dash: 'dash' } })); nota = 'Zero é o ponto morto superior da combustão. A linha tracejada é a centelha.'; }
+    else if (v === 'lam') {
+      const lk = JSON.stringify(Object.assign({}, m, { lam: 0, fase: 0 })); if (w.lk !== lk) { w.lk = lk; w.lam = [0.9, 0.93, 0.95, 0.97, 0.98, 0.985, 0.99, 0.995, 1, 1.005, 1.01, 1.015, 1.02, 1.03, 1.05, 1.07, 1.1].map(l => { const r = MC.reg(Object.assign({}, m, { lam: l })); return [l].concat(MC_POL.map(([k]) => 100 * (1 - r.s[k] / r.e[k]))); }); }
+      tr = MC_POL.map(([k, n, c], j) => ln(n, w.lam.map(q => q[0]), w.lam.map(q => q[j + 1]), c, ['solid', 'dash', 'dot'][j])); xa = { title: { text: phTx('Relação ar/combustível λ') }, range: [0.9, 1.1] }; ya = { title: { text: phTx('Conversão no catalisador (%)') }, range: [0, 102] }; sh[0].x0 = sh[0].x1 = m.lam; nota = 'Catalisador quente. As três conversões só são altas ao mesmo tempo numa faixa estreita em torno de λ = 1.'; }
+    else {
+      const F = [['E0', { fuel: 'mistura', e: 0 }], ['E32', { fuel: 'mistura', e: 32 }], ['E50', { fuel: 'mistura', e: 50 }], ['E80', { fuel: 'mistura', e: 80 }], ['E100', { fuel: 'mistura', e: 100 }], [phTx('Metanol'), { fuel: 'metanol' }], ['GNV', { fuel: 'gnv' }], ['GLP', { fuel: 'glp' }]].map(q => [q[0], MC.reg(Object.assign({}, m, q[1]))]);
+      tr = MC_POL.map(([k, n, c]) => ({ type: 'bar', name: n, x: F.map(q => q[0]), y: F.map(q => q[1].s[k]), marker: { color: c } })); bar = { barmode: 'group' }; xa = { type: 'category' }; ya = { title: { text: phTx('Depois do catalisador (mg/km)') }, range: [0, 1.1 * Math.max(L.nn, ...F.flatMap(q => MC_POL.map(([k]) => q[1].s[k])))] }; sh = [{ type: 'line', xref: 'paper', x0: 0, x1: 1, y0: L.nn, y1: L.nn, line: { color: red, width: 2, dash: 'dash' } }]; nota = 'Motor quente, com o mesmo λ, rotação e pressão no coletor. A linha tracejada é o limite de NMOG + NOx; o de CO é bem maior.'; }
+    el.style.height = (mob ? 380 : 420) + 'px';
+    Plotly.react(el, tr, Object.assign({ height: mob ? 380 : 420, margin: { l: 58, r: 12, t: 10, b: 46 }, paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { color: ink, size: mob ? 11 : 13 }, separators: sfSepDec() + ' ', dragmode: false, hovermode: 'closest', legend: { orientation: 'h', y: mob ? -0.3 : -0.2 }, shapes: sh, xaxis: Object.assign({ gridcolor: grid, zeroline: false, fixedrange: true }, xa), yaxis: Object.assign({ gridcolor: grid, zeroline: false, fixedrange: true }, ya) }, bar), { responsive: true, displaylogo: false, displayModeBar: false }).then(() => { if (el._fullLayout && Math.abs(el.clientWidth - el._fullLayout.width) > 2) Plotly.Plots.resize(el); });
+    $('#mcNote').textContent = nota;
+  }
+  const mcSummary = () => '<button type="button" class="primary ck-open" data-mcopen="1">🏎️ Abrir o motor 3D (barras, partida e emissões)</button>';
+
+  /* cena 3D do motor completo: quatro cilindros em corte, coletor, catalisador e gases. Desenho próprio, em three.js (carregado só quando a janela abre).
+     Eixo x = virabrequim, y = para cima; 1 unidade = 100 mm. O ciclo do cilindro 1 começa na admissão (0 grau); ordem de ignição 1-3-4-2. */
+  function mc3D(T, box, st) {
+    const W = () => box.clientWidth || 300, H = () => box.clientHeight || 300, rnd = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    rnd.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); rnd.toneMapping = T.ACESFilmicToneMapping; box.appendChild(rnd.domElement);
+    const sc = new T.Scene(), cam = new T.PerspectiveCamera(32, 1, 0.1, 60), env = new T.Scene(), lp = (x, y, z, w, h, i) => { const q = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(i, i, i), side: T.DoubleSide })); q.position.set(x, y, z); q.lookAt(0, 0, 0); env.add(q); };
+    env.background = new T.Color(0.18, 0.2, 0.23); lp(0, 6, 1, 7, 4, 5); lp(-6, 2, 4, 2, 6, 3); lp(6, 1, 4, 2, 6, 2.4); lp(0, 0, -7, 10, 3, 1.2);
+    const pm = new T.PMREMGenerator(rnd); sc.environment = pm.fromScene(env, 0.03).texture; pm.dispose();
+    const sol = new T.DirectionalLight(0xffffff, 1.6); sol.position.set(-3, 6, 6); sc.add(sol, new T.AmbientLight(0xffffff, 0.25));
+    const M = (c, r, m, o) => new T.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: m }, o)), aco = M(0xc4cad0, 0.28, 0.95), alu = M(0xe3e7ea, 0.38, 0.85), esc = M(0x4a5058, 0.45, 0.9), azul = M(0x2457d6, 0.35, 0.5), verm = M(0xd42a22, 0.35, 0.5), anel = M(0x2a2d31, 0.5, 0.8), agua = M(0x1f7cf0, 0.2, 0, { transparent: true, opacity: 0.45 }), vidro = M(0xaebccb, 0.12, 0.2, { transparent: true, opacity: 0.13, side: T.DoubleSide, depthWrite: false }), bloco = M(0x8d969f, 0.55, 0.7, { side: T.DoubleSide }), inox = M(0xb9a58d, 0.3, 0.95), ceram = M(0xf4efe2, 0.5, 0);
+    const G = new T.Group(); sc.add(G); const add = (p, g, m, x, y, z) => { const q = new T.Mesh(g, m); q.position.set(x || 0, y || 0, z || 0); p.add(q); return q; }, cil = (r, h, n, r2) => new T.CylinderGeometry(r2 == null ? r : r2, r, h, n || 32);
+    const R = 0.42, L = 1.29, B = 0.36, ESP = 0.95, X = i => (i - 1.5) * ESP, FASE = [0, 540, 180, 360];   // fase do ciclo de cada cilindro (ordem 1-3-4-2)
+    // virabrequim
+    const vb = new T.Group(); G.add(vb); const mu = cil(0.15, 0.22, 28); mu.rotateZ(Math.PI / 2); const pinG = cil(0.125, 0.3, 28); pinG.rotateZ(Math.PI / 2);
+    const sh = new T.Shape(); sh.moveTo(-0.15, R + 0.05); sh.absarc(0, R, 0.17, Math.PI * 0.9, Math.PI * 0.1, true); sh.lineTo(0.2, 0); sh.lineTo(0.38, -0.16); sh.absarc(0, -0.14, 0.42, -0.1, Math.PI + 0.1, true); sh.lineTo(-0.2, 0); const web = new T.ExtrudeGeometry(sh, { depth: 0.1, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.015, bevelSegments: 2, curveSegments: 20 }); web.translate(0, 0, -0.05); web.rotateY(Math.PI / 2);
+    for (let i = 0; i < 5; i++) add(vb, mu, aco, (i - 2) * ESP); const cr = [0, Math.PI, Math.PI, 0];
+    for (let i = 0; i < 4; i++) { const g = new T.Group(); g.position.x = X(i); g.rotation.x = cr[i]; vb.add(g); add(g, pinG, aco, 0, R, 0); add(g, web, esc, -0.24, 0, 0); add(g, web, esc, 0.24, 0, 0); }
+    const vol = cil(0.72, 0.12, 56); vol.rotateZ(Math.PI / 2); add(vb, vol, esc, -2.22); const cub = cil(0.3, 0.16, 32); cub.rotateZ(Math.PI / 2); add(vb, cub, aco, -2.24); for (let i = 0; i < 6; i++) { const f = cil(0.05, 0.16, 14); f.rotateZ(Math.PI / 2); add(vb, f, anel, -2.25, 0.48 * Math.cos(i * Math.PI / 3), 0.48 * Math.sin(i * Math.PI / 3)); }
+    // cilindros
+    const perfil = [[0, 0.34], [0.33, 0.34], [B - 0.008, 0.32], [B - 0.008, 0.26], [B - 0.03, 0.255], [B - 0.03, 0.235], [B - 0.008, 0.23], [B - 0.008, 0.18], [B - 0.03, 0.175], [B - 0.03, 0.155], [B - 0.008, 0.15], [B - 0.008, -0.22], [B - 0.05, -0.22], [B - 0.05, 0.1], [0, 0.12]].map(p => new T.Vector2(p[0], p[1])), pisG = new T.LatheGeometry(perfil, 48), anG = new T.TorusGeometry(B - 0.012, 0.012, 10, 48); anG.rotateX(Math.PI / 2);
+    const bs = new T.Shape(); bs.moveTo(-0.13, 0.14); bs.lineTo(-0.065, L - 0.1); bs.lineTo(0.065, L - 0.1); bs.lineTo(0.13, 0.14); const biG = new T.ExtrudeGeometry(bs, { depth: 0.08, bevelEnabled: true, bevelSize: 0.012, bevelThickness: 0.012, bevelSegments: 2 }); biG.translate(0, 0, -0.04); biG.rotateY(Math.PI / 2);
+    const olh = (r, r2, h) => { const s = new T.Shape(); s.absarc(0, 0, r, 0, Math.PI * 2); const f = new T.Path(); f.absarc(0, 0, r2, 0, Math.PI * 2, true); s.holes.push(f); const g = new T.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 28 }); g.translate(0, 0, -h / 2); g.rotateY(Math.PI / 2); return g; }, og = olh(0.21, 0.13, 0.2), op = olh(0.11, 0.06, 0.18), pp = cil(0.06, 0.5, 20); pp.rotateZ(Math.PI / 2);
+    const corte = (r, h) => new T.CylinderGeometry(r, r, h, 48, 1, true, Math.PI * 0.5, Math.PI), TOP = 2.09, cs = [], gasG = cil(B - 0.012, 1, 40); gasG.translate(0, 0.5, 0);
+    const valG = new T.LatheGeometry([[0, 0], [0.14, 0], [0.145, 0.02], [0.05, 0.08], [0.024, 0.16], [0.024, 0.85], [0, 0.85]].map(p => new T.Vector2(p[0], p[1])), 28), mola = new T.TorusGeometry(0.07, 0.012, 8, 20); mola.rotateX(Math.PI / 2);
+    const came = new T.Shape(); came.absarc(0, 0, 0.09, Math.PI * 0.85, Math.PI * 0.15, false); came.quadraticCurveTo(0.05, 0.2, 0, 0.2); came.quadraticCurveTo(-0.05, 0.2, -0.08, 0.04); const camG = new T.ExtrudeGeometry(came, { depth: 0.13, bevelEnabled: false, curveSegments: 16 }); camG.translate(0, 0, -0.065); camG.rotateY(Math.PI / 2);
+    const INC = 0.3, eixos = [-1, 1].map(s => { const g = new T.Group(); g.position.set(0, TOP + 0.94, s * 0.47); G.add(g); const e = cil(0.045, 4.1, 20); e.rotateZ(Math.PI / 2); add(g, e, aco); return g; });
+    for (let i = 0; i < 4; i++) {
+      const g = new T.Group(); g.position.x = X(i); G.add(g); const c = { pis: new T.Group(), bi: new T.Group(), v: [] };
+      g.add(c.pis, c.bi); add(c.pis, pisG, alu); [0.245, 0.165].forEach(y => add(c.pis, anG, anel, 0, y)); add(c.pis, pp, aco); add(c.bi, biG, aco); add(c.bi, og, aco); add(c.bi, op, aco, 0, L);
+      add(g, corte(B + 0.02, 1.35), bloco, 0, TOP - 0.66); add(g, corte(B + 0.085, 0.95), agua, 0, TOP - 0.5); add(g, new T.CylinderGeometry(B, B, 1.35, 40, 1, true), vidro, 0, TOP - 0.66);
+      c.gm = M(0x3a7bff, 0.6, 0, { transparent: true, opacity: 0.5, emissive: 0x000000, depthWrite: false }); c.gas = add(g, gasG, c.gm); c.luz = new T.PointLight(0xffb040, 0, 3); c.luz.position.set(0, TOP - 0.1, 0.1); g.add(c.luz);
+      add(g, cil(0.05, 0.22, 20), ceram, 0, TOP + 0.42); add(g, cil(0.075, 0.12, 6), aco, 0, TOP + 0.26); add(g, cil(0.045, 0.2, 20), esc, 0, TOP + 0.1); c.fa = add(g, new T.SphereGeometry(0.05, 14, 10), new T.MeshBasicMaterial({ color: 0xfff2b0 }), 0, TOP - 0.03);
+      [-1, 1].forEach((s, k) => { const q = new T.Group(); q.position.set(0, TOP - 0.01, s * 0.2); q.rotation.x = s * INC; g.add(q); const v = add(q, valG, k ? verm : azul); [0.5, 0.56, 0.62, 0.68].forEach(y => add(q, mola, esc, 0, y)); c.v.push(v); const l = add(eixos[k], camG, aco, X(i)); l.rotation.x = Math.PI; c.v[k].cam = l; });
+      cs.push(c);
+    }
+    // cabeçote e cárter em corte: só a metade de trás
+    add(G, new T.BoxGeometry(4, 0.1, 0.62), bloco, 0, TOP + 0.05, -0.62); add(G, new T.BoxGeometry(4, 0.62, 0.08), bloco, 0, TOP + 0.36, -0.95);
+    const cc = new T.Shape(); cc.moveTo(-0.52, 0.8); cc.lineTo(-1, 0.15); cc.lineTo(-1, -0.75); cc.lineTo(-0.7, -1); cc.lineTo(0.3, -1); const cp = cc.getPoints(); for (let k = 0; k < cp.length - 1; k++) { const a = cp[k], b = cp[k + 1], l = Math.hypot(b.x - a.x, b.y - a.y), q = add(G, new T.BoxGeometry(4, 0.05, l + 0.04), bloco, 0, (a.y + b.y) / 2, (a.x + b.x) / 2); q.rotation.x = -Math.atan2(b.y - a.y, b.x - a.x); }
+    // tubos: admissão (azul, atrás), escape (frente) e saída
+    const V = (x, y, z) => new T.Vector3(x, y, z), tubo = (p, r, m) => { const c = new T.CatmullRomCurve3(p.map(q => V(...q))); add(G, new T.TubeGeometry(c, 48, r, 16), m); return c; };
+    const tA = M(0x2457d6, 0.3, 0.4, { transparent: true, opacity: 0.5 }), tE = M(0xc9ab8f, 0.3, 0.9, { transparent: true, opacity: 0.42, depthWrite: false });
+    const adm = [], ex = []; for (let i = 0; i < 4; i++) { adm.push(tubo([[X(i), TOP + 1.05, -1.75], [X(i), TOP + 0.95, -1.25], [X(i), TOP + 0.35, -0.75], [X(i), TOP + 0.1, -0.3]], 0.1, tA)); ex.push(tubo([[X(i), TOP + 0.1, 0.3], [X(i), TOP + 0.36, 0.7], [X(i) * 0.55 + 1, TOP + 0.42 + 0.03 * i, 0.95], [2.25, TOP - 0.15, 0.95], [2.75, 0.75, 0.75]], 0.1, tE)); }
+    const ple = cil(0.24, 3.7, 32); ple.rotateZ(Math.PI / 2); add(G, ple, tA, 0, TOP + 1.1, -1.85);
+    // catalisador: carcaça em corte, colmeia e dez fatias coloridas pela temperatura
+    const K = new T.Group(); K.position.set(4.1, 0.55, 0.6); G.add(K); const CR = 0.52, CL = 1.5, fat = []; const cone = (x, s) => { const g = new T.CylinderGeometry(s > 0 ? 0.13 : CR + 0.05, s > 0 ? CR + 0.05 : 0.13, 0.45, 40, 1, true); g.rotateZ(-Math.PI / 2); add(K, g, tE, x); };
+    const cv = document.createElement('canvas'); cv.width = cv.height = 256; const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, 256, 256); cx.fillStyle = '#222'; for (let i = 0; i < 22; i++) for (let j = 0; j < 22; j++) cx.fillRect(4 + i * 11.4, 4 + j * 11.4, 8, 8); const tx = new T.CanvasTexture(cv);
+    for (let j = 0; j < 10; j++) { const g = cil(CR, CL / 10 - 0.012, 44); g.rotateZ(Math.PI / 2); const m = [M(0x8f887c, 0.8, 0, { emissive: 0xff3b00, emissiveIntensity: 0 }), M(0xb5ada0, 0.8, 0, { map: tx, emissive: 0xff3b00, emissiveIntensity: 0 })]; m.push(m[1]); add(K, g, m, -CL / 2 + (j + 0.5) * CL / 10); fat.push(m); }
+    const ca = new T.CylinderGeometry(CR + 0.05, CR + 0.05, CL + 0.1, 48, 1, true, Math.PI * 0.62, Math.PI * 1.1); ca.rotateZ(Math.PI / 2); const cas = add(K, ca, inox); inox.side = T.DoubleSide; cone(-CL / 2 - 0.27, -1); cone(CL / 2 + 0.27, 1);
+    const pA = tubo([[2.75, 0.75, 0.75], [2.95, 0.6, 0.62], [3.12, 0.55, 0.6]], 0.13, tE), pS = tubo([[5.1, 0.55, 0.6], [5.6, 0.5, 0.6], [6.6, 0.42, 0.6]], 0.13, tE);
+    // gases: cada bolinha é um poluente ou gás limpo; no catalisador, a chance de virar gás limpo é a conversão daquele instante
+    const NP = 340, pg = new T.InstancedMesh(new T.SphereGeometry(0.036, 8, 6), new T.MeshBasicMaterial(), NP), dm = new T.Object3D(), COR = { nox: new T.Color(0xff5a1f), co: new T.Color(0x9b3fd1), hc: new T.Color(0xf2c500), limpo: new T.Color(0x4aa8ff) }, ps = []; G.add(pg); pg.frustumCulled = false;
+    const nasce = (p, u) => { const z = Math.random(); p.u = u; p.c = Math.floor(Math.random() * 4); p.k = z < 0.3 ? 'nox' : z < 0.6 ? 'co' : z < 0.8 ? 'hc' : 'limpo'; p.x = 0.45 + 0.25 * Math.random(); p.a = Math.random() * 6.28; p.r = Math.sqrt(Math.random()); p.feito = false; }; for (let i = 0; i < NP; i++) { const p = {}; nasce(p, Math.random()); ps.push(p); }
+    const rot = (s, x, y, z, e) => { const c = document.createElement('canvas'), q = c.getContext('2d'); q.font = '600 44px sans-serif'; const w = Math.ceil(q.measureText(s).width) + 40; c.width = w; c.height = 72; q.font = '600 44px sans-serif'; q.fillStyle = 'rgba(12,18,26,.78)'; q.beginPath(); q.roundRect(0, 0, w, 72, 18); q.fill(); q.fillStyle = '#fff'; q.textBaseline = 'middle'; q.fillText(s, 20, 38); const p = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(c), depthTest: false })); p.scale.set(w / 72 * e, e, 1); p.position.set(x, y, z); G.add(p); };
+    rot(phTx('Admissão'), 0, TOP + 1.5, -1.6, 0.26); rot(phTx('Escape'), 2.5, TOP + 0.3, 1.0, 0.26); rot(phTx('Catalisador'), 4.1, 1.5, 0.6, 0.26); ['1', '2', '3', '4'].forEach((s, i) => rot(s, X(i), -0.98, 0.55, 0.22));
+    // câmera: três vistas; arrastar gira, roda ou pinça aproxima
+    const VI = { tudo: [2.15, 1.2, 0.2, 9.9, 5.3], motor: [0, 1.15, 0, 5.4, 4.9], cil: [X(0), 1.5, 0, 2.9, 3.2], cat: [4.1, 0.6, 0.6, 3.6, 3.4] }, alvo = V(0, 0, 0); let az = 0.35, el = 0.22, zo = 1, vi = 'tudo', D = 0, cam0 = false;
+    const pts = new Map(); let pin = 0; const dom = rnd.domElement; dom.style.touchAction = 'pan-y';
+    dom.onpointerdown = e => { pts.set(e.pointerId, e); try { dom.setPointerCapture(e.pointerId); } catch (x) { /* ponteiro sintético */ } }; dom.onpointerup = dom.onpointercancel = e => { pts.delete(e.pointerId); pin = 0; };
+    dom.onpointermove = e => { const a = pts.get(e.pointerId); if (!a) return; if (pts.size === 1) { az -= (e.clientX - a.clientX) * 0.008; el = Math.max(-0.5, Math.min(1.3, el + (e.clientY - a.clientY) * 0.006)); } pts.set(e.pointerId, e); if (pts.size === 2) { const q = [...pts.values()], d = Math.hypot(q[0].clientX - q[1].clientX, q[0].clientY - q[1].clientY); if (pin) zo = Math.max(0.4, Math.min(2, zo * pin / d)); pin = d; } };
+    dom.addEventListener('wheel', e => { if (!e.ctrlKey && document.activeElement !== dom && !e.altKey) return; e.preventDefault(); zo = Math.max(0.4, Math.min(2, zo * Math.exp(e.deltaY * 0.001))); }, { passive: false });
+    const frio = new T.Color(0x3a7bff), comp = new T.Color(0x9a6cf0), fogo = new T.Color(0xffc23a), quei = new T.Color(0xff6a2a), sai = new T.Color(0x9a8078), ab = (c, a, b) => { c = (c + 720) % 720; if (c > b && a < 0) c -= 720; return c > a && c < b ? Math.pow(Math.sin(Math.PI * (c - a) / (b - a)), 2) : 0; };
+    function pinta(ang, dt, gira) {   // ang = ângulo do ciclo do cilindro 1 (0 a 720)
+      const th = ang * Math.PI / 180; vb.rotation.x = th;
+      cs.forEach((c, i) => {
+        const cy = (ang + FASE[i]) % 720, t = cy * Math.PI / 180, y = R * Math.cos(t), z = R * Math.sin(t), yp = y + Math.sqrt(L * L - z * z), top = yp + 0.34, h = Math.max(0.01, TOP - top); c.pis.position.y = yp; c.bi.position.set(0, y, z); c.bi.rotation.x = -Math.asin(z / L); c.gas.position.y = top; c.gas.scale.y = h;
+        const fg = cy - (360 - st.ign), m = c.gm; let q = 0;
+        if (fg >= 0 && cy < 540) { q = Math.max(0, 1 - fg / 150); m.color.copy(quei).lerp(fogo, q); m.opacity = 0.45 + 0.45 * q; m.emissive.copy(quei).multiplyScalar(0.3 + 1.6 * q); } else { m.emissive.setRGB(0, 0, 0); if (cy < 180) { m.color.copy(frio); m.opacity = 0.32; } else if (cy < 360) { m.color.copy(frio).lerp(comp, (cy - 180) / 180); m.opacity = 0.32 + 0.3 * (cy - 180) / 180; } else { m.color.copy(sai); m.opacity = 0.42; } }
+        c.luz.intensity = 5 * q; c.fa.visible = fg >= 0 && fg < 22; c.fa.scale.setScalar(1 + 0.6 * Math.random());
+        [ab(cy, -12, 215), ab(cy, 500, 732)].forEach((l, k) => { c.v[k].position.y = -0.15 * l; c.v[k].cam.rotation.x = Math.PI + (cy - (k ? 616 : 101.5)) / 2 * Math.PI / 180; });
+      });
+      const cel = st.cel(); if (cel) fat.forEach((m, j) => { const f = Math.max(0, Math.min(1, (cel[j] - 450) / 650)); m.forEach(q => { q.emissiveIntensity = 0.8 * f * f; q.emissive.setHSL(0.005 + 0.045 * f, 1, 0.42); }); });
+      const cv = st.conv(); ps.forEach((p, i) => {
+        if (gira) { p.u += dt * 0.16; if (p.u >= 1) nasce(p, p.u - 1); } let P, r = 0.07; const u = p.u;
+        if (u < 0.35) P = ex[p.c].getPoint(u / 0.35); else if (u < 0.42) { P = pA.getPoint((u - 0.35) / 0.07); r = 0.09; } else if (u < 0.75) { const s = (u - 0.42) / 0.33; P = V(3.12 + s * 1.98, 0.55, 0.6); r = CR * Math.min(1, Math.min(s, 1 - s) * 5 + 0.2); } else { P = pS.getPoint((u - 0.75) / 0.25); r = 0.09; }
+        if (!p.feito && u > 0.42 + 0.33 * p.x) { p.feito = true; if (cv && p.k !== 'limpo' && Math.random() < cv[p.k]) p.k = 'limpo'; }
+        const dn = u > 0.45 && u < 0.72; dm.position.set(P.x, P.y + r * p.r * Math.cos(p.a), P.z + r * p.r * Math.sin(p.a)); if (dn && Math.cos(p.a - 0.9) < 0.2) dm.position.z += CR * 0.4; dm.scale.setScalar(p.k === 'limpo' ? 0.75 : 1.15); dm.updateMatrix(); pg.setMatrixAt(i, dm.matrix); pg.setColorAt(i, COR[p.k]);
+      }); pg.instanceMatrix.needsUpdate = true; if (pg.instanceColor) pg.instanceColor.needsUpdate = true;
+      const w = W(), hh = H(); if (rnd.domElement.width !== Math.round(w * rnd.getPixelRatio()) || rnd.domElement.height !== Math.round(hh * rnd.getPixelRatio())) { rnd.setSize(w, hh); cam.aspect = w / hh; cam.updateProjectionMatrix(); }
+      const v = VI[vi], tg = Math.tan(cam.fov * Math.PI / 360), dist = zo * Math.max(v[4] / 2 / tg, v[3] / 2 / tg / cam.aspect) * 1.05, kk = cam0 ? 0.12 : 1; alvo.lerp(V(v[0], v[1], v[2]), kk); D += (dist - D) * kk; cam0 = true; cam.position.set(alvo.x + D * Math.sin(az) * Math.cos(el), alvo.y + D * Math.sin(el), alvo.z + D * Math.cos(az) * Math.cos(el)); cam.lookAt(alvo); rnd.render(sc, cam);
+    }
+    return { pinta, vista: v => { vi = v; zo = 1; az = v === 'cat' ? 0.15 : v === 'cil' ? -0.35 : 0.35; el = 0.22; }, fim: () => { sc.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); }); }); rnd.dispose(); rnd.forceContextLoss(); rnd.domElement.remove(); } };
+  }
+
   /* ------------------------------------------------------------------ versão 5.52: janela do motor Otto (equilíbrio e cinética do NO)
      O pistão gira com a barra do ângulo ou com o botão. As duas simulações (chama e média) ficam guardadas em w.s e só são refeitas
      quando muda uma entrada; mover o ângulo só desloca a linha das figuras e o desenho. */
@@ -38676,7 +39146,7 @@ def pfr_transiente(P, nome):
           '<rect id="moGas" x="28" width="64" y="14"/><path class="mo-w" d="M26 96V12H94V96"/><path class="mo-v" d="M42 12V5M78 12V5M60 12V4"/><circle id="moSp" cx="60" cy="17" r="3"/>' +
           '<circle class="mo-c" cx="60" cy="124" r="25"/><line id="moRod" class="mo-r"/><line id="moCr" class="mo-r" x1="60" y1="124"/><g id="moPis"><rect class="mo-p" x="29" y="0" width="62" height="25" rx="3"/><path id="moCrv" d="M29 0V6M91 0V6"/><path class="mo-a" d="M29 6H91M29 11H91"/></g><circle class="mo-j" cx="60" cy="124" r="4"/><circle id="moPin" class="mo-j" r="4"/></svg>' +
           '<div><p class="ph-big" id="moBig"></p><p class="ck-note" id="moNow"></p><button type="button" class="primary" id="moPlay">▶ Girar o motor</button></div></div><p class="ck-st" id="moStatus" role="status"></p>' +
-          MO_CTL.map(([k, nome, u, st]) => '<div class="ps-sl"' + (MO_CRV.includes(k) && !moIsHC(m) ? ' hidden' : '') + '><label for="moN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in">' +
+          MO_CTL.map(([k, nome, u, st]) => '<div class="ps-sl"' + (MO_CRV.includes(k) && !moIsHC(m) ? ' hidden' : '') + '><label for="moN' + k + '"><span>' + nome + '</span> <span class="ck-sub">(' + phTx(u) + ')</span></label><div class="ps-sl-in">' +
             '<input id="moS' + k + '" type="range" min="' + MO.LIM[k][0] + '" max="' + MO.LIM[k][1] + '" step="' + st + '" value="' + m[k] + '" aria-label="' + nome + ' (barra deslizante)">' +
             '<input id="moN' + k + '" type="number" min="' + MO.LIM[k][0] + '" max="' + MO.LIM[k][1] + '" step="any" inputmode="decimal" value="' + psyN(m[k]) + '"></div></div>').join('') +
           '<div class="ck-f"><label for="moK">Constantes de Zeldovich</label><select id="moK">' + op([['rec', 'Hanson e Salimian (k₁ = 1,8·10¹⁴)'], ['hey', 'Heywood, usadas na tese (k₁ = 7,6·10¹³)']], m.k) + '</select></div>' +
@@ -38825,7 +39295,7 @@ def pfr_transiente(P, nome):
     ['Cu', 'Cobre', 'Elemento de liga residual ou adicionado.', 'Melhora a resistência à corrosão atmosférica (aços patináveis, como o Corten).'],
     ['S, Pb', 'Enxofre (fio ou briquete) e chumbo', 'O enxofre é removido na dessulfuração, mas pode ser readicionado de propósito nos aços de corte fácil (ressulfurados).', 'Quebram o cavaco e melhoram a usinabilidade; o chumbo não entra no cálculo mecânico deste bloco.']];
   function ladRow(id, path, lab, u, v, mn, mx, st) {
-    return '<div class="ps-sl"><label class="lad-lb" for="' + id + 'n"><span>' + lab + (u ? ' <span class="ck-sub">(' + u + ')</span>' : '') + '</span><span class="lad-out" id="' + id + 'o"></span></label>' +
+    return '<div class="ps-sl"><label class="lad-lb" for="' + id + 'n"><span>' + lab + (u ? ' <span class="ck-sub">(' + phTx(u) + ')</span>' : '') + '</span><span class="lad-out" id="' + id + 'o"></span></label>' +
       '<div class="ps-sl-in"><input id="' + id + 's" data-lpath="' + path + '" type="range" min="' + Math.min(mn, v) + '" max="' + Math.max(mx, v) + '" step="' + st + '" value="' + ladN(v) + '" aria-label="' + lab + ' (barra deslizante)">' +
       '<input id="' + id + 'n" data-lpath="' + path + '" type="number" step="any" inputmode="decimal" value="' + ladN(v) + '"></div></div>';
   }
@@ -39052,7 +39522,7 @@ def pfr_transiente(P, nome):
     ['Regeneração do carvão', 'O carvão eluído é reativado num forno rotativo e volta ao último tanque de CIL.', '650 a 750 °C em vapor; repõe-se o carvão perdido em finos.', 'tira orgânicos e carbonato que bloqueiam os poros'],
     ['Destruição do cianeto', 'O rejeito passa pelo processo INCO antes da barragem: o SO₂ e o ar oxidam o cianeto a cianato, com cobre como catalisador.', 'pH 8 a 9, 3 a 5 g de SO₂ por g de CN WAD, Cu²⁺ de 50 a 100 mg/L.', 'CN⁻ + SO₂ + O₂ + H₂O → CNO⁻ + H₂SO₄']];
   function auRow(id, k, lab, u, v, mn, mx, st) {
-    return '<div class="ps-sl"><label class="lad-lb" for="' + id + 'n"><span>' + lab + (u ? ' <span class="ck-sub">(' + u + ')</span>' : '') + '</span><span class="lad-out" id="' + id + 'o"></span></label>' +
+    return '<div class="ps-sl"><label class="lad-lb" for="' + id + 'n"><span>' + lab + (u ? ' <span class="ck-sub">(' + phTx(u) + ')</span>' : '') + '</span><span class="lad-out" id="' + id + 'o"></span></label>' +
       '<div class="ps-sl-in"><input id="' + id + 's" data-apath="' + k + '" type="range" min="' + Math.min(mn, v) + '" max="' + Math.max(mx, v) + '" step="' + st + '" value="' + ladN(v) + '" aria-label="' + lab + ' (barra deslizante)">' +
       '<input id="' + id + 'n" data-apath="' + k + '" type="number" step="any" inputmode="decimal" value="' + ladN(v) + '"></div></div>';
   }
@@ -39387,7 +39857,7 @@ def pfr_transiente(P, nome):
     return '<p class="ck-hint">Projeto do secador com o ajuste da aba 1. Na taxa constante, a superfície fica na temperatura de bulbo úmido e N<sub>c</sub> = h·(T − T<sub>bu</sub>)/λ, com h = 0,0204·G<sup>0,8</sup> (ar paralelo à superfície). Depois de X<sub>c</sub>, a taxa cai em linha reta até X<sub>e</sub>. O tempo também sai do modelo ajustado, corrigido pela espessura (t ∝ L²). O ar sai pela linha de bulbo úmido da carta psicrométrica.</p>' +
       '<div class="ck-box fw-o1"><h3>Operação</h3><div class="ck-seg" role="radiogroup" aria-label="Regime de operação">' +
         '<button type="button" role="radio" data-fwreg="bat" aria-checked="' + !cont + '">Batelada (bandejas)</button><button type="button" role="radio" data-fwreg="cont" aria-checked="' + cont + '">Contínuo (esteira ou túnel)</button></div>' +
-        FW_DSL.map(([k, lab, u, mn, mx, st]) => '<div class="ps-sl"><label for="fwDn_' + k + '">' + lab + ' <span class="ck-sub">(' + u + ')</span></label><div class="ps-sl-in"><input id="fwDs_' + k + '" data-fwds="' + k + '" type="range" min="' + Math.min(mn, Math.floor(D[k])) + '" max="' + Math.max(mx, Math.ceil(D[k])) + '" step="' + st + '" value="' + fwN(D[k]) + '" aria-label="' + lab + ' (barra deslizante)"><input id="fwDn_' + k + '" data-fwdn="' + k + '" type="number" step="any" inputmode="decimal" value="' + fwN(D[k]) + '"></div></div>').join('') +
+        FW_DSL.map(([k, lab, u, mn, mx, st]) => '<div class="ps-sl"><label for="fwDn_' + k + '">' + lab + ' <span class="ck-sub">(' + phTx(u) + ')</span></label><div class="ps-sl-in"><input id="fwDs_' + k + '" data-fwds="' + k + '" type="range" min="' + Math.min(mn, Math.floor(D[k])) + '" max="' + Math.max(mx, Math.ceil(D[k])) + '" step="' + st + '" value="' + fwN(D[k]) + '" aria-label="' + lab + ' (barra deslizante)"><input id="fwDn_' + k + '" data-fwdn="' + k + '" type="number" step="any" inputmode="decimal" value="' + fwN(D[k]) + '"></div></div>').join('') +
       '</div>' +
       '<div class="ck-box fw-o2"><h3>Produto e ar</h3>' +
         fld('U0', 'Umidade do produto na entrada, base úmida U0 (%)') + fld('Uf', 'Umidade final desejada, base úmida Uf (%)') + fld('rho', 'Massa específica do produto úmido (kg/m³)') +
@@ -39811,7 +40281,7 @@ def pfr_transiente(P, nome):
   const EX_AREAS = [
     { id: 'dest', chip: 'Destilação', name: 'Destilação e colunas', keys: 'etoh-mccabe energia-coluna mccabe-refluxo coluna-mccabe-preaquecida extractive fug ponchon-savarit acido-nitrico-azeotropo r410a-destilacao-extrativa-li' },
     { id: 'sep', chip: 'Separação', name: 'Flash, extração, absorção e adsorção', keys: 'flash lle ell-ternario leach gas adsorcao-mn co2-liquido-ionico metanol-agua-pcsaft metanol-agua-softsaft r410a-liquido-ionico-softsaft' },
-    { id: 'reat', chip: 'Reatores', name: 'Reatores, cinética e controle', keys: 'cstr pfr pid-cstr cinetica-van-de-vusse-bequette cinetica-serie-ajuste-k cinetica-paralela-seletividade cinetica-van-de-vusse-calor combustao-especies-tese motor-otto-no-zeldovich gibbs-reforma nox-oxidacao embalagem-o2' },
+    { id: 'reat', chip: 'Reatores', name: 'Reatores, cinética e controle', keys: 'cstr pfr pid-cstr cinetica-van-de-vusse-bequette cinetica-serie-ajuste-k cinetica-paralela-seletividade cinetica-van-de-vusse-calor combustao-especies-tese motor-otto-completo motor-otto-no-zeldovich gibbs-reforma nox-oxidacao embalagem-o2' },
     { id: 'bio', chip: 'Bioprocessos', name: 'Bioprocessos', keys: 'biorreatores-tosetto biorreator-tosetto-um biorreatores-dois-serie biorreator-monod biorreator-verhulst biodiesel-transesterificacao biodigestor-rural biodigestor-granja-suinos' },
     { id: 'alim', chip: 'Alimentos e bebidas', name: 'Alimentos e bebidas', keys: 'usina-acucar-etanol fabrica-chocolate laticinio-completo centrifuga-leite degomagem-oleo-soja refrigerante-processo cerveja-processo cachaca-processo cafe-soluvel refino-acucar evaporador-tomate polpa-banana-concentrada palmito-conserva ph-salmoura-azeitona' },
     { id: 'seca', chip: 'Secagem e evaporação', name: 'Secagem, evaporação e cristalização', keys: 'cinetica-secagem-maca carta-psicrometrica-ar-condicionado carta-psicrometrica-secagem-altitude secador-bandejas spray-dryer-leite liofilizador-esteira secador-micro-ondas secador-solar-abacaxi secador-solar-lodo evaporador-simples evaporador-duplo evaporador-triplo evaporador-energia cristalizador-msmpr cristalizador-kno3' },
@@ -40270,7 +40740,7 @@ def pfr_transiente(P, nome):
   if (exUrl) setTimeout(() => {   // exemplo pedido na URL; a carta psicrométrica e a cinética abrem já com a janela do bloco
     loadExample(exUrl);
     const b = exUrl.fs.blocks.length === 1 && exUrl.fs.blocks[0];
-    if (b && (b.type === 'psychro_chart' || b.type === 'ionic_eq' || b.type === 'comb_eq' || b.type === 'otto_no' || b.type === 'chem_kinetics' || b.type === 'ladle_met' || b.type === 'gold_cil' || b.type === 'ads_fit' || b.type === 'dry_fit')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'ads_fit' || b.type === 'dry_fit' ? fwOpen : b.type === 'psychro_chart' ? psyOpen : b.type === 'ionic_eq' ? phOpen : b.type === 'comb_eq' ? cbOpen : b.type === 'otto_no' ? moOpen : b.type === 'ladle_met' ? ladOpen : b.type === 'gold_cil' ? auOpen : ckOpen)(b.id); }, 600);
+    if (b && (b.type === 'psychro_chart' || b.type === 'ionic_eq' || b.type === 'comb_eq' || b.type === 'otto_no' || isMC(b.type) || b.type === 'chem_kinetics' || b.type === 'ladle_met' || b.type === 'gold_cil' || b.type === 'ads_fit' || b.type === 'dry_fit')) setTimeout(() => { if ($('#mobWarn').hidden) (b.type === 'ads_fit' || b.type === 'dry_fit' ? fwOpen : b.type === 'psychro_chart' ? psyOpen : b.type === 'ionic_eq' ? phOpen : b.type === 'comb_eq' ? cbOpen : b.type === 'otto_no' ? moOpen : isMC(b.type) ? mcOpen : b.type === 'ladle_met' ? ladOpen : b.type === 'gold_cil' ? auOpen : ckOpen)(b.id); }, 600);
   }, 0);
 })();
 

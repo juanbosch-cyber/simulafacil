@@ -1256,6 +1256,7 @@
    "descargaEscape": "Exhaust"
   },
   "MC_POL": {
+   "aldeidos": "Aldehydes",
    "hcNaoMetano": "Non-methane HC",
    "nox": "NOx"
   },
@@ -2090,6 +2091,7 @@
    "oMotor3dNaoAbriu": "The 3D engine did not open in this browser (no WebGL or missing library). The calculation and charts still work."
   },
   "mcHTML": {
+   "aldeidosOAcetaldeidoVemDo": "<0>Aldehydes</0>: acetaldehyde comes from partly oxidized ethanol; formaldehyde comes in small amounts from every fuel. The value is a correlation with the fuel that escapes unburned, set to the order of magnitude of CETESB's factors for cars without a catalyst; it is not a kinetic calculation, and its trend with λ and engine speed is only indicative.",
    "carregandoOMotor3d": "Loading the 3D engine…",
    "catalisador": "Catalyst",
    "cilindro1": "Cylinder 1",
@@ -2105,7 +2107,7 @@
    "fasesDoCilindro1": "Strokes of cylinder 1",
    "grafico": "Chart",
    "janelaDoCatalisadorEleOxida": "<0>Catalyst window</0>: it oxidizes CO and HC with oxygen and reduces NO with CO. The three reactions only run together near λ = 1. With excess air, NOx gets through; with excess fuel, CO and HC get through.",
-   "limitesProconveResolucaoConama492": "<0>Limits</0>: Brazil's PROCONVE, CONAMA Resolution 492/2018, for light passenger vehicles. In L7 the limit applies to each vehicle; in L8 it is the manufacturer's fleet average, and the CO value is that of the level with the same name. The aldehyde limit is not assessed because the model does not calculate aldehydes.",
+   "limitesProconveResolucaoConama492": "<0>Limits</0>: Brazil's PROCONVE, CONAMA Resolution 492/2018, for light passenger vehicles. In L7 the limit applies to each vehicle; in L8 it is the manufacturer's fleet average, and the CO value is that of the level with the same name. NMOG adds up non-methane HC, ethanol and aldehydes.",
    "modeloOCicloUsaO": "<0>Model</0>: the cycle uses the 22-species equilibrium and Zeldovich kinetics from the doctoral thesis of Juan Canellas Bosch Neto (UFMG, 2012), supervised by Prof. José Eduardo Mautone Barros. The catalyst light-off temperatures are typical, and the thermal inertia, activity and incomplete-combustion CO were chosen to give the order of magnitude of a 1.4 engine.",
    "motorDeQuatroCilindrosEm": "Cutaway four-cylinder engine, turning, with the catalyst at the outlet",
    "motorECatalisador": "Engine and catalyst",
@@ -2115,12 +2117,15 @@
    "partidaAFrioNosPrimeiros": "<0>Cold start</0>: in the first seconds the catalyst is cold and does not react, and the injection sends more fuel. That is when most of the pollution of a short trip comes out.",
    "pontoDeIgnicaoAdiantarAumenta": "<0>Spark timing</0>: advancing it raises pressure, temperature and NO; retarding it heats the exhaust and lights off the catalyst sooner.",
    "pressaoNoCilindro": "Cylinder pressure",
+   "referenciaBoschNetoJuanCanellas": "<0>Reference</0>: BOSCH NETO, Juan Canellas. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. Doctoral thesis in Mechanical Engineering, UFMG, Belo Horizonte, 2012. Supervisor: Prof. José Eduardo Mautone Barros.",
    "temperaturasDesdeAPartida": "Temperatures since start",
    "tempoDesdeAPartida": "Time since start:",
    "vista": "View",
    "voltarAoCasoInicial": "Back to the initial case"
   },
   "mcPaint": {
+   "aldeidosAcimaDeMgKm": "aldehydes above {{v0}} mg/km",
+   "aldeidosLimite": "Aldehydes (limit {{v0}})",
    "catalisadorAindaFrioC": "catalyst still cold ({{v0}} °C)",
    "coAcimaDeMgKm": "CO above {{v0}} mg/km",
    "coLimite": "CO (limit {{v0}})",
@@ -2905,6 +2910,7 @@
   "cimento": "Cement",
   "cineticaESegurancaNuclear": "Kinetics and nuclear safety",
   "colunas": "Columns",
+  "combustaoEMotores": "Combustion and engines",
   "controle": "Control",
   "correntes": "Streams",
   "cosmeticosShampoo": "Cosmetics (shampoo)",
@@ -4590,7 +4596,7 @@
    }
   },
   "air_fuel": {
-   "nome": "Air/fuel ratio: mixes air with the fuel at the λ chosen on the slider",
+   "nome": "Electronic fuel injection with lambda sensor: sets the air/fuel ratio at the λ chosen on the slider",
    "param": {
     "lam": {
      "rotulo": "λ (1 = stoichiometric; below 1 = rich; above 1 = lean)"
@@ -10476,7 +10482,7 @@
    }
   },
   "twc": {
-   "nome": "Automotive three-way catalyst: converts NOx, CO and hydrocarbons and compares with Brazil's PROCONVE/CONAMA limits",
+   "nome": "Automotive three-way catalyst: converts NOx, CO, hydrocarbons and aldehydes and compares with Brazil's PROCONVE/CONAMA limits",
    "param": {
     "at": {
      "rotulo": "Activity (100 = new; aged = lower)"
@@ -12196,14 +12202,14 @@
   },
   "motor_otto_completo": {
    "item": {
-    "ac101RelacaoArCombustivel": "AC-101 Air/fuel ratio",
     "cat101Catalisador": "CAT-101 Catalyst",
     "escapamento": "Tailpipe",
+    "ie101InjecaoEletronica": "IE-101 Electronic injection",
     "motorOttoCompletoDoCombustivel": "Complete Otto engine: from fuel to catalyst",
     "mt101MotorOtto": "MT-101 Otto engine",
     "tq101TanqueDeCombustivel": "TQ-101 Fuel tank"
    },
-   "titulo": "Complete 3D Otto engine: tank with gasoline and ethanol, air/fuel ratio, turning engine and catalyst, from cold start to steady state (Brazil's PROCONVE/CONAMA limits)"
+   "titulo": "Complete 3D Otto engine: tank with gasoline and ethanol, electronic injection with lambda sensor, turning engine and catalyst, from cold start to steady state (Brazil's PROCONVE/CONAMA limits)"
   },
   "motor_otto_no_zeldovich": {
    "item": {
@@ -14036,7 +14042,7 @@
    "novoNa537Determinacao": "<0>🌡️</0> <1>New in 5.37:</1> drying kinetic parameters for any dryer: mass or moisture × time, dry-basis moisture, drying rate, critical moisture, nine thin-layer models (Page, modified Page, Midilli, Henderson and Pabis…) on sliders, effective diffusivity by Fick's law (slab, cylinder or sphere) and activation energy by Arrhenius with curves at several temperatures, and the batch or continuous dryer (time, area, outlet air and energy) <2>→</2>",
    "novoNa538Polpa": "<0>New in 5.38:</0> concentrated banana pulp in a complete line: preheating to 85 °C against browning, double-effect vacuum evaporator from 25 % to 40 % solids, acidification with citric acid, tubular pasteurization at 95 °C with laminar flow of the viscous purée and cooling for aseptic filling <1>→</1>",
    "novoNa539Mega": "<0>New in 5.39:</0> 10 GW mega AI datacenter (about 4.6 times Angra 1 + 2) with 8 PWR reactors, wind, sun and waves, cooled by seawater in a secondary loop, without using fresh water; with a cooling tower, the consumption would equal the water supply of 2.3 million people, due to the high evaporation rate in the tower <1>→</1>",
-   "novoNa554Motor": "<0>🏎️</0> <1>New in 5.54:</1> complete 3D Otto engine, from cold start to catalyst, with gasoline, ethanol and Brazil's CONAMA limits <2>→</2>",
+   "novoNa555Motor": "<0>🏎️</0> <1>New in 5.55:</1> complete 3D Otto engine, from cold start to catalyst, with gasoline, ethanol, aldehydes and Brazil's CONAMA limits <2>→</2>",
    "pularParaOConteudo": "Skip to content",
    "simulaFacilIaVersao5": "",
    "title": "For academic and teaching use · version in testing (read the notice)",
@@ -20714,12 +20720,13 @@
    "microrganismoBancoDeDadosAo": "Microorganism (database: choosing it fills μmax, Ks, Y_X/S, k_d and α/β with the source)"
   },
   "otto_engine": {
+   "aldeidosNoEscapeBaseSeca": "Exhaust aldehydes (dry basis)",
    "cargaMuitoBaixaAVazao": "load too low: the fuel flow is below idle",
    "coNoEscapeBaseSeca": "Exhaust CO (dry basis)",
    "eficienciaTermicaNoEixo": "Shaft thermal efficiency",
    "gKwh": "g/kWh",
    "hcNoEscapeComoCarbono": "Exhaust HC, as carbon (dry basis)",
-   "naoHaArNaMistura": "there is no air in the mixture: connect the air/fuel ratio block before the engine",
+   "naoHaArNaMistura": "there is no air in the mixture: connect the electronic injection block before the engine",
    "noNoEscapeBaseSeca": "Exhaust NO (dry basis)",
    "oMotorNaoConsegueAdmitir": "the engine cannot take in this flow at this speed (it would need {{v0}} kPa in the manifold): reduce the fuel or raise the speed",
    "oNoEscapeBaseSeca": "Exhaust O₂ (dry basis)",
@@ -22795,12 +22802,16 @@
    "vazaoMassica": "Mass flow rate"
   },
   "twc": {
+   "aldeidosMgKmAcimaDos": "aldehydes = {{v0}} mg/km, above the {{v1}} mg/km of phase {{v2}}",
+   "aldeidosNaSaida": "Outlet aldehydes",
    "coMgKmAcimaDos": "CO = {{v0}} mg/km, above the {{v1}} mg/km of phase {{v2}}",
    "coNaSaida": "Outlet CO",
+   "conversaoDeAldeidos": "Aldehyde conversion",
    "conversaoDeCo": "CO conversion",
    "conversaoDeHc": "HC conversion",
    "conversaoDeNox": "NOx conversion",
    "hcNaoMetanoNaSaida": "Outlet non-methane HC",
+   "limiteDeAldeidos": "Aldehyde limit",
    "limiteDeCo": "CO limit",
    "limiteDeNmogNox": "NMOG + NOx limit",
    "mgKm": "mg/km",

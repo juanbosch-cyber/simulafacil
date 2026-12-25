@@ -1256,6 +1256,7 @@
    "descargaEscape": "Descarga (escape)"
   },
   "MC_POL": {
+   "aldeidos": "Aldeídos",
    "hcNaoMetano": "HC não metano",
    "nox": "NOx"
   },
@@ -2090,6 +2091,7 @@
    "oMotor3dNaoAbriu": "O motor 3D não abriu neste navegador (sem WebGL ou sem a biblioteca). O cálculo e os gráficos continuam funcionando."
   },
   "mcHTML": {
+   "aldeidosOAcetaldeidoVemDo": "<0>Aldeídos</0>: o acetaldeído vem do etanol que se oxida pela metade; o formaldeído vem um pouco de todos os combustíveis. O valor é uma correlação com o combustível que escapa sem queimar, ajustada à ordem de grandeza dos fatores da CETESB para carros sem catalisador; não é uma cinética, e a sua tendência com λ e rotação é só indicativa.",
    "carregandoOMotor3d": "Carregando o motor 3D…",
    "catalisador": "Catalisador",
    "cilindro1": "Cilindro 1",
@@ -2105,7 +2107,7 @@
    "fasesDoCilindro1": "Fases do cilindro 1",
    "grafico": "Gráfico",
    "janelaDoCatalisadorEleOxida": "<0>Janela do catalisador</0>: ele oxida CO e HC com o oxigênio e reduz o NO com o CO. As três reações só andam juntas perto de λ = 1. Com ar sobrando, o NOx passa; com combustível sobrando, passam CO e HC.",
-   "limitesProconveResolucaoConama492": "<0>Limites</0>: PROCONVE, Resolução CONAMA 492/2018, para veículo leve de passageiros. Na L7 o limite vale para cada veículo; na L8 é a média da frota do fabricante, e o CO é o do nível de mesmo nome. O limite de aldeídos não é avaliado, porque o modelo não os calcula.",
+   "limitesProconveResolucaoConama492": "<0>Limites</0>: PROCONVE, Resolução CONAMA 492/2018, para veículo leve de passageiros. Na L7 o limite vale para cada veículo; na L8 é a média da frota do fabricante, e o CO é o do nível de mesmo nome. O NMOG soma os HC não metano, o etanol e os aldeídos.",
    "modeloOCicloUsaO": "<0>Modelo</0>: o ciclo usa o equilíbrio de 22 espécies e a cinética de Zeldovich da tese de doutorado de Juan Canellas Bosch Neto (UFMG, 2012), orientada pelo Prof. José Eduardo Mautone Barros. As temperaturas de acendimento do catalisador são típicas, e a inércia térmica, a atividade e o CO de combustão incompleta foram escolhidos para dar a ordem de grandeza de um motor 1.4.",
    "motorDeQuatroCilindrosEm": "Motor de quatro cilindros em corte, girando, com o catalisador na saída",
    "motorECatalisador": "Motor e catalisador",
@@ -2115,12 +2117,15 @@
    "partidaAFrioNosPrimeiros": "<0>Partida a frio</0>: nos primeiros segundos o catalisador está frio e não reage, e a injeção manda mais combustível. É aí que sai a maior parte da poluição de uma viagem curta.",
    "pontoDeIgnicaoAdiantarAumenta": "<0>Ponto de ignição</0>: adiantar aumenta a pressão, a temperatura e o NO; atrasar esquenta o escape e acende o catalisador mais cedo.",
    "pressaoNoCilindro": "Pressão no cilindro",
+   "referenciaBoschNetoJuanCanellas": "<0>Referência</0>: BOSCH NETO, Juan Canellas. Simulação de emissões de misturas gasolina/etanol em motores de combustão interna. Tese de doutorado em Engenharia Mecânica, UFMG, Belo Horizonte, 2012. Orientador: Prof. José Eduardo Mautone Barros.",
    "temperaturasDesdeAPartida": "Temperaturas desde a partida",
    "tempoDesdeAPartida": "Tempo desde a partida:",
    "vista": "Vista",
    "voltarAoCasoInicial": "Voltar ao caso inicial"
   },
   "mcPaint": {
+   "aldeidosAcimaDeMgKm": "aldeídos acima de {{v0}} mg/km",
+   "aldeidosLimite": "Aldeídos (limite {{v0}})",
    "catalisadorAindaFrioC": "catalisador ainda frio ({{v0}} °C)",
    "coAcimaDeMgKm": "CO acima de {{v0}} mg/km",
    "coLimite": "CO (limite {{v0}})",
@@ -2905,6 +2910,7 @@
   "cimento": "Cimento",
   "cineticaESegurancaNuclear": "Cinética e segurança nuclear",
   "colunas": "Colunas",
+  "combustaoEMotores": "Combustão e motores",
   "controle": "Controle",
   "correntes": "Correntes",
   "cosmeticosShampoo": "Cosméticos (shampoo)",
@@ -4590,7 +4596,7 @@
    }
   },
   "air_fuel": {
-   "nome": "Relação ar/combustível: mistura o ar ao combustível pelo λ escolhido na barra deslizante",
+   "nome": "Injeção eletrônica com sonda lambda: dosa a relação ar/combustível pelo λ escolhido na barra deslizante",
    "param": {
     "lam": {
      "rotulo": "λ (1 = estequiométrica; menor que 1 = rica; maior que 1 = pobre)"
@@ -10476,7 +10482,7 @@
    }
   },
   "twc": {
-   "nome": "Catalisador automotivo de três vias: converte NOx, CO e hidrocarbonetos e compara com os limites do PROCONVE/CONAMA",
+   "nome": "Catalisador automotivo de três vias: converte NOx, CO, hidrocarbonetos e aldeídos e compara com os limites do PROCONVE/CONAMA",
    "param": {
     "at": {
      "rotulo": "Atividade (100 = novo; envelhecido = menor)"
@@ -12196,14 +12202,14 @@
   },
   "motor_otto_completo": {
    "item": {
-    "ac101RelacaoArCombustivel": "AC-101 Relação ar/combustível",
     "cat101Catalisador": "CAT-101 Catalisador",
     "escapamento": "Escapamento",
+    "ie101InjecaoEletronica": "IE-101 Injeção eletrônica",
     "motorOttoCompletoDoCombustivel": "Motor Otto completo: do combustível ao catalisador",
     "mt101MotorOtto": "MT-101 Motor Otto",
     "tq101TanqueDeCombustivel": "TQ-101 Tanque de combustível"
    },
-   "titulo": "Motor Otto completo em 3D: tanque com gasolina e etanol, relação ar/combustível, motor girando e catalisador, da partida a frio ao regime permanente (limites do PROCONVE/CONAMA)"
+   "titulo": "Motor Otto completo em 3D: tanque com gasolina e etanol, injeção eletrônica com sonda lambda, motor girando e catalisador, da partida a frio ao regime permanente (limites do PROCONVE/CONAMA)"
   },
   "motor_otto_no_zeldovich": {
    "item": {
@@ -14036,9 +14042,9 @@
    "novoNa537Determinacao": "<0>🌡️</0> <1>Novo na 5.37:</1> determinação de parâmetros cinéticos de secagem para qualquer secador: massa ou umidade × tempo, umidade em base seca, taxa de secagem, umidade crítica, nove modelos de camada fina (Page, Page modificado, Midilli, Henderson e Pabis…) em barras deslizantes, difusividade efetiva pela lei de Fick (placa, cilindro ou esfera) e energia de ativação por Arrhenius com curvas em várias temperaturas, e o secador em batelada ou contínuo (tempo, área, ar de saída e energia) <2>→</2>",
    "novoNa538Polpa": "<0>Novo na 5.38:</0> polpa de banana concentrada em linha completa: pré-aquecimento a 85 °C contra o escurecimento, evaporador de duplo efeito a vácuo de 25 % a 40 % de sólidos, acidificação com ácido cítrico, pasteurização tubular a 95 °C com escoamento laminar do purê viscoso e resfriamento para o envase asséptico <1>→</1>",
    "novoNa539Mega": "<0>Novo na 5.39:</0> mega datacenter de IA de 10 GW (cerca de 4,6 vezes Angra 1 + 2) com 8 reatores PWR, vento, sol e ondas, resfriado pela água do mar num circuito secundário, sem gastar água doce; com uma torre de resfriamento, o consumo equivaleria ao abastecimento de 2,3 milhões de pessoas, devido à alta taxa de evaporação na torre <1>→</1>",
-   "novoNa554Motor": "<0>🏎️</0> <1>Novo na 5.54:</1> motor Otto completo em 3D, da partida a frio ao catalisador, com gasolina, etanol e os limites do CONAMA <2>→</2>",
+   "novoNa555Motor": "<0>🏎️</0> <1>Novo na 5.55:</1> motor Otto completo em 3D, da partida a frio ao catalisador, com gasolina, etanol, aldeídos e os limites do CONAMA <2>→</2>",
    "pularParaOConteudo": "Pular para o conteúdo",
-   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSÃO 5.54.0</0><1><2>EM TESTES</2></1><3>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</3>",
+   "simulaFacilIaVersao5": "SIMULA FÁCIL IA <0>VERSÃO 5.55.0</0><1><2>EM TESTES</2></1><3>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</3>",
    "title": "Uso acadêmico e de ensino · versão em fase de testes (ler o aviso)",
    "tutoriaisEPassoAPasso": "🎬 Tutoriais e passo a passo",
    "usoLivreEGratuitoNo": "Uso livre e gratuito no ensino e na pesquisa, sem pedir autorização. Licença: <0>GPL-3.0-only</0> (roteiros para o professor: CC BY 4.0), conforme a declaração de cobertura do projeto (versões, exceções e pendências). Os componentes de terceiros seguem as licenças de cada um.",
@@ -14949,7 +14955,7 @@
    "title": "Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos"
   },
   "wTitle": {
-   "texto": "SIMULA FÁCIL IA <0>VERSÃO 5.54.0</0><1>EM TESTES</1>"
+   "texto": "SIMULA FÁCIL IA <0>VERSÃO 5.55.0</0><1>EM TESTES</1>"
   },
   "welcome": {
    "aHistoriaDoDiagramaE": "🎬 a história do diagrama e o artigo original · Marina · 4:02",
@@ -20714,12 +20720,13 @@
    "microrganismoBancoDeDadosAo": "Microrganismo (banco de dados: ao escolher, preenche μmáx, Ks, Y_X/S, k_d e α/β com a fonte)"
   },
   "otto_engine": {
+   "aldeidosNoEscapeBaseSeca": "Aldeídos no escape (base seca)",
    "cargaMuitoBaixaAVazao": "carga muito baixa: a vazão de combustível é menor que a da marcha lenta",
    "coNoEscapeBaseSeca": "CO no escape (base seca)",
    "eficienciaTermicaNoEixo": "Eficiência térmica no eixo",
    "gKwh": "g/kWh",
    "hcNoEscapeComoCarbono": "HC no escape, como carbono (base seca)",
-   "naoHaArNaMistura": "não há ar na mistura: ligue o bloco de relação ar/combustível antes do motor",
+   "naoHaArNaMistura": "não há ar na mistura: ligue o bloco da injeção eletrônica antes do motor",
    "noNoEscapeBaseSeca": "NO no escape (base seca)",
    "oMotorNaoConsegueAdmitir": "o motor não consegue admitir esta vazão nesta rotação (pediria {{v0}} kPa no coletor): reduza o combustível ou aumente a rotação",
    "oNoEscapeBaseSeca": "O₂ no escape (base seca)",
@@ -22795,12 +22802,16 @@
    "vazaoMassica": "Vazão mássica"
   },
   "twc": {
+   "aldeidosMgKmAcimaDos": "aldeídos = {{v0}} mg/km, acima dos {{v1}} mg/km da fase {{v2}}",
+   "aldeidosNaSaida": "Aldeídos na saída",
    "coMgKmAcimaDos": "CO = {{v0}} mg/km, acima dos {{v1}} mg/km da fase {{v2}}",
    "coNaSaida": "CO na saída",
+   "conversaoDeAldeidos": "Conversão de aldeídos",
    "conversaoDeCo": "Conversão de CO",
    "conversaoDeHc": "Conversão de HC",
    "conversaoDeNox": "Conversão de NOx",
    "hcNaoMetanoNaSaida": "HC não metano na saída",
+   "limiteDeAldeidos": "Limite de aldeídos",
    "limiteDeCo": "Limite de CO",
    "limiteDeNmogNox": "Limite de NMOG + NOx",
    "mgKm": "mg/km",

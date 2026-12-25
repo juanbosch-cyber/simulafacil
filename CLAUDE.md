@@ -18,6 +18,7 @@ Site estático publicado pelo GitHub Pages a partir do branch `main`
 - Os dois são arquivos únicos, com o CSS e o JavaScript embutidos (os blocos trazem
   comentários como `/* css/app.css */` e `/* js/app.js */`). **Edite sempre estes dois
   arquivos.** Não há `.js` soltos na raiz (as cópias antigas foram removidas). `plotly-2.35.2.min.js` é a biblioteca de gráficos, hospedada no próprio site (com o CDN como reserva).
+- `three-0.170.0.module.min.js` — biblioteca 3D (licença MIT, `LICENCA-THREEJS-MIT.txt`), hospedada no site e carregada só ao abrir o painel do motor Otto.
 - `site.webmanifest`, `icon-192.png`, `icon-512.png` — instalação na tela de início do celular.
 - `zh/index.html` — página inicial em chinês com o texto fixo no HTML (para o Baidu e o Bing da China); arquivo único
   com CSS embutido. Ao mudar números ou recursos na página principal, atualize também esta.

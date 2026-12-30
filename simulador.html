@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.67.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.67.1';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -2328,7 +2328,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.67.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.67.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2505,7 +2505,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.67.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.67.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -30652,15 +30652,28 @@ end`;
 
   const VLE = `
 # ---------------------------------------------------------------- equilíbrio líquido-vapor
+def ln_psat_corr(i, T):
+    """ln da pressão de vapor (Pa) pela correlação do componente: DIPPR 101 ou Antoine."""
+    if not np.isnan(VP[i, 0]):
+        return VP[i, 0] + VP[i, 1] / T + VP[i, 2] * np.log(T) + VP[i, 3] * T ** VP[i, 4]
+    return (ANT[i, 0] - ANT[i, 1] / (ANT[i, 2] + T - 273.15)) * np.log(10) + np.log(133.322368)
+
+
 def psat(i, T):
-    """Pressão de vapor (Pa): DIPPR 101 ou Antoine abaixo de Tc, Lee-Kesler caso contrário."""
+    """Pressão de vapor (Pa), com as regras do simulador: correlação do componente ou Lee-Kesler abaixo de Tc."""
     if NV[i]:
         return 1e-12
-    if not np.isnan(VP[i, 0]) and T < TC[i]:
-        return np.exp(VP[i, 0] + VP[i, 1] / T + VP[i, 2] * np.log(T) + VP[i, 3] * T ** VP[i, 4])
-    if not np.isnan(ANT[i, 0]) and T < TC[i]:
-        return 10 ** (ANT[i, 0] - ANT[i, 1] / (ANT[i, 2] + T - 273.15)) * 133.322368
+    if not (np.isnan(VP[i, 0]) and np.isnan(ANT[i, 0])):
+        if T < TC[i]:
+            return np.exp(ln_psat_corr(i, T))
+        # acima de Tc: ln P reto em 1/T, com o valor e a inclinação da correlação em Tc
+        Tc, h = TC[i], 1e-3 * TC[i]
+        l0 = ln_psat_corr(i, Tc)
+        s = (l0 - ln_psat_corr(i, Tc - h)) / (1 / (Tc - h) - 1 / Tc)
+        return np.exp(l0 + s * (1 / Tc - 1 / T))
     Tr = T / TC[i]
+    if Tr > 1:   # Lee-Kesler explode acima de Tc: continuação do tipo Wilson
+        return PC[i] * np.exp(5.373 * (1 + W[i]) * (1 - 1 / Tr))
     f0 = 5.92714 - 6.09648 / Tr - 1.28862 * np.log(Tr) + 0.169347 * Tr ** 6
     f1 = 15.2518 - 15.6875 / Tr - 13.4721 * np.log(Tr) + 0.43577 * Tr ** 6
     return PC[i] * np.exp(f0 + W[i] * f1)
@@ -30820,7 +30833,8 @@ def seta(ax, x0, y0, x1, y1, cor=AZUL):
       "        print(f'{\"x \" + nome:<26}' + ''.join(f'{v:14.5f}' for v in c['x'][i]))"].join('\n');
   }
 
-  const pr = (b, r) => ['    print(f"\\n== {' + str(b.name) + '} (resultados do simulador) ==")'].concat((r.res || []).map(x => '    print(f"  {' + str(String(x.k).replace(/<[^>]+>/g, '')) + ':<48} ' + String((typeof x.v === 'number' ? +x.v.toPrecision(6) : x.v) + ' ' + (x.u || '')).replace(/<[^>]+>/g, '').replace(/[{}"\\]/g, '') + '")'));
+  // textos prontos, sem f-string: aspas ou barras dentro das chaves só valem do Python 3.12 em diante
+  const pr = (b, r) => { const lim = t => String(t).replace(/<[^>]+>/g, ''); return ['    print(' + str('\n== ' + b.name + ' (resultados do simulador) ==') + ')'].concat((r.res || []).map(x => '    print(' + str('  ' + lim(x.k).padEnd(48) + ' ' + lim((typeof x.v === 'number' ? +x.v.toPrecision(6) : x.v) + ' ' + (x.u || ''))) + ')')); };
 
   function blockCode(st, res, b, td) {
     const r = res.blocks[b.id]; if (!r) return null;

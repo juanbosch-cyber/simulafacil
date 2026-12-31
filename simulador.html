@@ -88,7 +88,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.71.0';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.71.1';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -2387,7 +2387,7 @@ body.kb .m-fab-ex { display: none; }
 <header class="top">
   <button class="brand" id="btnHome" title="Tela inicial">
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
-    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.71.0</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
+    <span class="brand-txt"><span class="brand-title"><strong>SIMULA FÁCIL IA</strong><span class="ver-badge" title="Versão do programa"><span class="ver-w">VERSÃO </span>5.71.1</span><em>Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</em></span>
     <span class="brand-auth">Autor: Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ · PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE</span></span>
   </button>
   <button type="button" class="test-badge" id="btnAviso" title="Uso acadêmico e de ensino · versão em fase de testes (clique para ler o aviso)"><span>EM TESTES</span></button>
@@ -2564,7 +2564,7 @@ body.kb .m-fab-ex { display: none; }
       <svg class="wlogo" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>
       <div class="whero-txt">
         <p class="weyebrow">Engenharia Química · UFSJ</p>
-        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.71.0</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
+        <h1 id="wTitle">SIMULA FÁCIL IA <span class="ver-badge big">VERSÃO 5.71.1</span><span class="test-badge-txt big" title="Uso acadêmico e de ensino · versão em fase de testes">EM TESTES</span></h1>
         <p class="wsub">Simulador de Processos Químicos, Bioprocessos, Alimentos, Nuclear, de Minas e Metalurgia</p>
         <button type="button" class="wopen" id="wOpen" title="Abrir o simulador com o exemplo A Fábrica de Chocolate dos Sonhos">ABRIR SIMULADOR <span aria-hidden="true">▸</span></button>
         <p class="wauth"><b>Autor:</b> Prof. Juan Canellas Bosch Neto – Curso de Engenharia Química – UFSJ<br>PPGEQ-DEQUI-CAP-UFSJ &amp; CLAUDE<br><a class="wlic" href="https://github.com/juanbosch-cyber/simulafacil/blob/main/README.md#licen%C3%A7a" target="_blank" rel="noopener">Licença GPL-3.0-only</a></p>
@@ -29303,17 +29303,32 @@ function nomeIdioma(s) { return window.sfI18n && typeof s === 'string' ? sfI18n.
   }
 
   const VLE_FUNCS = `
-function P = psat(D, i, T)
-% Pressão de vapor (Pa): DIPPR 101 ou Antoine abaixo de Tc, Lee-Kesler caso contrário.
-if D.nv(i), P = 1e-12; return; end
-if isfield(D, 'vp') && ~isnan(D.vp(i,1)) && T < D.Tc(i)
-    P = exp(D.vp(i,1) + D.vp(i,2)./T + D.vp(i,3)*log(T) + D.vp(i,4)*T.^D.vp(i,5));
-elseif ~isnan(D.ant(i,1)) && T < D.Tc(i)
-    P = 10.^(D.ant(i,1) - D.ant(i,2)./(D.ant(i,3) + T - 273.15)) * 133.322368;
+function L = ln_psat_corr(D, i, T)
+% ln da pressão de vapor (Pa) pela correlação do componente: DIPPR 101 ou Antoine.
+if ~isnan(D.vp(i,1))
+    L = D.vp(i,1) + D.vp(i,2)/T + D.vp(i,3)*log(T) + D.vp(i,4)*T^D.vp(i,5);
 else
-    Tr = T./D.Tc(i);
-    f0 = 5.92714 - 6.09648./Tr - 1.28862*log(Tr) + 0.169347*Tr.^6;
-    f1 = 15.2518 - 15.6875./Tr - 13.4721*log(Tr) + 0.43577*Tr.^6;
+    L = (D.ant(i,1) - D.ant(i,2)/(D.ant(i,3) + T - 273.15))*log(10) + log(133.322368);
+end
+end
+
+function P = psat(D, i, T)
+% Pressão de vapor (Pa), com as regras do simulador: correlação do componente ou Lee-Kesler abaixo de Tc.
+if D.nv(i), P = 1e-12; return; end
+Tc = D.Tc(i); Tr = T/Tc;
+if ~(isnan(D.vp(i,1)) && isnan(D.ant(i,1)))
+    if T < Tc
+        P = exp(ln_psat_corr(D, i, T));
+    else   % acima de Tc: ln P reto em 1/T, com o valor e a inclinação da correlação em Tc
+        h = 1e-3*Tc; l0 = ln_psat_corr(D, i, Tc);
+        s = (l0 - ln_psat_corr(D, i, Tc - h))/(1/(Tc - h) - 1/Tc);
+        P = exp(l0 + s*(1/Tc - 1/T));
+    end
+elseif Tr > 1   % Lee-Kesler explode acima de Tc: continuação do tipo Wilson
+    P = D.Pc(i)*exp(5.373*(1 + D.w(i))*(1 - 1/Tr));
+else
+    f0 = 5.92714 - 6.09648/Tr - 1.28862*log(Tr) + 0.169347*Tr^6;
+    f1 = 15.2518 - 15.6875/Tr - 13.4721*log(Tr) + 0.43577*Tr^6;
     P = D.Pc(i)*exp(f0 + D.w(i)*f1);
 end
 end
@@ -29393,7 +29408,7 @@ end
       return "rectangle('Position', [" + off('x', p.x) + ' ' + off('y', p.y) + ' ' + n2s(p.w) + ' ' + n2s(p.h) + "], 'Curvature', " + cv + ", 'FaceColor', " + fc + ", 'EdgeColor', " + ec + ", 'LineWidth', " + st.lw + ls + ');'; }
     if (p.t === 'circ') return "rectangle('Position', [" + off('x', p.cx - p.r) + ' ' + off('y', p.cy - p.r) + ' ' + n2s(2 * p.r) + ' ' + n2s(2 * p.r) + "], 'Curvature', [1 1], 'FaceColor', " + fc + ", 'EdgeColor', " + ec + ", 'LineWidth', " + st.lw + ');';
     if (p.t === 'line') return 'plot(x + ' + vec(p.pts.map(q => q[0])) + ', y + ' + vec(p.pts.map(q => q[1])) + ", 'Color', " + ec + ", 'LineWidth', " + st.lw + ls + ');';
-    if (p.t === 'poly') return 'patch(x + ' + vec(p.pts.map(q => q[0])) + ', y + ' + vec(p.pts.map(q => q[1])) + ', ' + fc + ", 'EdgeColor', " + ec + ", 'LineWidth', " + st.lw + ');';
+    if (p.t === 'poly') return 'patch(x + ' + vec(p.pts.map(q => q[0])) + ', y + ' + vec(p.pts.map(q => q[1])) + ', ' + (fc === "'none'" ? "[1 1 1], 'FaceColor', 'none'" : fc) + ", 'EdgeColor', " + ec + ", 'LineWidth', " + st.lw + ');';
     return 'text(' + off('x', p.x) + ', ' + off('y', p.y - 4) + ', ' + str(p.s) + ", 'FontSize', 9, 'FontWeight', 'bold', 'Color', " + rgbM(st.text || '#000000') + ", 'HorizontalAlignment', 'center');";
   }
   function iconLibMatlab(types) {
@@ -29452,9 +29467,10 @@ end
       'C.vf  = ' + vec(L.map(r => r.s.beta)) + ';         % fração vaporizada',
       'C.F   = ' + vec(L.map(r => r.s.F * 3.6)) + ';      % kmol/h',
       'C.m   = ' + vec(L.map(r => r.s.mass * 3600)) + ';  % kg/h',
-      'C.x   = ' + mat(th.ids.map((id, i) => L.map(r => r.s.z[i]))) + ';   % frações molares (linhas = componentes)',
+      'C.x   = ' + (L.length ? mat(th.ids.map((id, i) => L.map(r => r.s.z[i]))) : '[]') + ';   % frações molares (linhas = componentes)',
       'end', '',
       'function imprime_correntes(C, D)',
+      'if isempty(C.nomes), return; end   % processo sem correntes',
       "fprintf('\\n%-24s', 'Corrente'); fprintf('%14s', C.nomes{:}); fprintf('\\n');",
       "lin = {'T (°C)', C.T; 'P (bar)', C.P; 'Fração vaporizada', C.vf; 'Vazão (kmol/h)', C.F; 'Vazão (kg/h)', C.m};",
       "for k = 1:size(lin,1), fprintf('%-24s', lin{k,1}); fprintf('%14.4g', lin{k,2}); fprintf('\\n'); end",
@@ -29541,7 +29557,7 @@ end
         "taxa = @(C, T) k0(:).*exp(-Ea(:)/8.314462618.*(1./T - 1./Tref(:))).*prod(max(repmat(C(:).', numel(k0), 1), 0).^ord, 2);",
         'y0 = [C0(:); Tin]; if strcmp(modo, \'isotérmico\'), y0(end) = Tiso; end',
         'f = @(t, y) cstr_rhs(y, v0, V, Cin(:), Tin, nu, taxa, dH(:), rhoCp, modo, Tiso, UA, Tj);',
-        "[t, Y] = ode15s(f, [0 tEnd], y0, odeset('RelTol', 1e-7, 'AbsTol', 1e-10));",
+        "[t, Y] = ode15s(f, [0 tEnd], y0, odeset('RelTol', 1e-7, 'AbsTol', 1e-10, 'InitialSlope', f(0, y0)));",
         'ativos = find(any(nu ~= 0, 1));',
         "fig = figure('Name', " + str(b.name + ' — CSTR') + ", 'Color', 'w', 'Position', [80 80 1300 560]);",
         "subplot(1, 2, 1); plot(t, Y(:, ativos), 'LineWidth', 3); grid on; legend(D.nomes(ativos), 'Location', 'best');",
@@ -29569,7 +29585,7 @@ end
         "    C = sol(:, :, 1);   % C(t, z)", "    metodo = 'pdepe';", 'else',
         '    % 3. MÉTODO DAS LINHAS + ODE15S (GNU Octave): malha fina com Péclet de célula <= 1',
         '    N = ' + Nint + '; zz = linspace(0, p.L, N + 1); dz = zz(2) - zz(1);',
-        "    [~, Y] = ode15s(@(tt, y) ads_mol(tt, y, p, N, dz), t, zeros(2*N, 1), odeset('RelTol', 1e-6, 'AbsTol', 1e-9));",
+        "    f = @(tt, y) ads_mol(tt, y, p, N, dz); y0 = zeros(2*N, 1);", "    [~, Y] = ode15s(f, t, y0, odeset('RelTol', 1e-6, 'AbsTol', 1e-9, 'InitialSlope', f(0, y0)));",
         '    Cz = [p.C0*(1 - exp(-t(:)/p.rampa)), Y(:, 1:N)];   % C(t, z) na malha fina', "    C = interp1(zz(:), Cz.', z(:)).';", "    metodo = 'método das linhas (ode15s)';", 'end',
         '% 4. CURVA DE BREAKTHROUGH NA SAÍDA (z = L)', 'razao = C(:, end)/p.C0; th = t/3600;',
         "figure('Name', " + str(b.name + ' — breakthrough') + ", 'Color', 'w', 'Position', [80 80 1050 620]);",
@@ -29602,7 +29618,7 @@ end
         '    sol = pdepe(0, @(xx, tt, u, DuDx) emb_pde(xx, tt, u, DuDx, p), @(xx) C0, @(xl, ul, xr, ur, tt) emb_bc(xl, ul, xr, ur, tt, p), x, t);',
         "    C = sol(:, :, 1);   % C(t, x)", "    metodo = 'pdepe';", 'else',
         '    N = num_x - 1; dx = x(2) - x(1);',
-        "    [~, Y] = ode15s(@(tt, y) emb_mol(tt, y, p, N, dx), t, C0*ones(N, 1), odeset('RelTol', 1e-8, 'AbsTol', 1e-10));",
+        "    f = @(tt, y) emb_mol(tt, y, p, N, dx); y0 = C0*ones(N, 1);", "    [~, Y] = ode15s(f, t, y0, odeset('RelTol', 1e-8, 'AbsTol', 1e-10, 'InitialSlope', f(0, y0)));",
         "    C = [p.C_ext*ones(numel(t), 1), Y];", "    metodo = 'método das linhas (ode15s)';", 'end',
         'Conversao = ((C0 - C)./C0)*100;   % conversão / consumo de O2 (%)',
         "fprintf('  MATLAB/Octave (%s): k (Eq. 17) = %.4e 1/s ; C na face interna em t final = %.4f mol/m^3\\n', metodo, k_transf, C(end, end));",
@@ -30285,7 +30301,7 @@ end
         '[Tw, lw] = sf_bulbo_umido(Tin, Hin, P); dTlm = ((Tin - Tw) - (Tout - Tw))/log((Tin - Tw)/(Tout - Tw));',
         'dc = d0*(ws*rhoF/rhoP)^(1/3); tc = rhoF*lw*1000*(d0^2 - dc^2)/(8*kA*dTlm);',
         'tres = ' + n2s(g.tres) + '; vHout = (1/28.97 + Hout/18.015)*8314.46*(Tout + 273.15)/P;   % s e m^3/kg de ar seco',
-        'Vch = Ga*vHout*tres/3600; ' + (g.Dset != null ? 'Dch = ' + n2s(g.Dset) + ';' : 'Dch = (4*Vch/(2*pi))^(1/3);   % altura = 2 diâmetros') + ' Hch = 4*Vch/(pi*Dch^2); dfin = d0*(rhoF/rhoP*Pm/F)^(1/3);',
+        'Vch = Ga*vHout*tres/3600; ' + (g.Dset != null ? 'Dch = ' + n2s(g.Dset) + ';' : 'Dch = (4*Vch/(2*pi))^(1/3);') + ' Hch = 4*Vch/(pi*Dch^2); dfin = d0*(rhoF/rhoP*Pm/F)^(1/3);' + (g.Dset != null ? '' : '   % altura = 2 diâmetros'),
         "fprintf('  MATLAB: câmara %.3f m^3, D = %.3f m, H = %.3f m; raio da partícula %.2f -> %.2f um\\n', Vch, Dch, Hch, d0*5e5, dfin*5e5);",
         "fprintf('  MATLAB: E = %.1f kg/h, Ga = %.0f kg/h, Hout = %.4f, Q = %.1f kW, eta = %.1f %%, gota: %.3f s\\n', E, Ga, Hout, Qh, 100*eta, tc);",
         "figure('Name', " + str(b.name + ' — spray dryer') + ", 'Color', 'w', 'Position', [60 80 1300 560]);",
@@ -30323,7 +30339,7 @@ end
         'o.fb = ' + g.fb + '; o.aF = ' + n2s(g.aF) + '; o.aM = ' + n2s(g.aM) + '; o.dTf0 = ' + n2s(g.dTf0) + '; o.dTc0 = ' + n2s(g.dTc0) + '; o.tauF = ' + n2s(g.tauF) + '; o.tauC = ' + n2s(g.tauC) + '; o.N0 = ' + n2s(g.N0) + ';',
         'y0 = ' + V(g.y0) + ';   % [N C1..C6 P dTcomb dTagua]',
         "opts = odeset('RelTol', 1e-8, 'AbsTol', 1e-12, 'MaxStep', " + n2s(g.tEnd / 400) + ");",
-        (g.L < 1e-4 ? "[t, Y] = ode15s(@(t, y) cinetica_rhs(t, y, o), [0 " : "[t, Y] = ode45(@(t, y) cinetica_rhs(t, y, o), [0 ") + n2s(g.tEnd) + "], y0, opts);",
+        "opts = odeset(opts, 'InitialSlope', cinetica_rhs(0, y0(:), o)); [t, Y] = ode15s(@(t, y) cinetica_rhs(t, y, o), [0 " + n2s(g.tEnd) + "], y0, opts);",
         "fprintf('  MATLAB: no fim, N = %.5g e P = %.5g\\n', Y(end, 1), Y(end, 8));",
         "figure('Name', " + str(b.name) + ", 'Color', 'w', 'Position', [40 60 1400 650]);",
         "subplot(1, 2, 1); plot(t, Y(:, 1), 'b', 'LineWidth', 3); hold on; plot(t, Y(:, 8), 'r--', 'LineWidth', 3); grid on;" + (g.tri ? " plot(" + V(g.TP.map(q => q[0])) + ", " + V(g.TP.map(q => q[1])) + ", 'b*', 'MarkerSize', 8); plot(" + V(g.TN.map(q => q[0])) + ", " + V(g.TN.map(q => q[1])) + ", 'rd', 'MarkerSize', 9, 'MarkerFaceColor', 'r');" : ''),
@@ -30701,7 +30717,7 @@ C0 = zeros(n*Nc, 1);
 taxa = @(C) kT.*prod(max(repmat(C(:).', numel(kT), 1), 0).^P.ord, 2);
 f = @(t, y) mol_rhs(y, Cin, n, Nc, P.v0/dV, P.nu, taxa);
 tv = linspace(0, P.tEnd, 61);
-[t, Y] = ode15s(f, tv, C0, odeset('RelTol', 1e-6, 'AbsTol', 1e-9));
+[t, Y] = ode15s(f, tv, C0, odeset('RelTol', 1e-6, 'AbsTol', 1e-9, 'InitialSlope', f(0, C0)));
 CA = Y(:, P.key:n:end);
 X = max(0, min(1, 1 - CA/P.CA0));
 Vg = (1:Nc)*dV;

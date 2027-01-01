@@ -279,6 +279,8 @@ const EXPLICITAS = {
   'simulador.exemplos.contagem_other': '{{count}} exemplos',
   'simulador.componentes.contagem_one': '{{count}} componente',
   'simulador.componentes.contagem_other': '{{count}} componentes',
+  'unid.tempo.dias': 'dias',
+  'unid.tempo.semanas': 'semanas',
   'visitas.contagem_one': '{{count}} visita ao SIMULA FÁCIL IA',
   'visitas.contagem_other': '{{count}} visitas ao SIMULA FÁCIL IA'
 };

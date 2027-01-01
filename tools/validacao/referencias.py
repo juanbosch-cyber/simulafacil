@@ -66,6 +66,12 @@ k1, k2 = 0.035, 0.01
 CA = math.exp(-k1 * tau_p); CB = k1 / (k2 - k1) * (math.exp(-k1 * tau_p) - math.exp(-k2 * tau_p))
 R['R6'] = {'X': 1 - CA, 'BA': CB / CA}
 
+# ---------------------------------------------------------------- transferência de massa (2ª lei de Fick)
+L, D, Pg = 100e-6, 4.5e-13, 0.0366 * 3.348e-16                    # 1 barrer = 3,348e-16 mol·m/(m²·s·Pa)
+R['M1'] = {'t': L * L / (6 * D) / 60, 'J': Pg * 101325 / L * 86400 * 22414}
+Cf = 0.2095 * 101325 / (8.314462 * 298.15); phi = 1e-3 * math.sqrt(2e-5 / 1.5e-11)
+R['M2'] = {'CL': Cf / math.cosh(phi), 'Cm': Cf * math.tanh(phi) / phi}
+
 # ---------------------------------------------------------------- calor e energia
 rho = water('D', T=25 + 273.15, P=ATM)
 R['E1'] = {'W': 10 * (10e5 - ATM) / (rho * 0.75) / 1000}

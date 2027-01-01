@@ -27,6 +27,13 @@ const reator = (tipo, params, C0, rxs, comps) => ({
     { id: 'P', type: 'product', name: 'Produto', params: {} }],
   streams: [S('S1', 'F', 'out', 'R', 'in', '1'), S('S2', 'R', 'out', 'P', 'in', '2')] });
 
+// embalagem com CFD: a corrente só completa o fluxograma; nos casos de filme, ela não entra na conta
+const embalagem = pk => ({
+  name: 'Validação', components: ['nitrogen', 'oxygen'], model: 'IDEAL',
+  blocks: [{ id: 'F', type: 'feed', name: 'Ar', params: feedMolar(25, 1.01325, 1, { nitrogen: 0.79, oxygen: 0.21 }) },
+    { id: 'E', type: 'cfd_pack', name: 'Embalagem', params: { pk } }, { id: 'P', type: 'product', name: 'Saída', params: {} }],
+  streams: [S('S1', 'F', 'out', 'E', 'in', '1'), S('S2', 'E', 'out', 'P', 'in', '2')] });
+
 // vaso flash benzeno–tolueno (ideal: Raoult), 100 kmol/h, 50/50
 const flashBT = (mode, extra) => ({
   name: 'Validação', components: ['benzene', 'toluene'], model: 'IDEAL',
@@ -101,6 +108,20 @@ module.exports = [
         { id: 'H', type: 'heater', name: 'Aquecedor', params: { mode: 'Temperatura de saída', T: 70, dP: 0 } }, { id: 'P', type: 'product', name: 'Saída', params: {} }],
       streams: [S('S1', 'F', 'out', 'H', 'in', '1'), S('S2', 'H', 'out', 'P', 'in', '2')] },
     medidas: [{ id: 'Q', nome: 'Carga térmica', unid: 'kW', tol: { rel: 0.03 }, sim: { bloco: 'H', rotulo: '^Carga térmica' } }] },
+
+  /* ------------------------------------------------------------------ transferência de massa (CFD) */
+  { id: 'M1', area: 'Transferência de massa', titulo: 'Gás que atravessa um filme de PET (CFD, transiente)',
+    descricao: 'O₂ puro a 1 atm e 25 °C de um lado e nada do outro; L = 100 µm, D = 4,5·10⁻¹³ m²/s, P = 0,0366 barrer.',
+    ref: 'Solução exata da 2ª lei de Fick: tempo de atraso L²/(6D); no permanente, 1ª lei de Fick: J = P·Δp/L.',
+    fs: embalagem({ geo: 'filme', mat: 'pet', e: 100, T: 25, yo: 100, yc: 0, gas: 0, tf: 5 }),
+    medidas: [{ id: 't', nome: 'Tempo de atraso', unid: 'min', tol: { rel: 0.01 }, sim: { bloco: 'E', rotulo: '^Tempo de atraso medido' } },
+      { id: 'J', nome: 'Taxa de permeação', unid: 'cm³/(m²·dia)', tol: { rel: 0.01 }, sim: { bloco: 'E', rotulo: '^Taxa de permeação' } }] },
+  { id: 'M2', area: 'Transferência de massa', titulo: 'Difusão com reação de 1ª ordem num filme (CFD)',
+    descricao: 'Ar a 25 °C numa face, e a outra encostada no produto; L = 1 mm, D = 1,5·10⁻¹¹ m²/s, k = 2·10⁻⁵ s⁻¹, depois de 96 h.',
+    ref: 'Solução exata do permanente: C(L) = C₀/cosh φ e média = C₀·tgh(φ)/φ, com φ = L·√(k/D).',
+    fs: embalagem({ geo: 'reage', mat: 'outro', e: 1000, D: 1.5e-11, P: 18.1, T: 25, yo: 20.95, tf: 96, rx: 'k1', kr: 2e-5, C0: 8.6 }),
+    medidas: [{ id: 'CL', nome: 'O₂ na face de dentro', unid: 'mol/m³', tol: { rel: 0.01 }, sim: { bloco: 'E', rotulo: '^O₂ na face de dentro, no fim' } },
+      { id: 'Cm', nome: 'O₂ médio no filme', unid: 'mol/m³', tol: { rel: 0.01 }, sim: { bloco: 'E', rotulo: '^O₂ médio no material' } }] },
 
   /* ------------------------------------------------------------------ reatores */
   { id: 'R1', area: 'Reatores', titulo: 'CSTR isotérmico, 1ª ordem: A → B',

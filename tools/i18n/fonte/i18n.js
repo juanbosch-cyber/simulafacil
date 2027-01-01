@@ -23,7 +23,7 @@
     { cod: 'zh-CN', nome: '简体中文', curto: '中文', pais: '中国', band: 'cn', intl: 'zh-CN' },
     { cod: 'en-US', nome: 'English (US)', curto: 'EN', pais: 'United States', band: 'us', intl: 'en-US' }
   ];
-  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.82.2';
+  var BASE = 'pt-BR', CHAVE = 'sf-idioma', VERSAO_CAT = '5.82.3';
   var doc = document, html = doc.documentElement;
   var ATRS = ['title', 'aria-label', 'placeholder', 'alt', 'aria-description', 'aria-roledescription', 'label'];
   var INLINE = /^(A|ABBR|B|BDI|BDO|CITE|DFN|EM|I|MARK|Q|S|SMALL|SPAN|STRONG|SUB|SUP|U|VAR|TIME|TSPAN|LABEL|CODE)$/;
@@ -108,7 +108,8 @@
       if (/\{\{\s*v\d+\s*\}\}/.test(v)) {
         var partes = v.split(/\{\{\s*(v\d+)\s*\}\}/), src = '^', vars = [];
         for (var i = 0; i < partes.length; i++) {
-          if (i % 2) { vars.push(partes[i]); src += '(.*?)'; } else src += reEsc(norm(partes[i]) === '' ? partes[i].replace(/\s+/g, ' ') : partes[i].replace(/[\s ]+/g, ' '));
+          // lacunas coladas ({{v0}}{{v1}}): a 1ª sempre casa vazia; '()' dá o mesmo resultado sem travar a página em textos longos
+          if (i % 2) { vars.push(partes[i]); src += partes[i + 1] === '' && i + 2 < partes.length ? '()' : '(.*?)'; } else src += reEsc(norm(partes[i]) === '' ? partes[i].replace(/\s+/g, ' ') : partes[i].replace(/[\s ]+/g, ' '));
         }
         var lit = v.replace(/\{\{\s*v\d+\s*\}\}/g, '').replace(/[^A-Za-zÀ-ÿ]/g, '');
         if (lit.length < 3) return;                                   // modelo sem texto fixo pegaria qualquer coisa

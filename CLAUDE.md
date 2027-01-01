@@ -43,6 +43,9 @@ Site estático publicado pelo GitHub Pages a partir do branch `main`
 - No celular, todo controle tem pelo menos 44 px de altura (`--tap`) e os campos usam
   fonte de 16 px.
 - Não altere as linhas longas de dados embutidos (imagens em base64, bancos de compostos).
+- Antes de publicar uma versão nova, rode `node tools/i18n/tempo.js`: ele mede a abertura de `index.html` e
+  `simulador.html` nos quatro idiomas. Se alguma passar de 5 s, não publique: ache a causa, corrija e avise o autor
+  (pedido do autor em 01/01/2027, depois que a página inicial travou em chinês, inglês e espanhol).
 - A cada versão nova, atualize o selo e os títulos, o `softwareVersion` dos dados
   estruturados, o `lastmod` do `sitemap.xml` e o `LEIA-ME.txt`.
 

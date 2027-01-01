@@ -1,63 +1,67 @@
 1
-00:00:00,600 --> 00:00:14,040
-Oi! Eu sou a Marina. Hoje vamos montar um reator CSTR com agitador, passo a passo, e comparar as pás a 45°, a hélice e a turbina Rushton.
+00:00:00,600 --> 00:00:14,990
+Oi! Eu sou a Marina. Hoje vamos montar um reator CSTR com a reação A → B, passo a passo, e comparar as pás a 45°, a hélice e a turbina Rushton.
 
 2
-00:00:15,540 --> 00:00:27,420
+00:00:16,490 --> 00:00:28,550
 Em Exemplos, abra o Laboratório de CFD e clique no ícone. Escolha a aula 19, Reator CSTR, e clique em Montar passo a passo.
 
 3
-00:00:28,920 --> 00:00:39,830
+00:00:30,050 --> 00:00:41,190
 Passo 1, o sistema. Escolha Tanque agitado e o regime permanente: no CSTR, o reagente entra e o produto sai o tempo todo.
 
 4
-00:00:41,330 --> 00:00:50,520
-Passo 2, o material. Escolha Água a 20 °C. A massa específica e a viscosidade já vêm prontas.
+00:00:42,690 --> 00:00:55,030
+Passo 2, o material. Escolha Água a 20 °C: ela é o solvente. O reagente A chega dissolvido na água, e o produto B se forma no tanque.
 
 5
-00:00:52,020 --> 00:01:05,610
-Passo 3, a geometria. São quatro agitadores: a hélice naval, as pás a 45°, a turbina Rushton e a âncora. Comece pelas pás a 45°.
+00:00:56,530 --> 00:01:10,490
+Logo abaixo está a reação A → B, de 1ª ordem. A constante k vale 0,158 por minuto: quanto maior ela for, mais rápida é a reação.
 
 6
-00:01:07,110 --> 00:01:18,990
-O tanque tem 1,2 metro, e o agitador, um terço disso. As chicanas, as placas da parede, não deixam o líquido só girar junto com o agitador.
+00:01:11,990 --> 00:01:24,540
+Passo 3, a geometria. Escolha as pás a 45°. O tanque tem 1,2 metro. O desenho mostra a entrada, em cima, e a saída, embaixo.
 
 7
-00:01:20,490 --> 00:01:31,170
-Passo 4, o contorno. O botão preenche o usual: o agitador faz força no líquido, e na parede e no fundo o líquido não desliza.
+00:01:26,040 --> 00:01:39,300
+Passo 4, o contorno. O botão preenche o usual: o agitador faz força no líquido, e na parede o líquido não desliza. A rotação é de 90 rpm.
 
 8
-00:01:32,670 --> 00:01:44,250
-A rotação é de 90 rpm, e a residência, de 15 minutos. O Reynolds do agitador passa de 10 mil: o regime é turbulento.
+00:01:40,800 --> 00:01:53,920
+Agora a entrada: 90,5 L/min, com 1 mol/L do reagente A. O volume do tanque dividido pela vazão dá a residência, de 15 minutos.
 
 9
-00:01:45,750 --> 00:01:54,350
-Passo 5, a malha. Escolha a grossa, que é rápida, vá para os resultados e clique em Calcular.
+00:01:55,420 --> 00:02:07,830
+O Reynolds passa de 10 mil, e o regime é turbulento. No passo 5, escolha a malha grossa, que é rápida, vá para os resultados e clique em Calcular.
 
 10
-00:01:55,850 --> 00:02:09,000
-Passo 6, os resultados. As pás empurram o líquido para baixo, e ele sobe pela parede. O tanque mistura em 27 segundos e gasta 44 watts.
+00:02:09,330 --> 00:02:23,790
+Passo 6, os resultados. O tanque começa só com água, e o reagente A entra no tempo zero. Em vermelho, a concentração de A sobe e para em 0,29 mol/L.
 
 11
-00:02:10,500 --> 00:02:25,880
-A residência é mais de 30 vezes o tempo de mistura: o tanque funciona como CSTR ideal. A conversão deu 70,9 %, e a conta do CSTR ideal dá 70,3 %.
+00:02:25,290 --> 00:02:37,140
+Em verde, a concentração de B sobe mais devagar e chega a 0,71 mol/L. Depois de uma hora quase nada muda: é o regime permanente.
 
 12
-00:02:27,380 --> 00:02:40,000
-Volte ao passo 3 e escolha a hélice naval. Ela também empurra o líquido para baixo. Gasta só 11 watts, mas leva 46 segundos para misturar.
+00:02:38,640 --> 00:02:53,100
+As linhas pontilhadas são as do CSTR ideal. Elas quase coincidem com as calculadas, porque o tanque mistura em 27 segundos, e a residência é de 15 minutos.
 
 13
-00:02:41,500 --> 00:02:53,670
-Agora a turbina Rushton. Ela joga o líquido contra a parede e forma dois anéis. Mistura em 17 segundos, mas gasta 197 watts.
+00:02:54,600 --> 00:03:06,800
+Volte ao passo 3 e escolha a hélice naval. Ela gasta só 11 watts, em vez de 44, mas leva 45 segundos para misturar.
 
 14
-00:02:55,170 --> 00:03:07,420
-Nos três, a conversão fica perto de 71 %, porque a mistura é bem mais rápida que a reação. Aqui a hélice basta e gasta menos energia.
+00:03:08,300 --> 00:03:23,750
+A turbina Rushton mistura em 17 segundos, mas gasta 197 watts. Nos três, a conversão fica perto de 71 %, porque misturar é bem mais rápido que reagir.
 
 15
-00:03:08,920 --> 00:03:22,510
-No passo 6, baixe a rotação para 5 rpm e a residência para 1 minuto. Misturar leva 5 minutos: o tanque deixa de ser um CSTR ideal.
+00:03:25,250 --> 00:03:41,540
+Agora volte às pás a 45° e baixe a rotação para 5 rpm. As curvas se afastam das ideais: A para em 0,23 mol/L, e a conta do CSTR ideal dá 0,30.
 
 16
-00:03:24,010 --> 00:03:34,770
-Agora é com você: mude o agitador, a rotação e as chicanas e compare a potência e o tempo de mistura. Bons estudos e até a próxima!
+00:03:43,040 --> 00:03:56,370
+Misturar agora leva 8 minutos. Quase nenhum líquido sai logo depois de entrar, e por isso o reagente A reage mais. A conta do CSTR ideal já não serve.
+
+17
+00:03:57,870 --> 00:04:10,560
+Agora é com você: mude a vazão, a concentração de A, a constante k e o agitador, e veja o que acontece com A e com B. Bons estudos e até a próxima!

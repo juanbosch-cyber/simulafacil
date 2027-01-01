@@ -915,7 +915,7 @@ body.mobile .canvas-bar .anim-btn .mx-t { display: none; } body.mobile .canvas-b
 .canvas-bar .max-btn .mx-i { width: 15px; height: 15px; flex: none; } .canvas-bar .max-btn .mx-res, body.flow-max .canvas-bar .max-btn .mx-max { display: none; } body.flow-max .canvas-bar .max-btn .mx-res { display: block; }
 body.flow-max .center { position: fixed; inset: 0; z-index: 950; background: var(--bg); padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
 body.flow-max .center .drawer, body.flow-max .canvas-bar .pp-btn, body.flow-max .m-fab, body.flow-max .hint-m-float { display: none !important; }
-body.flow-max .canvas-wrap { display: block !important; }
+body.flow-max .canvas-wrap { display: block !important; } body.flow-max .modal { z-index: 960; }   /* as janelas abrem por cima do fluxograma maximizado */
 body.flow-max .canvas-bar .max-btn { background: #ffc93c; border-color: #ffc93c; color: #2a1b00; }
 body.mobile .canvas-bar .max-btn { flex: none; width: var(--tap); height: var(--tap); padding: 0; justify-content: center; border-radius: var(--r-md); }
 body.mobile .canvas-bar .max-btn .mx-t { display: none; } body.mobile .canvas-bar .max-btn .mx-i { width: 20px; height: 20px; }
@@ -2140,7 +2140,8 @@ body.mobile .choc-ctl { flex-direction: column; }
 .wopen { justify-self: start; align-self: start; margin: 6px 0 4px; min-height: 58px; padding: 0 34px; border: 0; border-radius: 99px; background: var(--sun, #ffc93c); color: #2a1b00; font: 900 21px/1 var(--font); letter-spacing: .06em; cursor: pointer; box-shadow: 0 6px 18px rgba(0, 0, 0, .22); }
 .wopen:hover { filter: brightness(1.05); transform: translateY(-1px); }
 .wopen:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-body.mobile .wopen { grid-column: 1 / -1; width: 100%; min-height: 54px; font-size: 19px; margin-top: 10px; }
+body.mobile .wopen { grid-column: 1 / -1; width: 100%; min-height: 54px; padding: 6px 12px; font-size: clamp(14.5px, 4.2vw, 19px); line-height: 1.2; letter-spacing: .02em; white-space: normal; justify-content: center; text-align: center; margin-top: 10px; }
+@media (max-width: 359px) { body.mobile .wcard-idiomas .sf-id img { display: none; } body.mobile .wcard-idiomas .sf-id { padding: 3px 6px; justify-content: center; } }   /* quatro idiomas, o tema e o fechar na mesma linha */
 .choc-ctl button:hover { background: linear-gradient(180deg, #fff8ea, #f7dfb3); }
 .choc-ctl button:focus-visible { outline: 3px solid #e0a12f; outline-offset: 2px; }
 :root[data-theme="dark"] .choc-ctl button { background: linear-gradient(180deg, #4a2610, #2e1608); color: #ffe2b8; border-color: #a8682f; }
@@ -39902,7 +39903,7 @@ def pfr_transiente(P, nome):
     toast(SF.flowAnim ? (results && results.ok && results.converged ? 'Correntes animadas' : 'Correntes animadas: aparecem quando a simulação convergir') : 'Animação das correntes desligada'); };
   paintFlowAnim();
   $('.canvas-bar').addEventListener('dblclick', e => { if (!e.target.closest('button, input, label, select') && !SF.mobile) setFlowMax(!flowMax); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && flowMax && !chartsMax && !document.querySelector('.tut-ov')) { e.preventDefault(); setFlowMax(false); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && flowMax && !chartsMax && $('#modal').hidden && !document.querySelector('.tut-ov')) { e.preventDefault(); setFlowMax(false); } });
   $('#drawerToggle').onclick = () => { if (pl) pl.gav = false; setDrawer($('#drawer').classList.contains('closed')); setTimeout(() => { pfd.render(); window.dispatchEvent(new Event('resize')); }, 50); };
 
   /* ------------------------------------------------------------------ termodinâmica */

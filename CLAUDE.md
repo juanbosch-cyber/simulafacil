@@ -21,8 +21,10 @@ Site estático publicado pelo GitHub Pages a partir do branch `main`
 - `three-0.170.0.module.min.js` — biblioteca 3D (licença MIT, `LICENCA-THREEJS-MIT.txt`), hospedada no site e carregada só ao abrir o painel do motor Otto.
 - `marina.jpg` — retrato da Marina (quatro quadros lado a lado), usado no botão "Marina explica" da janela da embalagem com CFD.
 - Tutoriais: a narração em português fica gravada nos vídeos (`tutorial-N.mp4`, `midia/mccabe-thiele.mp4`). Ao regravar um vídeo
-  ou mudar uma fala (`LIST`, em `js/tutoriais.js`, nas duas páginas), rode `tools/narracao/gerar.py` só para ele. Nos outros idiomas lê a voz do navegador,
-  com a música de `tutorial-musica.m4a` ou `midia/mccabe-musica.m4a`.
+  ou mudar uma fala (`LIST`, em `js/tutoriais.js`, nas duas páginas), rode `tools/narracao/gerar.py` só para ele. Nos outros idiomas, a música vem de
+  `tutorial-musica.m4a` ou `midia/mccabe-musica.m4a`, e a voz, do sistema no computador e das falas gravadas em
+  `narracao/<idioma>/TT-FF.mp3` no celular: rode `python3 tools/narracao/gerar-idiomas.py --conferir` ao mudar uma fala ou
+  uma tradução e grave o que faltar. A narração fica sempre ligada, sem botão (pedido do autor).
 - `site.webmanifest`, `icon-192.png`, `icon-512.png` — instalação na tela de início do celular.
 - `zh/index.html` — página inicial em chinês com o texto fixo no HTML (para o Baidu e o Bing da China); arquivo único
   com CSS embutido. Ao mudar números ou recursos na página principal, atualize também esta.

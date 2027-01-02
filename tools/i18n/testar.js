@@ -101,7 +101,7 @@ async function cenario(browser, lg, proximo) {
   await p.click('#tabbtn-props');
   await p.waitForSelector('#f_D');
   await p.fill('#f_D', '200'); await p.press('#f_D', 'Tab');
-  await p.click('#btnRun'); await espera(600);
+  await p.click('#btnRun'); await espera(2000);   // o painel se redesenha depois do erro; digitar antes disso perde o valor
   const erro = await p.evaluate(() => ({ chip: document.getElementById('simStatus').textContent, cls: document.getElementById('simStatus').className, res: (document.querySelector('#resultsBody') || {}).innerText || '' }));
   passo('erro de validação exibido', /err/.test(erro.cls), erro.chip);
   r.mensagemDeErro = erro.chip;

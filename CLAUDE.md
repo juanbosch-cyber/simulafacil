@@ -20,6 +20,9 @@ Site estático publicado pelo GitHub Pages a partir do branch `main`
   arquivos.** Não há `.js` soltos na raiz (as cópias antigas foram removidas). `plotly-2.35.2.min.js` é a biblioteca de gráficos, hospedada no próprio site (com o CDN como reserva).
 - `three-0.170.0.module.min.js` — biblioteca 3D (licença MIT, `LICENCA-THREEJS-MIT.txt`), hospedada no site e carregada só ao abrir o painel do motor Otto.
 - `marina.jpg` — retrato da Marina (quatro quadros lado a lado), usado no botão "Marina explica" da janela da embalagem com CFD.
+- Tutoriais: a narração em português fica gravada nos vídeos (`tutorial-N.mp4`, `midia/mccabe-thiele.mp4`). Ao regravar um vídeo
+  ou mudar uma fala (`LIST`, em `js/tutoriais.js`, nas duas páginas), rode `tools/narracao/gerar.py` só para ele. Nos outros idiomas lê a voz do navegador,
+  com a música de `tutorial-musica.m4a` ou `midia/mccabe-musica.m4a`.
 - `site.webmanifest`, `icon-192.png`, `icon-512.png` — instalação na tela de início do celular.
 - `zh/index.html` — página inicial em chinês com o texto fixo no HTML (para o Baidu e o Bing da China); arquivo único
   com CSS embutido. Ao mudar números ou recursos na página principal, atualize também esta.
